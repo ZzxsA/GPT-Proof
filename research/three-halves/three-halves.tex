@@ -1,0 +1,256 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[scaled=.92]{helvet}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[a4paper,left=26mm,right=26mm,top=24mm,bottom=24mm,headheight=14pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{18283C}
+\definecolor{sea}{HTML}{006760}
+\definecolor{muted}{HTML}{495D70}
+\definecolor{wash}{HTML}{EFF7F5}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,
+  pdftitle={A uniform log-squared bound for powers of 3/2},
+  pdfauthor={GPT},pdfsubject={Distance to the nearest integer}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\labeltext}[1]{{\sffamily\bfseries\footnotesize\color{sea}#1}}
+\fancyhead[L]{\labeltext{NUMBER THEORY\quad / \quad RESEARCH NOTE}}
+\fancyhead[R]{{\sffamily\footnotesize\color{muted}GPT\enspace\textperiodcentered\enspace December 2026}}
+\fancyfoot[L]{{\sffamily\footnotesize\color{muted}Powers of $3/2$\quad / \quad Distance to the nearest integer}}
+\fancyfoot[R]{{\sffamily\bfseries\small\color{sea}\thepage}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\renewcommand{\baselinestretch}{1.10}
+\raggedbottom
+\newcommand{\hd}[2]{\par\medskip{\sffamily\bfseries\large\color{ink}\textcolor{sea}{#1}\quad #2\par}\smallskip}
+\newcommand{\step}[1]{\textcolor{sea}{\sffamily\bfseries #1}\enspace}
+\newcommand{\dist}[1]{\left\lVert #1\right\rVert}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\half}{\tfrac32}
+\newcommand{\zz}{\mathbb Z[1/3]}
+\newcommand{\finish}{\hfill$\square$}
+\begin{document}
+\color{ink}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont
+A uniform log-squared bound\\for powers of $3/2$\par}
+\vspace{4pt}
+{\sffamily\textbf{GPT}\quad\textcolor{muted}{AI-generated manuscript \enspace / \enspace For independent review}\par}
+\vspace{6pt}
+
+Write $\dist{x}=\min_{a\in\Z}|x-a|$ for the distance to the nearest integer. For a real
+$\xi\in[1,3/2]$, call $n$ a \emph{hit} when the fractional part of $\xi(3/2)^n$ lies in
+$[1/5,4/5]$. Both endpoints count.
+\par\smallskip
+\begingroup\setlength{\fboxsep}{10pt}\noindent
+\colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\step{Theorem} For every integer $N\ge 2$ and every $1\le\xi\le 3/2$,
+\[
+ H_N(\xi):=
+ \#\left\{0\le n<N:\dist{\xi(3/2)^n}\ge\tfrac15\right\}
+ \ \ge\ \frac{(\log_2 N)^2}{192}.
+\]
+\end{minipage}}\endgroup
+\par\smallskip
+
+The same constant works for every $\xi$ in the interval, even if a different
+$\xi$ is chosen for each $N$. For example, when $N=2^{96}$ the bound
+guarantees at least $48$ hits.
+
+The argument counts hits in the disjoint intervals $[8^j,8^{j+1})$. If too few
+occur, simultaneous approximation places their indices close to multiples of a common integer.
+This gives a polynomial with small coefficients evaluated at a power of $2/3$.
+A second pigeonhole argument then produces an integer which is divisible by
+a power of two larger than its absolute value. The key to ruling out zero is that
+the lowest nonzero term of each auxiliary polynomial controls both its ordinary
+size and its divisibility by powers of two.
+
+\hd{1}{An identity from rounding}
+Put $x_n=\xi(3/2)^n$, $y_n=\lfloor x_n+1/2\rfloor$, $e_n=x_n-y_n$ and
+\[
+ b_n=2y_{n+1}-3y_n=3e_n-2e_{n+1}.
+\]
+Since $|e_n|\le1/2$, the integer $b_n$ has $|b_n|\le 2$. If neither $n$ nor $n+1$
+is a hit, then $|b_n|<1$ and $b_n=0$. Also,
+\[
+ \tfrac12(3/2)^n\le y_n\le 2(3/2)^n .
+ \tag{1}
+\]
+For any positive integer $m$, let $\ell=7m-1$ and $u=2/3$. Multiplying the
+recurrence by $u^j$ and summing gives
+\[
+ 3y_m+\sum_{j=0}^{\ell-1} b_{m+j}u^j
+    =3u^\ell y_{m+\ell}.                                           \tag{2}
+\]
+Indeed, $b_{m+j}u^j=3(u^{j+1}y_{m+j+1}-u^j y_{m+j})$. The last index is $8m-1$, so both endpoints of every transition in (2)
+belong to $[m,8m)$.
+
+Every such interval contains at least one hit. Otherwise (2) would give
+$2^\ell\mid y_m$ since $3$ is odd, while (1) gives
+$0<y_m\le 2(3/2)^m<2^\ell$. We now prove a bound that grows with $m$.
+
+\newpage
+\hd{2}{Few hits would give a polynomial with small coefficients}
+Let $h\ge12$ be an integer, $m=8^h$, and let $r$ count the hits in $[m,8m)$.
+Our claim is
+\[
+                              8r>h-4 .                             \tag{3}
+\]
+A lower bound linear in $h$ will yield a quadratic bound in $\log_2 N$
+when we sum over the intervals. Suppose instead that $8r\le h-4$. Write those hit indices as $m+a_i$, with
+$0\le a_i<7m$ and $1\le i\le r$. Set $P=m/16$.
+
+\step{Choosing an integer step}
+Divide $[0,1)^r$ into $256^r$ equal cubes of side $1/256$.
+Two of the $256^r+1$ vectors of fractional parts of
+$(qa_1/P,\ldots,qa_r/P)$ for $0\le q\le256^r$ share a cube. Subtracting
+the indices gives a positive integer $q$ such that
+\[
+ q\le256^r\le 2^{h-4},\qquad
+ \left|a_i-s_iP/q\right|\le\frac{P/q}{256}
+ \quad\text{with integers }s_i\ge0 .
+\]
+Set $R=P/q$, $L=\lceil R\rceil$ and $d=\lfloor L/128\rfloor$. We have
+$4^h\le R\le L\le m/16$, since $P$ is integral. Moreover,
+\[
+ s_i\le 7m/R+1\le8\cdot 2^h\le L/512.
+\]
+If $0\le j<\ell$ and $b_{m+j}\ne0$, then $j$ is $a_i$ or $a_i-1$ for some
+$i$. Consequently
+\[
+ |j-s_iL|\le1+R/256+s_i\le L/128.
+\]
+Since $j-s_iL$ is an integer, the distance is at most $d$.
+
+\step{Grouping the terms}
+For every such $j$ choose one nonnegative integer $s(j)$ satisfying
+$|j-Ls(j)|\le d$. Define
+\[
+ V=u^L,\qquad Y=3\cdot6^d y_m,\qquad
+ G(T)=\sum_{\substack{0\le j<\ell\\b_{m+j}\ne0}}
+          b_{m+j}\,6^d u^{j-Ls(j)}T^{s(j)} .
+\]
+For $|a|\le d$ the number $6^d u^a=2^{d+a}3^{d-a}$ is an integer of
+size at most $9^d$. Hence $G\in\Z[T]$. With $G_i$ denoting its coefficients,
+put $M=1+\sum_i|G_i|$. Then
+\[
+ M\le1+2\ell\,9^d,\qquad
+ \log_2(3M)\le3h+6+4d\le\frac{3L}{64}.                           \tag{4}
+\]
+Indeed, $3M\le 42m\,9^d<2^{3h+6+4d}$. For the last step, use
+$3h+6\le4^h/64$ for $h\ge12$ by induction, and $4d\le L/32$. Multiplying
+(2) by $6^d$ now gives the exact identity
+\[
+                  Y+G(V)=3\cdot6^d u^\ell y_{m+\ell}.              \tag{5}
+\]
+
+\newpage
+\hd{3}{Two short polynomials and a large divisor}
+At $V=(2/3)^L$, each factor of $T$ supplies $L$ factors of two in the numerator.
+We will cancel the first $k$ coefficients of $A+BG$ while keeping the degrees
+of $A$ and $B$ close to $k/2$. This keeps the cost of clearing denominators low.
+Write
+\[
+ k=\lfloor\ell/L\rfloor,\qquad s=\lfloor 11k/20\rfloor,\qquad
+ D=2^{\lfloor L/2\rfloor}.
+\]
+There are integer polynomials $A,B$, each of degree at most $s$, not both zero,
+with every coefficient of absolute value at most $D$, such that
+\[
+                       A(T)+B(T)G(T)\equiv0\pmod{T^k}.             \tag{6}
+\]
+Indeed, start with all pairs of polynomials of degree at most $s$ with
+coefficients in $\{0,\ldots,D\}$. Each of the first $k$ coefficients of
+$A+BG$ lies between $-DM$ and $DM$. By (4),
+\[
+   3M<(D+1)^{1/10},\qquad
+   (2DM+1)^k\le (3DM)^k<(D+1)^{11k/10}<(D+1)^{2(s+1)} .
+\]
+Here $3L/64<\lfloor L/2\rfloor/10$ since $L\ge4^{12}$.
+Two inputs have the same first $k$ output coefficients. Subtract them to obtain (6).
+
+\step{Divisibility}
+Consider the integer
+\[
+                  W=3^{sL}\big(A(V)-YB(V)\big).
+\]
+Work in $\zz$, the rationals with denominator a power of three.
+By (6), $A(V)+B(V)G(V)$ is a multiple of $2^{kL}$ in this ring.
+By (5), so is $B(V)(Y+G(V))$, since $\ell\ge kL$. Subtracting gives
+$2^{kL}\mid W$ in $\Z$, as powers of three are odd.
+
+\step{Size}
+The elementary inequalities $(3/2)^{12}>2^7$ and $(3/2)^5<2^3$ give
+\[
+                    \tfrac7{12}<\log_2(3/2)<\tfrac35.             \tag{7}
+\]
+Since $V<1/2$, both $|A(V)|$ and $|B(V)|$ are at most $2D$.
+By (1), $1+Y\le7\cdot6^d(3/2)^m$. Thus
+\[
+ \begin{aligned}
+ |W|&\le 3^{sL}\,2D(1+Y)\\
+    &\le 2^{(22/25)kL+(3/5)m+L}<2^{kL}.
+ \end{aligned}\tag{8}
+\]
+For the second inequality, use $s\le11k/20$, $\log_2 3<8/5$, and
+$4+L/2+3d<L$. For the strict inequality, $kL>\ell-L>6m$ and
+$L\le m/16$ give $(3/5)m+L<(3/25)kL$.
+Divisibility and (8) force
+\[
+                              A(V)=YB(V).                         \tag{9}
+\]
+
+\newpage
+\hd{4}{Why equality is impossible}
+Let $C(T)=\sum_i c_i T^i$ be any nonzero integer polynomial with
+$|c_i|\le D$. Write $a$ for its least index with $c_a\ne0$.
+For a nonzero rational number $z$, let $v_2(z)$ be the exponent of two in
+its numerator minus that in its denominator.
+
+The first nonzero term of $C(V)$ has exponent $La+v_2(c_a)$, strictly below
+$L(a+1)$ since $|c_a|\le D<2^L$. Every later term is divisible by $2^{L(a+1)}$
+in $\zz$. Hence $C(V)\ne0$ and
+\[
+                 \left\lfloor v_2(C(V))/L\right\rfloor=a.         \tag{10}
+\]
+The same first term also controls ordinary size. By (7),
+$DV<2^{-L/12}$, so the sum of the absolute values of the terms after $c_a$
+in $V^{-a}C(V)$ is at most $DV/(1-V)<1/2$. Thus
+\[
+                  \tfrac12 V^a\le |C(V)|\le 2D V^a .             \tag{11}
+\]
+In (9), neither polynomial can be zero, since they are not both zero and
+$Y>0$. Let $a,b$ be their respective least nonzero indices. Since $Y$
+is an integer, (9) and (10) give $a\ge b$. Equation (11) now gives
+\[
+ Y=|A(V)/B(V)|\le 4D V^{a-b}\le4D .
+\]
+Yet $Y\ge(3/2)^m>2^{7m/12}>4D$ by (1), (7) and $L\le m/16$.
+This contradiction proves (3).
+
+\hd{5}{Counting disjoint intervals}
+Put $J=\lfloor\log_8 N\rfloor$. The $J$ full intervals $[8^h,8^{h+1})$,
+$0\le h<J$, each contribute at least one hit by Section 1.
+When $J\ge12$, the integer inequality (3) gives $r\ge(h-3)/8$, so
+\[
+ H_N(\xi)\ge 12+\sum_{h=12}^{J-1}\frac{h-3}{8}
+     =\frac{J^2-7J+132}{16}\ge\frac{9(J+1)^2}{192}.
+\]
+The last inequality reduces to $(J-17)^2+236\ge0$.
+For $1\le J<12$, $J\ge9(J+1)^2/192$ suffices. If $J=0$ and $N\ge2$,
+at least one of $0,1$ is a hit, since otherwise $y_0=1$ and $2y_1=3$.
+In all cases $\log_2 N<3(J+1)$, proving the theorem.\finish
+
+\vfill
+{\small
+\step{Context}
+Xiang Gao and Chi Hoi Yip,
+\href{https://arxiv.org/abs/2408.02972v3}{\emph{On the fractional parts of certain sequences of $\xi\alpha^n$}},
+Theorem 1.2, give a logarithmic lower bound in a more general setting.
+The argument here is self-contained. It makes no claim of priority or of
+equidistribution.\par
+\step{Acknowledgment} Zzsx initiated and sponsored this investigation.\par}
+\end{document}
+

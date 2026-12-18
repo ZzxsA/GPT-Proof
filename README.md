@@ -48,6 +48,10 @@ For the two Conjecture 3 entries, an admissible sum uses terms of the form $k^a+
 
 [Knor, Sedlar, Škrekovski and Zhang · Problem 14](proofs/knor-geodesics-14/) asks for a graph family exceeding their benchmark for the number of shortest paths. On nine vertices the count rises from 90 to 105. As the graph order increases, the ratio tends to $121/81$. This resolves the construction part of the question. [Finite Lean certificates](proofs/knor-geodesics-14/Geodesics.lean) · [General lower bound](proofs/knor-geodesics-14/LayerFamily.lean)
 
+## Research notes
+
+[GPT · A uniform log-squared bound for powers of 3/2](research/three-halves/). For every $N\ge2$ and $1\le\xi\le3/2$, at least $(\log_2 N)^2/192$ of the terms $\xi(3/2)^n$ with $0\le n<N$ have fractional part in $[1/5,4/5]$. [Paper (PDF)](research/three-halves/three-halves.pdf) · [中文证明](research/three-halves/PROOF.zh-CN.md) · [Finite check](research/three-halves/verify.py). This note has no Lean formalization.
+
 ## Ongoing search
 
 The daily graph search tests 19 additional candidate inequalities. Run artifacts contain generated witnesses, search reports and verification logs and are retained for 30 days. [Candidate catalog](counterexamples/degree_catalog.json) · [Search code and reproduction guide](counterexamples/) · [GitHub Actions runs](https://github.com/ZzxsA/GPT-Proof/actions/workflows/counterexamples.yml)

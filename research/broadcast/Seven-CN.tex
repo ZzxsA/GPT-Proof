@@ -1,0 +1,62 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{153950}
+\definecolor{accent}{HTML}{006F71}
+\definecolor{muted}{HTML}{466470}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdfauthor={ZzxsA and ChatGPT (OpenAI)},pdftitle={七包反例，四轮编码与十轮路由}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\sffamily 七包反例，四轮编码与十轮路由}
+\fancyhead[R]{\small\color{muted}\sffamily 研究札记　/　2026 年 12 月 21 日}
+\fancyfoot[R]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.19}
+\raggedbottom
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{accent}#1}\par}
+\newcommand{\titlepagex}[2]{\newpage{\sffamily\color{muted}\small #1}\par{\sffamily\bfseries\LARGE\color{ink}#2}\par\vspace{3pt}}
+\begin{document}
+\thispagestyle{empty}
+{\color{accent}\sffamily\bfseries 一页证明　/　ZzxsA 与 ChatGPT（OpenAI）　/　2026 年 12 月 21 日}
+
+{\sffamily\bfseries\huge\color{ink}七个包，编码四轮，路由十轮}
+
+源点 $s$ 持有七个独立的原包。简单无向图，每轮每边每方向能发一个包，只能使用此前已知的信息。整包路由预先指定转发的原包标号。所有点都要收齐。包长 $B\ge\lceil\log_2 n\rceil$。
+
+\sect{图有三层模块和一层终点}
+源点连接第一层唯一模块的全部入口。对每个模块，表中指定大小的\textbf{每一个}入口子集都配一个新的下层模块，靠一一匹配连接该子集和下层全部入口。第三层改为对每个七元入口子集添一个只与该子集相邻的终点。下表中的辅助点都在各自模块私有。
+
+\begin{center}
+\begin{tabular}{@{}cccl@{}}
+\toprule
+层 & 入口数 & 选取数 & 模块内部连边 \\ \midrule
+1 & $30\,871$ & $883$ & 每入口连七个私有点，把所有私有点合成一个团 \\
+2 & $883$ & $43$ & 新增七个中心点，每个中心点都连全部入口 \\
+3 & $43$ & $7$ & 入口组成一个团 \\ \bottomrule
+\end{tabular}
+\end{center}
+
+没有其他边。每个模块连同全部后代称为子树。在各自子树内，同层同模块的两个不同入口分别至少相距 $3,2,1$ 步。只走模块内部时距离恰好如此。绕进下一层再返回要多走两条匹配边和下层的入口间距离，不能更短。
+
+\sect{为什么四轮够编码}
+把七个包当成有限域 $\mathbb F_{2^B}$ 上次数小于七的多项式的系数。第一轮源点向第一层各入口发送不同评价点的值，此后各入口在下一轮沿所有向下的边转发自己的值。匹配保证每个模块内的评价点互异，终点第四轮收到七个不同评价点的值。
+
+同时，第一层入口在第二轮给私有点传自己的值，私有点第三轮在团内交换。第四轮每个入口从自己的七个私有点各拿一个不同评价点的值。第二层入口第三轮给中心点传值，第四轮七个中心点各给每个入口传一个值，合计覆盖七个不同评价点。第三层第四轮团内交换。所有点都能插值解码。终点距源为四，故 $T=4$。
+
+\sect{为什么九轮路由还不够}
+若某子树到第 $b$ 轮末只见过集合 $F$ 中的原包，入口间距至少 $L$，那么到第 $b+L$ 轮末，每个入口在 $F$ 外只可能看到自己入口边新送入的至多 $L$ 个包。追溯任意新包最后一次进入子树的时刻，若它走别的入口，最早也要第 $b+1+L$ 轮才能到达。
+
+把每个入口这 $L$ 轮的入边标号集随意补足到 $L$ 个，至多有 $\binom7L$ 种。表中每行的入口数恰为 $\binom7L(\text{选取数}-1)+1$，所以能选出足够多标号集相同的入口。再过一轮，它们所连的下层子树至多见过 $|F|+L$ 种包。逐层应用就得到
+\[
+ \underbrace{(0,0)}_{\text{轮次，已见种数上界}}
+ \ \longrightarrow\ (4,3)\ \longrightarrow\ (7,5)\ \longrightarrow\ (9,6).
+\]
+于是有终点第九轮末仍缺包。沿最短路树流水十轮足够，所以 $R=10>2T$。
+\end{document}

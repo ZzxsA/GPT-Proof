@@ -1,0 +1,518 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,microtype,booktabs,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{ink}{HTML}{153950}
+\definecolor{accent}{HTML}{006F71}
+\definecolor{muted}{HTML}{466470}
+\usepackage[colorlinks,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdfauthor={ZzxsA and ChatGPT (OpenAI)},pdftitle={Unbounded coding gains for broadcast completion time}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\G}{\mathcal G}
+\newcommand{\N}{\mathcal N}
+\newcommand{\sets}{\mathcal S}
+\newcommand{\phys}{\operatorname{loc}}
+\newcommand{\stage}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}Broadcast completion time}
+\fancyhead[R]{\small\color{muted}Research draft \quad / \quad 21 December 2026}
+\fancyfoot[R]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{accent}\sffamily\bfseries RESEARCH DRAFT\quad / \quad 21 DECEMBER 2026}\par
+\vspace{.65em}
+{\color{ink}\LARGE\bfseries\noindent Unbounded coding gains for\\[3pt]broadcast completion time\par}
+\vspace{.4em}
+{\noindent\sffamily\color{accent}ZzxsA and ChatGPT (OpenAI)\par}
+\noindent\rule{\linewidth}{.45pt}
+\begin{abstract}
+In synchronous undirected broadcast, let $T$ and $R$ be the optimal times for coding and for forwarding $k$ original packets. For $t\ge2$ and $2\le k\le 1+\binom t2$ we attain $T=t$ and $R=k+t-1$ with encoding only at the source. Hence $R/T$ is unbounded, although $T=2$ always implies $R\le4$. A polynomial-time routing construction gives $R\le24T^2$. The maximum gain is $\Theta(\sqrt{k})$ at fixed packet count and $\Theta(t)$ at fixed coding time. On $n$ vertices the gain can be $\Omega(\log\log n/\log\log\log n)$. We also obtain examples with $R\ge T^2$ and determine the maximum gain for $k\le9$.
+\end{abstract}
+\section{Model and results}
+We use the model of Emdin, Guerraoui and Paramonov~\cite{egp}. The graph is finite, simple, connected and undirected with $n\ge2$ vertices. In one round an edge carries one $B$-bit packet in each direction, where $B\ge\lceil\log_2 n\rceil$. Sends use only earlier receptions and, at the source $s$, the input. Coding allows arbitrary deterministic functions. Routing uses a prescribed packet index for each directed edge and round, sending the original packet if available and a dummy otherwise. A schedule may leave transmissions unspecified whenever their outputs will be ignored. Correctness is required for all inputs. We write $T$ for the minimum coding time and $R$ for the minimum routing time.
+
+Let $D$ be the eccentricity of $s$. Causality and pipelining down a breadth-first tree give
+\begin{equation}\label{pipe}
+ D\le T\le R\le k+D-1\le k+T-1 .
+\end{equation}
+The known bound $R/T=O(\log n)$ and example with ratio $3/2$ in~\cite{egp} leave open whether the gain is bounded by a universal constant.
+
+\begin{theorem}\label{lower}
+For every integer $t\ge2$ and $2\le k\le1+\binom t2$, some instance has $T=D=t$ and $R=k+t-1$.
+\end{theorem}
+\begin{theorem}\label{upper}
+Every instance satisfies $R\le 24T^2$. The construction also works if only a prescribed subset of vertices must receive the broadcast, with $T$ measured for that subset.
+\end{theorem}
+\begin{corollary}\label{conseq}
+The maximum gain over instances with $k$ packets is $\Theta(\sqrt{k})$. Over instances with coding time $t$, the maximum gain is $\Theta(t)$.
+\end{corollary}
+\begin{proof}
+For fixed $k\ge2$, apply Theorem~\ref{lower} with the least feasible $t=\Theta(\sqrt{k})$. For the upper bound use Theorem~\ref{upper} if $T\le\sqrt{k}$ and~\eqref{pipe} otherwise. At fixed $t$, take $k=1+\binom t2$ for gain $(t+1)/2$ and use Theorem~\ref{upper} for the converse.
+\end{proof}
+
+\newpage
+\section{Lower bound by nested subsets}\label{nest}
+The construction uses many copies of a module. Each module receives one coded symbol at each of its ports. Different ports can pool their symbols and decode while the same symbols are traveling down the tree of modules. For routing, a packet entering at one port takes time to affect any other port. Within that time we find a large set of ports with the same small set of additional packets. Their common child inherits the restriction.
+
+\subsection{Construction}
+Put $L_i=t-i$ for $1\le i<t$. Choose integers $0\le w_i\le L_i$ such that $\sum_{i<t}w_i=k-1$, possible by the hypothesis of Theorem~\ref{lower}. Set
+\[
+ m_t=k,\qquad m_i=\binom{k}{w_i}(m_{i+1}-1)+1\quad(i=t-1,\dots,1).
+\]
+Each module at level $i<t$ has $m_i\ge k$ vertices called ports. Connect the source to every port of a single level-one module.
+
+For each level-$i$ module with $i<t-1$, and for \emph{each} subset of $m_{i+1}$ of its ports, add a fresh child module at level $i+1$. Connect the chosen subset to its ports by a perfect matching. For $i=t-1$ add, for every $k$-subset of ports, a fresh terminal adjacent precisely to that subset. Every vertex, including each auxiliary vertex described below, is required to decode.
+
+Inside a module write $L=L_i$. Use only the following internal edges, with new auxiliary vertices for each module.
+\begin{itemize}
+\item If $L=1$, make the ports a clique.
+\item If $L=2r$, give each port $r-1$ private layers of $k$ vertices, followed by one common layer of $k$ vertices shared by all ports. Join consecutive layers completely, starting at the port. When $r=1$, connect each port directly to the common layer.
+\item If $L=2r+1\ge3$, give each port $r$ private layers of $k$ vertices with the same consecutive connections. Make the union of the final private layers a clique.
+\end{itemize}
+There are no other edges. The subtree of a module consists of the module and all of its descendants, including terminals, with all induced edges. Its only edges to the exterior are the individual parent edges of its ports, called entrance edges.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,pt/.style={circle,fill=ink,inner sep=2.4pt},block/.style={draw=accent,rounded corners=2pt,fill=accent!7,minimum width=10mm,minimum height=5mm,font=\small}]
+\foreach \x/\s in {0/{L=4},7.4/{L=5}} {
+ \node[text=ink] at (\x+2.4,1.03){$\s$};
+ \foreach \a in {0,4.8}{\node[pt] at (\x+\a,0){};}
+ \foreach \a in {1.2,3.6}{\node[block] at (\x+\a,0){$k$};}
+ \draw[ink](\x,0)--(\x+.7,0) (\x+4.1,0)--(\x+4.8,0);
+}
+\node[block] at (2.4,0){$k$};
+\draw[ink](1.7,0)--(1.9,0) (2.9,0)--(3.1,0);
+\node[below,font=\small,text=muted] at (2.4,-.32){Shared central layer};
+\draw[ink](9.1,0)--(9.25,0) (10.35,0)--(10.5,0);
+\draw[accent,rounded corners,fill=accent!12](9.25,-.24)rectangle(10.35,.24);
+\draw[accent,dashed](9.8,-.24)--(9.8,.24);
+\node at (9.525,0){\small$k$};\node at (10.075,0){\small$k$};
+\node[below,font=\small,text=muted] at (9.8,-.32){Final layers form one clique};
+\end{tikzpicture}
+\end{center}
+\noindent\small Two ports of a module. Each box or half of a split box represents a layer of size $k$. A line between layers represents all edges between them.\normalsize
+
+\begin{lemma}\label{distance}
+Within its own subtree, two distinct ports of a level-$i$ module are at distance at least $L_i$.
+\end{lemma}
+\begin{proof}
+Inside the module their distance is $L_i$ by construction. Terminal detours at the bottom take two edges. Induct upward. A simple path that enters a child and returns must use two different child ports, so this excursion takes at least $2+L_{i+1}=L_i+1$ edges.
+\end{proof}
+
+\newpage
+\subsection{Coding}
+Identify the input packets with coefficients of a polynomial of degree less than $k$ over $\mathbb F_{2^B}$. The source sends evaluations at distinct field points to the root ports in round one. There are enough points since $m_1\le n$. Each port forwards its evaluation along all downward matching edges in the next round. By injectivity of the matchings, at the end of round $i$ every module at level $i$ has distinct evaluation points at its ports. Each terminal receives $k$ distinct evaluations in round $t$.
+
+Concurrently, each module uses the $L_i$ rounds after round $i$ for internal dissemination. For $L_i=1$ the ports exchange evaluations in one round. For even length, flood each port's evaluation toward the common layer in $r$ rounds. Each common vertex can then interpolate. For odd length at least three, flood to the last private layers in $r$ rounds and exchange evaluations throughout the final clique in one round. In either case send the original packets back toward the ports in $r$ rounds. At each step the $k$ decoded vertices of one layer send one different packet each to every vertex of the preceding layer. This decodes all auxiliary vertices too.
+
+The edge sets used for the internal schedules and the intermodule schedule are disjoint. Every terminal has distance exactly $t$ from $s$: each edge changes level by at most one and matching edges supply a path. Thus $D=T=t$.
+
+\subsection{Routing}
+Fix a routing schedule, extending it by idle rounds if necessary. Define
+\[
+ b_1=0,\qquad b_{i+1}=b_i+w_i+1.
+\]
+At time $b_i$ we will have selected a level-$i$ subtree such that all original packets ever seen anywhere in it have indices in a set $F_i$ of size at most $\sum_{j<i}w_j$. At $i=1$ this holds with $F_1=\varnothing$. At $i=t$ a subtree means a single terminal.
+
+For each current port $p$, record the packet indices entering on its entrance edge during rounds $b_i+1,\ldots,b_i+w_i$. Enlarge the resulting set arbitrarily to a subset $H_p$ of $[k]$ of size $w_i$.
+
+\stage{Key observation}
+Through round $b_i+w_i$, every packet seen by $p$ belongs to $F_i\cup H_p$. Indeed, trace any copy outside $F_i$ back to its \emph{last} entry into this subtree. It entered after $b_i$. If it entered through a different port, Lemma~\ref{distance} puts its earliest arrival at $b_i+1+L_i>b_i+w_i$. Otherwise its index belongs to $H_p$. This argument allows packets to leave the subtree and reenter by any route.
+
+By the definition of $m_i$, some $m_{i+1}$ ports have a common $H_p=H$. Select their child. Through round $b_{i+1}$ the child's only external transmissions originate from those ports using information available by round $b_i+w_i$. Hence $F_{i+1}=F_i\cup H$ suffices. At the last step choose the corresponding terminal. All possible choices already exist in the fixed graph.
+
+At time $b_t=k+t-2$ the selected terminal has seen at most $k-1$ distinct originals. A missing independent packet cannot be recovered under the prescribed routing schedule. Equation~\eqref{pipe} gives equality, proving Theorem~\ref{lower}.
+
+\subsection{Only the source needs to encode}
+The coding schedule admits a particularly simple variant. In each module fix $k$ of its own port evaluations. Send these evaluations back instead of decoded originals, using the same ordering at each return layer. The central vertices or the members of the final clique already hold these values. Every subsequent return layer receives all $k$ and can do the same. Thus only the source combines packets. Every other vertex may restrict its transmissions to copies of evaluations, with at most one transmission on each directed edge in the entire execution. Distinct evaluations always mean distinct evaluation \emph{points}, even if values coincide.
+
+\newpage
+\subsection{A larger lower bound as a function of graph size}\label{size}
+For the dependence on $n$, we can change the packet count. A much smaller branching factor is enough if we track packets jointly \emph{missing} at many ports. The restrictions on $k$ in Theorem~\ref{lower} are only needed for exact equality in~\eqref{pipe}.
+
+\begin{theorem}\label{sizegain}
+For all sufficiently large $n$, there is an $n$-vertex instance with
+\[
+ R/T=\Omega\!\left(\frac{\log\log n}{\log\log\log n}\right).
+\]
+The bound holds even with source-only encoding.
+\end{theorem}
+\begin{proof}
+Use the same module construction with $w_i=L_i=t-i$. Set
+\[
+ s_t=1,\quad s_i=2L_i s_{i+1},\quad k=s_1=2^{t-1}(t-1)!,
+ \qquad m_t=k,\quad m_i=2m_{i+1}.
+\]
+The distance lemma and coding schedule still apply since every module has at least $k$ ports. We have $T=t$.
+
+Fix a routing schedule and use the same times $b_i$ as before. At time $b_i$ maintain a set $A_i$ of $s_i$ packet indices completely absent from a selected level-$i$ subtree. Initially $A_1=[k]$. Partition $A_i$ into $2L_i$ classes of equal size $s_{i+1}$. Each port sees packets from at most $L_i$ of these classes through round $b_i+L_i$. Indeed the last-entry argument shows that such packets can only arrive through its own entrance during the indicated $L_i$ rounds.
+
+There are at least $m_i L_i$ pairs of a port and a class wholly missing at that port. Hence at least $m_i/2=m_{i+1}$ ports miss the same class. Choose that class as $A_{i+1}$ and the child associated with $m_{i+1}$ such ports. The entire class is absent throughout the child through round $b_{i+1}=b_i+L_i+1$. At the end we still have $s_t=1$, so
+\[
+ R\ge b_t+1=t+\binom t2,\qquad R/T\ge(t+1)/2.
+\]
+
+Now $m_1=4^{t-1}(t-1)!$. Each module uses at most $m_1(1+tk)$ vertices and has at most $2^{m_1}$ children. Thus
+\[
+ n_t\le1+t2^{(t-1)m_1}m_1(1+tk),\qquad \log\log n_t=O(t\log t).
+\]
+For large $n$, choose $t=\lfloor c\log\log n/\log\log\log n\rfloor$ with a sufficiently small fixed $c>0$. Pad to $n$ by adding copies of one bottom terminal with the same neighbors. This preserves the distance lemma, the coding schedule and the routing lower bound.
+\end{proof}
+
+The known $O(\log n)$ upper bound of~\cite{egp} leaves a gap as a function of $n$. The two choices of parameters answer different questions. The first forces exact equality in~\eqref{pipe} for all $2\le k\le1+\binom t2$. The second gives a smaller graph for a prescribed gain by allowing a larger packet count.
+
+\newpage
+\section{A local coloring lemma}\label{color}
+A single packet choice at an intermediate vertex can serve many destinations. The following lemma repairs repetitions by one reverse pass and one more forward pass.
+
+\begin{lemma}\label{repair}
+Let $(S_v)_{v\in V'}$ be a labeled family of subsets of a finite set $A$. Elements of $A$ are senders and indices $v$ are receivers. A sender can initially be given one prescribed color from $[b]$. In three passes, first from senders to receivers, then back, then forward, one color per incidence per pass suffices for every receiver $v$ to learn at least $\min(b,|S_v|)$ colors. All transmissions are copies.
+\end{lemma}
+\begin{proof}
+Choose $x:A\to[b]$ locally maximizing $\Phi=\sum_v|C_v|$, where $C_v=\{x(a):a\in S_v\}$. Start from any assignment and strictly improve one element at a time. There are at most $\sum_v|S_v|$ improvements.
+
+For $a\in A$, let $d_a$ be its number of incidences and $D_a$ the number in which its color occurs at least twice in the set. Then for each color $c$,
+\begin{equation}\label{repeat}
+ |\{v:a\in S_v,\ c\in C_v\}|\ge D_a.
+\end{equation}
+Indeed, if $c\ne x(a)$, changing the color of $a$ to $c$ gains one for every incident set missing $c$ and loses one for each of the $d_a-D_a$ sets in which its old color was unique. The net gain is nonpositive. For $c=x(a)$ the inequality is immediate.
+
+In the first pass send $x(a)$ on all incidences of $a$. Each receiver keeps one representative of each received color and asks each spare sender for one distinct missing color until it runs out of spare senders or missing colors. A sender $a$ has at most $D_a$ requests. For each request in turn choose an incident receiver already holding the requested color, never reusing a supplier for this $a$. Inequality~\eqref{repeat} ensures this is possible. Suppliers send the chosen colors back to $a$ in the second pass, and $a$ satisfies its requests in the last pass. No incidence is used twice in any pass.
+\end{proof}
+
+\begin{corollary}\label{two}
+If $T\le2$, then $R\le4$.
+\end{corollary}
+\begin{proof}
+Let $A=N(s)$ and take $S_v=N(v)\cap A$ for all $v\ne s$, using open neighborhoods. By causality, $|S_v|+2\,\mathbf{1}_{v\in A}\ge k$: only source transmissions and second-round transmissions from $A$ can convey input information. In round one $s$ supplies colors according to Lemma~\ref{repair}, with $b=k$. Run its three passes in rounds two to four. Each incidence in a pass corresponds to a distinct directed edge. Opposite directions on edges inside $A$ can operate simultaneously. Each $v\in A$ is short by at most two known-in-advance indices after these passes. Send these directly from $s$ in rounds two and three, independently of the passes.
+\end{proof}
+
+\newpage
+\subsection{Why four rounds are sometimes necessary}\label{sharp-example}
+The following construction is based on ZzxsA's two-round example. It motivated the question of whether $R\le 2T$ holds for all coding times. That question is separate from the bounds in~\cite{egp}.
+
+\begin{theorem}\label{tight-two}
+For each $k\ge4$, a finite simple undirected graph attains $T=2$ and $R=4$.
+\end{theorem}
+
+\begin{proof}
+Choose a graph $H$ of diameter two, regular of degree $k-2$, with more than $k$ vertices. For $k=4$ take the five-cycle. For $k\ge5$ take $K_{k-2,k-2}$, which has $2(k-2)>k$ vertices.
+
+\begin{center}
+\begin{tikzpicture}[node distance=12pt, every node/.style={font=\small},
+ dot/.style={circle,inner sep=2.7pt,fill=ink},shared/.style={circle,inner sep=3.3pt,fill=accent}]
+\foreach \i in {0,...,4} \coordinate (p\i) at ({90+72*\i}:1.12);
+\draw[muted] (p0)--(p1)--(p2)--(p3)--(p4)--cycle;
+\draw[accent,line width=1.4pt] (p1)--(p0)--(p4);
+\foreach \i in {0,...,4}\node[dot] at (p\i){};
+\foreach \i in {1,4}\node[shared] at (p\i){};
+\node[above,text=ink] at (p0) {$v$};
+\node[left,text=accent] at (p1) {$x$};
+\node[right,text=accent] at (p4) {$y$};
+\node[text=ink] at (0,-1.5) {$k=4\qquad C_5$};
+\begin{scope}[xshift=6.4cm]
+\foreach \i in {0,1,2}{
+ \coordinate (a\i) at (-1,1-\i);
+ \coordinate (b\i) at (1,1-\i);
+}
+\foreach \i in {0,1,2}\foreach \j in {0,1,2}\draw[muted] (a\i)--(b\j);
+\draw[accent,line width=1.4pt] (a0)--(b1)--(a2);
+\foreach \i in {0,1,2}{\node[dot] at (a\i){};\node[dot] at (b\i){};}
+\foreach \i in {0,2}\node[shared] at (a\i){};
+\node[left,text=accent] at (a0) {$x$};
+\node[left,text=accent] at (a2) {$y$};
+\node[right,text=ink] at (b1) {$v$};
+\node[text=ink] at (0,-1.5) {$k=5\qquad K_{3,3}$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\noindent{\small\color{muted}Two nonadjacent vertices $x,y$ with the same first-round packet lie in the closed neighborhood of a common neighbor $v$. For an adjacent pair take $v=x$.}
+
+\stage{Graph}
+Take $k(k-1)+1$ disjoint copies of $H$. Join the source $s$ to all their vertices, which form the set $A$. For every $k$-subset of $A$ add a terminal adjacent exactly to that subset. There are no other edges.
+
+\stage{Two rounds of coding}
+In round one, send each vertex of $A$ its own evaluation of a polynomial of degree less than $k$ whose coefficients are the original packets. In round two, every such vertex forwards its evaluation to all its neighbors other than $s$. The source sends one additional evaluation at the same new point to all of $A$. There are enough field elements for $|A|+1$ points. A terminal receives $k$ evaluations at distinct points. Each relay also has $k$, counting its own, its $k-2$ neighbors' and the extra one from $s$. The terminals are at distance two.
+
+\stage{Three rounds of routing fail}
+Fix any schedule and color each vertex of $A$ by the index sent to it in round one. In each copy of $H$ two vertices have the same color. Some closed neighborhood contains both, so its $k-1$ vertices hold at most $k-2$ different first-round packets. Its center can gain at most one more from $s$ by the end of round two. Its adjacent terminals cannot help yet, since none had any packet at the end of round one.
+
+Choose one such center and one missing index per copy. Since there are $k(k-1)+1$ copies, at least $k$ centers lack a common packet. Their terminal is still missing that packet after round three. Corollary~\ref{two} supplies a four-round schedule.
+\end{proof}
+
+\section{A quadratic upper bound}\label{ub}
+We first explain the difficulty. Each destination separately admits $k$ paths in the time expansion, but paths for different destinations may intersect. We reserve only final portions of paths. A later route can start at an intersection if an earlier destination supplies the needed packet in reverse. A long reserved path might then incur many such requests. We use a matching to limit first requests and pass responsibility for repeat requests from one destination to the next.
+
+\subsection{Time expansion and replay}
+Use layers $0,\ldots,T$. In step $j$ put a unit arc from $(u,j-1)$ to $(v,j)$ for each ordered adjacent pair, and $k$ parallel unit storage arcs from $(u,j-1)$ to $(u,j)$ for each $u$. For each required target $v\ne s$ fix $k$ arc-disjoint paths to $(v,T)$ from $(s,0)$. These exist by the time-cut bound of~\cite{egp} and integral maximum flow. Indeed, any cut of size below $k$ has no storage bundle crossing it and its transcript cannot distinguish the $2^{Bk}$ inputs. Paths belonging to different targets can overlap arbitrarily.
+
+A collection of pairwise arc-disjoint subpaths can be replayed forward in $T$ rounds, one packet per subpath, by using each arc at its original step. It can also be replayed in reverse by reversing directions and replacing step $j$ by $T+1-j$. In either direction the packet must be available at the physical starting point before replay. Storage is local and empty subpaths require no transmission. Different replays are separate time intervals.
+
+The case $T=1$ is immediate. If $k<4T^2$, pipelining suffices, using the maximum distance to a required target. Otherwise put
+\[
+ q=\left\lfloor\frac{k}{2T}\right\rfloor,\qquad
+ B'=\lceil k/q\rceil\le 2T+1.
+\]
+The batch count follows by writing $k=2Tq+r$ with $0\le r<2T\le q$. Partition the packets into $B'$ batches of size at most $q$.
+
+\subsection{Offline path selection}
+Each original path has a current \emph{entry arc}: its last reserved arc, or its first arc if none is reserved. Its suffix consists of the arcs strictly after the entry. The physical head of the entry is the starting point for replay of this suffix.
+
+When a target is selected, fix the entries and suffixes of the chosen paths for that target. Permanently reserve every arc of these suffixes, and immediately update the entries for all unselected targets. All fixed suffixes over the entire construction are pairwise arc-disjoint, since each is free at selection and paths for the same target are arc-disjoint. Every reserved arc belongs to exactly one fixed suffix. First-step arcs are never reserved.
+
+Separately call an arc \emph{fresh} until it is first chosen as an entry of a fixed path. Thereafter call it \emph{used}. Reservation and prior use as an entry are different properties.
+
+Selection proceeds in stages. All paths of each unselected target are eligible at the start of a stage. If a path's entry moves forward during the stage, that path becomes ineligible for the remainder of the stage. Each stage has two successive groups.
+\begin{enumerate}
+\item \textbf{First group.} While some unselected target has $(T-1)q$ eligible paths with fresh entries, select it using $(T-1)q$ such paths. Mark their entries used, reserve their suffixes and update eligibility.
+\item \textbf{Second group.} While some unselected target has $q$ eligible paths with used entries, select it using $q$ such paths. Reserve their suffixes and update eligibility. Different targets in this group may share an entry.
+\end{enumerate}
+At the end of a stage, each remaining target has fewer than $(T-1)q$ eligible paths with fresh entries and fewer than $q$ eligible paths with used entries. The second group cannot increase the first count. Hence more than $k/2$ of its paths advanced during this stage. A path's entry position can increase by at most $T-1$ in total. Consequently there are at most $g\le 2T-2$ stages. Indeed a surviving target would otherwise have advanced more than $k(T-1)$ times after $2T-2$ stages.
+
+\subsection{Supplying first groups}
+For now consider one packet batch, with groups processed sequentially. All targets in earlier groups already hold this batch.
+
+Make a bipartite graph for all first groups at once. The left vertices are their targets. The right resources are the individual fixed suffixes and, separately, the first-step arcs. Each chosen fresh entry points to its own first-step resource if it lies at step one, and otherwise to the unique suffix that reserved it. In the latter case that suffix belongs to a strictly earlier stage: a path whose entry moved during the current stage is ineligible.
+
+Each left vertex has $(T-1)q$ such entries. These entries are distinct over all first groups. A resource is pointed to by at most $T-1$ entries, since its suffix has length at most $T-1$ or it is a single first-step arc. Any $a$ left vertices therefore have at least $aq$ neighboring resources. By Hall's theorem applied to $q$ copies of each left vertex, assign $q$ resources to each target with no resource reused anywhere. For each assigned resource pick one corresponding entry. Keep all other suffixes reserved even when unused by this matching.
+
+Assign the batch packets to the $q$ matched entries of each target, repeating packets if necessary. A first-step resource is supplied by the source. Otherwise send the packet from the earlier target in reverse along its fixed suffix, stopping at the physical head of the matched entry arc. Now replay the corresponding new suffixes forward. This completes the batch at every such target.
+
+\subsection{Supplying second groups}
+For each used entry $e$, list in chronological order the distinct groups that use it. Its first group in this list is a first group of a stage. Each later group is a second group. For each later group, designate one suffix starting just after $e$ in the immediately preceding group on this list. Its target is the supplier. This works even when the earlier target did not use that particular suffix in its Hall assignment, since it already has the entire batch.
+
+A fixed suffix has just one entry, so it is designated at most once for this task over all groups. It may also be a matched resource for an internal arc in the preceding subsection. These two tasks use separate replays.
+
+Within the current second group, regard the distinct entries as elements and the $q$ entries of each target as a set. Apply Lemma~\ref{repair} with colors equal to the batch packets. First use the designated suppliers to place one prescribed color at the physical head of each entry by reversing their suffixes. Execute the three passes of the lemma along this group's own suffixes, forward, backward and forward. The incidence of an entry and a target uses its own suffix. All suffixes starting at the same entry can share the colors available at its head. Thus every target in this group receives every packet in the batch.
+
+\subsection{Pipelining all batches}
+Use time intervals indexed by $j+b-1$ for stage $j$ and batch $b$. Earlier stages of that batch have already finished and a given stage handles only one batch per interval. Each interval consists of six replays of $T$ rounds:
+\begin{enumerate}
+\item Reverse supply for all current first groups using their matched resources. Direct first-step sends fit at the final round of this reverse replay because no suffix contains a first-step arc.
+\item Forward replay for all current first groups.
+\item Reverse supply for all current second groups from their designated preceding groups.
+\item Forward replay for all current second groups.
+\item Reverse repair for current second groups.
+\item Forward repair for current second groups.
+\end{enumerate}
+In replay one each suffix serves at most one specified group by the global matching. In replay three it serves at most one specified group by designation. In each remaining replay a suffix can only be used by its own group. Thus there is no simultaneous reuse of a suffix even across different batches. Pairwise arc-disjointness gives physical capacity feasibility. We obtain
+\[
+ R\le 6T(g+B'-1)\le 6T(4T-2)\le24T^2.
+\]
+This proves Theorem~\ref{upper}. All selections, flows, matchings, color improvements and replay schedules can be computed in polynomial time in $n,k,T$.
+
+\section{Extra rounds in the lower bound}\label{boost}
+Put $C=\binom t2$. One can increase the time window of any chosen layer by one at a cost of two more allowed packet indices in the lower-bound count.
+\begin{theorem}\label{strong}
+For $0\le h\le t-1$ and $k\ge C+2h+1$, some instance has
+\[
+ T=t,\qquad R\ge t+C+h.
+\]
+\end{theorem}
+\begin{proof}
+Use the construction in Section~\ref{nest} with $w_i=L_i$ and modify any $h$ levels. In a modified module at level $i$ put $L=t-i$. All ports still have one entrance edge each, matched to distinct ports of the parent, or adjacent directly to $s$ at the root. They now come in two kinds.
+
+\stage{Auxiliary ports}
+Take $k(k-1)+1$ auxiliary ports $Q$ and give them the ordinary internal structure for distance $L$ from Section~\ref{nest}. They have no ordinary children.
+
+\stage{Main ports}
+For each $k$-subset $W$ of $Q$ make a fresh group $Z_W$ of main ports. Only these groups have children. If a child needs $m$ incoming edges, including those for all of its ports of both kinds, use
+\[
+ |Z_W|=\binom{k}{L+1}(m-1)+1 .
+\]
+Make one child for every $m$-subset of each $Z_W$, exactly as in Section~\ref{nest}. At the last level use $m=k$ and attach terminals. For an unmodified parent use the ordinary formula $\binom{k}{L}(m-1)+1$, with the child's total entrance count $m$. These rules determine finite sizes from the bottom up.
+
+\stage{Links}
+For each $z\in Z_W$ add a private structure connecting $z$ to $W$, disjoint from all others except for endpoints in $W$. All internal layers have width $k$ and consecutive layers are joined completely.
+\begin{itemize}
+\item For $L=1$ join $z$ directly to every member of $W$.
+\item For $L=2r$, take $r$ steps from each $q\in W$ to a common central layer using $r-1$ private intermediate layers per $q$. Then take $r$ steps from that central layer to $z$.
+\item For $L=2r+1\ge3$, take $r$ private layers from each $q\in W$. Join all final private layers into a clique. Add a layer adjacent to the entire clique, and take $r$ steps from that additional layer to $z$.
+\end{itemize}
+In the even case the central layer decodes after $r$ rounds from the distinct evaluations of $W$. In the odd case the clique and additional layer both decode after $r+1$ rounds, using simultaneous exchange in the clique and transmission to the additional layer. In both cases $r$ more rounds suffice to send all original packets back along the branches and toward $z$. All auxiliary vertices decode. Downward transmissions use the evaluation obtained by each port from its own entrance. The coding time is still $t$.
+
+\stage{Distances}
+Every module keeps the distance guarantee of Lemma~\ref{distance}. Inside a modified module, the private structures give distances at least $L$ between distinct auxiliary ports and from auxiliary to main ports. Child excursions still take at least $L+1$ steps. Between distinct main ports a route through auxiliary ports takes at least $2L$ steps, so their distance in the subtree is at least $L+1$. The only auxiliary ports that can be within $L$ steps of $z\in Z_W$ belong to $W$.
+
+\stage{Counting}
+Suppose that by round $b$ a selected subtree has seen only indices in $F$. In round $b+1$ some $k$ auxiliary ports receive the same index $x$ through their entrances, counting a dummy as an arbitrary index. Choose those ports as $W$. For each $z\in Z_W$, through round $b+L+1$ the only possible indices outside $F$ are $x$ and the at most $L+1$ indices entering directly at $z$ in this window. Indeed a last entry elsewhere must occur at round $b+1$ through $W$ to arrive in time.
+
+Pad the direct index sets to size $L+1$ and select $m$ equal ones, then take the corresponding child. The induction time advances by $L+2$ and the index budget by $L+2$. An ordinary level advances time by $L+1$ and budget by $L$. Thus through round $C+h+t-1$ one terminal sees at most $C+2h<k$ packets.
+\end{proof}
+
+\section{When does the breadth-first bound become strict?}\label{strict}
+\begin{theorem}\label{threshold}
+Let $T=t$ and $C=\binom t2$. For $t\ge2$ and $k\ge C+2$,
+\[
+ R\le k+t-2.
+\]
+For $t\ge3$ and $k\ge C+4$, we have $R\le k+t-3$.
+\end{theorem}
+Together with Theorem~\ref{lower}, this identifies the exact largest packet count $C+1$ at which the universal bound $k+t-1$ can be attained for a fixed coding time $t$. The proof runs one or two packet streams through the same repair paths.
+
+\subsection{Repair paths in a breadth-first tree}
+Fix a breadth-first tree rooted at $s$ and write $d(x)$ for depth. At depth $i$, let $V_v$ denote the subtree of a vertex $v$, including $v$. As $k>t$, among its $k$ time-expanded paths there is one avoiding the downward direction of the tree edge into $v$. Removing waits and cycles gives a source path of length at most $t$ avoiding that edge.
+
+Consider its last edge $y\to x$ entering $V_v$. It is a nontree edge and
+\begin{equation}\label{witness}
+ d(y)+1+d(x)-i\le t .
+\end{equation}
+The prefix costs at least $d(y)$ steps and the suffix at least $d(x)-i$. Our repair path uses this edge and then goes up the tree from $x$ to $v$.
+
+If $d(y)=i-1$, then $x=v$ and we have an alternate parent. Otherwise $y\in V_u$ for some other depth-$i$ vertex $u$. In the latter case~\eqref{witness} is symmetric in $x,y$. On the depth-$i$ vertices make an auxiliary graph joining $u,v$ whenever such an edge exists. Pick a spanning tree in each component. Each nonisolated vertex selects a neighbor on its component tree and a witnessing edge. Each isolated vertex has an alternate parent and uses it. The same choices will serve both streams.
+
+\subsection{Tree transmissions}
+Write $b=1$ or $2$ for the claimed saving and $K=k-b$. We handle depths up to $t-1$ by a tree schedule. Depth-$t$ vertices have at least $k$ neighbors at depth $t-1$ by the coding deadline, so they can finish in one final round. Let
+\[
+ c_1=1,\qquad c_{i+1}=c_i+t-i.
+\]
+Here $c_{t-1}=C$ and $c_{t-1}+b\le K$. Slot $j$ of the tree schedule at depth $i$ arrives in round $j+i-1$, for $1\le j\le K$. At depth $i$ the special slots are $c_i+r$ for $0\le r<b$. Successive depths under consideration have disjoint special blocks, since $t-i\ge2$ for $i\le t-2$.
+
+For each $v$ at depth $i$, prescribe its incoming tree packets as follows.
+\begin{itemize}
+\item Before the special block, copy the parent's tree stream slot by slot.
+\item At special slot $j=c_i+r$, send one packet from a pair, and call the other index $a_{v,r}$. At depth one the pair is $\{2r+1,2r+2\}$. At later depths the pair is $\{a_{p,r},j+b\}$ where $p$ is the parent.
+\item After the special block send packet $j+b$.
+\end{itemize}
+At each depth and for each $r$, choose the omitted index $a_{v,r}$ from its pair so that adjacent vertices on the auxiliary spanning trees omit different indices. Choose from a tree root outward. Even if the pairs differ, each child has two choices and only one forbidden index.
+
+For stream $r$ the relevant indices are its initial pair and the successive new indices $c_h+r+b$ for $2\le h\le i$. By induction, through slot $c_i+r$ each vertex has received on its tree edge all of these indices except $a_{v,r}$. The streams use disjoint index sets. The intervening ordinary slots are copied without loss. Thus after all $K$ slots only the $b$ omitted packets need repair.
+
+\subsection{Timing and congestion}
+For a witness from $V_u$, the vertex $y$ has inherited $u$'s tree stream through slot $c_i+r$. This holds since later special blocks start strictly later. At depth $t-1$ an auxiliary adjacency necessarily has $d(x)=d(y)=i$ by~\eqref{witness}, so no inheritance from depth $t$ is needed. Since $u$ omits a different index, $y$ has $a_{v,r}$ by round $c_i+r+d(y)-1$. Send it in the next round to $x$ and then up the tree to $v$, arriving by
+\[
+ c_i+r+d(y)+d(x)-i\le c_i+r+t-1.
+\]
+For an alternate parent, send $a_{v,r}$ directly at round $c_i+r+i-1$. The parent has all indices of this stream from previous levels by round $c_{i-1}+r+t-1=c_i+r+i-2$ when $i>1$, and received the fresh packet $c_i+r+b$ in tree slot $c_i+r$ by the same time. This also verifies causality of the ordinary parent's choice in each special slot. At depth one the source has all packets.
+
+Repair uses nontree edges and upward tree edges. At a fixed depth the receiving subtrees are disjoint, and the two streams, if present, use the same paths one round apart. The repair window at depth $i$ runs from $c_i+i-1$ to $c_i+b+t-2$. The next starts at $c_i+t$. For two streams the only overlap is at $c_i+t$, when any earlier repair is on its final hop into depth $i$ and any later repair must use an alternate parent directly into depth $i+1$. Their directed edges differ.
+
+All depths through $t-1$ finish by $K+t-2$, since $c_{t-1}+b\le K$. The final round serves depth $t$. This proves Theorem~\ref{threshold}.
+
+\section{Exact gains for small packet counts}
+\begin{lemma}\label{ninepack}
+When $k=9$ and $T=3$, eight rounds suffice.
+\end{lemma}
+\begin{proof}
+Let $A,B,C$ be the distance layers. On $A$ join adjacent vertices and pairs sharing a $B$ neighbor. This auxiliary graph has no isolates: otherwise every simple source path to an isolated point of length at most three uses its source edge, contradicting the time cut. Two-color spanning trees of the components so everyone has an opposite neighbor.
+
+In rounds 1--3 give each $A$ vertex the packets $x,y,z$ of its color from pairs $(1,2),(3,4),(5,6)$ respectively. Denote their partners by $x',y',z'$. Send $7,8,9$ to all of $A$ in rounds 4--6. A vertex of $B$ chooses an $A$ neighbor as its parent and uses its notation. Call it rich if it has at least two $A$ neighbors. Choose a maximal independent set $Y$ among the nonrich vertices of $B$ and put $X=B\setminus Y$. Every nonrich member of $X$ has a $Y$ neighbor. Every $Y$ vertex has an $X$ neighbor since an isolated nonrich vertex in $B$ could receive at most two informative transmissions in three rounds.
+
+In rounds 2--4 send $x,y,z$ from $A$ to adjacent $A$ vertices and rich $B$ vertices, and send $x,y$ to nonrich $B$ vertices in rounds 2--3. In rounds 3--5 the rich vertices return opposite colors to adjacent $A$ vertices where needed. Thus $A$ gets $x',y',z'$ by rounds 3, 4, 5 respectively. In rounds 3 and 4 all of $B$ sends $x,y$ respectively within $B$. Use the following additional schedule, with entries in the recipient's parent notation.
+\[
+\begin{array}{l|cccc}
+ \text{Receipts from }A&4&5&6&7\\\hline
+ X\text{ nonrich}&z&7&z'&9\\
+ X\text{ rich}&\text{all neighbors' }z&7,y'&z',8&9,x'\\
+ Y&x'&y'&8&9
+\end{array}
+\]
+For the rich row, the parent supplies $y',z'$ and the second neighbor can send the common packet. In rounds 5--7, members of $X$ send $z,7,z'$ to $Y$ and members of $Y$ send $x',y',8$ to $X$, using sender notation. Each $Y$ vertex gets both 5 and 6 from a single $X$ neighbor. A nonrich $X$ vertex gets 8 and the partners of its first two packets, either in this exchange or already in rounds 3 and 4 if its neighbor had the other color. Thus $B$ finishes by round seven and $C$ by round eight via its at least nine neighbors per vertex.
+\end{proof}
+
+\begin{corollary}
+The worst gains over graphs and sources are as follows.
+\[
+\begin{array}{c|ccccccccc}
+ k&1&2&3&4&5&6&7&8&9\\\hline
+ \max R/T &1&3/2&5/3&2&2&7/3&5/2&8/3&11/4
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+For one packet use distance. For $k=2,3,4,7$ use Theorem~\ref{lower} at $t=2,3,3,4$, respectively. For $k=5,6,8$ use Theorem~\ref{strong} at $(t,h)=(2,1),(3,1),(3,2)$.
+
+For $T=2$ use Corollary~\ref{two}. When $k=3$ and $T=2$, every first-layer vertex has a first-layer neighbor. Two-color spanning trees of these components. In round one distribute colors 1 and 2, in round two exchange colors while $s$ sends 3, and in round three supply each second-layer vertex from its at least three first-layer neighbors.
+
+For $T=3$ use~\eqref{pipe} for $k\le4$, the first saving of Theorem~\ref{threshold} for $k=5,6$ and the second saving for $k=7,8$. For $T=4$ and $k=8,9$ use the first saving. At $k=9$ the matching lower bound follows from Theorem~\ref{strong} with $(t,h)=(4,1)$, and $T=3$ is covered by Lemma~\ref{ninepack}. All remaining cases follow from~\eqref{pipe}, noting that $T=1$ forces $k=1$.
+\end{proof}
+
+\section{A square lower bound at fixed coding time}\label{square}
+The construction below allows different ports to have different deadlines in the lower-bound argument. It increases the lower bound at fixed $T$ at the expense of a larger packet count. Internal vertices on long paths must also decode. Giving them their own supply paths creates potential shortcuts, so we verify a distance inequality for all these paths.
+
+\begin{theorem}\label{squarethm}
+For $t\ge2$, let $L_i=t-i$ and $M_0=-1$, $M_i=M_{i-1}+1+2L_i$ for $1\le i<t$. If
+\[
+ k>\sum_{i=1}^{t-1}\sum_{h=1}^{M_i}\min(h,2L_i),
+\]
+there exists an instance with $T=t$ and $R\ge t^2$. In particular, $O(t^4)$ packets suffice.
+\end{theorem}
+
+\subsection{An ordered construction}
+There is one type $(i,h)$ for each term of the sum. Call $i$ the level, $h$ the height, and $w_{i,h}=\min(h,2L_i)$ the window length. Order the types by increasing height, breaking ties arbitrarily. Build a tree of choices, with one step per type. At the step for $(i,h)$ make a new group of $n_{i,h}$ ports. Make a separate continuation for every subset of $r_{i,h}$ ports of that group. A continuation may refer to ports previously selected along its branch, and only to those ports among the earlier groups. All newly created vertices are private to their continuation. Choose sizes backwards: take $r_{i,h}$ to be the maximum of $k$ and the group sizes of all later types, and put
+\[
+ n_{i,h}=(r_{i,h}-1)\binom{k}{w_{i,h}}+1 .
+\]
+After the last choice make a terminal adjacent to $k$ different selected ports of the last type $(t-1,M_{t-1})$. All choices are present simultaneously in a fixed finite graph.
+
+When external vertices are needed below, take fresh cliques of $k$ vertices adjacent to $s$ and use as many such cliques as necessary. External vertices have height zero.
+
+\stage{Fast entrances}
+Each new type-$(i,h)$ port has one fast entrance. For $h\le 2L_i$ this is a direct edge from $s$. Otherwise let $a=h-2L_i-1$. For $a=0$ use distinct external vertices as the other endpoints. For $a>0$ match the new group injectively into selected ports of type $(i-1,a)$. This type exists since $M_1=2L_1$ and $a\le M_{i-1}$.
+
+\stage{Private paths}
+Give each port of type $(i,h)$ the following private structure, starting with the port as a receiver of height $h$. For a receiver of positive height $a$, let $d=\min(L_i,a)$. Attach $k$ paths of length $d$ from distinct selected suppliers of type $(i,a-d)$, using fresh external vertices if $a-d=0$. Internal vertices are new, with heights increasing by one per step toward the receiver. Recursively carry out the same operation on \emph{each new internal vertex}, keeping $i$ fixed. Do not recurse on suppliers. The recursion terminates since the receiver height strictly decreases. There are no other edges.
+
+\subsection{Coding and distance}
+Send distinct polynomial evaluations to all source neighbors in round one. External cliques decode in round two. Fast entrances deliver an evaluation by round $i$ to every level-$i$ port, with distinct evaluations within each group by injectivity. In parallel, each private path transmits the evaluation of its supplier starting after round $i$. Its length is at most $L_i$, and no edge is used by two private paths. Every port and every new internal vertex thus gets $k$ distinct evaluations by round $t$. Terminals get $k$ evaluations in the last round.
+
+For distances, first exclude $s$ and the external vertices. Split simple paths between ports at every intermediate port. A vertical segment is a fast entrance between consecutive levels. A horizontal segment traverses a private structure at one level, or makes a two-edge detour through a terminal. For a horizontal segment at level $i$ with endpoint height difference $\delta$, the length is at least
+\begin{equation}\label{metric}
+ \max\{|\delta|,\ 2L_i-|\delta|\}.
+\end{equation}
+For the terminal detour $L_i=1$. In a private structure, split repeated occurrences of supplier endpoints into separate leaves. The resulting tree increases in height toward its root by one per edge. Each positive-height supplier attaches by a full path of length $L_i$. Between the root and a supplier this suffices. Between two suppliers let $a,b$ be the lengths to their first common ancestor. At least one of the two paths has traveled a full $L_i$ before the merge: if one joins the interior of the other, the joining path has traveled its full length. Hence $a+b+|a-b|\ge2L_i$. Splitting did not alter a segment with no intermediate ports.
+
+Set $f(i,h)=h-M_i$. Vertical segments preserve $f$, and horizontal segments have length at least the absolute change of $f$. A path from $s$ to a terminal reaches a first port of type $(j,g)$ after its last visit to $s$ or the external vertices. From this port it needs at least $M_j-g$ horizontal steps, $t-1-j$ vertical steps and one final edge. The prefix to that port has length at least $j-(M_j-g)$: for a direct fast entrance $g\le2L_j$, for an external fast entrance $g=2L_j+1$ and the prefix costs at least two, and for an external private path it costs at least $1+g$. Here $M_j\ge j-1$ and $M_j-2L_j=M_{j-1}+1\ge j-1$ for $j\ge2$. Thus $T=t$.
+
+\begin{lemma}\label{sep}
+Consider a simple path from a port $w$ of type $(j,g)$ to a different port $v$ of type $(i,h)$, visiting only ports of height at least $h$ and avoiding $s$ and external vertices. Its length is at least $2L_j-(g-h)$.
+\end{lemma}
+\begin{proof}
+For $j\ne i$ the length is at least $|j-i|+|f(w)-f(v)|$. If $j>i$, use $M_j-M_i\ge2L_j+1$. If $j<i$, use $M_i-M_j\ge2L_j-1$. When $j=i$, at least one segment is horizontal: the vertical edges form a forest with a unique parent where defined, and the parent of $v$ would have height below $h$. Take a horizontal segment at level $a$ with height change $\delta$. All other horizontal segments together cost at least $|\delta|-(g-h)$. By~\eqref{metric} this gives at least $2L_a-(g-h)$ horizontal steps. If $a>i$, there are at least $2(a-i)$ vertical steps, as required.
+\end{proof}
+
+\subsection{Selection against a route}
+Fix a routing schedule. Along the choices maintain a common set $F$ containing all indices seen at each previously selected port through that port's own height. Initially it is empty. At the step for $(i,h)$ consider the region consisting of the current group and all its continuations, including their private structures and terminals, but excluding $s$, external vertices and all earlier ports.
+
+Trace a packet outside $F$ seen at a current port $v$ by time $h$ back to its last entry into the region. If it entered on a private path from a supplier of height $a$, that supplier could first send it in round $a+1$. Reaching the first port of height $g\ge h$ in the region takes at least $g-a$ edges, so arrival is no earlier than $g+1$.
+
+Otherwise the packet enters via a fast entrance at some port $w$ of type $(j,g)$. Its earliest possible entry is round $g-w_{j,g}+1$. This is round one for a source entrance, round two for an external fast entrance, and otherwise two rounds after the height of the selected parent. If $w\ne v$, Lemma~\ref{sep} puts arrival at $v$ at or after
+\[
+ g-2L_j+1+2L_j-(g-h)=h+1.
+\]
+Hence only the last $w_{i,h}$ slots of $v$'s own fast entrance can yield new indices by time $h$. Pad their set to size $w_{i,h}$. Choose $r_{i,h}$ ports with an identical padded set and adjoin it to $F$. This completes the induction.
+
+At the chosen terminal through round $M_{t-1}+1$, only indices in $F$ have arrived. The assumed bound on $k$ makes this insufficient. Since $M_{t-1}=t^2-2$, we obtain $R\ge t^2$, proving Theorem~\ref{squarethm}.
+
+\newpage
+\section*{Scope of the accompanying Lean proofs}
+The proofs use only the standard library of Lean 4.12.0. The theorem \texttt{Broadcast.exact\_times} in \texttt{Code.lean} formalizes the parameters of Theorem~\ref{lower} on a variant of the construction. It proves finiteness, symmetry, absence of loops, eccentricity, the sharp routing time, and the exact coding time for any alphabet admitting field arithmetic and an injection from the vertex set. In particular \texttt{factor\_two\_false} uses $k=7,t=4$, and \texttt{arbitrary\_gain} quantifies over every proposed integer bound.
+
+The formal graph uses ordered words for the pigeonhole step and all injections for matching into a parent. Each module uses columns of width $k$ with height-dependent edges. A Lipschitz extension certifies port separation. A single labeling of all directed edges by source evaluations works simultaneously for all targets. Each directed edge has at most one nonconstant transmission, and each non-source transmission carrying information copies an earlier reception. The polynomial interpolation argument is proved from elementary algebraic laws in \texttt{Polynomial.lean}. The standard existence of a field of order $2^B$ is external.
+
+For the two-round result, the theorem \texttt{Four.two\_rounds} in \texttt{TwoFull.lean} establishes the necessary counting bound for arbitrary deterministic codes on a finite alphabet of size $q\ge2$ and constructs a four-round routing schedule. The theorem \texttt{Tight.sharp\_two} in \texttt{TightTwo.lean} verifies Theorem~\ref{tight-two} with one terminal for each ordering of a $k$-subset. Both names are relative to the namespace \texttt{Broadcast}. The graph-size estimate, general quadratic upper bound, threshold, other strengthened examples and table of small cases are paper proofs.
+
+\subsection*{Reproducing the checks}
+The \href{https://github.com/ZzxsA/GPT-Proof/tree/main/research/broadcast}{repository directory} contains the sources and recorded output. From that directory run
+\begin{verbatim}
+sh check-lean.sh
+sh check-python.sh
+\end{verbatim}
+The first script builds all modules in a fresh directory and checks the printed axiom dependencies. The second uses standard Python with assertions enabled. It checks finite instances of the constructions and replays routing schedules against the capacity and causality constraints. Some graphs are sampled by retaining only a few branches. Those tests do not certify the universal bounds.
+
+\section*{Contributions and status}
+ZzxsA selected the problem, proposed the factor-two conjecture and the two-round test, and supplied the five-cycle and complete bipartite construction behind Section~\ref{sharp-example}. ChatGPT (OpenAI), an AI system, developed the nested construction, routing bounds and further examples, wrote the proofs and code, and ran the verification checks. The joint credit records a human--AI collaboration in this repository. This research draft is open for independent review and makes no claim of priority.
+
+\begin{thebibliography}{9}
+\bibitem{egp} G. Emdin, R. Guerraoui and A. Paramonov.
+\emph{On the Completion Time of Broadcast}. 2026.
+\href{https://arxiv.org/abs/2611.37489v1}{arXiv:2611.37489v1}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,64 @@
+Python 3.12.14
+Checking verify.py
+Exhaustive through n=6, feasible (graph,k) pairs: 28651
+Random graph trials: 250
+Checking check_local.py
+k = 4 local labelings = 1024 vertices by formula = 677106
+k = 5 local labelings = 15625 vertices by formula = 244222777
+Local degree, diameter and counting checks passed for k = 4 through 80.
+Checking check_six.py
+eval sampled vertices 998 transmissions 6284
+token sampled vertices 998 transmissions 6284
+Full size by formula: 291392540305082091320
+Missing-class parameter check 2 <= t <= 200 passed
+Checking check_lower.py
+Full 2 2 [1] (7, 3)
+Full 3 2 [1, 0] (15, 9)
+Full 3 3 [2, 0] (151, 112)
+Full 4 2 [0, 1, 0] (24, 12)
+Full 5 3 [0, 2, 0, 0] (410, 224)
+Sampled 2 [] (8, 5)
+Sampled 2 [1] (20, 15)
+Sampled 2 [1] (20, 15)
+Sampled 2 [1] (20, 15)
+Sampled 3 [] (25, 16)
+Sampled 3 [1] (98, 37)
+Sampled 3 [2] (59, 46)
+Sampled 3 [1, 2] (246, 97)
+Sampled 4 [] (84, 39)
+Sampled 4 [1] (416, 83)
+Sampled 4 [3] (202, 109)
+Sampled 4 [1, 2, 3] (2602, 469)
+Sampled 5 [] (211, 86)
+Sampled 5 [1] (762, 177)
+Sampled 5 [4] (497, 236)
+Sampled 5 [1, 2, 3, 4] (14534, 2045)
+Sampled 6 [] (502, 181)
+Sampled 6 [1] (1624, 367)
+Sampled 6 [5] (1164, 491)
+Sampled 6 [2, 4] (4627, 866)
+Sampled 7 [] (1097, 372)
+Sampled 7 [1] (2954, 749)
+Sampled 7 [6] (2511, 1002)
+Sampled 7 [2, 4] (11443, 1630)
+Checking check_upper.py
+Branching stress: Counter({'transmissions': 68912, 'color_repairs': 432, 'secondary': 133, 'interior_supply': 40, 'primary': 14, 'stages': 7, 'max_stages': 7, 'dual_service': 7, 'passes': 1})
+Large-batch stress: Counter({'transmissions': 26020, 'color_repairs': 310, 'secondary': 52, 'interior_supply': 40, 'dual_service': 17, 'primary': 8, 'stages': 4, 'max_stages': 4, 'passes': 1})
+Large-k broadcast: Counter({'transmissions': 184920, 'vertices': 2792, 'secondary': 2783, 'color_repairs': 128, 'packets': 64, 'interior_supply': 16, 'dual_service': 12, 'primary': 8, 'stages': 3, 'max_stages': 3, 'passes': 1})
+Random broadcast: Counter({'transmissions': 220353, 'secondary': 2123, 'color_repairs': 1763, 'primary': 1247, 'stages': 228, 'passes': 224, 'interior_supply': 4, 'dual_service': 3, 'max_stages': 2})
+Checking check_square.py
+T, types, comparisons, distance, sufficient k: 2 2 3 2 4
+T, types, comparisons, distance, sufficient k: 3 11 74 3 24
+T, types, comparisons, distance, sufficient k: 4 31 542 4 87
+T, types, comparisons, distance, sufficient k: 5 66 2359 5 231
+T, types, comparisons, distance, sufficient k: 6 120 7620 6 506
+T, types, comparisons, distance, sufficient k: 7 197 20243 7 974
+T, types, comparisons, distance, sufficient k: 8 301 46809 8 1709
+T, types, comparisons, distance, sufficient k: 9 436 97562 9 2797
+T, types, comparisons, distance, sufficient k: 10 606 187569 10 4336
+T, types, comparisons, distance, sufficient k: 11 815 338040 11 6436
+Checking check_threshold.py
+Counter({'cases': 1313, 'savings_1': 689, 'savings_2': 624, 'overlap_rounds': 35})
+Checking check_nine.py
+Counter({'rich': 12083, 'single_X': 7616, 'C': 5645, 'single_Y': 3441, 'passed': 1129})
+Python checks passed.

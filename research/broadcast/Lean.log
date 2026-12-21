@@ -1,0 +1,28 @@
+Lean (version 4.12.0, x86_64-unknown-linux-gnu, commit dc2533473114, Release)
+Checking Lower.lean
+'Broadcast.routing_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TowerGraph.lean
+Checking Gadget.lean
+Checking Layer.lean
+Checking Gap.lean
+'Broadcast.main_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Broadcast.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Exact.lean
+'Broadcast.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Broadcast.seven_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Polynomial.lean
+'Broadcast.Arithmetic.interpolate' depends on axioms: [propext, Quot.sound]
+Checking Code.lean
+'Broadcast.exact_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Broadcast.factor_two_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Broadcast.arbitrary_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Color.lean
+'Broadcast.Color.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Two.lean
+'Broadcast.Four.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TwoFull.lean
+'Broadcast.Four.two_rounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TightTwo.lean
+'Broadcast.Tight.reception' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Broadcast.Tight.sharp_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean checks and axiom audit passed.

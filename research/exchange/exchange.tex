@@ -1,0 +1,1989 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[final]{microtype}
+\usepackage{xcolor,booktabs,enumitem,fancyhdr,array}
+\definecolor{ink}{HTML}{142F4B}
+\definecolor{sea}{HTML}{036763}
+\definecolor{rust}{HTML}{913E0A}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdftitle={All-pairs linear communication on graphs of growing degree}]{hyperref}
+\setlength{\parskip}{2.2pt plus .3pt minus .3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}All-pairs linear communication}
+\fancyhead[R]{\small\color{sea}Research draft\enspace / \enspace 22 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Growing degree and relay budgets}
+\fancyfoot[R]{\color{ink}\thepage}
+\newtheoremstyle{main}{7pt}{7pt}{\itshape}{}{\color{ink}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\color{sea}\bfseries #1}\quad}
+\begin{document}
+\noindent{\small\color{sea}\bfseries NETWORK CODING\hfill TOTAL VOLUME\enspace/\enspace EDGE LOAD}\par
+\vspace{3mm}\noindent
+{\fontsize{23}{26}\selectfont\bfseries\color{ink}All-pairs linear communication\\[2pt]on graphs of growing degree\par}
+\noindent{\color{sea}\rule{\linewidth}{.9pt}}
+\begin{abstract}
+On a graph with $n$ terminals, arbitrary relays and maximum degree $D$, linear exchange
+requires $\Omega(\sqrt{1+\log n/\log(2D)})$ scalar transmissions per
+demand symbol over every field. A stronger lower bound charges each
+endpoint by the square root of the logarithm of its neighbour's position
+in a local ordering. It holds even for the Zariski closure of the
+signed matrix comparison for local linear equations. The proof
+transports first moments in flag spaces by a variable shift on each
+wire, then uses a supporting hyperplane to convert a pair-entropy
+inequality into a placement. For designed graphs we determine the
+power of the logarithm in the volume and in the number of vertices
+needed to attain the exact minimum peak. A tight case is equivalent to
+the existence of a finite projective plane. We also give bounds for
+independent demands with unequal terminal weights.
+\end{abstract}
+
+\section{Statements and scope}
+All logarithms are binary. A finite graph has $n\ge2$ distinct terminals
+and any number of other vertices. For each ordered pair $(i,j)$ of
+terminals, $i$ holds $b\ge1$ independent field elements required at $j$.
+Include the local pairs as free deliveries. Each use of a link sends one
+scalar. The list $\mathcal W$ of uses is fixed in advance and has length
+$W$. Both directions count. Parallel uses of the same link count
+separately. We omit local self-copies. Put $q=W/(n^2b)$.
+
+Each scalar sent is a fixed linear combination of local inputs and
+received scalars, with arbitrary storage and reuse. In the causal model
+only earlier arrivals are allowed. In the feedback model the simultaneous
+system must have a unique solution for every input. Decoding is linear.
+The results also allow the larger local equation and border models
+defined in Sections~\ref{sec:seed} and~\ref{sec:border}.
+
+At each vertex $v$ order its distinct neighbours arbitrarily, starting at
+one. Let $r_v(u)$ be the position of $u$ and $w_{v,r}$ the number of uses
+of the link at position $r$, summed over its two directions.
+The cheapest ordering puts the busiest links first.
+
+\begin{theorem}[Ordered neighbours]\label{thm:main}
+There is an absolute $c>0$ such that for $n\ge3$ every linear exchange satisfies
+\begin{equation}\label{eq:main}
+ \boxed{\displaystyle
+ \sum_v\sum_{r=2}^{\deg v}w_{v,r}\sqrt{\log\min\{r,n\}}
+ \ \ge\ c\,n^2b\sqrt{\log n}.}
+\end{equation}
+The same holds whenever $P_{\mathcal W}\succeq P_{\mathcal D}$ for
+the all-pairs list $\mathcal D$. No constant depends on the field.
+\end{theorem}
+
+\begin{corollary}[Entropy and maximum degree]\label{cor:goal}
+Choose a uniformly random send and order its endpoints $X,Y$ by a fair
+coin, giving law $\alpha$. Write $H=H_\alpha(Y\mid X)$. For $n\ge3$,
+\[
+ q\min\{H,\sqrt H\}\gtrsim\sqrt{\log n}.
+\]
+For all $n\ge2$ and support degree at most $D\ge1$,
+\[
+ q\ \gtrsim\ \sqrt{1+\frac{\log n}{1+H}}
+ \ \ge\ \sqrt{1+\frac{\log n}{\log(2D)}} .
+\]
+\end{corollary}
+\newpage\begin{proof}
+In decreasing order of traffic, the conditional probability at position
+$r$ is at most $1/r$. Divide \eqref{eq:main} by $2W$. The mean charge is at
+most $\sqrt H$ by Jensen, and at most $H$ since $\sqrt{\log r}\le\log r$
+at $r\ge2$. The cut bound $q\ge1-1/n$ proved below gives the second
+statement, including $n=2$. For two terminals with one edge, $H=0$,
+so the first statement needs its size restriction.
+\end{proof}
+
+\subhead{An example separating the bounds.}
+Take even $n$, with $n/2$ terminal leaves at each of two centres joined
+by a path of length $s=\lceil\sqrt{\log n}\rceil$. Route along the tree.
+Cuts certify optimal volume
+$W=2n(n-1)b+s n^2b/2$. Internal path vertices have one bit of neighbour
+entropy, leaves have zero, and the centres have entropy
+$\Theta(\log n)$ with combined endpoint mass $\Theta(1/s)$.
+The degree bound gives a constant, the entropy bound gives
+$\Omega((\log n)^{1/4})$, and the mean ordered charge is $\Theta(1)$,
+so \eqref{eq:main} gives the correct $\Omega(\sqrt{\log n})$.
+Indeed path charges are at most one, and the centres have conditional
+mean charge $\Theta(\sqrt{\log n})$.
+
+\subhead{Robustness.}
+The cap in \eqref{eq:main} is useful if a list has $W_0$ uses on a
+support of degree $D$ and $W_1$ further uses at arbitrary endpoints.
+Order the first support before the other links at every vertex. Then
+$W_0\sqrt{\log(2D)}+W_1\sqrt{\log n}\gtrsim n^2 b\sqrt{\log n}$.
+Thus a sufficiently small absolute multiple of $n^2b$ unrestricted
+uses leaves the growing-degree bound on $W_0$ intact.
+
+\subhead{Models and fields.}
+Local certificates allow arbitrary internal witnesses as long as the
+external relation is exact. By Lemma~\ref{lem:divergence} these give
+constant matrix factorizations of the demand pencil through the wire
+pencil. We allow Zariski closure over an algebraic closure of the field.
+It suffices to work over the countable algebraic closure $K$ of its
+prime field. Indeed a $K$-polynomial vanishing on all factorizations
+over $K$ vanishes identically after substitution of indeterminate
+multipliers, since $K$ is infinite. It therefore vanishes on all such
+factorizations over any extension. Both pencils have prime-field
+coefficients. This proves descent of the comparison itself.
+
+For a nonzero finite abelian group with additive operations, choose a
+prime dividing the order. In a causal or uniquely solvable feedback
+protocol, restriction to the subgroup killed by this prime preserves
+all endomorphisms and unique solvability. The homogeneous system remains
+injective, hence bijective on the finite restricted group. In a basis
+of this nonzero prime-field space, input lengths and transmission counts
+scale by the same dimension. This gives Theorem~\ref{thm:main} and
+Corollary~\ref{cor:goal} for those protocols as well.
+
+\subhead{Consequences for designed networks.}
+Let $3\le D\le n-1$, $R=1+\log n/\log D$. Theorem~\ref{thm:cores}
+matches the power $1/2$ up to an arbitrary exponent loss with no
+relays. For a budget of $M$ vertices in total, let $L^*(M)$ be the
+optimal peak number of uses of an undirected edge. For every fixed
+$\theta>1/2$, Theorem~\ref{thm:relaybudget} gives
+\[
+ \max\{1,n\sqrt R/M\}\lesssim \frac{D L^*(M)}{nb}
+ \lesssim_\theta \max\{1,nR^\theta/M\}.
+\]
+The least budget attaining $\lceil 2(n-1)b/D\rceil$ is
+$nR^{1/2+o(1)}$ as $R\to\infty$. Routing requires $\Theta(nR)$ vertices.
+At $n=D(D-1)+1$, attainment on $2n$ vertices is equivalent to a
+projective plane of order $D-1$ (Corollary~\ref{thm:relayplane}).
+The network-design role of projective planes is classical, for
+example in the broadcast link model of \cite{Plane}. Here the
+necessity of common neighbours follows from a decomposition at
+saturated terminal cuts, even with interacting relays.
+
+\subhead{Relation to previous work.}
+The fixed-degree obstruction and the conversion from matrix ranks to
+Hadamard spaces are due to Wang and Wu \cite{WW}. Their Theorem~2.1
+treats a characteristic-two relaxation. Their Theorem~1.1 estimates a
+geometric Poincar\'e constant. Nunley \cite[Section 11, Proposition 3]{Nunley}
+gives $q\ge\sqrt{\log n}/(2^{116}\log(2D))$ for causal protocols
+over every field, $n\ge4$. Both communication comparisons have the degree
+logarithm outside the radical. The source notes \cite{Notes} also give
+a fixed-degree argument using formal time. We need only a qualitative
+fixed-degree obstruction to invoke \cite[Corollary 5.2]{Entropy}.
+The steps from there are the cut for unequal powers, finite recentering,
+metric transport, and the first-moment optimization below. The spectral
+plane and rectangle theorems, pair-law inequality and fixed-prime
+template are external mathematical inputs. No counting-complexity
+hypothesis is assumed. The comparison is with the indicated versions.
+
+\section{A class of flag spaces without ports}\label{sec:seed}
+
+Fix a countable algebraically closed field $K$. We need flag spaces over
+this \emph{same} field to test local linear maps. We give the field argument
+for the construction of Wang and Wu \cite[Sections 3--5]{WW}. Only divergence
+of a ratio at fixed degree is needed here. We start with a version of their
+local-system reduction that also keeps track of the individual wires.
+
+\subsection{A local system at a degeneration}
+
+On a finite vertex set fix $\lambda_o=0$ at one vertex and take the other
+$\lambda_v$ to be independent indeterminates. For a list $\mathcal L$ of
+ordered pairs, put
+\[
+ P_{\mathcal L}=\operatorname{diag}(\lambda_u-\lambda_v:uv\in\mathcal L).
+\]
+For rectangular matrices of homogeneous linear forms write $P\succeq Q$
+when $Q$ is in the Zariski closure, in coefficient space, of $UPV$ for
+arbitrary compatible matrices $U,V$ over $K$. Reversing a wire
+negates one entry and can be absorbed by a multiplier. The relation is transitive
+and respects direct sums. Indeed one can fix the outer multipliers, or one
+summand, and use continuity before taking the next closure.
+
+\begin{lemma}[Selecting a local system]\label{lem:chart}
+If $P_{\mathcal W}\succeq P_{\mathcal D}$, there is a fixed sublist of
+$\mathcal W$, with some orientations possibly reversed, and a uniquely
+solvable linear system over $K((t))$ using one scalar on each selected wire.
+Each state is computed from local inputs, local states and incoming wires.
+In addition to the sent scalars the only states needed are the local
+outputs. With inputs and outputs indexed by the same demand list, at their
+respective sources and destinations, the transfer is in
+$I+t\operatorname{Mat}_{|\mathcal D|}(K[[t]])$.
+\end{lemma}
+
+\begin{proof}
+We recall the algebraic curve argument for a point in the closure of a
+polynomial image. Close the graph in the product of projective parameter
+space and affine target space. Proper projection supplies a closed point
+above the prescribed value. In an affine neighborhood of this point in the
+irreducible graph closure, take a finite Noether normalization to affine
+$d$-space. The complement of the original graph has image in a proper
+closed subset. For $d>0$ pull back a line through the image of the point
+that is not contained in this subset. A component through the point has
+dimension at least one by the height theorem for the $d-1$ equations, and
+at most one by finiteness. It dominates the line, so its generic point lies
+in the original graph. Normalize this curve and complete at a point over
+the chosen point. The resulting discrete valuation ring is $K[[t]]$ since
+the residue field is $K$. This gives Laurent series parameters with
+regular image taking the prescribed value at zero. A zero-dimensional
+graph needs only constant parameters.
+
+Let $H=K^{|\mathcal D|}$. Stack the coordinate projections onto demands
+starting at $v$ to form $S:H\to\bigoplus_v H$, and those ending at $v$ to
+form $T$. Write $J$ for summation of the vertex blocks, so $JS=JT=I$.
+By the curve argument and coefficient comparison,
+\[
+ BQ=S-T+O(t),\qquad B_{ve}=\epsilon_{ve}p_e,\qquad JB=0 .
+\]
+Here $p_e$ is the column of the left multiplier at wire $e$, $Q$ is the
+right multiplier, and $\epsilon_{ve}$ is tail incidence minus head
+incidence. The missing block at $o$ follows by summing. The notation
+$O(t)$ means entrywise membership in $tK[[t]]$.
+
+Select columns $B_I$ forming a basis of the image over $K((t))$. Then
+$U=[B_I\ T]$ has full column rank. Choose a row selector $D$ minimizing
+the valuation of a nonzero maximal minor $\det(DU)$. Each entry of
+$U(DU)^{-1}$ is integral by the row replacement formula for determinants.
+Thus $\Pi=U(DU)^{-1}D$ is an integral projection fixing $BQ+T$, and
+$\Pi S=S+O(t)$. Solve
+\[
+ D[B_I\ T]\binom{z}{y}=DSx .
+\]
+The output is $y=J\Pi Sx$. Expand the determinant by vertex row blocks. Some term partitions
+the columns into groups with every corresponding local minor nonsingular.
+Each output is grouped at its destination and each selected wire at one
+of its two endpoints. Assign it to that sender. Invert each local block
+to express the outputs and sends there in terms of local inputs and
+received wires. All dependencies are solved simultaneously.
+No connectivity assumption entered the argument. Here and below,
+if the graph carries holding arcs in the convention of \cite{Entropy},
+each counts once towards its degree and has zero displacement.
+\end{proof}
+
+\subsection{The fixed-degree obstruction}
+
+We use the width-uniform matrix estimate in \cite[Section 11, pp.~10--11]{Nunley},
+based on \cite[Section 3.4]{WW} and the spectral estimates of \cite{FFT}.
+We specify the numerical version since this is where field uniformity
+matters. Let $a$ be invertible in $K$, $h=\log_2 a\ge10^6$. For a suitable
+symmetric cyclic character table $H_a$ and every $k\ge1$,
+$[I_a\mid H_a]\otimes I_k$ lies outside the Zariski closure of sums $R+N$
+satisfying
+\begin{equation}\label{eq:seed-block}
+ \operatorname{rank}R\le 2^{-100}ak,\qquad
+ \#\{\text{occupied }k\times k\text{ blocks per block row of }N\}
+ \le 2^{\sqrt h/8}.
+\end{equation}
+The two bounds apply to separate summands.
+
+Here is a check of the parameters in that estimate. For a matrix with
+columns $m_{j\beta}$ indexed by block and position, assign the tensor
+$\sum_{j,\beta}m_{j\beta}\otimes e_{j\beta}\otimes e_j$ to the sites
+$x=(0,0)$, $u=(-1/2,z/2)$, $v=(-1/2,-z/2)$, where
+\[
+ z=\frac{16}{5\sqrt h},\qquad
+ \Delta=\frac{\sqrt{1+z^2}+z}{2},\qquad R_0=1+z .
+\]
+Use the spectral value $\Phi$ with price $\Delta\log_2\Phi$ on this
+triangle. The external inputs here are the spectral plane and rectangle
+theorems of \cite[Theorems 2.1--2.2]{FFT}.
+The order assumption supplies a primitive $a$th root and a nondegenerate
+cyclic pairing. The two numerical conditions are
+$\Delta/R_0\le 0.51$ and
+$(2\Delta-R_0)h=(256/25)/(\sqrt{1+z^2}+1)\ge 5R_0$ since $z\le0.0032$.
+To see the width-one bound, mirror the triangle across the vertical
+axis and let $V_-,V_+$ denote the two spectral values for the list
+$U=[I_a\mid H_a]$. Each is at most $2a$ by supplying the common
+column label. Contract the two vector legs at $x$ using the ordinary
+bilinear pairing. The Gram matrix $U^{\mathsf T}U$ has diagonal blocks
+$I_a,aP$ with $P$ the negation permutation, and off-diagonal blocks
+$H_a,H_a$. The two diagonal blocks together have rectangle value $2a$.
+The off-diagonal blocks are a direct sum of two character-table
+tensors, each of rectangle price $2\Delta h$ by \cite[Theorem 2.2]{FFT}.
+By additivity on direct sums, subadditivity on sums and the contraction
+bound, as in \cite[Section 3]{FFT},
+\[
+ (V_-V_+)^{\Delta/R_0}\ge 2\cdot2^{2\Delta h/R_0}-2a.
+\]
+It follows that each $V_\pm/a\ge(31/16)^{100/51}/2>1.81$.
+
+For clarity, the spectral rules used below are multiplicativity, monotonicity
+under local maps, subadditivity of value, closed sublevels, and a price of
+the semiperimeter times the logarithm of the alphabet size for a shared
+diagonal label (segment length for two sites). Set
+$l=\sqrt{1+z^2}/4$ and $\Lambda=k^{2l/\Delta}$. Tensoring by $I_k$
+shares the position between $x,u$ only, giving the lower bound
+$1.81a\Lambda$. For a block row with $s>0$ occupied blocks share that
+same position and a choice among $s$ labels between $u,v$. A linear map
+at $u$ supplies the entries of each block. Its value is at most
+$\Lambda s^{z/\Delta}\le\Lambda 2^{4/5}$. For rank $r>0$, factor through
+$r$ coordinates at the midpoint of $xu$. Share the $2a$ block labels
+among this midpoint and $u,v$, the $k$ positions between the midpoint
+and $u$, and the $r$ coordinates between the midpoint and $x$. Contract
+with the two factors there and at $x$, respectively. With
+$\tau=(l+\sqrt{1+9z^2}/4+z)/2$ the resulting price is at most
+\[
+ \tau(1+h)+l\log_2 k+l\log_2 r
+ \le \Delta(h-7)+2l\log_2 k ,
+\]
+because $(\tau+l-\Delta)h\le z^2 h\le11$, $\tau,\Delta\le1$ and
+$100l\ge25$. Zero contributions have value zero. Summing the row
+values and the rank contribution gives at most
+$(2^{4/5}+2^{-7})a\Lambda$ even on the closure, proving the separation.
+
+For a connected $d$-regular multigraph on $m\ge2$ vertices, take one orientation
+of each nonloop edge with multiplicity to form $E$ and let $D_*$ list all
+$m^2$ ordered pairs. Define
+\[
+ c(G)=\inf\{j/b:\ P_E^{\oplus j}\succeq P_{D_*}^{\oplus b},
+                     \quad j,b\ge1\text{ integers}\}.
+\]
+\begin{lemma}\label{lem:seed-growth}
+At each fixed positive degree $d$, $c(G)/m$ tends to infinity with $m$.
+\end{lemma}
+\begin{proof}
+Suppose there are conversions with $j/b=O(m)$ along an unbounded
+sequence. Write $w=j|E|=O(m^2b)$. Choose $a\in\{m-1,m\}$ invertible
+in $K$. Use Lemma~\ref{lem:chart} twice, with a local Fourier operation
+between the two transfers. At the constant term of the first transfer,
+vertex $v$ has the column $(x_{uv})_u$ of $b$-vectors. It sends the new
+row $x'_{vi}=\sum_{u\le a}(H_a)_{iu}x_{uv}$ for $i\le a$ to the second
+transfer. Unused rows and entries are zero. Reading the first $a$
+output vertices gives a regular transfer with constant term
+$H_a\otimes I_{mb}$. There are at most $s=2w+3m^2b$ scalar states,
+including the intermediate rows. Group all states by vertex. Each block
+reads at most $d+2$ blocks counting its own input and state.
+
+We spell out the closure step of \cite[Lemma 3.2]{WW}. For a system
+$z=Cz+Ex$ with state readout and $I-C$ invertible, replace the update by
+$z=(C\otimes L)z+(E\otimes L)x$ on $p$ copies. Take $L$ to be one
+unipotent Jordan block. In the cyclic basis generated by an end vector,
+zeroing the last column gives a nilpotent $L_0$ of index $p$. Both
+systems are invertible, by triangularity and nilpotence respectively.
+Subtracting their equations bounds the transfer difference in rank by
+$s$, since it factors through $I_s\otimes(L-L_0)$ (using the actual
+state count if smaller). The nilpotent transfer reads at most $(d+2)^p$
+input blocks per output block by expanding its dependencies to depth $p$.
+In the triangular time basis scale output copy $i$ by $u^i$ and input
+copy $i$ by $u^{-i}$, choosing the lower triangular convention. For
+$u\ne0$ the rank and block support bounds persist. The unipotent transfer
+is now polynomial in $u$ with constant term the original transfer tensored
+with $I_p$, after regrouping.
+
+Append identity columns to the sparse summand. Every $K$-polynomial
+vanishing on sums of the indicated ranks and supports also vanishes on
+such sums over $K((t))(u)$, by parameterizing the rank term by two factors
+and fixing a support pattern, since $K$ is infinite. Specialize the
+\emph{total} transfer first at $u=0$, then at $t=0$. We obtain inclusion
+of $[I_a\mid H_a]\otimes I_{mbp}$ in the closure with rank bound $s$
+and sparsity $(d+2)^p+1$. Now
+$p=\lceil 2^{100}s/(amb)\rceil$ stays bounded, contradicting
+\eqref{eq:seed-block} with $k=mbp$ for large $m$.
+\end{proof}
+
+\subsection{From the conversion cost to a rank}
+
+We detail the algebra behind \cite[Lemmas 4.1--4.2]{WW} to specify the
+change of ground field. On matrices of linear forms there is a nonnegative
+function $f$, additive on direct sums and monotone under $\succeq$, with
+\[
+ f(P_E)=1,\qquad f(P_{D_*})=c(G).
+\]
+Indeed a normalized ordinary rank after evaluation with some edge difference
+nonzero gives feasibility of all conditions except the second equality.
+Connectivity implies that any row or column of forms is obtained from
+$P_E$ by constant multipliers, since edge differences span the forms.
+Thus $f$ is bounded by either matrix dimension. Each bound, including
+nonnegativity by comparison with zero, follows from finitely many
+constraints. In particular $c(G)$ is finite, and any feasible $f$ gives
+$f(P_{D_*})\le c(G)$.
+
+For rational $r<c(G)$ add $f(P_{D_*})\ge r$. Infeasibility would be
+witnessed by a finite subsystem by compactness of the product of the
+bounding intervals. Rational Farkas separation would then express
+$r'[P_E]-[P_{D_*}]$, for some rational $r'<r$, as a nonnegative rational
+combination of $[X]-[Y]$ for $X\succeq Y$, modulo the span of direct-sum
+relations on these formal symbols. Indeed the new constraint must have
+positive multiplier by the previous feasibility, so normalize it to one.
+The constraint coefficients count symbols over the rationals in every
+characteristic. Evaluation at the feasible rank gives $r'\ge0$. Clear
+denominators by $b$, put $j=br'$, and gather the negative terms on the
+other side. Each additivity relation contributes identical direct sums
+up to permutations, yielding
+\[
+ P_E^{\oplus j}\oplus Z\succeq P_{D_*}^{\oplus b}\oplus Z
+\]
+for a fixed auxiliary sum $Z$ containing the $Y$ terms as well. Generate
+$Z$ from a fixed number $v$ of copies of $P_E$ and reuse it $k$ times.
+Then $c(G)\le(kj+v)/(kb)$, a contradiction as $k\to\infty$.
+Compactness as $r$ increases to $c(G)$ gives $f$.
+
+Write $\mathcal A=K\oplus L$, with $L$ the space of linear forms and
+$L^2=0$. For a constant matrix $A$ and a matrix $P$ of forms put
+\[
+ P_A=(\ker A\xrightarrow{P}\operatorname{coker}A),\qquad
+ \rho(A+P)=\operatorname{rank}A+\tfrac12 f(P_A).
+\]
+The induced matrix is read in arbitrary constant bases. This is a
+Sylvester rank. It vanishes at zero, is one on the scalar identity and
+adds on direct sums. Restricting a domain or quotienting a codomain by
+$t$ dimensions lowers $f$ by at most $t$, by splitting off the deleted
+columns or rows and using the dimension bound. In the product
+$(A+P)(B+Q)$, further projecting the induced linear part to
+$\operatorname{coker}A$ leaves a map factoring through $P_A$ and costs
+at most $\operatorname{rank}A-\operatorname{rank}(AB)$. Restricting
+instead to $\ker B$ leaves a map factoring through $Q_B$ and costs
+at most $\operatorname{rank}B-\operatorname{rank}(AB)$. This bounds
+$\rho$ of the product by each factor rank.
+
+For upper triangular blocks, $f$ dominates the sum of the two diagonal
+values by scaling the first block row and inversely scaling the first
+block column, then specializing the off-diagonal block to zero. If the
+constant diagonal blocks are $A,B$ and the upper block is $C$, the extra
+constant rank is $t=\operatorname{rank}(g:\ker B\to\operatorname{coker}A)$
+where $g(y)=[Cy]$. The kernel projects onto $\ker g$ with kernel $\ker A$.
+The cokernel projects onto $\operatorname{coker}B$ with kernel
+$(\operatorname{coker}A)/\operatorname{im}g$. In bases adapted to these
+sequences the induced linear part is upper triangular, with $P_A$ projected
+by $\operatorname{im}g$ and $Q_B$ restricted to $\ker g$. The possible
+loss of $2t$ in $f$ cancels against the gain in constant rank. Hence
+$\rho$ too dominates the sum of diagonal ranks, including for rectangular
+blocks.
+
+\subsection{Subobjects, sections and flags}
+
+For a commutative algebra $\mathcal A$ as above with any Sylvester rank,
+a positive primitive (pp) subobject of ambient power $r$ is a rule on all
+$\mathcal A$-modules $M$ of the form
+\[
+ X(M)=\{x\in M^r:\exists y,\ Ax+By=0\},\qquad
+ \nu(X)=r-\rho([A\ B])+\rho(B).
+\]
+Use pointwise inclusion and equality. Intersections and sums give a
+modular lattice with bottom $0$ and top $M^r$. Its dimension $\nu$ is
+well defined, increasing and additive on products, with
+\[
+ \nu(X\wedge Y)+\nu(X\vee Y)=\nu(X)+\nu(Y).
+\]
+Here are the details including the sign convention. If $Y$ is given by
+$Cx+Dz=0$, the intersection has matrix
+$Z=\left(\begin{smallmatrix}A&B&0\\C&0&D\end{smallmatrix}\right)$.
+Putting the $B$ columns first and using the triangular rank axiom bounds
+the intersection dimension by that of $Y$, and likewise by that of $X$.
+If $X\le Y$, use the module generated by the coordinates of $x,y$ modulo
+the rows of $[A\ B]$. Express the witnesses $z$ there by a matrix $V$.
+This gives $[C\ 0]+DV=U[A\ B]$ for some $U$. Substituting
+$z=z'+V(x,y)^{\mathsf T}$ in block notation and subtracting the
+corresponding rows shows $\rho(Z)=\rho([A\ B])+\rho(D)$.
+This proves monotonicity and independence of presentation. For the sum
+impose $Au+By=0$ and $C(x-u)+Dz=0$. The full rank is the sum of the
+two presentation ranks by the change $(x,u)\mapsto(u,x-u)$. The
+auxiliary matrix has rank $\rho(Z)$ by negating its second row block
+and the $z$ columns. This proves the identity. Products follow directly
+from block diagonals.
+
+Projection onto a coordinate subtuple has image dimension equal to
+the original dimension minus that of the fibre over zero. Indeed for
+$Ax+By+Cz=0$ with $z$ auxiliary, projecting to $x$ moves $B$ into
+the auxiliary matrix. The two terms involving $\rho([B\ C])$ cancel
+when adding the dimension of the zero fibre. Applying both projections
+to a graph gives rank-nullity for linear maps on these subobjects.
+
+A section $B/A$, $A\le B$, uses the interval $[A,B]$ with dimension
+$\nu_I(X)=\nu(X)-\nu(A)$. In a product of sections use pp preimages
+in the product of the upper endpoints containing the product of the
+lower endpoints, and subtract the dimension of the latter. For a
+projection of such a preimage onto the first factor, the preimage of
+the zero fibre in the remaining factors is exactly the ordinary fibre
+over zero. One can subtract the first lower endpoint with the remaining
+coordinates zero. Thus the projection formula descends, since the
+subtractions add. Graphs of scalar matrices on repeated copies of a
+section are pp in this sense, by requiring the output minus the linear
+combination to belong to the lower endpoint. All these calculations
+apply without a module realizing the rank.
+
+A finite flag $F$ is a decreasing left-continuous step function of real
+height with finitely many steps, equal to the top far to the left and the
+bottom far to the right. Define a joint mass by
+\[
+ \mu_{FG}([s,\infty)\times[t,\infty))=\nu(F(s)\wedge G(t)),\qquad
+ d(F,G)^2=\int(x-y)^2\,d\mu_{FG},\qquad
+ \|F\|^2=\int x^2\,d\mu_{FF}.
+\]
+Use relative dimension in a section. Taking two differences gives
+nonnegative masses by modularity and monotonicity. Their sum is the
+ambient dimension. For nonnegative heights, identifying zero distances
+and completing gives a Hadamard space by \cite[Section 5.3]{WW}, adapting
+\cite[Section 2.3.8]{Cornut}. We recall why the argument applies here.
+
+List the two chains in increasing order $A_i,B_j$ starting at index zero
+with the bottom and ending with the top. For a down-set $I$ of the grid
+of positive indices let $L(I)$ be the join of $A_i\wedge B_j$ over $I$.
+For a minimal missing $(i,j)$ the intersection of $A_i\wedge B_j$ with
+$L(I)$ is $(A_{i-1}\wedge B_j)\vee(A_i\wedge B_{j-1})$. Indeed a member
+is a sum of an element of $A_{i-1}$ and one of $B_{j-1}$, which must then
+also lie in $B_j$ and $A_i$, respectively. Thus dimensions on grid
+down-sets add the joint masses, and intersections have the dimension
+of the intersected down-sets. Interpolating the two heights linearly
+at every grid point gives a segment with weighted Euclidean distances.
+For any third level $C$, the function $g(I)=\nu(C\wedge L(I))$ is
+supermodular. This follows from the dimension identity since meeting
+comparable elements of equal dimension with $C$ preserves that equality.
+For nonnegative decreasing grid heights $c_p$, the integral of
+$g(\{p:c_p\ge s\})$ over $s>0$ equals the minimum over linear extensions
+of $\sum_i c_{p_i}(g(I_i)-g(I_{i-1}))$, where $I_i$ are prefixes.
+Supermodularity bounds each sum from below by integrating the increments
+on prefixes intersected with the level set. Decreasing height order
+attains equality. This concavity, integrated over the third flag, gives
+the CAT(0) squared distance inequality along the segment by expanding
+the square. Its nonnegative left side gives the triangle inequality by
+optimizing the segment parameter. The same inequality makes segments
+with Cauchy endpoints Cauchy at each parameter, so it extends to the
+completion. Countability and rational heights give separability.
+Signed heights in finite estimates on sections are allowed by translating
+all heights together into the nonnegative range, preserving distances.
+The norm always uses height zero as reference.
+
+\begin{theorem}[Flag spaces without ports]\label{thm:seed}
+For each countable algebraically closed $K$, let $\mathcal C_K$ consist of
+the completed nonnegative flag spaces on ambient power two for all
+finite-dimensional commutative square-zero extensions $K\oplus L$
+with Sylvester ranks, together with finite rescaled Euclidean products.
+This class of Hadamard spaces has no ports in the sense of \cite{Entropy}.
+\end{theorem}
+\begin{proof}
+For each connected regular multigraph of order at least two take the constructed
+$\rho$ and the rule $Y_v$ given by $y=\lambda_v x$. It has dimension
+one and $\nu(Y_u\wedge Y_v)=1-\rho(\lambda_u-\lambda_v)$ by elimination.
+Give it height one, with its complement in the dimension count at height
+zero. The squared distances are $2\rho(\lambda_u-\lambda_v)
+=f(\lambda_u-\lambda_v)$. Their mean over independent uniform vertices
+is $c(G)/m^2$ and their mean over a uniform vertex followed by a uniform
+edge end is $2/(md)$. Loops contribute zero. The ratio
+$dc(G)/(2m)$ diverges by Lemma~\ref{lem:seed-growth}. Disconnected graphs
+allow nonconstant placements constant on each component. Consequently
+no fixed positive degree admits unbounded orders with a common
+Poincar\'e bound over the class.
+\end{proof}
+\section{A different clock speed on each wire}\label{sec:clock}
+All vector coordinates in a rank calculation are copies of the same pp
+section. Write $\nu$ for relative dimension, and
+$r(A,B)=\nu(A)-\nu(A\wedge B)$ for the dimension seen modulo $B$.
+For products of flag spaces we add estimates with dimensions in each
+factor multiplied by its squared metric scale.
+
+\begin{lemma}[A simultaneous cut]\label{lem:cut}
+Consider an exact uniquely solvable local system with scalar
+demands $\mathcal D$ and directed wires $\mathcal W$. Local states,
+including outputs, may have simultaneous dependencies, with one
+equation per state. Choose $L\ge1$ and let $S$ be multiplication by $z$ on
+$K[z]/(z-1)^L$ in the basis $1,z,\ldots,z^{L-1}$. On each wire choose
+an integer $0\le p_e\le L$. Let $U_v$ be a subobject of the $L$ copies
+of the section, with $A_v^L\le U_v\le B_v^L$. Then
+\begin{equation}\label{eq:cut}
+ L\sum_{ij\in\mathcal D} r(A_i,B_j)
+ \ \le\ \sum_{e=uv\in\mathcal W} r(S^{p_e}U_u,U_v).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Run local equations on $L$ coordinates, with separate receipt variables
+and equations $z_e^{\rm in}=S^{p_e}z_e^{\rm out}$. In the basis of
+powers of $z-1$ every wire map is lower triangular with unit diagonal.
+The whole system is invertible, with its original system on each time
+diagonal. The transfer therefore has the prescribed identity on every
+time diagonal when each external list is indexed by demands.
+The scalar inverse acts on any repeated section.
+
+Restrict inputs to $X=\prod_{ij\in\mathcal D} A_i^L$ and take
+outputs modulo $\prod_{ij\in\mathcal D} B_j^L$. These restrictions
+are unchanged by the basis change. The dimension of the resulting image
+is at least the left side of \eqref{eq:cut}. Project to the first time output.
+Its image has the diagonal dimension, and the zero fibre contains the
+remaining image with first time input set to zero. Induct on time.
+
+In the power basis, restrict each state at $v$ to $U_v$, writing $V$ for their
+product. On $X\times V$ equation residuals lie in their respective
+$U_v$, except that the receipt equation for $e=uv$ takes values in
+$U_v+S^{p_e}U_u$. The residual image thus has dimension at most
+$\nu(V)+\sum_e r(S^{p_e}U_u,U_v)$. The kernel projects injectively to
+the inputs by uniqueness. All outputs there vanish in the stated
+quotient. Rank-nullity proves the reverse estimate on the image dimension.
+This reasoning uses no assumed order of evaluation.
+\end{proof}
+
+\section{Passing the cut inequality to the border}\label{sec:border}
+
+We use the signed matrix comparison of Wang and Wu \cite[Sections~2 and~4]{WW}.
+It includes local certificates with arbitrary witness multiplicity.
+In such a certificate the two ends of each wire share a scalar unknown.
+Each vertex imposes homogeneous linear equations on its own inputs,
+proposed outputs and incident unknowns. For every input $x$ and
+proposed output $y$, a simultaneous solution must exist exactly when
+$y=x$, with both vectors ordered by the demand list. Private auxiliary
+variables can be eliminated by projecting each local system.
+
+\begin{lemma}[Signed divergence]\label{lem:divergence}
+A local certificate exists if and only if $P_{\mathcal D}$ is an
+actual left and right constant multiple of $P_{\mathcal W}$, before
+taking closure. This holds in all characteristics.
+\end{lemma}
+\begin{proof}
+Let $H$ be the coordinate space of the demands and $S_v,T_v$ the
+projections on the coordinates originating and terminating at $v$.
+Orient each wire and use $\epsilon_{ve}=+1$ at its tail and $-1$ at
+its head. Omit self-loops, which are private variables.
+The map $(x,y,z)\mapsto x-y$ vanishes on the kernel of the stacked
+equations, so it factors through their residuals. Write it as a sum
+of $H$-valued local linear combinations of equations. The contribution
+from $v$ must be
+\[
+ S_v x-T_v y-\sum_{e\ni v}\epsilon_{ve}p_e' z_e ,
+\]
+since each external coordinate occurs at one vertex and the two
+coefficients of each shared scalar cancel. Here $p_e'\in H$.
+For $y=x$ choose witnesses $z_e=q_e' x$ linearly, by lifting a basis.
+Thus $S_v-T_v=\sum_{e\ni v}\epsilon_{ve}p_e'q_e'$.
+Multiplication by $\lambda_v$ and summation give the pencil
+factorization. Conversely, comparing coefficients recovers these
+identities, including at a suppressed reference vertex by summation.
+Setting the displayed expressions to zero enforces $y=x$ by summation
+and admits the indicated witnesses when $y=x$.
+\end{proof}
+
+There is a useful consequence for approximation. If a fixed wire list
+gives transfers $y=Gx$ tending algebraically to the target $I$, factor
+$Gx-y$ through the local residuals as above. The resulting signed
+divergences are $G S_v-T_v G$, polynomial in $G$. Thus membership of
+$I$ in the Zariski closure of the achievable transfers implies the
+pencil comparison. This also applies to ordinary limits over $\mathbb C$.
+For fixed $n,b,W$ there are finitely many wire lists up to renaming
+the at most $2W$ used relay endpoints. One fixed pattern therefore
+suffices for a closure argument with a uniform send budget.
+
+\begin{proposition}[Border cut]\label{prop:border}
+Suppose $P_{\mathcal W}\succeq P_{\mathcal D}$.
+There is an orientation of the wire copies for which the inequality of
+Lemma~\ref{lem:cut} holds for every admissible choice of the section,
+restrictions, clock length $L$ and wire powers $p_e$. In particular,
+the bound of Theorem~\ref{thm:main} obtained with direction-independent
+wire estimates holds for this border comparison.
+\end{proposition}
+\begin{proof}
+Use Lemma~\ref{lem:chart} over the algebraically closed coefficient field
+$K$. It gives a uniquely solvable local system over $K((t))$ on an
+oriented sublist of the wires, with transfer $T(t)$ regular at zero
+and $T(0)=I$. Pad unused wires by zero. We must allow poles in the
+internal computation. All the dimensions below are taken over the
+original section with scalars in $K$.
+
+Fix the clock and apply $S^{p_e}$ on each wire $e$. Include as separate
+unknowns the sent and received vectors, imposing one equation
+$z_e^{\rm in}=S^{p_e}z_e^{\rm out}$ per wire. Include the outputs as
+unknowns with their own defining equations. Write the full system as
+$A(t)z=B(t)x$, with output selection $R$. In the triangular clock basis
+each wire action is triangular with diagonal one. Thus $A(t)$ is
+invertible, and $R A(t)^{-1}B(t)$ is triangular in clock time with
+diagonal blocks $T(t)$. Off-diagonal blocks may have poles.
+
+For any fixed Laurent matrix $M$, let $[M]_N$ act on coefficient
+vectors of polynomials of degree less than $N$ by multiplication
+followed by retention of powers $0,\ldots,N-1$. For compatible $M,P$,
+\[
+ \operatorname{rank}\big([M]_N[P]_N-[MP]_N\big)=O_{M,P}(1).
+\]
+Indeed if $M,P$ have pole orders at most $a,b\ge0$, respectively,
+only the discarded intermediate coefficients of degrees $-b,\ldots,-1$
+and $N,\ldots,N+a-1$ can affect the retained answer. This error
+factors through at most $a+b$ copies of the intermediate coordinate
+space. On the section an ordinary rank-$h$ scalar matrix has image
+dimension at most $h\nu(\top)$ by rank factorization.
+
+Use $N$ copies of the input restriction $X$ of Lemma~\ref{lem:cut}.
+Restrict each state vector at $v$ to $U_v$ in every copy, including
+outputs and receipts at their respective vertices. Denote the product
+of all these state restrictions by $V_N$. On $X^N\times V_N$ take the
+kernel $Z_N$ of the residual $[A]_N z-[B]_N x$. Each local residual
+belongs to its own allowed space, since the scalar coefficient
+operations mix only copies with identical restrictions. The receipt
+equation at $e=uv$ has residual in $U_v+S^{p_e}U_u$ in each copy.
+Consequently
+\[
+ \nu(Z_N)\ \ge\ N\nu(X)-N\sum_{e=uv\in\mathcal W}
+                    r(S^{p_e}U_u,U_v).
+\]
+Although the clipped system can be singular, on $Z_N$ one has
+\begin{align*}
+ z-[A^{-1}B]_N x
+  &=\big(I-[A^{-1}]_N[A]_N\big)z\\
+  &\quad+\big([A^{-1}]_N[B]_N-[A^{-1}B]_N\big)x .
+\end{align*}
+The right side has image dimension $O(1)$, with the clock and section
+fixed. Its kernel in $Z_N$ therefore projects injectively to an input
+subobject of dimension at least $\nu(Z_N)-O(1)$. On that subobject
+$[R A^{-1} B]_N x$ is an allowed output and hence vanishes modulo the
+prescribed output restrictions.
+
+The latter transfer is triangular in lexicographic order of clock time
+and then retained power, with identity on each diagonal. Indeed the
+clock basis change commutes with clipping, and $T(t)=I+O(t)$ has no
+negative powers. The external restrictions are invariant under this
+basis change. Applying the diagonal count of Lemma~\ref{lem:cut} yields
+\[
+ NL\sum_{ij\in\mathcal D} r(A_i,B_j)
+ \ \le\ N\nu(X)-\nu(Z_N)+O(1)
+ \ \le\ N\sum_{e=uv\in\mathcal W}r(S^{p_e}U_u,U_v)+O(1).
+\]
+Divide by $N$ and let $N$ tend to infinity. The argument uses no
+continuity assumption on the rank as Laurent coefficients specialize.
+\end{proof}
+
+\section{Transport of flag distances}\label{sec:recentering}
+\subsection{Two signed integrations}
+For a flag $F_v$ write $P_v=\int x_+^2\,d\mu_{F_vF_v}$ and
+$N_v=\int x_-^2\,d\mu_{F_vF_v}$, where $x_\pm=\max\{\pm x,0\}$.
+Put $d_+(F,G)^2=\int (x-y)_+^2\,d\mu_{FG}$.
+The two directional squares add to the ordinary squared distance.
+
+\begin{lemma}[Variable powers]\label{lem:speeds}
+Suppose \eqref{eq:cut} holds, as it does also under
+Proposition~\ref{prop:border}. For finite flags on sections and
+$1\le p_e\le L$, put $a_e=p_e/L$. Then
+\begin{align}
+ \sum_{ij\in\mathcal D}d_+(F_i,F_j)^2
+ &\le \tfrac12\sum_{ij\in\mathcal D}(P_i+N_j)\notag\\
+ &\quad+\sum_{e=uv\in\mathcal W}
+ \left(\frac{4}{a_e} d_+(F_u,F_v)^2+8a_e(P_u+N_v)\right).
+ \label{eq:speeds}
+\end{align}
+A wire with identical flags can be omitted by taking $p_e=0$.
+\end{lemma}
+\begin{proof}
+Use $U_v=\prod_{t=0}^{L-1} F_v(s_t)$ with nonincreasing levels. Take
+$A_v=F_v(a)$, $B_v=F_v(b')$. For each $h>0$ use the two rows
+\[
+\begin{array}{c|ccc}
+ &a&s_t&b'\\ \hline
+ +&h&(1-t/(2L))h&h/2\\
+ -&-h/2&-(1/2+t/(2L))h&-h .
+\end{array}
+\]
+Divide \eqref{eq:cut} by $L$, integrate each row against $2h\,dh$ on
+$(0,\infty)$ and add. A demand contributes the integral against its joint mass of
+\[
+ G(x,y)=(x_+^2-4y_+^2)_++(y_-^2-4x_-^2)_+,
+\]
+by integrating the indicator $x\ge a,\ y<b'$. For $X,Y\ge0$,
+$(X-Y)_+^2\le (X^2-4Y^2)_++X^2/4$. On $[0,X/2]$ subtract the
+first term and check the endpoints of the convex quadratic in $Y$.
+For $Y\ge X/2$ the claim is immediate. Splitting at zero gives
+\[
+ (x-y)_+^2\le 2G(x,y)+\tfrac12(x_+^2+y_-^2).
+\]
+
+On wire $e$, each of the first $L-p_e$ columns sends $t$ to $t+p_e$.
+For the positive row the integrated defect per column has integrand
+$(X^2/u^2-Y^2/v^2)_+$ with $X=x_+$, $Y=y_+$,
+$1\ge u>v\ge1/2$, $u-v=a_e/2$. The negative row has the same
+description with $X=y_-$, $Y=x_-$ and the appropriate absolute
+thresholds. In either case
+\[
+ (X^2/u^2-Y^2/v^2)_+\le\frac{(X-Y)_+^2}{u^2-v^2}
+ \le \frac{2}{a_e}(X-Y)_+^2 .
+\]
+When the left side is positive, the first inequality reduces to
+$(Xv/u-Yu/v)^2\ge0$. The two positive-difference squares sum to
+at most $(x-y)_+^2$. Averaging the columns and doubling gives the
+first wire term.
+
+Each remaining column can reach many rows, yet has just one source.
+In the positive schedule its image dimension is bounded by
+$\nu(F_u(h/2))$. In the negative schedule even on the full source section
+the column modulo $U_v$ kills $F_v(-h/2)$, so costs at most
+$\nu(\top)-\nu(F_v(-h/2))$. Integration gives $4(P_u+N_v)$.
+Subadditivity of image dimension, averaging and doubling give the second
+wire term. With power zero and identical flags the entire defect is zero.
+\end{proof}
+\subsection{A common centre from finite chains}
+A large common component in the flags would make the last term of
+\eqref{eq:speeds} uncontrolled. The construction below uses only finite
+chains of actual pp subobjects. It is related to slope filtrations
+\cite{Cornut}.
+
+\begin{lemma}[Finite recentering]\label{lem:center}
+Let $\pi$ be a probability on the terminals and put
+$V=\mathbb E_{\pi\otimes\pi}d(F_i,F_j)^2$.
+For a finite list of finite flags, including those of the relays, and
+$\xi>0$, there are flags $G_v$ in a finite product of sections with
+\begin{align*}
+ d(G_u,G_v)&\le d(F_u,F_v),&
+ M:=\mathbb E_\pi\|G_i\|^2&\ge V/4,\\
+ V':=\mathbb E_{\pi\otimes\pi}d(G_i,G_j)^2&\ge 2M-\xi,&
+ \|G_v\|^2&\le 2\mathbb E_\pi d(F_v,F_i)^2+2M .
+\end{align*}
+\end{lemma}
+\begin{proof}
+Work in one factor, with heights translated into $[0,H]$, $H>0$.
+Set
+\[
+ D(X)=\mathbb E_\pi\int_0^H\nu(X\wedge F_i(s))\,ds,\qquad
+ f_a(X)=D(X)-a\nu(X).
+\]
+These are supermodular since $(X\wedge Z)\vee(Y\wedge Z)\le
+(X\vee Y)\wedge Z$ and dimension is modular. On a grid
+$0=a_0<\cdots<a_k=H$ of mesh at most $\delta$, choose $C_j$ whose
+total deficit $\sum_j(\sup f_{a_j}-f_{a_j}(C_j))$ is at most $\epsilon$.
+Take $C_0=\top,C_k=\bot$, which are optimal at their respective endpoints.
+
+Sort the list by inserting each entry into its preceding decreasing chain,
+using adjacent replacements $(X,Y)\mapsto(X\vee Y,X\wedge Y)$ from right
+to left. Inserting $Y$ into $X_1\ge\cdots\ge X_r$ leaves at position
+$2\le j\le r$ the element $(X_j\vee Y)\wedge X_{j-1}$,
+with extremes $X_1\vee Y$ and $X_r\wedge Y$.
+The list is thus nested. For positions with slopes $a<b$ the change in
+their sum of objective values is at least
+$(b-a)(\nu(Y)-\nu(X\wedge Y))\ge0$. The new deficits $\epsilon_j$
+still sum to at most $\epsilon$.
+
+For consecutive slopes $a=a_j,b'=a_{j+1}$ set
+$A=C_{j+1}$, $B=C_j$, $I=[A,B]$. Form the flag
+$F_v^I(s)=(F_v(s)\wedge B)\vee A$, then translate its heights
+by $-a$ to obtain $G_v^I$. Before translation the marginal upper tails
+sum over sections to the original tails by telescoping. The sum of
+joint upper tails can only increase, since the intersection of the two
+induced levels contains the induced intersection. Thus pure second
+moments are preserved and mixed moments can only increase, by integration
+on $[0,H]^2$. Common translations preserve distances. The product of the
+new flags is therefore nonexpanding.
+
+For $X\in I$ the mean integral of its intersection dimensions with the
+induced flags equals $D(X)-D(A)$, by the modular law. Approximate
+optimality at the two endpoints gives
+\[
+ D(X)-D(A)\le b'\nu_I(X)+\epsilon_{j+1},\qquad
+ D(B)-D(A)\ge a\nu_I(B)-\epsilon_j.
+\]
+Integrate the first estimate at $X=F_i^I(s)$ over $s$ and $i$. Writing
+$x,y$ for unshifted heights under the averaged joint mass for two
+independent terminals in $I$ gives
+$\int xy\le b'\int x+H\epsilon_{j+1}$ and
+$\int y\ge a\nu_I(B)-\epsilon_j$. Hence
+\[
+ \int(x-a)(y-a)\le \delta H\nu_I(B)+H(\epsilon_j+\epsilon_{j+1}).
+\]
+It follows that $V'\ge2M-2\delta H\nu(\top)-4H\epsilon$.
+
+Let $C$ be the reference flag with height $a_j$ on each section
+$[C_{j+1},C_j]$. The marginal of $F_v$ paired with this height is
+exactly that of $F_v^I$ by taking differences of joint tails. Therefore
+$\|G_v\|^2=d(F_v,C)^2$. The two remaining assertions follow by the
+triangle inequality through $C$ or through a random terminal.
+Choose $\delta,\epsilon$ small enough and sum over factors with an
+allocation of the allowed error.
+\end{proof}
+
+\begin{theorem}[Metric transport]\label{thm:transport}
+Suppose the demand list has length $N$ and relative frequencies
+$\pi_i\pi_j$. Under the border comparison, for every placement $x$ in
+a member of $\mathcal C_K$ one has
+\begin{align}
+ N\,\mathbb E_{\pi\otimes\pi} d(x_i,x_j)^2
+ &\le 416\,\operatorname{diam}(x)\sum_{uv\in\mathcal W}d(x_u,x_v),
+ \label{eq:bounded}\\
+ N\,\mathbb E_{\pi\otimes\pi} d(x_i,x_j)
+ &\le C_0\sum_{uv\in\mathcal W}d(x_u,x_v) . \label{eq:first}
+\end{align}
+Here $C_0$ is absolute and the diameter includes all vertices.
+\end{theorem}
+\begin{proof}
+For finite flags of diameter $D_0>0$, apply Lemma~\ref{lem:center}.
+We have $V'\le V\le D_0^2$, so every new squared norm is at most
+$3D_0^2+\xi$. Use \eqref{eq:speeds} on the new product. The left side
+is $NV'/2$ by symmetry, and the demand term on the right is $NM/2$.
+For wire $uv$ write $d_e=d(x_u,x_v)$ and take $p_e/L\to d_e/D_0$,
+using positive powers tending to zero in ratio if $d_e=0$.
+The first wire term is bounded in the limit by $4D_0d_e$ and the second
+by $16(3D_0^2+\xi)d_e/D_0$. Since
+$V'/2-M/2\ge V/8-\xi/2$, letting $\xi\downarrow0$ gives
+\eqref{eq:bounded}. Zero diameter is immediate. Approximate finitely
+many points by finite flags to pass to the completion.
+
+For \eqref{eq:first} put $F=\mathbb E_{\pi\otimes\pi}d(x_i,x_j)$
+and choose a terminal $o$ with $\mathbb E_\pi r_i\le F$ for
+$r_v=d(x_o,x_v)$. Pairs with $d(x_i,x_j)\ge\max(r_i,r_j)/4$ contribute
+at least $F/2$. For each dyadic $s=2^k$, $k\in\mathbb Z$, move every
+point along its segment from $x_o$ to radius $\phi_s(r)$, where
+$\phi_s(r)=r$ on $[s/2,2s]$, is zero off $[s/4,4s]$, and is linear
+on each gap. This is a $4$-Lipschitz map. Indeed bring the farther point
+to the nearer radius, contract both by the same fraction using CAT(0)
+convexity, then account for the difference of the two target radii
+using the scalar Lipschitz constant two. Each point is active at most
+five times. Thus the resulting distances $d_s$ satisfy
+$\sum_s d_s(u,v)\le40 d(x_u,x_v)$ and each diameter is at most $8s$.
+
+For a contributing pair of positive distance choose
+$s\le r_{\max}<2s$. The farther point stays fixed. If the nearer
+radius is below $s/2$, the new distance is at least $r_{\max}/2$,
+and otherwise both points stay fixed. In either case
+$d_s(i,j)^2/s\ge d(x_i,x_j)/8$. Apply \eqref{eq:bounded} at each
+scale, divide by $s$ and sum. Only finitely many terms are active.
+\end{proof}
+\section{From pair entropy to ordered neighbours}\label{sec:entropy}
+For a pair law $\mu$ write $\mathcal E_\mu(x)=\mathbb E_\mu d(x_i,x_j)^2$
+and $H_\mu=H_\mu(Y\mid X)$. We use the following external result.
+
+\begin{theorem}[Pair laws, {\cite[Corollary 5.2]{Entropy}}]\label{thm:pair}
+Let $\alpha$ be a symmetric pair law on a finite set and $\tau$ another
+pair law. If $\mathcal E_\tau\le\beta\mathcal E_\alpha$ for every
+placement in every member of a class of Hadamard spaces without ports,
+then $H_\tau\le C(1+\beta)(1+H_\alpha)$ for an absolute $C$.
+\end{theorem}
+The marginals can differ. Theorem~\ref{thm:seed} supplies the required
+class without a complexity assumption. We derive a first-moment form by
+optimizing squared-distance matrices. For simultaneous placement by
+other methods see \cite[Lemma 2.3]{DF} and \cite[Lemma 6.4]{Zhou}.
+
+\begin{lemma}[First moment of a placement]\label{lem:optim}
+Suppose the support of a symmetric pair law $\alpha$ connects the support
+of a probability $\pi$. List the latter masses in decreasing order
+$\pi_{(1)},\pi_{(2)},\ldots$ and put
+$A(\pi)=\sum_{j\ge2}\pi_{(j)}\sqrt{\log j}$.
+There is a placement in $\mathcal C_K$ with $\mathcal E_\alpha\le1$ and
+\begin{equation}\label{eq:optim}
+ \mathbb E_{\pi\otimes\pi} d(x_i,x_j)
+ \ \gtrsim\ A(\pi)/\sqrt{1+H_\alpha}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $\pi$ supported at two or more points, the other case being immediate.
+Consider all terminal squared-distance arrays $D$ on this support with
+$\mathcal E_\alpha\le1$. Their closure is compact by following paths of
+positive mass, and convex by rescaled products. Maximize
+$F(D)=\sum_{i\ne j}\pi_i\pi_j\sqrt{D_{ij}}$ on the closure. A maximizer
+$D^*$ is positive off the diagonal. Indeed a separating array exists by
+products of two-point placements. Mixing in weight $t$ of it would gain
+order $\sqrt t$ at a zero entry while losing at most $O(t)$ elsewhere.
+
+Put $w_{ij}=\pi_i\pi_j/\sqrt{D^*_{ij}}$ off the diagonal, zero on it,
+$Z=\sum w_{ij}$, $\tau=w/Z$, $F_*=F(D^*)$. The derivative towards
+each feasible $D$ is nonpositive, giving $\sum w_{ij}D_{ij}\le F_*$.
+Rescaling yields $\mathcal E_\tau\le (F_*/Z)\mathcal E_\alpha$ on
+every placement, including those of zero energy by connectivity.
+Randomly assigning either of two points independently and uniformly
+gives $F_*/Z\ge1$ by taking expectations, since $\tau$ has no diagonal.
+Consequently Theorem~\ref{thm:pair} gives
+\[
+ Z(1+H_\tau)\lesssim F_*(1+H_\alpha).
+\]
+By Cauchy--Schwarz,
+\[
+ \left(\sum_{i\ne j}\pi_i\pi_j\sqrt{1-\log\tau(j\mid i)}\right)^2
+ \le F_* Z(1+H_\tau).
+\]
+In each row the $k$th largest conditional probability is at most $1/k$.
+The corresponding increasing costs are at least $\sqrt{\log(k+1)}$.
+The rearrangement inequality minimizes the weighted sum by pairing the
+largest available masses with the cheapest costs. Even after deleting
+$\pi_i$, the $k$th largest remaining mass is at least $\pi_{(k+1)}$.
+Thus the left side is at least $A(\pi)^2$. Approximate the maximizing
+array within a factor two in objective value.
+\end{proof}
+
+\subsection{A comparison measure and a truncation}
+Write $\eta_e$ for the fair orientation of a wire and $r_v(u)$ for the
+position of $u$ in a list of the distinct neighbours of $v$, starting at
+one. Discard loops. Put $r_e=\max\{r_u(v),r_v(u)\}$.
+The following elementary estimate will be useful. Allow vertices to be
+combined in classes of size at most two, retaining the original ranks on
+crossing wires. For any mixture of fair orientations of these wires
+pushed to the classes, with mixing weights $a_e$ summing to one,
+\begin{equation}\label{eq:rankcode}
+ H(Y\mid X)\le 2+2\sum_e a_e\log r_e .
+\end{equation}
+Indeed, given the origin class, first specify its original vertex using
+one bit. At that vertex the distribution $1/[r(r+1)]$ on positive
+integers gives a cross-entropy upper bound on the rank entropy. The
+rank specifies the neighbour class, and
+$\log(r(r+1))\le1+2\log r$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+All terminals are connected by used wires. More generally, specializing
+the $\lambda_v$ to a cut indicator minus its value at the reference vertex
+shows that the number of crossing wires dominates the number of crossing
+demands, since rank sublevels are closed. Singleton cuts give
+$W\ge n(n-1)b$.
+
+For $n\ge3$, contract every edge with $r_e=1$.
+The underlying distinct links form a matching, so there are $m\ge\lceil n/2\rceil$
+classes containing a terminal. Write $\pi$ for the uniform law on those
+classes, $h=\log m\ge1$. For crossing wires set
+\[
+ l_e=\min\{h,\log r_e\}\ge1,\qquad B=\sum_{e\ {\rm crossing}}\sqrt{l_e}>0.
+\]
+Call a crossing wire short if $\log r_e<h$. Use the finite measure
+\[
+ \gamma=\sum_{\rm short}\frac{\eta_e}{\sqrt{l_e}}
+       +\frac{B}{h}\,\pi\otimes\pi,\qquad Z=\gamma(\text{all pairs}),
+ \qquad \beta=\gamma/Z ,
+\]
+where endpoints are now classes. Then $Z\le2B$ and
+$Z(1+H_\beta)\lesssim B$. Indeed one bit distinguishes the two parts,
+\eqref{eq:rankcode} bounds the contribution of short wires after
+normalization, and the second part contributes at most $B$ before
+normalization. This also covers an empty short part.
+
+Since $A(\pi)\gtrsim\sqrt h$, by Lemma~\ref{lem:optim} and rescaling there
+is a placement with
+\[
+ \mathcal E_\gamma\le1,\qquad
+ \mathbb E_{\pi\otimes\pi}d\ge c\sqrt{h/B},\qquad
+ \mathbb E_{\pi\otimes\pi}d^2\le h/B .
+\]
+Choose a terminal class with mean squared distance at most $h/B$.
+Clip all points to its closed ball of radius $R=4\sqrt{h/B}/c$.
+The radial projection is nonexpanding in a Hadamard space. The decrease
+in mean distance is at most $2\mathbb E_\pi(r-R)_+\le 2h/(BR)$,
+where $r$ is distance to the centre. Thus at least half the lower estimate
+survives. The sum of lengths of short wires is at most $\sqrt B$ by
+Cauchy--Schwarz applied with weights $1/\sqrt{l_e}$. Each other crossing
+wire has length at most $2R$ and there are at most $B/\sqrt h$ of them.
+The total is $O(\sqrt B)$.
+
+Lift the placement back to the original vertices. Within each class all
+distances vanish. The mean terminal distance is at least $(m/n)^2$ times
+the mean for one representative per class. Thus by Jensen the mean
+square is $\gtrsim h/B$. By \eqref{eq:bounded} and the diameter bound,
+$n^2b\,h/B\lesssim\sqrt{h/B}\sqrt B$. Since $h\ge(\log n)/2$, we get
+$B\gtrsim n^2b\sqrt{\log n}$. Each wire contributes at least its charge
+in $B$ to the sum of the two endpoint charges in \eqref{eq:main}.
+This proves the claim.
+\end{proof}
+
+\begin{corollary}[Unequal demands]\label{cor:uneven}
+Under the hypotheses of Theorem~\ref{thm:transport},
+\begin{equation}\label{eq:port-uneven}
+ N\sum_{j\ge2}\pi_{(j)}\sqrt{\log j}
+ \ \lesssim\ \sum_{e\in\mathcal W}\sqrt{1+\log r_e}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+With at least two positive masses, apply Lemma~\ref{lem:optim} to
+the normalization of $\sum_e\eta_e/\sqrt{1+\log r_e}$ without
+contraction. The support connects the terminals of positive mass by
+the cut inequality. The total mass times one plus its normalized
+conditional entropy is bounded by a constant times the right side
+of \eqref{eq:port-uneven} by \eqref{eq:rankcode}. Rescale to make the
+unnormalized squared energy at most one. Apply Cauchy--Schwarz to
+the wire lengths and use \eqref{eq:first}.
+\end{proof}
+\section{Building networks on the terminals alone}\label{sec:cores}
+We give the input for the vertex-budget theorem. We use the fixed radix
+construction of \cite[Section 5]{FFT}, the cutoff idea also used in
+\cite[Section 4]{Zhou}, and the two-prime integer conversion of
+\cite{Nunley}. We include a direct reduction of small degrees to large
+ones to specify where the degree dependence enters.
+
+\begin{theorem}[Terminal networks]\label{thm:cores}
+Let $3\le D\le n-1$, $R=1+\log n/\log D$. For each fixed $\theta>1/2$
+there is a simple graph of maximum degree at most $D$ on the $n$ terminals
+with a causal integer schedule of peak at most
+$C_\theta(nb/D)R^\theta$ and total volume at most $C_\theta n^2bR^\theta$.
+The graph and schedule are independent of the abelian group of symbols.
+\end{theorem}
+
+\begin{lemma}[Distributing packets]\label{lem:distribute}
+Suppose $128\le D\le n-1$. A schedule on $n$ vertices of support degree
+at most $D/128$ and incident volume at most $U$ per vertex can be simulated
+on the same vertices at degree at most $D$ with peak at most
+$\lceil128U/D\rceil$ and at most twice the volume.
+\end{lemma}
+\begin{proof}
+The case $U=0$ is immediate. Divide the uses of each unordered link into
+packets of at most $\lceil128U/D\rceil$ uses. Rounding once per neighbour
+gives packet degree at most $D/64$, hence at most $nD/128$ packets.
+Greedily give each packet an edge-disjoint two-hop path. As intermediate
+exclude its endpoints, all their neighbours already used in the physical
+graph, and vertices serving as intermediate at least $\lfloor D/8\rfloor$
+times. The last group has size at most $n/8$. Current degrees are at most
+$D/64+2\lfloor D/8\rfloor\le17D/64$. Thus fewer than $n$ vertices are
+excluded. Route each use immediately at its prescribed time.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cores}]
+It suffices to take $b=1$ and $1/2<\theta<1$. First suppose $D>(\log n)^2$.
+Set $c=\lfloor\sqrt D\rfloor$, $P=R^\theta$.
+
+\paragraph{A fixed radix program.}
+For $p=2,3$ pad the terminal array to order $m=p^j\in[n,pn)$ with zeros.
+Indices are in $\mathbb F_p^j$. The two free within-row permutations
+around the middle step in
+\[
+ (i,k)\ \longmapsto\ (i,k-i)\ \longmapsto\ (k,k-i)\
+ \longmapsto\ (k,i)
+\]
+implement a transpose. The middle step translates row indices by the
+column label. A Fourier transform in the row direction, a diagonal
+depending on the column, and the inverse perform it. All columns use
+the same schedule. Write $\zeta=\exp(2\pi\mathrm i/p)$.
+Each column uses a linear program over $\mathbb Z[1/p,\zeta]$
+with a store of $c$ scalars and $O_\theta(nP)$ reads and writes to
+unbounded external storage.
+
+Here is the justification for the cutoff. The finite template of
+\cite[Section 5]{FFT}, after expansion of the fixed auxiliary ring,
+computes $W_0$ independent $Af$-digit transforms with $\sigma$ calls
+for every $f\ge1$, with $A>1$ and $\sigma/W_0<A^\theta$. Each call
+uses $f$-digit transforms on fibres covering one work row of $p^{Af}$
+entries. The other operations take a bounded number of linear passes
+with permutations, or linear scalar gate count. A binary gate can be
+simulated by two reads and one write. Choose a fixed $r$ with
+$u=(\sigma/W_0)(1+W_0/p^r)<A^\theta$.
+For $f=\lfloor(j-r)/A\rfloor>0$ batch the $p^{j-Af}$ rows from the
+remaining digits, padding the last batch. Transform those boundedly
+many remaining digits directly. Transfers per entry satisfy
+$T(j)\le C_\theta+uT(f)$ since the padding factor is at most
+$1+W_0/p^r$. At $p^j\le c$ read and write once per entry. At bounded
+$j$ direct gates also suffice. Enlarge $u$ within $(1,A^\theta)$ if
+needed. Summing the recursion to this cutoff costs
+$O_\theta((1+j/\log c)^\theta)$ per entry. Sign reversal and scaling
+give the inverse in the same ring.
+
+\paragraph{From columns to vertices.}
+Divide a column program into sessions of $c$ transfers, with the last
+possibly shorter. Each session is a local computation. Pass at most $c$
+live store coordinates across each consecutive boundary. For an external
+address forward each version from its writer or input terminal through
+its successive reads, ending at the output terminal if required.
+A new write starts a new version. Initial zeros are local. Contract each
+access to its session and omit self-sends. Within a session a read after a
+write is handled locally. Sends can be ordered by the original accesses
+and the store boundaries.
+
+There are $O_\theta(nP/c)$ sessions. Each is incident with at most $4c$
+scalar sends, counting two store boundaries and two links per access.
+Each terminal has at most two. Replicate each session $h=\lceil c/P\rceil$
+times, assigning the $m$ columns to $h$ balanced groups consistently
+throughout the program. A replica has volume
+$O(c\lceil m/h\rceil)=O(nP)$ and support degree at most $4c$.
+A terminal has volume $O(n)$ and degree at most $2h$.
+Since $c\gtrsim P$ here, there are $O_\theta(n)$ replicas. Assign
+them evenly to the $n$ actual vertices, which retain their terminal
+roles. Padded terminals need no physical vertices. Keep each computation
+separate and inline all self-sends. The bounds become $O_\theta(nP)$
+on incident volume and $O_\theta(c)$ on degree.
+
+\paragraph{Removing denominators.}
+Use the integral cyclotomic basis of size at most two, so a ring symbol
+uses at most two coordinates over $\mathbb Z[1/p]$. In causal order scale
+each wire by a sufficiently large power of $p$ so that it is an integer
+linear combination of the previously scaled coordinates and inputs.
+Equalize output scalings to obtain $p^{a_p}$ times the transpose on
+the free abelian group. The two scalings for $p=2,3$ are coprime, so a
+local integer combination gives the transpose on every abelian group.
+The union has support degree at most $D/128$ for all sufficiently large
+$n$ in this range. Lemma~\ref{lem:distribute} gives the claimed peak.
+Finitely many exceptions are handled by a path with larger constant.
+
+\paragraph{Reduction to degree three.}
+For the other range fix $1/2<\theta'<\theta$. We first construct a
+degree-three graph of peak
+$O_{\theta'}(n(\log n)^{\theta'}\log\log n)$ for sufficiently large $n$.
+This step also follows from the bounded-degree result of
+\cite[Section 10]{Nunley}. The following construction only needs
+the large-degree case just proved.
+
+Take $t=\lceil(\log n)^4\rceil$, $m=\lfloor n/(8t)\rfloor$, and form
+$m$ groups of sizes between $8t$ and $16t$, padding the labels in
+each group to $s=16t$ slots. Run the large-degree construction on $m$
+groups with degree $t$ and exponent $\theta'$. Its peak is at most
+$K=C_{\theta'}(m/t)(1+\log m/\log t)^{\theta'}$.
+Use an independent copy for each of the $s^2$ ordered pairs of slots
+$(a,b')$. Local demands within groups can also be handled separately.
+To simulate one group, use $t$ positions. Assign the slots to positions,
+at most 16 per position. Assign each incident group edge to a distinct
+position. The calculation for $(a,b')$ is hosted at the position of $a$
+throughout. A group send goes from this position to the assigned port,
+crosses the group edge, and continues to the position of $a$ in the next
+group. At most $s^2 K$ symbols cross any external edge. Within each group
+this creates at most $32sK$ transmissions for each ordered pair of
+positions, since each port handles a single edge. Inputs start at the position of $a$. After computation the
+outputs must travel from that position to the position of $b'$.
+This adds at most $16^2m$ sends per ordered pair of positions, including
+within-group deliveries, since there are at most 16 slots at either end
+and $m$ possible source groups. The total per ordered pair is $O(tK)$.
+
+For clarity, arrange the positions on the graph of
+$z\mapsto2z+u\bmod t$, $u=0,1$, ignoring loops and repetitions.
+It has degree at most four. From each start all binary words of length
+$\lceil\log t\rceil$ reach all positions, and using every word gives
+each position fewer than $2t$ visits in any layer. Indeed each prefix
+of length $j$ yields $2^j z+v$, $0\le v<2^j$, and these numbers
+over all starts cover $[0,t2^j)$ once. Keep one path per ordered pair.
+Route the internal transmissions along these paths. Since $s=16t$
+and $m\le O(tK)$, the incident volume per position is
+$O(t^2K\log t)$ including external traffic. Replace each position by a
+path of at least eight actual vertices, distributing the group vertices
+as evenly as possible. Give each of at most five incident links a
+distinct path vertex. Assign the actual terminals to slots at their
+positions, using the actual number of vertices there, at most 16.
+Collect inputs and deliver outputs along the path, with computation
+at one vertex. These local collections and deliveries cost $O(ms+s^2)$
+per position. Degrees are now at most three and even a path edge sees
+at most $O(t^2K\log t)$ traffic. This proves the degree-three estimate.
+
+When $D\le(\log n)^2$, the loss $\log\log n$ and the factor
+$(\log D)^\theta$ are absorbed by $(\log n)^{\theta-\theta'}$.
+For $D\ge384$ apply Lemma~\ref{lem:distribute} to this degree-three
+schedule. For bounded smaller degrees absorb $D$ in the constant.
+The peak implies the asserted total volume by the edge count.
+\end{proof}
+\section{Peak load with a vertex budget}\label{sec:relays}
+
+Let $M\ge n$ bound the \emph{total} number of vertices, including the $n$
+terminals. We may design the simple graph subject to this budget and to
+maximum degree at most $D$. Write $L$ for the maximum number of sends
+on any edge, counting the two directions together. We take $b$ to be a
+positive integer and count individual symbols. Put
+\[
+ T=2(n-1)b,\qquad K_0=\left\lceil T/D\right\rceil.
+\]
+For a class of protocols write $L^*(M)$ for the minimum peak and $M_0$
+for the least total number of vertices at which $L=K_0$ is possible,
+with $M_0=\infty$ if it is impossible.
+
+\paragraph{Cuts.}
+For a cut with $s$ terminals on one side the number of crossing uses
+is at least $2s(n-s)b$, by evaluating the pencils at the cut indicator
+minus its value at the reference vertex. This holds in the closure
+because upper bounds on rank are closed. The same bound holds by direct
+counting for routing. Singleton cuts and the edge count give
+\begin{equation}\label{eq:relayport}
+ L\ \ge\ \max\left\{\left\lceil \frac{T}{\min(D,M-1)}\right\rceil,
+                    \frac{2W}{MD}\right\}.
+\end{equation}
+
+\subsection{Trading vertices for peak load}
+
+For $3\le D\le n-1$ put $R=1+\log n/\log D$.
+The following reduction separates its upper input from the volume
+lower bound. It applies to linear exchange and to integral routing.
+For the upper bound we only need to run disjoint copies, set unused
+inputs to zero, and forward individual symbols.
+
+\begin{theorem}[Vertex budget]\label{thm:relaybudget}
+Suppose that $W\ge a n^2 b R^\sigma$ on all admissible graphs with
+arbitrary relays. Suppose also that for each $N$ and $3\le d\le N-1$
+there is a causal exchange on exactly $N$ terminals of degree at most $d$
+with peak at most
+\begin{equation}\label{eq:relayinput}
+ A\,\frac{Nb}{d}\left(1+\frac{\log N}{\log d}\right)^\rho .
+\end{equation}
+Here $0<\sigma\le\rho$, $a>0$ and $A\ge2$. Then
+\begin{align*}
+ c\max\{1,n R^\sigma/M\}
+ &\le \frac{D L^*(M)}{nb}
+ \le C\max\{1,n R^\rho/M\},\\
+ c n R^\sigma &\le M_0\le C n R^\rho .
+\end{align*}
+The upper constructions can simultaneously have $W\le C n^2 b R^\rho$.
+The constants depend only on the displayed input constants and exponents.
+The lower and upper implications may be used independently.
+\end{theorem}
+
+\begin{proof}
+The lower estimates follow from \eqref{eq:relayport} and
+$nb/D\le K_0\le3nb/D$.
+For the construction fix $1\le g\le n$ and set
+\[
+ B=64\cdot 2^\rho A,\qquad
+ K=\max\left\{ K_0,\left\lceil\frac{Bnb R^\rho}{Dg}\right\rceil\right\}.
+\]
+We will use at most $12ng$ vertices and peak at most $K$.
+For $g=n$ we can use peak $K_0$ even if the second term is larger.
+For $g<16$ with $g<n$ use \eqref{eq:relayinput} on the original terminals.
+
+\paragraph{Copies of smaller exchanges.}
+Partition the terminals into $g$ groups of sizes differing by at most
+one. For each unordered pair of groups, including a group paired with
+itself, take a separate network on their union. Its vertices are new
+proxies. Each terminal owns one proxy for every partner group, hence
+$ng$ proxies in total. For distinct groups exchange only the messages
+between the groups by zeroing all other inputs. For equal groups
+exchange all internal messages. A terminal first sends its inputs to
+the appropriate proxies and finally collects the decoded outputs.
+The core networks have order $t\le 2\lceil n/g\rceil\le4n/g$.
+Each proxy has at most $2b\lceil n/g\rceil$ symbols to exchange with
+its owner, counting both directions.
+
+Use core degree $d=\max\{3,\lfloor D/2\rfloor\}$. If $t\le d+1$
+use the complete graph, with edge load at most $2b\le K_0$.
+Otherwise use \eqref{eq:relayinput}. Since $d\ge D/3$ and
+$\log d\ge (\log D)/2$, every core edge has load at most $K$.
+For $g=n$ each core is a singleton or a pair and has load at most $K_0$.
+
+\paragraph{Attaching the terminals.}
+For this step take $K=K_0$ if $g=n$.
+At each terminal list its $T$ external symbols, with all traffic for
+a given proxy contiguous, and cut the list into bins of size $K$
+except possibly the last. At most $D$ bins are needed. The list only
+assigns paths, so inputs can still travel before the core computations
+and outputs afterwards.
+
+Partition the terminals into batches of at most $\lfloor D/2\rfloor$,
+filling all but the last batch. For each batch and each bin index used
+in it, make one common relay. Join it to every terminal in the batch
+using that bin. For each such terminal add one edge from the relay
+towards its proxies in the bin. For a single proxy this edge goes
+directly to the proxy. For $s\ge2$ proxies it goes to the root of a
+new full binary tree with those $s$ proxies as leaves. Each tree edge
+carries a subset of the bin. Distinct terminals own disjoint sets of
+proxies, so a common relay never needs parallel edges. Its degree is at
+most $2\lfloor D/2\rfloor$ and the number of common relays is at most
+\[
+ D\left\lceil n/\lfloor D/2\rfloor\right\rceil\le 4n .
+\]
+The $s-1$ new internal vertices of each tree can be charged to the
+boundaries between proxy intervals strictly inside its bin. There are
+at most $n(g-1)$ such vertices in all.
+
+\paragraph{Degree at a proxy.}
+For $g=n$ a proxy has at most two external edges because $2b\le K_0$,
+and at most one core edge. Otherwise $g\ge16$. A proxy interval meets
+at most
+\[
+ \left\lceil\frac{2b\lceil n/g\rceil}{K}\right\rceil+1
+ \ \le\ \frac{2D}{15}+2
+\]
+bins, using $\lceil n/g\rceil\le 2n/g$ and $n\ge g\ge16$.
+For $D\ge8$ this is at most $D/2$, so the core and the attachments
+fit together.
+
+For $3\le D\le7$ and $g<n$ each proxy has at most three core edges and at most
+$D$ attachments. Its total incident volume is at most
+\[
+ (4A\,2^\rho+4)\frac{nb R^\rho}{g}\le K .
+\]
+Indeed the core contributes at most $Atb(2R)^\rho$ by
+\eqref{eq:relayinput}, also valid for a clique by $A\ge2$.
+Replace each proxy of degree $r$ by a path of $\max(1,r)$ vertices,
+placing one former edge per position. Execute its computation at one
+end and forward its traffic along the path. Each path edge sees at most
+the former incident volume. The new degrees are at most three.
+This uses at most $10ng$ vertices for the cores, including all path
+replacements. Together with the terminals, trees and common relays
+the count is at most $12ng$.
+
+\paragraph{Choosing the number of groups.}
+At $g_0=\min\{n,\lceil B R^\rho\rceil\}$ the peak is $K_0$.
+If $M\ge12n$, use $g=\min\{g_0,\lfloor M/(12n)\rfloor\}$.
+Unless already at $g_0$, this gives $g\ge M/(24n)$. For $M<12n$
+use the input network on the $n$ terminals. This proves the two upper
+estimates. For the simultaneous volume estimate multiply the peak
+by at most $12ngD/2$ edges and use $g\le g_0\le 1+B R^\rho$.
+\end{proof}
+
+In particular, with Corollary~\ref{cor:goal} and Theorem~\ref{thm:cores} supplying the linear volume bound and input
+\eqref{eq:relayinput} for every fixed $\rho>1/2$, the saturation
+budget is $n R^{1/2+o(1)}$ as $R\to\infty$. The construction preserves
+any common integer implementation of the input networks.
+
+\subsection{Integral routing}
+
+\begin{proposition}\label{prop:relayrouting}
+For $3\le D\le n-1$ ordinary integral routing satisfies
+\[
+ \frac{D L^*_{\rm route}(M)}{nb}\asymp\max\{1,nR/M\},
+ \qquad M_{0,{\rm route}}\asymp nR .
+\]
+\end{proposition}
+\begin{proof}
+The mean terminal distance is $\Omega(R)$ even with relays. For
+$x=\log n/\log D\ge4$ a ball of radius $\lfloor x/2\rfloor$ has at
+most $(3/2)\sqrt n\le n/2$ vertices. For $x<4$ use the distinct pairs.
+Thus $W\gtrsim n^2bR$ even for fractional routing. To apply
+Theorem~\ref{thm:relaybudget} we verify \eqref{eq:relayinput} with
+$\rho=1$.
+
+\paragraph{Routes on an arbitrary number of vertices.}
+On $t\ge2$ vertices labelled modulo $t$ choose $k\ge2$ and put
+$\ell=\lceil\log t/\log k\rceil$. Use $\ell-1$ radices equal to $k$
+and a final radix $\lceil t/k^{\ell-1}\rceil$. Their product $m$
+satisfies $t\le m<2t$. At a radix $a$, move from $z$ to
+$az+u\pmod t$ for a digit $0\le u<a$. A self-step is local.
+The undirected degree is at most $4k$, since each radix contributes
+at most $a$ outgoing and $a$ incoming neighbours. From each start $z$
+the complete words end at $mz+v\pmod t$ for $0\le v<m$, covering
+every destination.
+
+For a prefix with radix product $p$, the integers $pz+v$ with
+$0\le z<t$ and $0\le v<p$ cover $[0,pt)$ exactly once. Thus each
+vertex occurs $p$ times modulo $t$ and each occurrence extends to
+$m/p$ words. Keeping one word per ordered pair gives incident volume
+at most $2m\ell b$ at every vertex. Cycles may be erased.
+
+\paragraph{Large degrees.}
+For $d\ge1024$ set $t=N$ and $k=\lfloor d/512\rfloor$. Then
+$\ell=O(1+\log N/\log d)$ and the support degree is at most $d/128$.
+Write $U=2m\ell b$. Apply Lemma~\ref{lem:distribute} to this routing schedule,
+which gives peak at most $\lceil128U/d\rceil$ and still uses only routing.
+
+\paragraph{Bounded degrees.}
+For $3\le d<1024$ and $N\ge8$, form $t=\lfloor N/4\rfloor$ groups of
+sizes four through seven. Use the binary construction on the groups,
+of degree at most four. Realize each group as a path on its own
+vertices, assigning each incident intergroup edge to a distinct
+position. The degree is at most three. Each ordered pair of distinct
+groups requires at most $49b$ symbols. Within a group, each path edge
+sees at most the group's incident volume plus $49b$ local traffic,
+since every transit or nonlocal endpoint visit uses an intergroup
+edge. This gives peak $O(Nb(1+\log N))$ and hence
+\eqref{eq:relayinput} for bounded $d$. For $N<8$ use a path.
+\end{proof}
+
+\subsection{What terminal saturation forces}\label{sec:planeborder}
+
+Consider for a moment arbitrary independent scalar demands between
+terminals, with $d_{ij}=d_{ji}$ the total in both directions for a
+distinct pair. Remove local demands. Call the terminals saturated if
+each is incident with exactly $\sum_{j\ne i}d_{ij}$ wire uses.
+Take components $C$ of the relay-induced graph, and let $w_{iC}$
+count the uses from terminal $i$ to $C$ in both directions.
+A direct terminal link can be treated as a separate component by
+subdividing it once. This preserves a border comparison since the
+two new pencil entries add to the old one, and preserves the count at
+each terminal. For each component retain just its internal wires and
+its links to terminals.
+
+\begin{theorem}[Decomposition at saturated terminals]\label{thm:decompose}
+For a border comparison with saturated terminals there are symmetric
+nonnegative integers $c_{ijC}$ with
+\begin{equation}\label{eq:relayallocation}
+ \sum_{j\ne i}c_{ijC}=w_{iC},\qquad
+ \sum_C c_{ijC}=d_{ij}.
+\end{equation}
+Split the original demands into these counts, keeping their directions.
+Each component with its terminals has a border comparison for its
+assigned demands using its own wires. In particular, if all components
+are single relays, integral routing suffices on the original graph.
+\end{theorem}
+
+\begin{proof}
+Let $\mathcal O=K[[t]]$, $F=K((t))$ and let $H=F^N$ index the $N$
+nonlocal demands. We may assume $N>0$. Lemma~\ref{lem:chart} gives a
+local system over $F$ with transfer $G=I+O(t)$. In the proof of
+Lemma~\ref{lem:divergence} factor $x-G^{-1}y$ through the residuals
+and substitute $y=Gx$. The external contributions at $i$ are
+$S_i x$ and $-G^{-1}T_i y$. There is one signed matrix of rank at
+most one per wire, with exact conservation at every relay. Add zero
+matrices for unused wires. Group the signed contributions at terminal
+$i$ from component $C$ into $M_{iC}$. Thus
+\[
+ P_i:=S_i-G^{-1}T_iG=\sum_C M_{iC},\qquad
+ \sum_i M_{iC}=0,\qquad \operatorname{rank}M_{iC}\le w_{iC}.
+\]
+The middle identity follows by summing at the relays of $C$. Exact
+conservation matters because individual matrix entries may have poles.
+
+\paragraph{A direct sum over the Laurent field.}
+Choose pairwise distinct scalars $a_i\in K$. Write
+$P_*=\sum_i a_iP_i$ and $M_{*C}=\sum_i a_i M_{iC}$.
+The matrix $P_*$ is invertible over $\mathcal O$ since its reduction is
+diagonal with entries $a_i-a_j$ for demands $i\to j$.
+For fixed $C$ let $V_C,V'_C$ be the sums of row and column spaces,
+respectively, of all $M_{iC}$. Factoring each through its rank and
+concatenating left factors horizontally and right factors vertically
+gives a product equal to zero. Hence
+\[
+ \dim V_C+\dim V'_C\le\sum_i\operatorname{rank}M_{iC}
+ \le\sum_i w_{iC}.
+\]
+The right sides sum to $2N$ by saturation. The row spaces together and
+the column spaces together each span $H$ because $P_*=\sum_C M_{*C}$
+is invertible. Consequently both families form direct sums.
+The inequalities
+$N\le\sum_C\operatorname{rank}M_{*C}\le\sum_C\dim V_C=N$
+and their column counterparts show that each $M_{*C}$ has row space
+$V_C$ and column space $V'_C$.
+
+\paragraph{Operators with integral entries.}
+Act on rows by $A_i=P_*^{-1}P_i$. For $v\in V_C$,
+$v=\sum_B vP_*^{-1}M_{*B}$ is the direct sum decomposition.
+Every term with $B\ne C$ vanishes. Since the columns of $M_{*B}$
+span $V'_B$, we also have $vP_*^{-1}M_{iB}=0$ for all those $B$.
+It follows that
+\[
+ vA_i=vP_*^{-1}M_{iC}\in V_C .
+\]
+The lattice $\Lambda_C=V_C\cap\mathcal O^N$ is saturated in a finite
+free module over a discrete valuation ring, hence a direct summand.
+It is invariant under the integral matrices $A_i$. Its reduction
+$\overline V_C\subset K^N$ has dimension $\dim_F V_C$.
+
+On the coordinates of an unordered pair $\{j,k\}$ the reduced operators
+act as the scalars
+$(\mathbf1_{i=j}-\mathbf1_{i=k})/(a_j-a_k)$, independent of direction.
+Distinct pairs have distinct tuples of scalars, even in characteristic
+two. Over the infinite field $K$ choose a linear combination separating
+these finitely many tuples. Polynomial interpolation in this operator
+gives the pair projections. Therefore $\overline V_C$ splits into
+subspaces on individual pairs. Define $c_{jkC}$ to be their dimensions.
+
+\paragraph{Multiplicities and component certificates.}
+Although the reduced spaces need not a priori sum directly, the determinant
+of $\sum_i z_i A_i$ for indeterminates $z_i$ is the product of the
+determinants on the $V_C$ over $F$. Use lattice bases on each factor,
+so both sides can be reduced. This gives the polynomial identity
+\[
+ \prod_{j<k}\left(\frac{z_j-z_k}{a_j-a_k}\right)^{d_{jk}}
+ =
+ \prod_{j<k}\left(\frac{z_j-z_k}{a_j-a_k}\right)^{\sum_C c_{jkC}}.
+\]
+Unique factorization gives the pair totals. The rank of the reduced
+restriction of $A_i$ to $\overline V_C$ is
+$\sum_{j\ne i} c_{ijC}\le\operatorname{rank}M_{iC}\le w_{iC}$.
+Summing over $C$ gives equality by saturation, proving
+\eqref{eq:relayallocation}.
+
+For a fixed $C$ let $B_C$ have rows a lattice basis reducing to a basis
+adapted to the pair subspaces, and choose a right inverse $J_C$ over
+$\mathcal O$. Replace every signed wire matrix $U$ in that component by
+$B_C P_*^{-1} U J_C$. This preserves the rank bounds and relay
+conservation. At terminal $i$ the sum is
+$B_C P_*^{-1} M_{iC}J_C=B_C A_i J_C$, the integral restriction matrix.
+Upon reduction the resulting pencil is diagonal with entries
+$(\lambda_j-\lambda_k)/(a_j-a_k)$ on the assigned pair spaces.
+This is a border factorization by the same polynomial specialization
+argument as in Lemma~\ref{lem:seed-growth}. Constant scalings give any
+assigned directions. When $C$ is a single relay, simply route the
+assigned symbols through it. Undo any subdivisions.
+\end{proof}
+
+\begin{corollary}[Saturation and finite planes]\label{thm:relayplane}
+Suppose $3\le D<n-1$ and $D\mid 2(n-1)b$. Then $M_0\ge 2n$.
+On exactly $2n$ vertices every border comparison attaining $K_0$
+can be replaced by integral routing with the same peak on the same graph.
+In particular $M_0=2n$ requires $n\le D(D-1)+1$. At $n=D(D-1)+1$,
+\[
+ M_0=2n\quad\Longleftrightarrow\quad
+ \text{there is a projective plane of order }D-1 .
+\]
+\end{corollary}
+\begin{proof}
+At peak $K_0=T/D$ every terminal has degree $D$ and all its incident
+edges are full. Two adjacent terminals would have a cut of capacity
+at most $(2D-2)K_0<4(n-2)b$, since $K_0>2b$. Thus all $nD$ terminal
+incidences go to relays. This requires at least $n$ relays. At equality
+every relay has $D$ terminal neighbours and no relay neighbours.
+Apply Theorem~\ref{thm:decompose}. Every pair has a common relay, so
+$\binom n2\le n\binom D2$. When $n=D(D-1)+1$ equality forces every
+pair to occur exactly once. Two relays then meet at most once and the
+dual count shows they meet exactly once. Terminals as points and
+relays as lines give the required plane. Conversely its incidence graph
+routes every pair through its unique line, loading each incidence by
+$2b(D-1)=K_0$.
+\end{proof}
+
+For example the one- and two-dimensional subspaces of $\mathbb F_p^3$
+for a prime $p$ give the points and lines of a plane by containment.
+Thus for $D=3,n=7$ the exact budget is $14$ for every $b$.
+
+More generally put $s=1+\lceil(n-1)/D\rceil$. Each active component
+touches at least $s$ terminals by \eqref{eq:relayallocation}, since
+each attachment carries $K_0$ and any pair contributes at most $2b$.
+A component of $v$ vertices has at most $(D-2)v+2$ attachments by
+connectivity. There are at most $\lfloor nD/s\rfloor$ active components,
+so under the divisibility hypothesis
+\[
+ M_0\ge n+\left\lceil\frac{nD-2\lfloor nD/s\rfloor}{D-2}\right\rceil.
+\]
+
+\subsection{Saturated terminals over finite alphabets}\label{sec:nonlinear}
+
+Nunley \cite[Theorem~1]{TwoStage} obtains fractional routing within
+directed link budgets for arbitrary exact nonlinear codes in two stages
+without a saturation hypothesis. Here we allow any number of interactive
+steps, assume terminal saturation, and count both directions together.
+In fact the following argument uses only finite sets.
+
+A wire is now a shared variable over a common alphabet of size $Q\ge2$.
+Each vertex imposes an arbitrary relation on the incident variables and
+its own source and proposed output symbols. A global assignment of all
+external symbols must extend to the wires exactly when every proposed
+output equals the corresponding input. This includes any deterministic
+fixed causal schedule correct on every input, by imposing its local
+functions as relations. Internal witnesses may be nonunique.
+
+\begin{theorem}[Exact relations]\label{thm:nonlinear}
+For saturated terminals with such relations there are positive integers
+$m_{ijC}=m_{jiC}$ satisfying
+\begin{equation}\label{eq:cardallocation}
+ \prod_{j\ne i}m_{ijC}=Q^{w_{iC}},\qquad
+ \prod_C m_{ijC}=Q^{d_{ij}} .
+\end{equation}
+Consequently \eqref{eq:relayallocation} has a fractional solution,
+and an integral one if some prime divides $Q$ to the first power.
+For single-relay components these give fractional and, respectively,
+integral routing on the same graph.
+\end{theorem}
+\begin{proof}
+Subdivide direct links by equality constraints, and fix any local demands.
+Let $X_a$ be the $d_{ij}$ symbols for the unordered pair $a=\{i,j\}$.
+Write $Y_{iC}$ for all shared symbols between $i$ and $C$,
+$Y_i=(Y_{iC})_C$ and $Y_C=(Y_{iC})_i$.
+
+\paragraph{Gluing local assignments.}
+If two satisfying assignments agree on all wires of a cut, we may combine
+one side of the first with the other side of the second. Exactness forces
+all demands crossing the cut to agree in the two assignments. This proves
+the cut bound by counting strings. In particular $Y_i$ determines
+$(X_a)_{a\ni i}$. All values of this tuple occur, and by saturation the
+two alphabets have the same size. Thus the correspondence is bijective
+and every $Y_i$ occurs.
+
+Let $\mathcal R_C$ be the set of values of $Y_C$ allowed by the relay
+relations in $C$. The set of feasible boundary arrays is exactly
+$\prod_C\mathcal R_C$. Indeed arbitrary choices in these factors can be
+combined with the terminal data belonging to the resulting $Y_i$.
+There is no further constraint on joining them, since inputs and
+proposed outputs are separate variables. Exactness then enforces their
+agreement on each demand.
+
+\paragraph{Recovering the pair labels.}
+For $a=\{i,j\}$ the bipartite graph of possible $(Y_i,Y_j)$ is a
+disjoint union of complete bipartite graphs indexed by $X_a$. Two
+assignments of incident demands agreeing on that pair extend to one
+full input. Conversely agreement is necessary. By the product description,
+a pair of strings is an edge exactly when for every $C$ its projection
+is an edge of the graph of allowed $(Y_{iC},Y_{jC})$.
+
+Each factor graph has the same disjoint complete bipartite structure.
+Indeed in a rectangle of two left and two right vertices, three edges
+force the fourth. This property descends to the factor by fixing any
+one edge in each other factor. It implies the stated structure by
+shortening paths, and there are no isolated vertices. Hence the label
+$X_a$ is in bijection with the tuple of component labels of these
+factor graphs. Let their respective numbers be $m_{ijC}$. This proves
+the second product of \eqref{eq:cardallocation}.
+
+At terminal $i$ the bijection from $Y_i$ to all incident $X_a$ now
+becomes a bijection to all their factor labels. It is a product of
+maps, each using only $Y_{iC}$, because the label of a complete bipartite
+component is known at either endpoint. Every factor map is therefore
+bijective. This proves the first product. Take
+$c_{ijC}=v_p(m_{ijC})/v_p(Q)$ for any prime $p\mid Q$, where $v_p$
+denotes the prime exponent. For single relays route these amounts,
+retaining the prescribed directions. Undo any subdivisions.
+\end{proof}
+
+The cut and pair-count arguments of Corollary~\ref{thm:relayplane}
+now give the same finite-plane equivalence for exact relations over
+every finite alphabet. At $n=D(D-1)+1$ every pair then has a unique
+common relay, so integral routing suffices regardless of alphabet size.
+This argument makes no general nonlinear volume claim.
+
+\subsection{Exact answers at the ends of the degree range}
+
+\begin{proposition}\label{prop:relaylarge}
+For $D\ge n-1$ and every $M\ge n$ the common optimal peak for linear
+exchange and integral routing is
+\[
+ L^*(M)=\left\lceil \frac{T}{\min(D,M-1)}\right\rceil,
+ \qquad M_0=1+\left\lceil T/K_0\right\rceil .
+\]
+\end{proposition}
+\begin{proof}
+Set $d=\min(D,M-1)$ and $K=\lceil T/d\rceil\le2b$.
+Use the terminal clique and $h=d-n+1$ further vertices each joined
+to every terminal. Between each pair deliver $K$ of the $2b$ symbols
+directly. It remains to route $2b-K$ copies of the complete graph,
+where edges retain their prescribed directions for delivery but can
+be grouped without regard to orientation. The residual degree is
+$u=(n-1)(2b-K)\le hK$. If $u=0$ we are done.
+
+For even $n$ each complete graph splits into perfect matchings.
+On labels $\infty$ and the residues modulo $n-1$, pair $\infty$ with
+$j$ and $j+i$ with $j-i$ for $1\le i\le(n-2)/2$, once for each $j$.
+Distribute the $u$ matchings among the $h$ relays, at most $K$ per
+relay, and send each matched symbol via its assigned relay.
+
+For odd $n=2m+1$ each complete graph splits into Hamilton cycles.
+On $\infty$ and the residues modulo $2m$ take the cycles
+\[
+ (\infty,j,j-1,j+1,j-2,j+2,\ldots,j-(m-1),j+(m-1),j-m,\infty)
+\]
+for $0\le j<m$, using the paired offsets only for $1\le i<m$.
+The finite edges exhaust the distinct unordered pairs of sums
+$2j-1$ and $2j$ modulo $2m$, and the edges at $\infty$ are disjoint.
+Assign as many of the $u/2$ cycles as possible to single relays,
+at most $\lfloor K/2\rfloor$ cycles per relay. If any remain,
+$K$ is odd, all relays have one slot per terminal left, and at most
+$\lfloor h/2\rfloor$ cycles remain. For each such cycle use a disjoint
+pair of relays. Delete one cycle edge and route the remaining path
+alternately through the two relays. Its length is even, so its endpoints
+have spare slots at opposite relays. Route the deleted edge via both
+relays, adding an edge between them. This extra edge carries one
+symbol and is allowed since $h\ge2$ implies $d\ge n+1$.
+All capacity and degree bounds follow. Equation~\eqref{eq:relayport}
+proves optimality and gives the stated $M_0$ since $K_0\le2b$.
+\end{proof}
+
+For completeness, when $D=2$ and $n\ge3$ the exact peak for either
+model is $\lfloor n/2\rfloor\lceil n/2\rceil b$ for all $M\ge n$.
+In a path or cycle containing all terminals, cut off a consecutive
+segment containing $\lfloor n/2\rfloor$ of them. At most two edges
+cross, giving the lower bound by the total cut inequality.
+On the terminal cycle route by shortest paths, taking the clockwise
+path for each ordered antipodal demand in the even case. All edges
+then have equal load, giving the formula by summing distances.
+Thus $M_0=\infty$ when $D=2$ and $n\ge4$. Degree one allows exchange
+only for $n=2$.
+\section{Independent demands of unequal frequencies}\label{sec:skew}
+
+A highly nonuniform product law can force more communication than a
+square root of its entropy would suggest. We quantify this effect when
+designing the graph with arbitrary relays. Let $\pi=(\pi_i)_{i=1}^n$ be
+a positive probability vector, $n\ge2$. Require $N\pi_i\pi_j$ independent
+symbols from $i$ to $j$, assuming integral counts. Local deliveries are
+free. For a maximum degree bound $D\ge3$ put
+\[
+ h_i=-\log\pi_i,\qquad H=\sum_i\pi_i h_i,\qquad
+ G=\sum_{i,j}\pi_i\pi_j|h_i-h_j|,\qquad R=1+\frac{H}{\log D}.
+\]
+Write $q_{\rm lin}$ and $q_{\rm rout}$ for the minimum total volume
+divided by $N$, over simple graphs and, respectively, linear protocols
+over a fixed field and ordinary routing.
+
+\begin{theorem}[Product demands]\label{thm:skew}
+If $\max_i\pi_i\le 1/2$, then for each fixed $\theta>1/2$,
+\[
+ \sqrt R+\frac{G}{\log D}
+ \ \lesssim\ q_{\rm lin}\
+ \lesssim_\theta R^\theta+\frac{G}{\log D},
+ \qquad q_{\rm rout}\asymp R .
+\]
+If one terminal has mass $1-\varepsilon>1/2$, let $\sigma$ be the
+conditional law on the remaining terminals. Then
+\[
+ q_{\rm lin}\asymp q_{\rm rout}
+ \asymp \varepsilon\left(1+\frac{H(\sigma)}{\log D}\right).
+\]
+The lower bounds for linear protocols hold even for the border comparison.
+The coding upper bounds use causal integer operations and work over
+every abelian group.
+\end{theorem}
+
+\begin{proof}
+\emph{Distances and cuts.}
+Every terminal pair is connected in the support carrying the demands.
+For a placement of the vertices on the real line by a function $f$,
+the cut count underlying \eqref{eq:relayport} gives
+\begin{equation}\label{eq:skew-coarea}
+ N\sum_{i,j}\pi_i\pi_j|f(i)-f(j)|
+ \ \le\ \sum_{uv\in\mathcal W}|f(u)-f(v)|.
+\end{equation}
+Indeed, specializing the pencil variables to the indicator of a cut
+(subtracting its value at the reference vertex) makes each diagonal
+rank count the separated pairs with multiplicity. Rank cannot increase
+under constant multipliers or in the closure of rank-bounded matrices.
+Integrate this cut inequality over the level sets of $f$. Components
+without terminals can be ignored.
+
+Let $d$ be graph distance and $a=\log(2D)$. For any vertex $v$,
+$\sum_{u\ne v}2^{-a d(u,v)}\le\sum_{r\ge1}D^r(2D)^{-r}=1$.
+Consequently a probability law $\sigma$ away from $v$ has
+$H(\sigma)\le a\sum_i\sigma_i d(v,i)$, by the entropy bound for
+lengths satisfying Kraft's inequality. With possible mass at $v$
+add one bit to the right. Conversely, a root with a separate leaf
+for each symbol of a probability law $\sigma$ can be given a tree of
+maximum degree $D$ and mean leaf depth at most
+$1+H(\sigma)/\log(D-1)$. Use a prefix code over $D-1$ letters with
+lengths $\max\{1,\lceil-\log\sigma_i/\log(D-1)\rceil\}$.
+
+In the heavy-terminal case take $f$ to be distance to that terminal.
+The left side of \eqref{eq:skew-coarea} includes the heavy-to-light
+and light-to-heavy terms totaling at least $N\varepsilon$ times the
+mean light depth. The depth is at least one and at least
+$H(\sigma)/a$. A tree rooted at the heavy terminal, with light leaves
+as above, routes all pairs at normalized cost at most twice
+$\varepsilon$ times its mean light depth.
+
+Assume now $\max_i\pi_i\le1/2$. Summing singleton cuts gives
+$q=W/N\ge 1-\sum_i\pi_i^2\ge1/2$. Routing pays at least the mean
+distance, so the same entropy bound at each possible start implies
+$q_{\rm rout}\gtrsim R$. A prefix tree on all terminals with a new root
+gives the reverse inequality.
+
+\emph{The cost of variation in the masses.}
+Use the $a$-Lipschitz function
+\[
+ f(v)=\min_i\{h_i+a\,d(v,i)\}.
+\]
+At each terminal $j$ we have $f(j)\le h_j$. If $h_j-f(j)>s\ge0$,
+some $i$ satisfies $\pi_j<2^{-s}\pi_i2^{-a d(i,j)}$. By summing over
+$i$ and $j$, the $\pi$-mass of these terminals is at most $2^{1-s}$.
+Thus $\sum_j\pi_j(h_j-f(j))=O(1)$ and
+\eqref{eq:skew-coarea} implies $G\le aq+O(1)$.
+
+Order the terminal masses decreasingly, and let $j$ denote the resulting
+index. The rank bound \eqref{eq:port-uneven} implies
+$\sum_j\pi_j\sqrt{\log j}\lesssim q\sqrt{\log D}$.
+Moreover
+\[
+ \Pr_{j\sim\pi}\{h_j>2\log j+s\}
+ \le 2^{-s}\sum_{j\ge1} j^{-2}.
+\]
+Integrating the tail of the square root of the positive excess gives
+$\sum_j\pi_j\sqrt{h_j}\lesssim 1+q\sqrt{\log D}$.
+As $\sum_j\pi_j|h_j-H|\le G$, we have
+$\sqrt H\le \sum_j\pi_j\sqrt{h_j}+\sqrt G$.
+Together with $q\ge 1/2$, these estimates prove both terms of the
+coding lower bound.
+
+\emph{Construction by probability classes.}
+It suffices to consider $1/2<\theta<1$. Partition the terminals by
+$k=\lfloor h_i\rfloor$. Write $m_k$ for the size of a nonempty class
+and $p_k$ for its mass. We first construct disjoint coding networks
+with a separate proxy vertex for each terminal participating in each
+network. A proxy needs one spare edge to connect to its owner.
+
+On $m\ge2$ vertices and for integer width $b$ we may run a full exchange
+with total volume
+\[
+ O_\theta\left(m^2 b(1+\log m/\log D)^\theta\right)
+\]
+and supply one attachment per vertex, allowing auxiliary vertices.
+For $D\ge4$ use Theorem~\ref{thm:cores} with degree $D-1$ if $m>D$,
+and use direct sends on a complete graph otherwise. For $D=3$ use the
+degree-three bound when $m\ge4$ and direct sends otherwise. To free a
+port at a vertex of degree three, replace it by two adjacent vertices.
+The first hosts its computation, one former edge and the attachment,
+and the second forwards the other two edges' traffic. Each old send
+takes at most three hops even if both ends split.
+
+For a pair of distinct classes of sizes $s\le t$, partition the larger
+into $r=\lceil t/s\rceil$ groups of size at most $s$. For each group
+run an exchange on $2s$ vertices, with $s$ proxies for the smaller class
+and $s$ positions for the group, including dummies if needed. Keep
+only the demands between the two sides. For a class paired with itself
+use one network of its own size, skipping singleton classes in this step.
+In each case use as $b$ the largest nonlocal multiplicity for the
+class pair, padding all other inputs with zeros. Within that class pair
+multiplicities differ by a factor at most four. Since $rs\le 2t$ and
+$m^2\le2m(m-1)$ for $m\ge2$, the padded number of scalar positions is
+at most a constant times the number of genuine nonlocal demands.
+The logarithm of the network order for a pair from classes $k,l$ is
+at most $2+k$, since $m_k\le2^{k+1}$ and the order is at most $2m_k$.
+Charging each ordered class pair its share of these costs, the total
+normalized core volume is at most
+\[
+ C_\theta\sum_k p_k\left(1+\frac{k+2}{\log D}\right)^\theta
+ \ \lesssim_\theta R^\theta
+\]
+by concavity and $\sum_k k p_k\le H$.
+
+\emph{Attaching the proxies.}
+Give each terminal in class $k$ a private prefix tree rooted there,
+first coding the partner class $l$ using probabilities $p_l$. If it
+has multiple proxies for this partner, append a fixed-length code
+for the group index over $D-1$ letters. Use the proxies as the leaves,
+discarding unused words. All trees have degree at most $D$, and every
+proxy is used as a leaf only once. Deliver original inputs to the
+proxies before the exchanges and return the outputs afterwards.
+The normalized cost of these paths is bounded by a constant times
+\[
+ 1+\frac{H(p)+\sum_{k,l}p_kp_l|\log m_k-\log m_l|}{\log D}.
+\]
+Indeed each endpoint pays for one partner class and at most
+$\lceil\log r/\log(D-1)\rceil$ extra letters, with
+$\log r\le1+|\log m_k-\log m_l|$.
+
+For independent $K_1,K_2$ of law $p$, we have
+$\mathbb E|K_1-K_2|\le G+1$. Fix a value $k_0$ of the second index
+with $\mathbb E|K_1-k_0|\le G+1$. A sign bit and a unary code for
+the absolute difference give $H(p)\le G+3$. Finally
+$k+\log p_k\le\log m_k\le k+1+\log p_k$, so the remaining mean
+difference is at most $G+2+2H(p)$. This proves the upper bound with
+all attachments included.
+\end{proof}
+\clearpage
+\section*{Proof dependencies and verification}
+The uniform lower bound uses only Sections~2--6. Its chain of
+implications is shown below. The last three rows concern the additional
+results on network design and on unequal demands.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.208\linewidth}>{\raggedright\arraybackslash}p{.42\linewidth}>{\raggedright\arraybackslash}p{.30\linewidth}@{}}
+\toprule
+Claim & Main inputs & Conclusion\\
+\midrule
+Theorem~\ref{thm:seed}
+ & Spectral plane and character-table rectangle \cite{FFT}, fixed-degree argument \cite{WW,Nunley}
+ & Suitable spaces over every characteristic\\[3pt]
+Proposition~\ref{prop:border}
+ & Lemmas~\ref{lem:chart} and~\ref{lem:cut}, bounded rank of the two clipping errors
+ & Cuts that survive degeneration\\[3pt]
+Theorem~\ref{thm:main}
+ & \eqref{eq:bounded}, Theorem~\ref{thm:pair} from \cite{Entropy}, Lemma~\ref{lem:optim}
+ & Truncated local charges, including relays\\[3pt]
+Theorems~\ref{thm:cores}, \ref{thm:relaybudget}
+ & Fixed prime recursion \cite{FFT}, integer conversion \cite{Nunley}, proxy networks
+ & Peak with a vertex budget\\[3pt]
+Theorem~\ref{thm:decompose}
+ & Lemmas~\ref{lem:chart}, \ref{lem:divergence}, rank equalities and a determinant
+ & Component allocation independent of spectral theory\\[3pt]
+Theorem~\ref{thm:skew}
+ & \eqref{eq:first}, \eqref{eq:port-uneven}, cuts, Theorem~\ref{thm:cores}
+ & Product laws with unequal masses\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The numerical constants in the spectral comparison are included to fix
+the scope of the external input. They do not yield a useful numerical
+value for the absolute constant in Theorem~\ref{thm:main}. The finite
+tests accompanying this draft cover rational flag calculations, delay
+matrices, truncated Laurent products, routing, and grouping of unequal
+demands. They do not certify an infinite family, the cited spectral
+or entropy theorems, or the existence of the Fourier templates.
+
+\begin{thebibliography}{10}\small
+\bibitem{Notes} Supplied research notes on Fourier transforms and coding.
+\texttt{dft-coding.pdf}, 21 December 2026, pp.~21--29. The formal clock
+and exchange identities build on those notes and the accompanying
+research draft on the external-memory DFT.
+\bibitem{WW} H. Wang and P. Wu.
+\href{https://hexagonmath.org/pdf/2612.02768v1}{The nonexistence of Hadamard expanders}.
+Hexagon 2612.02768v1, 16 December 2026. See Theorems 1.1 and 2.1,
+Lemmas 3.1--3.3 and Sections 4--5.
+\bibitem{Nunley} J. Nunley.
+\href{https://hexagonmath.org/pdf/2612.04518v2}{All-pairs network coding from exact Fourier circuits}.
+Hexagon 2612.04518v2, 20 December 2026.
+\href{https://github.com/joshnunley/fourier-unicast/blob/main/version2/paper/main.tex}{Version 2 source}, Sections 10--11.
+\bibitem{FFT} OpenAI.
+\href{https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/paper.pdf}{The logarithmic exponent of finite Fourier transforms}.
+Preprint, 24 November 2026. See
+\href{https://raw.githubusercontent.com/openai/math/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/geometry.tex}{Theorems 2.1--2.2},
+\href{https://raw.githubusercontent.com/openai/math/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/quotient.tex}{the list estimate in Section 3}, and
+\href{https://raw.githubusercontent.com/openai/math/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/kernel.tex}{Section 5 on fixed prime radices}.
+\bibitem{Entropy} OpenAI.
+\href{https://github.com/openai/math/blob/main/preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026/paper.pdf}{Circuit lower bounds for Hamiltonian cycle and the permanent}.
+Preprint, 24 November 2026.
+\href{https://raw.githubusercontent.com/openai/math/main/preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026/build/entropy.tex}{Corollary 5.2 on pair laws}.
+\bibitem{Cornut} C. Cornut.
+\href{https://arxiv.org/abs/1703.08047}{On Harder--Narasimhan filtrations and their compatibility with tensor products}.
+arXiv:1703.08047, Section 2.3.8.
+\bibitem{DF} Z. Dong and X. Fan.
+\href{https://arxiv.org/abs/2612.20597}{A conditional superlinear gate lower bound for the quantum Fourier transform}.
+arXiv:2612.20597, Lemma 2.3.
+\bibitem{Zhou} M. Zhou.
+\href{https://hexagonmath.org/pdf/2612.04206v2}{Sub-$N\log N$ oblivious sorting and permutation. Breaking the balls-and-bins lower bound}.
+Hexagon 2612.04206v2, 20 December 2026. Sections 4 and 6.
+\bibitem{TwoStage} J. Nunley.
+\href{https://hexagonmath.org/pdf/2612.05107v1}{Routing is optimal for two-stage multiple unicast}.
+Hexagon 2612.05107v1, 21 December 2026. Theorem 1.
+\bibitem{Plane} C. J. Colbourn.
+\href{https://doi.org/10.1016/S0166-218X(01)00356-0}{Projective planes and congestion-free networks}.
+Discrete Applied Mathematics 122 (2002), 117--126.
+\end{thebibliography}
+\end{document}

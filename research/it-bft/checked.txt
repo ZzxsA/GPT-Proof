@@ -1,0 +1,39 @@
+Lean (version 4.10.0, x86_64-unknown-linux-gnu, commit c375e19f6b65, Release)
+
+Checking ThreeGroups.lean
+'ITBFT.Runs.twoForcingSets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ITBFT.Runs.threeGroups' depends on axioms: [propext, Quot.sound]
+'ITBFT.Runs.allExecutionCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ITBFT.Runs.allExecutionOneRound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Echo.lean
+'LayeredEcho.witnessIffDistance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayeredEcho.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayeredEcho.splitDecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayeredEcho.echoCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayeredEcho.layeredAchievability' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Layered.lean
+'ITBFT.Layered.necessary' depends on axioms: [propext, Quot.sound]
+
+Checking Protocol.lean
+'ITBFT.Layered.layeredFeasibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ITBFT.Layered.protocolCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ITBFT.Layered.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Uniform.lean
+'ITBFT.Uniform.uniformPlacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Bridge.lean
+'ITBFT.Model.intersection' does not depend on any axioms
+'ITBFT.Model.common_of_optimal' depends on axioms: [Quot.sound]
+'ITBFT.Model.common_of_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Operational.lean
+'ITBFT.Operational.freeLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ITBFT.Operational.oneRound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ITBFT.Operational.intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ITBFT.Operational.sourceCommon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ITBFT.Operational.operationalCommon' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+All Lean modules passed.

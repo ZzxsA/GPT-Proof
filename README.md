@@ -50,6 +50,8 @@ For the two Conjecture 3 entries, an admissible sum uses terms of the form $k^a+
 
 ## Research notes
 
+[ZzxsA and ChatGPT (OpenAI) · Zero-error Byzantine consensus from correlated observations](research/it-bft/). For $n=2f+k$ and $1\le k\le f$, Lean characterizes which functions the honest nodes can recover. A leader and two witnesses with at most one fault among them give a two-round protocol under the witness criterion. With arbitrary fault placement, the two validity rules give the same feasible functions and one round suffices. [Layered proof](research/it-bft/Protocol.lean) · [Uniform placement](research/it-bft/Uniform.lean) · [Common functions](research/it-bft/Operational.lean) · [中文说明](research/it-bft/README.zh-CN.md)
+
 [ZzxsA and ChatGPT (OpenAI) · Unbounded coding gains for broadcast completion time](research/broadcast/). For every integer $t\ge2$ and every $2\le k\le 1+\binom{t}{2}$, a finite simple undirected graph attains coding time $T=t$ and forwarding time $R=k+t-1$. Thus $R/T$ is unbounded, although every instance solvable in two coding rounds can be routed in four. [Paper (PDF)](research/broadcast/Broadcast.pdf) · [Unbounded gain in Lean](research/broadcast/Code.lean) · [Two-round upper bound](research/broadcast/TwoFull.lean) · [Sharp examples](research/broadcast/TightTwo.lean) · [中文证明](research/broadcast/Broadcast-CN.pdf)
 
 [GPT · A uniform log-squared bound for powers of 3/2](research/three-halves/). For every $N\ge2$ and $1\le\xi\le3/2$, at least $(\log_2 N)^2/192$ of the terms $\xi(3/2)^n$ with $0\le n<N$ have fractional part in $[1/5,4/5]$. [Paper (PDF)](research/three-halves/three-halves.pdf) · [中文证明](research/three-halves/PROOF.zh-CN.md) · [Finite check](research/three-halves/verify.py). This note has no Lean formalization.

@@ -1,0 +1,198 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[a4paper,left=26mm,right=26mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163C42}
+\definecolor{jade}{HTML}{006B64}
+\usepackage[colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\AC}{\mathsf{AC}^0}
+\newcommand{\TC}{\mathsf{TC}^0}
+\newcommand{\NC}{\mathsf{NC}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{H_2}
+\newcommand{\head}[1]{\par\noindent{\sffamily\bfseries\color{ink}\Large #1}\par\medskip}
+\newcommand{\subh}[1]{\par\medskip\noindent{\sffamily\bfseries\color{jade}#1}\enspace}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\footnotesize\color{jade} GPT-PROOF \quad / \quad FINITE COLLATZ PREDICTION}
+\rhead{\sffamily\footnotesize RESEARCH DRAFT}
+\lfoot{\sffamily\footnotesize 23 DECEMBER 2026}
+\rfoot{\sffamily\footnotesize\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\raggedbottom
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdftitle={P-complete prediction for one-dimensional generalized Collatz maps},pdfauthor={Research note}}
+\begin{document}
+{\sffamily\bfseries\LARGE\color{ink} P-complete prediction for one-dimensional\\[3pt]generalized Collatz maps\par}
+\smallskip
+{\sffamily Research draft for independent review \hfill 23 December 2026\par}
+\medskip
+
+\textbf{Question.} St\'erin \cite[Def.~1.1 and Open Problem 1.44]{St} gives a map by an explicit table of integers, with
+\[
+ G(x)=a_i (x-i)/N+b_i\qquad (x\equiv i\bmod N,\ 0\le i<N).
+\]
+The input is the map $G$, a binary starting value $x$ and a unary time $t$. Is the full value $G^t(x)$ computable in uniform $\NC$? We consider ordinary binary coefficients and deterministic logspace many-one reductions.
+
+\begin{theorem}\label{main}
+Deciding whether $G^t(x)$ is odd is $\mathsf P$-complete. Full prediction lies in uniform $\NC$ if and only if $\mathsf P=\NC$. Hardness holds separately for each of the following families.
+\begin{enumerate}
+\item Eight classes, all slopes $1/2$, with a single bit written at the high end of a shift register.
+\item Four classes, with the same slopes as the shortcut Collatz map. For a positive odd integer $B$ fixed throughout the orbit, take
+\[
+ G_B(x)=\begin{cases}
+ x/2 & x\text{ even},\\
+ (3x+1)/2 & x\equiv1\pmod 4,\\
+ (3x+B)/2 & x\equiv3\pmod 4.
+ \end{cases}
+\]
+Hard instances have $B\equiv15\bmod16$ and precisely one odd step per aligned block of five steps, including the completion of the last block.
+\end{enumerate}
+\end{theorem}
+
+\textbf{Why the distinction matters.} The binary digits of $B$ encode wiring delays. The reduction does not fix $B$ once for all instances. St\'erin's Open Problem 1.45 specializes to $B=1$ and is left untouched.
+
+\subh{Membership.}
+Each iteration adds at most $O(1+\text{table bit length})$ bits to the state. Thus unary-time prediction is polynomial time. If $\mathsf P=\NC$, all output bits can be obtained in parallel using the polynomial-time indexed bit problem. Conversely uniform $\NC$ is closed under logspace reductions, so the hardness of one bit suffices for the other implication. The constructions use nonnegative states.
+\newpage
+\head{1\quad A short proof using Rule 110}
+
+Rule 110 is a one-dimensional binary cellular automaton. A new cell is a function $R(l,c,r)$ of the old left, central and right cells. With the left neighbor in the least significant position, its table reads
+\[
+ R(l,c,r)=\ind\{2\le l+2c+4r\le6\}.
+\]
+Neary and Woods \cite{NW} proved that prediction of a specified cell at a unary time $u$ is $\mathsf P$-complete. Only the initial radius-$u$ neighborhood matters. This finite window can be copied in logspace from an explicit initial configuration with the usual specified background.
+
+Let $m=2u+3$. Pack these $2u+1$ cells from left to right into a binary integer $x$, beginning at the least significant bit, and append two high zeros. Use
+\[
+ J_m(x)=\lfloor x/2\rfloor+
+ 2^{m-1}\ind\{2\le x\bmod8\le6\}.
+\]
+In table form $N=8$, $a_i=4$, and
+$b_i=\lfloor i/2\rfloor+2^{m-1}\ind\{2\le i\le6\}$.
+The register always fits in $m$ bits. One step reads the first three bits, discards the first and appends their Rule 110 result at the high end.
+
+\subh{One sweep.}
+Suppose the current low $d\ge3$ bits form a valid row fragment. During a sweep of $m$ shifts, the first $d-2$ triples read are consecutive triples from that fragment. No newly written bit has yet entered these triples. After the sweep the low $d-2$ bits are precisely the corresponding next row fragment. Everything past those bits may be ignored.
+
+After $u$ sweeps the least significant bit is the target cell. Thus $J_m^{mu}(x)\bmod2$ is the desired answer. The map and unary horizon have polynomial encoding length and are produced in logspace. This proves the first hardness claim independently of the second.
+
+\subh{What is special about the second construction?}
+For $J_m$ the next bit can be written directly. For $G_B$ even inputs must halve, and both odd branches must have slope $3/2$. Pages 3--5 show how a choice between two odd addends can still transmit a Boolean value to later positions. The central difficulty is that every transmission is broadcast to the same set of delays.
+\newpage
+\head{2\quad Routing a broadcast through time}
+
+Take a topologically ordered circuit of Boolean sources, unary NOT gates and binary NOR gates. The last vertex is the output. Its evaluation is $\mathsf P$-complete by the circuit value theorem \cite{La} and constant-size NOR replacements. Repeated inputs to one NOR can be replaced by a unary NOT.
+
+\subh{Normalize the fan-out.}
+Every vertex with more than one outgoing wire will have exactly two children, both unary NOTs. To distribute a value, feed two NOTs, restore each by a separate NOT, send the first restored value to the next consumer, and repeat on the second until one consumer remains. Each pair of children has equal output. This costs linear size in the number of wires. The new list can be emitted in logspace by rescanning the old list to count and rank uses. Denote the resulting vertices by $0,\ldots,g-1$.
+
+\subh{Assign slots.}
+Choose increasing nonnegative integers $a_i$ forming a $B_3$ set. Equal sums of three elements, repetitions allowed, must have identical multisets of summands. Equal two-term sums then have the same property. Take a prime $p>\max(g,3)$ of order $O(g+1)$, $b=3p$, and set
+\[
+ a_i= i b^2+(i^2\bmod p)b+(i^3\bmod p).
+\]
+Bertrand's postulate and trial division suffice to choose $p$ in logspace. Sums of three have no base-$b$ carries. Equality gives equal first three power sums modulo $p$, hence equal elementary symmetric functions by Newton's identities since $p>3$. The three roots, with multiplicity, coincide modulo $p$, and the indices are smaller than $p$. There are $H=a_{g-1}+1=O((g+1)^3)$ slots.
+
+\subh{Use the same delays everywhere.}
+Let $\mathcal D=\{a_k-a_j:j\to k\}$, a set of distinct positive delays by the two-term property. A true vertex $i$ sends one pulse for each delay, to $a_i+a_k-a_j$. No other slot transmits. At a vertex slot $a_l$, equality $a_i+a_k=a_l+a_j$ forces $i=j,\ k=l$ since $k\ne j$. Thus the received count is the number of true incoming wires.
+
+At an unassigned slot, equality between two arrivals gives
+\[
+ a_i+a_k+a_{j'}=a_{i'}+a_{k'}+a_j.
+\]
+Since $j\ne i,k$, we get $j'=j$ and $\{i,k\}=\{i',k'\}$ as multisets. There are at most two possible arrivals. If two are possible, their senders are the two children of $j$, so both arrive or neither does. Both senders precede the slot. Such slots, at $a_i+a_k-a_j$ for sibling pairs, can be marked from the wiring alone.
+\newpage
+\head{3\quad One odd step implements a slot}
+
+For this construction work modulo powers of two. A rational with odd denominator means the numerator times the inverse of the denominator. Set
+\[
+ q=32/3,\qquad W=\sum_{d\in\mathcal D} q^{d-1},\qquad
+ B=(-1-16W)\bmod 2^{5H},
+\]
+using the least nonnegative residue. Thus $B$ is positive and $B\equiv15\bmod16$. For slot $j$ let $c_j=1$ at a false input source and $0$ elsewhere. Assign the following constants.
+\[
+ A_j=\begin{cases}
+ 2/3 &\text{vertex slot, including a source},\\
+ -2/3 &\text{unassigned slot marked for a possible pair},\\
+ -1/3 &\text{other unassigned slot}.
+ \end{cases}
+\]
+Start from the positive integer
+\[
+ X=2^{5H}+\left(\sum_{j=0}^{H-1}q^j(A_j-c_j)\bmod 2^{5H}\right).
+\]
+The extra high bit is harmless. Let $z$ denote the number of received pulses at a slot plus its $c_j$. In the table, $r$ is the zero-based position of the unique odd step. The last column gives the new state after five steps from $D+qU$.
+
+\begin{center}
+\begin{tabular}{lrrcl}
+\toprule
+Slot & $z$ & $D=A_j-z$ & $r$ & New state\\
+\midrule
+Vertex & 0 & $2/3$ & 1 & $U-W$\\
+Vertex & 1 & $-1/3$ & 0 & $U$\\
+Vertex & 2 & $-4/3$ & 2 & $U$\\
+Ordinary unused & 0, 1 & $-1/3,-4/3$ & 0, 2 & $U$\\
+Paired unused & 0, 2 & $-2/3,-8/3$ & 1, 3 & $U$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subh{Check the two cases.}
+For $D=-2^r/3$ with $0\le r\le3$, after $r$ halvings the odd state is $(-1+2^{5-r}U)/3\equiv1\bmod4$. The ordinary odd step gives $2^{4-r}U$, and the remaining halvings give $U$. For $D=2/3$, one halving gives $(1+16U)/3\equiv3\bmod4$. The exceptional step gives $(1+16U+B)/2\equiv8(U-W)$, followed by three halvings. If the starting congruence has precision $2^{5h}$, these formulas give precision $2^{5(h-1)}$ at the end. Even in the final block there are enough bits to make the odd-branch decision.
+\newpage
+\head{4\quad Putting the wires and slots together}
+
+Let $z_{j,k}$ count $c_k$ plus all pulses addressed to $k$ by true vertices in slots strictly before $j$, in the intended Boolean computation. We claim
+\begin{equation}\label{induct}
+ G_B^{5j}(X)\equiv\sum_{k=j}^{H-1}q^{k-j}(A_k-z_{j,k})
+ \pmod{2^{5(H-j)}}.
+\end{equation}
+This holds at $j=0$ by construction. At slot $j$ the right side is $A_j-z_{j,j}+qU$ where $U$ is the shifted tail. The routing argument on page 3 gives exactly the permitted counts on page 4. A source fires when its value is true. A NOR fires exactly when the count is zero. Unassigned slots never fire.
+
+On a firing the table gives $U-W$. Each term $-q^{d-1}$ subtracts one from the coefficient at future slot $j+d$. Terms reaching beyond the horizon vanish modulo $2^{5(H-j-1)}$. In all other cases the new state is $U$. This proves~\eqref{induct} by induction, so the argument does not require a unique expansion of arbitrary integers in the rational base $q$.
+
+In the output slot only a true vertex has its odd step at position 1. Hence
+\[
+ \boxed{G_B^{5(H-1)+1}(X)\bmod 2=\text{circuit output}.}
+\]
+For $G_B$ the four pairs are $(2,0)$, $(6,2)$, $(2,1)$ and $(6,(9+B)/2)$, respectively. The only varying entry is the last intercept.
+
+\subh{Size and uniformity.}
+All slots, delays, and paired locations are computable by logspace counters and rescanning. In particular no gate values are used to construct $B$. To compute all required powers of $q$ modulo $2^D$ for $D=5H$, replace $1/3$ by $\sum_{h=0}^{D-1}(-2)^h$ modulo $2^D$. The resulting sums and products of polynomially many polynomial-bit integers, including all unreduced powers, have logspace implementations by uniform threshold arithmetic \cite{HAB}. Multiplication by powers of two and reduction to low bits are immediate. The reduction outputs $O(H)$ bits, including the unary time. This finishes Theorem~\ref{main}.
+
+\subh{A consistency check.}
+For two sources and one NOR at slots $0,1,4$, the delays are $3,4$ and $B=31047679$. In input order $00,01,10,11$, the starts are $42123829$, $64493461$, $42123830$, $64493462$. The exact states at time 21 are $1627,33056,7280,11818$, with parities $1,0,0,0$.
+\newpage
+\head{5\quad Where the extra power enters}
+
+For a general $G_B$ orbit write $x_j=G_B^j(x)$, $e_j=x_j\bmod2$, $s_j=\sum_{i<j}e_i$, and $b_j=1$ or $B$ according to the odd rule. Take $b_j=1$ at even steps. The deviation $D_j=x_j-3^{s_j}x/2^j$ satisfies
+\[
+ D_{j+1}=(3^{e_j}D_j+e_j b_j)/2.
+\]
+Under the one-odd-step promise, at aligned boundaries
+$D_{5j+5}\le (3/32)D_{5j}+B/2$.
+Starting at zero, the deviation is less than $B$ at boundaries and less than $2B$ inside blocks, by considering the steps before and after the single odd step. The same estimate holds for a partial final block with at most one odd step.
+
+\subh{Small addends on these paths.}
+For $B$ polynomial in the input length, the promised prediction has a uniform $\NC$ algorithm. At time $j$ use a list of $(s,u)$ with $0\le s\le j$ and $0\le u\le 2B$. Set $P_{j,s}=\lfloor 3^s x/2^j\rfloor$ and recover $v=P_{j,s}+u$. The successor has $s'=s+(v\bmod2)$ and $u'=G_B(v)-P_{j+1,s'}$. Use a sink outside the lists. The true correction $u=\lceil D_j\rceil$ stays in range. Construct all transition tables in parallel and compose by balanced lookup. Threshold arithmetic \cite{HAB} and polynomial-size lookups give bounded fan-in depth $O(\log^2 L)$ for input length $L$.
+
+Thus the five-step schedule allows a direct parallel solution for $B=1$. Large binary addends are essential to this reduction. The theorem does not establish hardness for a single fixed map, rule out $\mathsf P=\NC$, or decide convergence. Priority has not been established.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{St} T. St\'erin. \href{https://mural.maynoothuniversity.ie/id/eprint/19476/}{Six Tiles: From Collatz Sequences to Algorithmic DNA Origami}. Maynooth University, 2023. Definition 1.1 and Open Problems 1.44--1.45.
+\bibitem{NW} T. Neary and D. Woods. \href{https://mural.maynoothuniversity.ie/id/eprint/15737/1/DW_P-completeness.pdf}{P-completeness of cellular automaton Rule 110}. ICALP 2006.
+\bibitem{La} R. E. Ladner. \href{https://doi.org/10.1145/990518.990519}{The circuit value problem is log space complete for P}. SIGACT News 7 (1975).
+\bibitem{HAB} W. Hesse, E. Allender and D. A. M. Barrington. \href{https://doi.org/10.1016/S0022-0000(02)00025-9}{Uniform constant-depth threshold circuits for division and iterated multiplication}. JCSS 65 (2002).
+\end{thebibliography}
+\endgroup
+\end{document}

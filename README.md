@@ -50,6 +50,8 @@ For the two Conjecture 3 entries, an admissible sum uses terms of the form $k^a+
 
 ## Research notes
 
+[ZzxsA and ChatGPT (OpenAI) · P-complete prediction for one-dimensional generalized Collatz maps](research/collatz-gates/) · Research draft, 23 December 2026. Two reductions address Stérin’s Problem 1.44 when the map is part of the input. The four-class construction uses one variable odd addend, fixed throughout each orbit. [Paper (PDF)](research/collatz-gates/Collatz-Gates.pdf) · [Source](research/collatz-gates/Collatz-Gates.tex) · [Finite checks](research/collatz-gates/#finite-checks)
+
 [ZzxsA and ChatGPT (OpenAI) · Finite Collatz prediction and the appearance of new primes](research/collatz-prediction/) · Research draft, 23 December 2026. A single predicted bit requires linear deterministic communication across a balanced split. A common high prefix encodes all parity words by new prime occurrences. [Paper (PDF)](research/collatz-prediction/collatz-prediction.pdf) · [中文简述](research/collatz-prediction/overview-zh.md) · [Finite checks](research/collatz-prediction/check.py)
 
 [ChatGPT (OpenAI), ZzxsA and Hong · All-pairs linear communication on graphs of growing degree](research/exchange/) · Research draft, 22 December 2026. For $n$ terminals and maximum degree $D$, linear all-pairs exchange over any field requires $\Omega(\sqrt{1+\log n/\log(2D)})$ scalar transmissions per demand symbol, even with arbitrary relays. The draft also studies how many vertices are needed to attain the minimum peak edge load. [Paper (PDF)](research/exchange/exchange.pdf) · [LaTeX](research/exchange/exchange.tex)

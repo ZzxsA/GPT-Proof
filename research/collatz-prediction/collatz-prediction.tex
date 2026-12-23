@@ -1,0 +1,282 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[a4paper,left=26mm,right=26mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163C42}
+\definecolor{jade}{HTML}{006B64}
+\usepackage[colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\AC}{\mathsf{AC}^0}
+\newcommand{\TC}{\mathsf{TC}^0}
+\newcommand{\NC}{\mathsf{NC}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{H_2}
+\newcommand{\head}[1]{\par\noindent{\sffamily\bfseries\color{ink}\Large #1}\par\medskip}
+\newcommand{\subh}[1]{\par\medskip\noindent{\sffamily\bfseries\color{jade}#1}\enspace}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\footnotesize\color{jade} GPT-PROOF \quad / \quad FINITE COLLATZ PREDICTION}
+\rhead{\sffamily\footnotesize RESEARCH DRAFT}
+\lfoot{\sffamily\footnotesize 23 DECEMBER 2026}
+\rfoot{\sffamily\footnotesize\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\raggedbottom
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdftitle={Finite Collatz prediction and the appearance of new primes},pdfauthor={GPT-Proof}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE Finite Collatz prediction and the\\[3pt]appearance of new primes\par}
+\smallskip
+{\sffamily ZzxsA and ChatGPT (OpenAI) \hfill 23 December 2026\par}
+\medskip
+\textbf{Abstract.}
+Consider the shortcut Collatz map. We give a bounded-depth circuit lower bound for one predicted parity bit. A common high part of the input makes the entire parity word readable from the first appearances of primes along the orbit. For the communication problem obtained by splitting the input into low and high bits, we determine the deterministic cost up to an additive doubly logarithmic term in the real rank. At a balanced cut the lower and upper coefficients of the cost are approximately $0.9500$ and $0.9654$. We also discuss three constant-depth questions in St\'erin's thesis. The proofs are proposed for review. No priority claim is made.
+
+\bigskip
+\head{1\quad What an input bit controls}
+Use $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$, including $T(0)=0$. An odd step thus includes exactly one halving. Put
+\[
+ F_i(x)=T^i(x)\bmod 2,\qquad s_j(x)=\sum_{i<j}F_i(x),\qquad
+ Q_j(x)=(F_0(x),\ldots,F_{j-1}(x)).
+\]
+Digits of the input are numbered from zero, least significant first. In a parity word, the earliest bit comes first. For $x,r\ge0$ and $0\le i\le j$,
+\begin{equation}
+ T^i(x+2^j r)=T^i(x)+2^{j-i}3^{s_i(x)}r. \label{lift}
+\end{equation}
+Indeed, until step $j$ the difference is even, so the same branch applies on both sides and the difference scales by $3^{F_i(x)}/2$ at step $i$. Flipping input bit $i$ fixes all earlier parities and flips $F_i$. Consequently $Q_j$ is a triangular bijection on $j$ bits. Even conditional on a fixed low prefix, the remaining parity digits are uniform when the remaining input digits are uniform. See also \cite{BL,St}. This finite counting fact requires no randomness along any infinite trajectory.
+
+\subh{The model.}
+We work with exact nonuniform Boolean circuits. In $\AC$, depth is bounded, size is polynomial and unbounded fan-in AND and OR gates are allowed with input negations. In $\TC$, majority gates are also available. Horizons in a variable-time prediction problem are unary. Our lower bounds already hold for fixed horizons linear in the input length.
+
+\subh{Scope.}
+A prediction of length $m$ only examines low bits. A claim that \emph{every} positive orbit reaches 1 quantifies over all times. The arguments below give no implication between convergence and a general obstruction to parallel computation.
+
+\newpage
+\head{2\quad A lower bound for a single parity bit}
+For a Boolean function $f$ write $I(f)=\sum_j\Pr[f(x)\ne f(x\oplus2^j)]$, under the uniform measure on its free bits. We shall use Boppana's bound \cite{Bo}. A depth-$d$ circuit of size $S$ of the above AND/OR type satisfies
+\begin{equation}
+ I(f)\le C_d(\log(2S))^{d-1} \qquad(d\ge2).\label{bop}
+\end{equation}
+
+\begin{lemma}
+For $h=\lceil b/2\rceil$ and $G_b=\ind[s_b\ge h]$ on $b$ bits,
+\[
+ I(G_b)\ge b\,2^{1-b}\binom{b-1}{h-1}=\Omega(\sqrt b).
+\]
+\end{lemma}
+\begin{proof}
+Fix the low $j$ bits and let $a$ be the number of ones in the corresponding parity prefix. The two choices at bit $j$ give opposite parities there. Each branch has a uniform suffix. Hence the absolute difference of the two acceptance probabilities is
+$\Pr[\operatorname{Bin}(b-j-1,1/2)=h-1-a]$.
+Under \emph{any} coupling of the branches this lower-bounds their disagreement. Average the absolute difference over the low bits. Since $a$ has law $\operatorname{Bin}(j,1/2)$, binomial convolution gives $2^{1-b}\binom{b-1}{h-1}$ for every $j$. Sum over $j$.
+\end{proof}
+
+\begin{theorem}\label{main}
+Every fixed-depth $d\ge2$ AND/OR circuit computing $F_N$ on $N+1$ bits has size
+\[
+ \exp\!\left(\Omega_d\!\left((\sqrt N/\log N)^{1/(d-1)}\right)\right).
+\]
+\end{theorem}
+\begin{proof}
+Take $b=\lfloor N/2\rfloor$, $w=\lceil\log_2(b+1)\rceil+2$. On $0\le x<2^b$ observe
+\[
+ H_{i,\delta}(x)=F_{b+i}(x+\delta2^b),\quad
+ 0\le i<w,\quad \delta\in\{0,1\}.
+\]
+For either $\delta$, the $w$ consecutive bits determine $T^b(x+\delta2^b)\bmod 2^w$ by bijectivity of $Q_w$. Their two reconstructed residues differ by $3^{s_b(x)}$ by \eqref{lift}. The order of 3 modulo $2^w$ is $2^{w-2}>b$. Indeed $v_2(3^{2^j}-1)=j+2$ for $j\ge1$ by repeated squaring from $3^2-1=8$. Raising to an odd power keeps this valuation, and odd exponents of 3 give valuation 1 after subtracting 1.
+
+Thus the observations determine $G_b$. Every edge cut by $G_b$ is cut by some observation, regardless of the complexity of decoding. Hence $\sum_{i,\delta}I(H_{i,\delta})\ge I(G_b)$ and one term is $\Omega(\sqrt b/\log b)$. For sufficiently large $N$ each observation is a restriction
+\[
+ H_{i,\delta}(x)=F_N\big(2^{N-b-i}(x+\delta2^b)\big).
+\]
+Use \eqref{bop} on that restriction. If a leading 1 is required, forcing bit $N$ from 0 to 1 complements $F_N$ and leaves the sensitivity unchanged.
+\end{proof}
+
+\newpage
+\head{3\quad A common prefix for all parity words}
+For a positive start $n$ put $z_i=T^i(n)$. For $i\ge1$ define
+\[
+ R_i(n)=\ind[\text{some prime }p\ge5\text{ divides }z_i
+       \text{ and divides none of }z_0,\ldots,z_{i-1}].
+\]
+Later occurrences are allowed. An even step cannot introduce a prime. An odd step need not introduce one either, as $5\mapsto8$ shows.
+
+\begin{theorem}\label{fresh}
+For all sufficiently large $m$ there exists a common high part $u$ such that
+\begin{equation}
+ R_i(2^m u+x)=F_{i-1}(x)\qquad(0\le x<2^m,\ 1\le i\le m).\label{code}
+\end{equation}
+For $U=2^{12m}$ a uniform integer $u\in[U,2U)$ works with probability at least $1-2^{-m/2+O(\sqrt m)}$.
+\end{theorem}
+\begin{proof}
+Fix $x,i$ and take $n=2^mu+x$. The parities through time $m-1$ depend only on $x$. When $F_{i-1}(x)=1$, for each $0\le j<i$ unrolling the recurrence gives
+\begin{equation}
+ 2^{i-j}z_i=3^{s_i-s_j}z_j+A_{j,i},\quad
+ A_{j,i}=\sum_{t=j}^{i-1}2^{t-j}F_t(x)3^{s_i-s_{t+1}},\label{affine}
+\end{equation}
+with $s_i=s_i(x)$. The last summand is positive. Replacing every parity by 1 gives $0<A_{j,i}\le 3^{i-j}-2^{i-j}$. Every common prime of $z_j,z_i$ divides $A_{j,i}$. Thus failure forces all prime divisors of $z_i$ into the fixed set $\mathcal P$ of primes dividing $6\prod_{j<i}A_{j,i}$. Its size $K$ is $O(m^2)$ by the bit length of the product.
+
+As $u$ varies, \eqref{lift} makes the values of $z_i$ distinct. They are bounded by $X=2^{2m+1}U$ since $T(n)\le2n$. The number of positive integers up to $X$ supported on $\mathcal P$ is at most
+\[
+ X^{3/4}\prod_{p\in\mathcal P}(1-p^{-3/4})^{-1}
+ \le X^{3/4}\exp(O(\sqrt m)).
+\]
+For the first bound weight each integer $a$ by $(X/a)^{3/4}$ and sum the geometric series. For the second take logarithms and use $\sum_{p\in\mathcal P}p^{-3/4}=O(K^{1/4})$. A union bound over $m2^m$ pairs gives failure probability at most $m2^m X^{3/4}\exp(O(\sqrt m))/U$ as claimed. Even steps already satisfy \eqref{code}.
+\end{proof}
+The same prefix works if 2 and 3 are admitted. By bijectivity, the $2^m$ consecutive starts give each binary record once. At $m=3$ the small prefix $u=3$ works. For example $25\to38\to19\to29$ gives $101$. Fixing the high bits in $R_m$ on $13m+1$ bits yields $F_{m-1}$, transferring Theorem~\ref{main} at the same depth.
+
+\newpage
+\head{4\quad Parallel reductions without fixed advice}
+There are two different uses of the common prefix. A fixed restriction suffices for circuit lower bounds. An algorithm can instead query a polynomial number of lifts with no preselected successful prefix.
+
+\subh{Recovering a parity bit.}
+For all sufficiently large $m$, on $0\le x<2^m$,
+\begin{equation}
+ F_{m-1}(x)=\bigvee_{r=1}^{(m+2)^4} R_m(x+2^m r).\label{or}
+\end{equation}
+If the final step is even, every query returns zero. Otherwise the exceptional prime set in the proof of Theorem~\ref{fresh} has size $O(m^2)$. There exists a prime $p\le(m+2)^4$ outside it. For completeness $2^q\le\binom{2q}{q}\le(2q)^{\pi(2q)}$, since the exponent of any prime $p$ in this coefficient is at most $\lfloor\log_p(2q)\rfloor$ by the factorial valuation formula. This supplies more than $O(m^2)$ primes at the indicated scale.
+
+The endpoint is $T^m(x)+3^{s_m}r$. For one $r$ between 1 and $p$ it is a multiple of $p$, which cannot divide an earlier state by \eqref{affine}. The OR need not find $p$. Any equally long consecutive range of positive lifts works, so the query lengths can be made equal. A finite number of small horizons can be handled by tables.
+
+\subh{Recovering the prime record.}
+Given $n>0$ of bit length $L$ and its first $m$ parities, recover the $z_i$ in parallel by \eqref{affine} using $j=0$. Write $P=6\prod_{j<m}z_j$. Then
+\[
+ R_m(n)=1\quad\Longleftrightarrow\quad z_m\nmid P^{L+m+1}.
+\]
+Indeed $z_m<2^{L+m}$, so the exponent suffices to cover every multiplicity if all its prime factors occur in $P$. All intermediate integers have polynomial bit length. Iterated multiplication, addition and division are available in $\TC$ \cite{HAB}. No factorization oracle is needed. Apply the same test to all earlier horizons if desired.
+
+\subh{What transfers.}
+Both directions are nonadaptive parallel reductions with $\TC$ postprocessing. In \eqref{or} only a single OR is required after the queries. No such equivalence for an exponentially large binary-encoded time parameter is asserted.
+
+\subh{Rank versus description length.}
+Taking $x=2^m-1$ in \eqref{code} forces $m$ odd steps. Pick a new prime $p_i$ at each step. The matrix $(v_{p_i}(z_j))_{1\le i,j\le m}$ is triangular with nonzero diagonal. Yet choosing the least successful $u$ in the interval makes the entire matrix, with least eligible prime choices, computable from $m$ by exhaustive search. High rank is compatible with a short description. The next section studies a different matrix indexed by inputs.
+
+\newpage
+\head{5\quad Communication across a cut of the input}
+Split the input after $a$ low bits, leaving $b+1$ high bits. Alice has $x<2^a$ and Bob has $y<2^{b+1}$. Let $D_{a,b}$ be the deterministic cost with leaves labelled by the answer and let $r_{a,b}$ denote the real rank of the sign matrix
+\[
+ M_{x,y}=(-1)^{F_{a+b}(x+2^a y)}.
+\]
+We use logarithms to base 2. Put $q=2^b$ and $f(v)=(-1)^{F_b(v)}$. By \eqref{lift}, $f$ has period $2q$ and $f(v+q)=-f(v)$. Row $x$ is the function
+\[
+ y\longmapsto f(z_x+3^{s_a(x)}y),\qquad z_x=T^a(x).
+\]
+For fixed $s=s_a(x)$, write $m_s$ for the number of distinct residues $z_x\bmod q$ in this class.
+
+\begin{lemma}\label{rows}
+$\max_s m_s\le r_{a,b}\le\sum_s m_s$. The number of distinct signed rows is at most $2\sum_s m_s$.
+\end{lemma}
+\begin{proof}
+For each $s$ permute columns within the submatrix by the unit $3^s\bmod 2q$. The rows become translates of $f$, up to sign, by offsets $0\le u<q$. They are linearly independent for distinct offsets. Indeed $X^q+1$ is irreducible over the rationals by applying Eisenstein at 2 after replacing $X$ by $X+1$. For every $\zeta^q=-1$,
+\[
+ \sum_{v=0}^{2q-1} f(v)\zeta^v=2\sum_{v=0}^{q-1} f(v)\zeta^v\ne0.
+\]
+The polynomial on the right is rational, nonzero and of degree below $q$. If $\sum_u c_u f(v+u)=0$ for all $v$, summation against $\zeta^v$ gives $\sum_u c_u\zeta^{-u}=0$ at all $q$ roots. This forces every real $c_u$ to vanish. Each class therefore has rank $m_s$ and at most $2m_s$ signed rows. Stack the classes to conclude.
+\end{proof}
+
+\begin{theorem}\label{communication}
+For $r=r_{a,b}$ and $D=D_{a,b}$ one has
+\[
+ \log_2 r\le D\le \min\{b+2,\ \log_2 r+\log_2(a+1)+3\}.
+\]
+\end{theorem}
+\begin{proof}
+A $c$-bit protocol partitions the matrix into at most $2^c$ monochromatic rectangles, each contributing rank at most one. Conversely Alice can send the index of a signed row, then Bob returns one answer bit. Use Lemma~\ref{rows}. Alternatively Bob sends $y$ and Alice returns the answer.
+\end{proof}
+In particular the same rank lower-bounds the internal dimension of any exact tensor train cut between the low and high bits, since this matrix factors through that dimension. Arbitrary tensor orders and approximations are outside this statement.
+
+
+\newpage
+\head{6\quad Entropy bounds and the log-rank question}
+Write $\HH(p)=-p\log_2p-(1-p)\log_2(1-p)$ with the continuous endpoint convention. Let $\alpha=\log_3 2$, and let $\rho$ be the unique root in $(1/2,1)$ of $\HH(\rho)=\rho\log_2 3$. This entropy threshold also occurs in Rozier's lower bound hypothesis \cite{Ro}.
+
+\begin{theorem}\label{balanced}
+For the balanced cut,
+\[
+ \HH(\alpha)k-O(\log k)\le\log_2 r_{k,k}\le D_{k,k}
+ \le\HH(\rho)k+O(\log k).
+\]
+The two coefficients are $0.9499555\ldots$ and $0.9653844\ldots$.
+\end{theorem}
+\begin{proof}
+In the class with $s$ ones, $0\le z_x<3^s$. Indeed $T^j(x)\le2^{k-j}3^{s_j}-1$ follows by induction from $x<2^k$. Thus there are at most $\min\{\binom{k}{s},3^s\}$ offsets. The maximum of $\min\{\HH(p),p\log_2 3\}$ is at $p=\rho$. Summing over $s$ and using the row protocol gives the upper bound.
+
+For the lower bound take $s=\lceil k\alpha\rceil$. Of the $\binom{k}{s}$ words at least $1/k$ of the total satisfy $s_j\ge js/k$ for every prefix. Each cyclic orbit has such a word, obtained by starting after a minimum of $s_j-js/k$. For these words, \eqref{affine} gives
+\[
+ 2^kz_x=3^s x+A,\qquad
+ 0\le A=3^s\sum_{j<k}F_j(x)2^j3^{-s_{j+1}}< k3^s.
+\]
+The bound follows from $3^{s_{j+1}}\ge2^{j+1}$. Distinct words give distinct $A$ since the equation modulo $2^k$ recovers $x$. Equal $z_x$ force $A$ into one residue class modulo $3^s$, with at most $k$ possibilities. Reduction of $z_x$ modulo $2^k$ loses at most a factor 3 since $3^s<3\cdot2^k$. Lemma~\ref{rows} gives $r_{k,k}\ge\binom{k}{s}/(3k^2)$. Apply Stirling's estimate.
+\end{proof}
+
+\subh{All contiguous cuts.}
+In fact $D_{a,b}=\log_2 r+O(\log\log(r+2))$. For $a\le4(b+1)$ apply the lower construction with $k=\min(a,b)$, padding the parity word with $a-k$ initial zeros and multiplying the start by $2^{a-k}$. It gives $\log_2 r=\Omega(a)$ for large $a$. Use Theorem~\ref{communication}.
+
+If $a>4(b+1)$, take $s=b+1$. Every residue modulo $q$ has a positive representative $z<3^s$ coprime to 3 among $v,v+q$ with $0\le v<q$. In reverse choose $g\in\{1,2,3,4\}$ with $2^g z\equiv1\bmod 3$ but $2^g z\not\equiv1\bmod9$. The two parity-compatible choices differ by 2 and cannot both fail. Replace $z$ by $(2^g z-1)/3$, an odd positive unit modulo 3. Repeat $s$ times and pad with initial even steps to length $a$. This start is below $2^a$ by \eqref{affine} applied to the original endpoint. Hence $m_s=q$, and $r=q$ since columns half a period apart are opposite. Now use $D\le b+2$.
+
+\newpage
+\head{7\quad Three questions about Collatz tilings}
+We use the boundary conventions of St\'erin \cite{St}, Section 1.4 and Figure 1.17. Symbols have fixed-length binary encodings. Here we give arguments only for the $\AC$ questions.
+
+\subh{Problem 1.48.}
+In \textsc{Rectangle-SW}, take height one, width $2b$, west value zero and south value $D=\sum_{j<b}u_j2^{2j}$. By Corollary 1.16 of \cite{St}, the north and east outputs satisfy $3A+E=D$ with $E\in\{0,1,2\}$. Thus $E\equiv\sum_j u_j\bmod3$. Testing $E=0$ has linear total influence. Indeed the sum of the other bits modulo 3 is asymptotically uniform, since for a primitive cube root $\omega$ the nontrivial Fourier coefficient has modulus $|(1+\omega)/2|^{b-1}=2^{1-b}$. Now apply \eqref{bop}.
+
+\subh{Problem 1.50.}
+For \textsc{Parity-Vector-NW} the north output $\alpha(p)$ is the least nonnegative start for the word $p$. By \eqref{affine} or equation (1.1) of \cite{St},
+\[
+ \alpha(p)\equiv-\sum_{j<|p|}p_j2^j3^{-(p_0+\cdots+p_j)}\pmod{2^{|p|}}.
+\]
+For a word $v$ of length $b$ and weight $r$, append two time bits. Then
+\[
+ \alpha(v10)-\alpha(v00)\equiv-2^b3^{-(r+1)}\pmod{2^{b+2}}.
+\]
+The low $b$ bits match. Subtracting the two highest two-bit fields modulo 4 gives 1 for even $r$ and 3 for odd $r$. This computes ordinary parity by two parallel queries and constant postprocessing. Parity has influence $b$, ruling out $\AC$ by \eqref{bop}.
+
+\subh{Problem 1.51.}
+For \textsc{Collatz-Tile-Prediction}, use the allowed binary input. After processing $j$ low bits from east to west, the vertical boundary, top first, consists of $t=s_j(x)$ trits encoding $D=T^j(x\bmod 2^j)$ most significant first, followed by $n-t$ symbols $\mathrm S$. Initially the boundary is all $\mathrm S$.
+
+Indeed the ordinary tiles satisfy $3\,\mathrm{north}+\mathrm{east}=2\,\mathrm{west}+\mathrm{south}$. Passing the next bit $u$ through $t$ trits thus gives $3^t u+D=2D'+r$. By \eqref{lift}, $r=F_j(x)$. If $r=0$, the next tile preserves $\mathrm S$ and the new value is $D'$. If $r=1$, the R tile appends trit 2, giving $3D'+2$. The remaining symbols are $\mathrm S$. This proves the invariant, including leading zero trits.
+
+Consequently the $h$-th west symbol is ordinary precisely when $s_n(x)\ge h$. Taking $h=\lceil n/2\rceil$ gives the function of Lemma 1. The next page treats the convention where a leading 1 is mandatory.
+
+\newpage
+\head{8\quad Input conventions and limits of the results}
+\subh{Canonical binary inputs.}
+Fix the highest input bit to 1 and let the lower $n-1$ bits be uniform. Group the low bits in disjoint adjacent pairs, leaving any unpaired bit random. For a chosen pair and fixed outside bits, identify the assignments giving parity pair 00 and 11. They depend only on the bits strictly below the pair by triangularity.
+
+Under each selection the other $n-3$ parities among the first $n-1$ form a uniform word. The lower segment is bijective and, conditional on it and the chosen assignment, so is the higher segment up to bit $n-2$. The final parity need only lie in $\{0,1\}$. With $B\sim\operatorname{Bin}(n-3,1/2)$ the difference of acceptance rates satisfies
+\[
+ \Pr[G_n=1\mid\text{select }11]-\Pr[G_n=1\mid\text{select }00]
+ \ge \Pr[B=h-2]=\Omega(n^{-1/2}).
+\]
+At least this fraction of the squares have different endpoint answers. Each such square has at least two bichromatic edges, so the sum of the two influences is at least this fraction. Summing over the pairs gives $\Omega(\sqrt n)$ and proves the same nonmembership by \eqref{bop}.
+
+\subh{Interpretation.}
+For the contiguous splits of Section 6, the logarithm of the rank is close to the actual cost, in line with the log-rank conjecture. A large rank alone is no violation of that conjecture. The entropy threshold $\rho$ counts possible endpoints, whereas Rozier's hypothesis concerns how small a starting integer can be at a prescribed parity weight. These are different extremal questions.
+
+The circuit results do not decide membership in $\TC$ or $\NC$, including the $\NC$ parts of Problems 1.45 and 1.51. They do not establish a lower bound on unrestricted simulation time. The proof for the tile problem uses its binary-input subproblem and leaves a ternary-only variant separate.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{BL} D. J. Bernstein and J. C. Lagarias.
+\href{https://websites.umich.edu/lagarias/doc/bernstein.pdf}{The $3x+1$ conjugacy map}.
+\emph{Canadian Journal of Mathematics} 48 (1996), 1154--1169.
+\bibitem{Bo} R. B. Boppana.
+\href{https://doi.org/10.1016/S0020-0190(97)00131-2}{The average sensitivity of bounded-depth circuits}.
+\emph{Information Processing Letters} 63 (1997), 257--261.
+\bibitem{HAB} W. Hesse, E. Allender and D. A. Mix Barrington.
+\href{https://www.cs.rutgers.edu/~allender/papers/division.pdf}{Uniform constant-depth threshold circuits for division and iterated multiplication}.
+\emph{Journal of Computer and System Sciences} 65 (2002), 695--716.
+\bibitem{Ro} O. Rozier. \href{https://arxiv.org/abs/1510.01610}{The $3x+1$ problem: a lower bound hypothesis}. arXiv:1510.01610.
+\bibitem{St} T. St\'erin.
+\href{https://mural.maynoothuniversity.ie/id/eprint/19476/1/Tristan\%20Sterin\%20thesis.pdf}{Six Tiles: From Collatz Sequences to Algorithmic DNA Origami}.
+PhD thesis, Maynooth University, submitted 2022, defended 2023. See Chapter 1, especially Figure 1.17 and Sections 1.3--1.4.
+\end{thebibliography}
+\endgroup
+\end{document}

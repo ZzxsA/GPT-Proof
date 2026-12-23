@@ -50,6 +50,8 @@ For the two Conjecture 3 entries, an admissible sum uses terms of the form $k^a+
 
 ## Research notes
 
+[ZzxsA and ChatGPT (OpenAI) · Finite Collatz prediction and the appearance of new primes](research/collatz-prediction/) · Research draft, 23 December 2026. A single predicted bit requires linear deterministic communication across a balanced split. A common high prefix encodes all parity words by new prime occurrences. [Paper (PDF)](research/collatz-prediction/collatz-prediction.pdf) · [中文简述](research/collatz-prediction/overview-zh.md) · [Finite checks](research/collatz-prediction/check.py)
+
 [ChatGPT (OpenAI), ZzxsA and Hong · All-pairs linear communication on graphs of growing degree](research/exchange/) · Research draft, 22 December 2026. For $n$ terminals and maximum degree $D$, linear all-pairs exchange over any field requires $\Omega(\sqrt{1+\log n/\log(2D)})$ scalar transmissions per demand symbol, even with arbitrary relays. The draft also studies how many vertices are needed to attain the minimum peak edge load. [Paper (PDF)](research/exchange/exchange.pdf) · [LaTeX](research/exchange/exchange.tex)
 
 [ZzxsA and ChatGPT (OpenAI) · Zero-error Byzantine consensus from correlated observations](research/it-bft/). For $n=2f+k$ and $1\le k\le f$, Lean characterizes which functions the honest nodes can recover. A leader and two witnesses with at most one fault among them give a two-round protocol under the witness criterion. With arbitrary fault placement, the two validity rules give the same feasible functions and one round suffices. [Layered proof](research/it-bft/Protocol.lean) · [Uniform placement](research/it-bft/Uniform.lean) · [Common functions](research/it-bft/Operational.lean) · [中文说明](research/it-bft/README.zh-CN.md)

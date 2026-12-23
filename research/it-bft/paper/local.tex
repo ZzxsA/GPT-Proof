@@ -1,0 +1,121 @@
+% Keep the motivating comparison and its interpretation together in the review copy.
+\clearpage
+\section{When do pairwise comparisons suffice?}\label{sec:local}
+
+\subsection{Pairwise comparisons in the layered leader model}
+In the layered model, node 1 is the leader. The leader and two witnesses form a set of three nodes in which at most one can fail. The answer is $h(X_1)$, and validity applies exactly when the leader is honest. For $n=2f+k$ with $1\le k\le f$ and up to $f$ faults in total, the following test compares two source records at a time. Choose a witness $i$ and any $k-1$ nodes $D$ outside the three. Check, for each $x,y\in\supp$, whether
+\begin{equation}
+       x_i=y_i,\quad x_D=y_D
+       \quad\Longrightarrow\quad h(x_1)=h(y_1).
+       \label{eq:leader-pair}
+\end{equation}
+For $k=2$ this asks a particularly direct question. Could the same witness and the same outer node see identical observations on two records that call for different leader answers? If so, those two records alone make the target impossible. For every $k$ in this range, if all pairs pass the tests, a single protocol works on the whole support.
+
+This last implication deserves attention. Suppose the designer knows in advance that only $x$ and $y$ are possible. The protocol can be tailored to this particular pair. Even if this works for \emph{every} pair, why should there be one protocol for the entire source?
+
+\subsection{The step that can fail}
+Under honest-leader validity a scenario in which the leader is honest fixes the answer on any compatible virtual record. A scenario in which the leader is faulty carries no such requirement. Yet by \Se{sec:general} three compatible scenarios whose fault sets cover $N$ can \emph{together} fix this answer.
+
+In the layered model any such cover must assign the three protected nodes to different fault sets. The leader is honest in two of the three scenarios. Either can represent the entire triple in a comparison. In a more general fault family the leader could be faulty in all three. In that case taking just one record from the triple can destroy the very constraint we need to check.
+
+\begin{proposition}[Reduction to pairs]\label{prop:pairs}
+Assume $Q^2$. If every cover of $N$ by three members of $\A$ has a member in $\V$, feasibility is equivalent to the cover rule together with
+\begin{equation}
+ x_{H_B\cap H_C}=y_{H_B\cap H_C}
+     \ \Longrightarrow\ F(x)=F(y)
+       \qquad (B,C\in\V).
+ \label{eq:validpair}
+\end{equation}
+\end{proposition}
+\begin{IEEEproof}
+In any compatible triple used in the matching rule, the cover rule equates the three labels. Select a valid member. Two compatible groups can now be compared using just their valid representatives, which satisfy~\eqref{eq:validpair}. Both remaining tests are necessary by \Th{th:general}.
+\end{IEEEproof}
+
+Here is why this gives~\eqref{eq:leader-pair}. Two valid scenarios share an honest leader and hence satisfy~\eqref{eq:validpair}. In the cover rule the common honest set has at least $k$ nodes, exactly one of them protected. If it is the leader, the answers agree. If it is a witness, apply~\eqref{eq:leader-pair} with any $k-1$ of the other common honest nodes. Conversely, given a test in~\eqref{eq:leader-pair}, split the remaining $2f$ nodes into two groups of $f$, separating the leader from the other witness. These groups and the $k$ tested nodes form a legal cover since $k\le f$.
+
+\begin{theorem}[All-execution validity]\label{th:all}
+Under $Q^2$ and $\V=\A$, a target is feasible if and only if
+\begin{equation}
+ D(x,y)\subseteq B\cup C \quad\Longrightarrow\quad F(x)=F(y)
+                 \qquad (B,C\in\A).
+ \label{eq:cover}
+\end{equation}
+One round suffices.
+\end{theorem}
+\begin{IEEEproof}
+Equation~\eqref{eq:validpair} includes the cover rule in this case and is equivalent to~\eqref{eq:cover}. Exchange observations once. On a local report vector $r$, choose any $y\in\supp$ for which $D(r,y)\in\A$ and output $F(y)$. Use a default if none exists. At an honest node the true $x$ qualifies by downward closure. Every other candidate differs from $x$ only within $D(r,x)\cup D(r,y)$, so all honest nodes obtain $F(x)$.
+\end{IEEEproof}
+
+\subsection{How many records can witness infeasibility?}
+If a triple has no valid representative, could some other pairwise test still work?
+
+\begin{definition}[Restriction to a subsource]\label{def:subsource}
+For a nonempty $S\subseteq\supp$, keep the nodes, alphabets, $\A$ and $\V$ fixed, condition the source on $X\in S$, and restrict $F$ and $T$ to $S$. The protocol may be redesigned for each $S$. If $F|_S$ is infeasible on this restricted problem, call $S$ a \emph{witness of infeasibility}.
+\end{definition}
+
+\begin{theorem}[Local characterization]\label{th:local}
+For a fixed target $F=g\circ T$, feasibility is equivalent to feasibility on every nonempty subsource of at most $m$ records, where
+\begin{enumerate}
+\item $m=2$ under the hypotheses of Proposition~\ref{prop:pairs},
+\item $m=4$ under honest-leader validity, even for joint targets, and
+\item $m=6$ for arbitrary validity.
+\end{enumerate}
+All three bounds are tight, the second even for a binary leader target and the third even when only fault-free executions require validity.
+\end{theorem}
+\begin{IEEEproof}
+Feasibility passes to every subsource. A decision outside the restricted range can only occur when validity is not required, in which case all nodes can replace it by $\bot$. For the reverse implication, we bound the size of a witness of infeasibility.
+
+The first assertion follows from the pairwise tests just proved. If $Q^2$ fails, the single-coordinate tests of \Th{th:general} also compare at most two records. Hence suppose $Q^2$ holds.
+
+Under honest-leader validity, a violation of the cover rule needs only two records. Assume the cover rule holds. Under the matching rule, a singleton compared with a triple uses at most four records. Suppose instead that two triples compatible with a vector $z$ carry different labels. Each has a single label by the cover rule. If either contains a valid member, compare that member with the other triple.
+
+Otherwise the leader is faulty in all six scenarios. Choose $(x,B)$ in the first triple. By downward closure $B'=B\sm\one$ is legal, and it requires validity. Change only coordinate 1 of $z$ to $x_1$. The new vector agrees with $x$ off $B'$ and remains compatible with the entire second triple, which places no restriction on coordinate 1. We have found a violation using $x$ and at most three other records. This step uses the validity rule alone and works for every joint target.
+
+For arbitrary validity, any infeasible target disagrees across an edge of the support graph. An edge from the cover rule uses two supported records. An edge from the matching rule uses at most two groups of three. Keeping the records in this comparison preserves the violation. Thus six suffice.
+
+For sharpness at two, take three nodes with at most one fault, $\V=\A$, and records $000,011$ with distinct labels. Equation~\eqref{eq:cover} rules out the pair, while each singleton permits a constant decision. The next two constructions establish sharpness at four and six.
+\end{IEEEproof}
+
+\subsection{Why a leader can require four records}\label{sec:four}
+Use seven nodes, a leader and three pairs $P_i=\{a_i,b_i\}$, $1\le i\le3$. The maximal fault sets are $\one\cup P_i$ for $i=1,2,3$ and $D=\{a_1,a_2,a_3\}$. Take $\V=\Vo$ and $F(x)=x_1$. Table~\ref{tab:four} lists all four records and one virtual vector. Within $P_i$, the first bit belongs to $a_i$.
+
+\begin{table}[!ht]
+\centering
+\caption{Four supported records and the virtual vector that forces a conflict.}
+\label{tab:four}
+\begin{tabular}{@{}lcccc l@{}}
+\toprule
+Record & Leader & $P_1$ & $P_2$ & $P_3$ & Faults hiding differences from $z$\\
+\midrule
+$y$    &0&00&00&00& $D$\\
+$x^1$  &1&11&10&10& $\one\cup P_1$\\
+$x^2$  &1&10&11&10& $\one\cup P_2$\\
+$x^3$  &1&10&10&11& $\one\cup P_3$\\
+\midrule
+$z$ (virtual)&0&10&10&10&\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The valid scenario $(y,D)$ forces 0 at $z$. The other three rows yield a compatible cover forcing 1. The matching rule precludes agreement on the leader bit.
+
+To see why every row is needed, observe that each $b_i$ must be covered by a different fault set. Covering all three $a_i$ as well requires those sets to contain the corresponding full pairs. Every intersection tested by the cover rule therefore contains at least one whole pair to distinguish $y$ from each $x^i$. Two valid scenarios see the leader directly. By the proof of \Th{th:local}, only a valid singleton against a triple remains to be checked.
+
+A triple made of copies of $y$ leaves each pair visible at least once, fixing all six nonleader bits at zero. No allowed set can hide all three $a_j$ and $b_i$ of $x^i$. Conversely, a triple of label 1 fixes every $a_i$ at 1. To be compatible with $y$ the valid singleton must use $D$, so every $b_i$ is zero in the common vector. The scenario hiding $P_i$ must then use $x^i$, since each other label-1 record has a visible 1 at some $b_j$, $j\ne i$. This requires all four records.
+
+\subsection{Why six records can be necessary}\label{sec:six}
+Index nine nodes by the cells of a $3\times3$ array. The network remains complete. A fault set is any subset of one row or one column. Take $\V=\{\varnothing\}$. The six records are the indicators of the three rows and the three columns, each with positive probability. The target is their orientation (Fig.~\ref{fig:grid}).
+
+\begin{figure}[!ht]
+ \centering\includegraphics[width=.98\linewidth]{grid.pdf}
+ \caption{Each array is one supported record. Hiding its three ones leaves only zeros. The three row scenarios and the three column scenarios thus agree with the same all-zero vector, which lies outside the support.}
+ \label{fig:grid}
+\end{figure}
+
+The only covers by three fault sets are the three full rows and the three full columns. The cover rule asks each line to distinguish the orientations. It can do so by counting ones. On a row, the count is zero or three for a row record and one for a column record. Columns work symmetrically. Nevertheless, hiding the indicated line in each record gives two compatible triples of opposite labels at the all-zero vector. The matching rule forces the two labels together. Moreover, the cover rule connects every two row records via their remaining row and likewise for columns. The joint capacity is therefore zero.
+
+We verify that no proper subsource exhibits this obstruction. Every compatible triple has just one orientation by the cover rule. If its faults are three rows and its records are column indicators, any two of them must indicate the same column, since they agree on their common honest row. Hence the three records are identical and their honest parts fix precisely that column indicator. The transposed statement holds as well. If the three faults are rows and the records are row indicators, their common vector is constant along each row. The transpose gives constancy along each column.
+
+A valid singleton fixes one supported vector. By the preceding cases it cannot conflict with a triple of the other orientation. Two triples of opposite orientation can conflict only at a vector constant along both rows and columns. The all-one vector is impossible since every scenario exposes at least six entries and at most three ones. At the all-zero vector each fault set must hide exactly the indicated line. All six records are indispensable.
+
+In particular, no list of node sets chosen solely from $\A$ and $\V$ can characterize all sources by requiring each set to recover the answer. A failed recovery test always has a two-record witness. We next identify the lists that do work for the fault families underlying layered and leaderless consensus.

@@ -1,5 +1,12 @@
 # 用 Lean 验证信息论拜占庭共识
 
+**[论文全文（PDF）](paper/main.pdf) · [LaTeX 源码](paper/main.tex)**  
+Mo Li、Shenghao Yang、Ximing Fu · 2026 年 12 月 23 日研究稿
+
+论文给出一般容量公式、$f+3$ 轮上界，以及只需检查两条、四条或六条信源记录的紧判据。文末具体说明了 ChatGPT 参与数学推导和写作的工作。下方的 Lean 证明覆盖部分特例，定理编号沿用早期形式化笔记。
+
+## Lean 证明
+
 **ZzxsA 与 ChatGPT（OpenAI）** · 2026 年 12 月 22 日
 
 [English](README.md) · [复查脚本](check.sh) · [检查输出与公理依赖](checked.txt)

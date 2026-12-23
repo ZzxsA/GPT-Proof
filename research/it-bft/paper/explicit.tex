@@ -1,0 +1,207 @@
+\section{Explicit capacity formulas}\label{sec:explicit}
+
+Equation~\eqref{eq:leader-pair} compares two \emph{source records} on a set of $k$ \emph{nodes}. Which sets of nodes must we use for such comparisons? We derive the lists for two fault models and use them to evaluate capacity. Throughout this section,
+\begin{equation}
+ n=2f+k,\qquad 1\le k\le f,\qquad
+ \Af=\{B\subseteq N:|B|\le f\}.
+ \label{eq:regime}
+\end{equation}
+Any two members of $\Af$ leave at least $k$ nodes outside their union. All the families considered below are therefore $Q^2$. We keep $f$ as the global budget even if an additional placement rule lowers the largest possible fault count.
+
+Say that a set $S$ of nodes \emph{determines} a target $F$ if $x_S=y_S$ implies $F(x)=F(y)$ for all $x,y\in\supp$. Equivalently, $H(F(X)\mid X_S)=0$. For a list $\HH$ of sets that must each determine the target, write
+\begin{equation}
+ J_P(T,\HH)=\max_{F=g\circ T}
+ \bigl\{H(F(X)): H(F(X)\mid X_S)=0\ \text{for all } S\in\HH\bigr\}.
+ \label{eq:J}
+\end{equation}
+This is the common information of $T(X)$ and the individual variables $X_S$, $S\in\HH$. To compute it, join records with the same value of $T$ or the same projection on any one listed set. Each test forces equality within the corresponding classes. Conversely, the component index is recoverable from each projection separately and from $T$. Its entropy gives~\eqref{eq:J}.
+
+\subsection{Uniform fault placement}\label{sec:uniform}
+
+Suppose any $f$ nodes can fail. Even the weakest validity requirement in our model forces every group of $k$ nodes to determine the answer.
+
+\begin{theorem}[Uniform placement]\label{th:uniform}
+Assume~\eqref{eq:regime}, $\A=\Af$ and $\varnothing\in\V\subseteq\Af$. The following are equivalent for $F=g\circ T$.
+\begin{enumerate}
+\item Some finite-round protocol implements $F$.
+\item Every $k$-element subset of $N$ determines $F$.
+\item $F(x)\ne F(y)$ implies $d(x,y)\ge 2f+1$ for all $x,y\in\supp$.
+\item One round suffices to implement $F$ with all-execution validity.
+\end{enumerate}
+\end{theorem}
+\begin{IEEEproof}
+Fix $S$ of size $k$. Partition $N\sm S$ into two sets $B,C$ of size $f$. Since $k\le f$, the set $S$ itself is a legal third fault set. The cover rule of \Th{th:general} thus applies to $H_B\cap H_C=S$. This proves the second condition. The second and third conditions are equivalent since $n-k=2f$. Under the third, two records differing only on the union of two fault sets have the same label, so \Th{th:all} gives the fourth. The fourth implies the first.
+\end{IEEEproof}
+
+Let $\HH_k$ be the family of all $k$-element subsets of $N$. We obtain
+\begin{align}
+ \co_\infty(P,\Af,\V,X)&=J_P(X,\HH_k)=:I_k(P),\label{eq:free}\\
+ \co_\infty(P,\Af,\V,X_1)&=J_P(X_1,\HH_k)=:I_k^{(1)}(P).\label{eq:designated}
+\end{align}
+The first line gives the capacity of the leaderless model of~\cite{isit26} with arbitrary encoders. The second keeps the same fault model and requires a function of the leader's observation. Both capacities are already attained in one round. The condition $k\le f$ matters. For $n>3f$, no three fault sets in $\Af$ cover $N$, so the first step of the proof no longer applies.
+
+\subsection{A committee containing the leader}\label{sec:committee}
+
+Can a restriction on the fault locations remove some of the $k$-set tests? Fix $1\le c\le f$ with $3c\le n$. Choose a committee $W$ of $3c$ nodes including node 1. At most $c$ members can fail. Define
+\begin{equation}
+ \Ac=\{B\in\Af:|B\cap W|\le c\},\qquad
+ O=N\sm W,\quad q=\max\{k,c\},\quad b=q-c.
+ \label{eq:committee}
+\end{equation}
+We call the nodes in $O$ outer nodes. At least $c$ committee members and at least $q$ nodes in total lie outside any two permitted fault sets. If the two sets can be completed to a cover by a third, exactly $c$ committee members remain outside the first two. These observations lead to the lists
+\begin{align}
+ \Ha &= \{S\subseteq N:|S|=q,\ |S\cap W|\ge c\},\label{eq:ha}\\
+ \Ho &= \{S\in\Ha:1\in S\ \text{or}\ |S\cap W|=c\}.\label{eq:ho}
+\end{align}
+In particular, every test in $\Ho$ that excludes the leader uses $c$ committee members and $b$ outer nodes.
+
+\begin{theorem}[Committee capacities]\label{th:main}
+Assume~\eqref{eq:regime} and~\eqref{eq:committee}. For all-execution validity, $F=g\circ T$ is feasible if and only if every set in $\Ha$ determines $F$. For honest-leader validity the same equivalence holds with $\Ho$. Thus
+\begin{align}
+ \co_\infty(P,\Ac,\Ac,T)&=J_P(T,\Ha),\label{eq:committeeall}\\
+ \co_\infty(P,\Ac,\Vo,T)&=J_P(T,\Ho).\label{eq:committeeone}
+\end{align}
+\end{theorem}
+
+\begin{IEEEproof}
+A set $D$ can be split into two permitted fault sets if and only if
+\begin{equation}
+ |D|\le 2f,\qquad |D\cap W|\le 2c.
+ \label{eq:twocap}
+\end{equation}
+Indeed, split the committee members first, putting at most $c$ in each set. The total remaining space suffices for all the outer nodes in $D$.
+
+For all-execution validity, \Th{th:all} requires $H_B\cap H_C$ to determine $F$ for each $B,C\in\Ac$. Every such intersection contains a member of $\Ha$. Conversely, for any $S\in\Ha$, $D=N\sm S$ satisfies~\eqref{eq:twocap}, so $S$ itself occurs as such an intersection.
+
+For honest-leader validity, any three fault sets covering $N$ must partition the committee into three groups of size $c$. Exactly one of them contains node~1. By Proposition~\ref{prop:pairs}, it suffices to check the cover rule and pairs of valid scenarios. For the latter, $H_B\cap H_C$ contains node~1 and we can select $q$ nodes including that node and at least $c-1$ other members of $W$. For the cover rule the intersection contains exactly $c$ members of $W$, which we can supplement by $b$ outer nodes. Thus every required intersection contains a member of $\Ho$.
+
+Conversely, split $N\sm S$ into $B,C$ as above for each $S\in\Ho$. If $1\in S$, both $B,C$ are valid. Otherwise $|S\cap W|=c$ and $|S|=q\le f$, so $S$ is a legal third set and the cover rule applies. This proves necessity as well.
+\end{IEEEproof}
+
+The two lists coincide for $k\le c$. For $k>c$, honest-leader validity removes precisely the tests on groups excluding the leader and containing more than $c$ committee members. When $\Vo\subseteq\V\subseteq\Ac$, the same proof gives the list $\Ho\cup\HH(\V)$, where
+\[
+ \HH(\mathcal B)=\{H_B\cap H_C:B,C\in\mathcal B\}.
+\]
+Indeed, every three-set cover still contains a valid member and the additional tests arise from pairs of valid scenarios.
+
+\subsection{The layered leader target}\label{sec:layered}
+
+In the layered model~\cite{isit25}, nodes 2 and 3 serve as witnesses for node~1. The model takes
+\begin{equation}
+ W=\{1,2,3\},\qquad \A=\Aw,\qquad \V=\Vo,\qquad T=X_1.
+ \label{eq:layered}
+\end{equation}
+Since the leader determines $h(X_1)$ by definition, the tests containing node~1 hold automatically.
+
+\begin{theorem}[Layered capacity]\label{th:layered}
+Under~\eqref{eq:regime} and~\eqref{eq:layered}, a leader target is feasible exactly when either witness, together with any $k-1$ outer nodes, determines the target. The capacity is $\co_\infty(P,\Aw,\Vo,X_1)=I_k^U(P)$, where
+\begin{equation}
+ \begin{aligned}
+ I_k^U(P)&=\max_h H(h(X_1))\\[-1pt]
+ &\text{subject to } H(h(X_1)\mid X_i,X_D)=0
+    \quad(i\in\Wit,\ D\subseteq O,\ |D|=k-1).
+ \end{aligned}
+ \label{eq:witness}
+\end{equation}
+\end{theorem}
+\begin{IEEEproof}
+For $c=1$, each set in~\eqref{eq:ho} excluding 1 consists of a witness and $k-1$ outer nodes, and every such set occurs. Hence the only constraints left in \Th{th:main} are precisely the comparisons in~\eqref{eq:leader-pair}.
+\end{IEEEproof}
+
+Here $X_\varnothing$ is constant. At $k=1$ the formula reduces to $\GK(X_1,X_2,X_3)$, since each of the three members must know the answer individually. More generally, $|O|=2f+k-3$, so the constraints in~\eqref{eq:witness} are equivalent to
+\begin{equation}
+ \left.
+ \begin{aligned}
+ h(x_1)&\ne h(y_1)\\
+ x_i&=y_i\text{ for some }i\in\Wit
+ \end{aligned}
+ \right\}\ \Longrightarrow\ d_O(x,y)\ge 2f-1 .
+ \label{eq:outerdistance}
+\end{equation}
+Indeed, $d_O(x,y)\le 2f-2$ leaves at least $k-1$ equal outer entries, and conversely. Thus given a truthful observation from either witness, a decoder can recover the label despite up to $f-1$ erroneous outer reports.
+
+\subsection{Which information survives the loss of protection?}\label{sec:bridge}
+
+The layered and leaderless tasks differ in three respects. Removing the placement guarantee changes the leader capacity from $I_k^U(P)$ to $I_k^{(1)}(P)$. By \Th{th:uniform}, requiring the correct answer even when the leader is faulty then leaves the capacity unchanged. Finally, allowing joint targets gives $I_k(P)\ge I_k^{(1)}(P)$. To identify which information these changes preserve, let $K_{\rm lay}$, $K_{\rm des}$ and $K_{\rm free}$ be the respective finest labels from~\eqref{eq:witness}, \eqref{eq:designated} and~\eqref{eq:free}, all evaluated on the same source.
+
+\begin{theorem}[Common part of the two answers]\label{th:bridge}
+The finest target feasible in both models is $K_{\rm des}$, up to relabeling. In particular,
+\begin{equation}
+ I_k^{(1)}(P)=\GK(K_{\rm lay},K_{\rm free})
+             =\GK(X_1,K_{\rm free}).
+ \label{eq:common}
+\end{equation}
+\end{theorem}
+\begin{IEEEproof}
+Any target feasible in both models is a function of $X_1$ and is determined by every $k$-set. These are exactly the constraints defining $K_{\rm des}$. Conversely, every such target can be implemented under all uniform faults with all-execution validity, by \Th{th:uniform}. The same protocol works under the layered assumptions. The functions of $K_{\rm des}$ are therefore precisely the common functions of the two finest labels. The argument also identifies them as the common functions of $X_1$ and $K_{\rm free}$.
+\end{IEEEproof}
+
+It follows that the loss from removing the placement guarantee and the gain from allowing joint answers are
+\begin{align}
+ I_k^U(P)-I_k^{(1)}(P)&=H(K_{\rm lay}\mid K_{\rm des}),\label{eq:layloss}\\
+ I_k(P)-I_k^{(1)}(P)&=H(K_{\rm free}\mid K_{\rm des}).\label{eq:freegain}
+\end{align}
+The first vanishes exactly when every $k$-set determines $K_{\rm lay}$. The second vanishes exactly when the leader alone knows $K_{\rm free}$.
+
+The proof of~\eqref{eq:common} also works with any protected family $\mathcal B\subseteq\Af$ in place of $\Aw$. Indeed, the uniform protocol works on every such subfamily, and a protected leader target is still a function of $X_1$. Hence the intersection with the leaderless targets is independent of which protection was available.
+
+\subsection{Three bits on six nodes}\label{sec:coins}
+
+Consider $f=k=2$, with $W=\{1,2,3\}$ in the protected model. Let $U,V,Z$ be three independent fair bits. Table~\ref{tab:copies} gives the observations. All copies of each bit come from the same draw.
+
+\begin{table}[!ht]
+\centering
+\caption{The six observations for a draw $(U,V,Z)=(1,0,1)$.}
+\label{tab:copies}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Nodes & Observation & Realization & Missing bit\\
+\midrule
+1          & $(U,V)$ & $(1,0)$ & $Z$\\
+2 and 3    & $(U,Z)$ & $(1,1)$ & $V$\\
+4, 5 and 6 & $(V,Z)$ & $(0,1)$ & $U$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{pair-tests.pdf}
+\caption{Each edge joins two nodes whose pooled observation must determine the target. A dashed edge denotes a requirement removed in the next panel. The network stays complete. The labels below the panels are finest joint answers for Table~\ref{tab:copies}.}
+\label{fig:pairs}
+\end{figure}
+
+First allow joint targets throughout Fig.~\ref{fig:pairs}. Under uniform placement, the pair $\{4,5\}$ cannot detect changes in $U$ and the pair $\{2,3\}$ cannot detect changes in $V$. Every pair sees $Z$, so $K_{\rm free}=Z$. Protecting the committee removes all pairs of outer nodes from the list. Every remaining pair sees $U,Z$, and $\{2,3\}$ still misses $V$. With honest-leader validity, $\{2,3\}$ drops out too. Every remaining pair sees all three bits.
+
+Now restrict the answer to a function of $X_1$. In the last panel the leader can keep its full observation, so $K_{\rm lay}=(U,V)$. In the first panel $Z$ is independent of $(U,V)$, so $K_{\rm des}$ is constant. Thus removing protection costs both leader bits. Allowing joint targets recovers a different bit. The comparison depends on the masses even at fixed support. Keeping $Z$ fair and changing $U,V$ to independent Bernoulli$(0.1)$ bits independent of $Z$ preserves the three finest labels. The layered rate drops to $2h_2(0.1)\simeq0.938$ bits, where $h_2$ is binary entropy, while the leaderless rate remains one bit. This reverses the ordering.
+
+\subsection{The largest lossless relaxation}\label{sec:relax}
+
+With $W=\{1,2,3\}$ and honest-leader validity, one might allow additional fault sets while keeping every feasible answer on every source. For $0\le t\le f$, let
+\begin{align}
+ \At &= \Aw\cup\{B\subseteq N:|B|\le t\},\label{eq:family-t}\\
+ \Amax &= \Aw\cup\{B\subseteq N:|B|<k\}.\label{eq:family-max}
+\end{align}
+Thus $\Amax$ allows faults anywhere when fewer than $k$ nodes fail.
+
+\begin{theorem}[Largest lossless family]\label{th:relax}
+Let $\Aw\subseteq\A\subseteq\Af$. The following statements are equivalent under honest-leader validity.
+\begin{enumerate}
+\item On every finite source, each joint target feasible under $\Aw$ remains feasible under $\A$.
+\item The capacities of $\Aw$ and $\A$ agree for every $P$ and $T$.
+\item $\A\subseteq\Amax$.
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+Suppose $\A\subseteq\Amax$. Each set in any three-set cover must have size at least $n-2f=k$. All three sets therefore belong to $\Aw$, so the cover rule is unchanged. Each cover has two valid members, and Proposition~\ref{prop:pairs} leaves only the comparisons between valid scenarios to check. Any two valid fault sets leave at least $k$ nodes including the leader. Their common honest set contains a $k$-set containing 1, already a test in $\Ho$ for $c=1$. This proves the first statement, which implies the second by inclusion.
+
+Conversely, if $\A$ contains $D\notin\Amax$, then $k\le |D|\le f$ and $|D\cap W|\ge2$. For a fair bit $U$, take
+\begin{equation}
+ X=(U,U,U,0,\ldots,0).
+ \label{eq:three-copies}
+\end{equation}
+Under $\Aw$, a majority of the first three reports recovers $U$. Choose $S\subseteq O\sm D$ of size $n-|D|-f\in[k,f]$. This is possible since at most one member of $W$ lies outside $D$. The remaining set $N\sm(D\cup S)$ has size $f$ and contains at most one committee member, so it belongs to $\Aw$, as does $S$. These two sets and $D$ cover $N$. The cover rule forces $S$ alone to determine the target. Its observations are constant, giving zero capacity even with $T=X$. Thus the second statement implies the third.
+\end{IEEEproof}
+
+This characterization separates the effect of changing the fault family on capacity from its effect on the deadline. The very same source in~\eqref{eq:three-copies} will show that a lossless relaxation can require additional rounds.

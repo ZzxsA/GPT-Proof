@@ -1,5 +1,12 @@
 # Zero-error Byzantine consensus from correlated observations
 
+**[Manuscript (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex)**  
+Mo Li, Shenghao Yang, and Ximing Fu · Research draft, 23 December 2026
+
+The manuscript gives a general capacity formula, a bound of $f+3$ rounds, and sharp tests involving two, four or six source records. The acknowledgment describes ChatGPT’s contributions to the mathematics and writing. The Lean proofs below cover selected special cases. The theorem numbers below refer to the earlier formalization notes.
+
+## Lean proofs
+
 **ZzxsA and ChatGPT (OpenAI)** · 22 December 2026 · Lean 4 formalization
 
 [中文说明](README.zh-CN.md) · [Run the proofs](check.sh) · [Checked declarations and axioms](checked.txt)

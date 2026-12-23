@@ -1,0 +1,63 @@
+\section{The cost of single-origin verification}\label{sec:fv}
+
+The constraint in~\eqref{eq:witness} tests pooled observations. A different test asks each node, in isolation, whether it could have observed its symbol under a proposed label. For a leader function $h$, a point $y\in\supp$ and a wrong label $m\ne h(y_1)$, put
+\begin{equation}
+  A_i(m,y)=\mathbf{1}\{\exists x\in\supp:\ h(x_1)=m,\ x_i=y_i\},\qquad
+  a(m,y)=\sum_{j\in O}A_j(m,y).
+\end{equation}
+If either witness accepts $m$ as possible, the IT-Two bound $I_C(P)$ of~\cite{isit25} requires $a(m,y)=0$. Consider also the sufficient test $a(m,y)<k/2-1$ under the same premise, and let $I_k^L(P)$ denote the maximum label entropy it permits. Both tests apply at every supported $y$ and every wrong $m$. For $k\ge2$,
+\begin{equation}
+ \GK(X_1,X_2,X_3)\ \le\ \min\{I_C(P),I_k^L(P)\}
+ \ \le\ \max\{I_C(P),I_k^L(P)\}\ \le\ I_k^U(P).
+ \label{eq:older}
+\end{equation}
+A common function of the three observations never lets a witness accept a wrong label. Conversely, a violation of~\eqref{eq:witness} would give a wrong label compatible with a witness and at least $k-1$ outer nodes, violating both tests. Thus \Th{th:layered} proves sufficiency directly. The strict inequality in the second test matters. At $k=2$ it forces each witness alone to determine the label. At $k=3,4$ the two tests coincide, and for $k\ge5$ the second permits at least one compatible outer node.
+
+Individual checks can lose information because different nodes may need \emph{different} support points to justify accepting the same label. To see how this can affect an entire protocol, we specify the messages allowed in the layered forward-verification (FV) class.
+
+In the layered FV rule~\cite{isit25}, only node 1 originates a proposal. Each record $(\gamma,m,e)$ contains the path $\gamma$ traveled so far, the original proposal $m$, and the most recent verification bit $e$. We allow the final decoder to see its own observation as well. In round 1 the leader sends $((1,j),p(x_1),1)$ to each $j$. In each subsequent round, for every record $(\gamma,m,e)$ received in the preceding round, node $i$ sends to each $j$ the record
+\[
+       \bigl((\gamma,j),m,v_i(m,x_i)\bigr).
+\]
+Here $(\gamma,j)$ appends $j$ to the reported path. Missing proposals are recorded as $\bot$, and malformed records are normalized by a fixed rule. The new flag reports whether node $i$ accepts $m$ given its observation. It must reject a missing proposal and accept any proposal compatible with that observation. Thus $v_i(\bot,t)=0$ and
+\[
+       v_i(p(s),t)=1\quad\text{whenever }P_{X_1,X_i}(s,t)>0.
+\]
+Honest nodes send exactly the prescribed records in fixed slots, with no additional information in their order or timing. We call this rule \emph{single-origin FV}. We even allow the initial proposal $p(X_1)$ to differ from the target $h(X_1)$.
+
+\subsection{An arbitrarily large loss}
+
+The key is the difference between checking a proposal against one observation and decoding from two observations together. Consider a new source. Split a string $U$ into two shares, a random mask $R$ and the bitwise exclusive OR $U\oplus R$. Either share alone is compatible with every $U$. Together they reveal $U$, since $R\oplus(U\oplus R)=U$.
+
+\begin{proposition}\label{prop:fv}
+Assume~\eqref{eq:layered} with $k\ge2$. Let $U,R$ be independent uniform $\ell$-bit strings, $\ell\ge1$, and set
+\begin{equation}\label{eq:fv-source}
+ X_1=U,\quad X_i=R\ (i\in W\sm\one),\quad
+ X_j=U\oplus R\ (j\in O).
+\end{equation}
+The single-origin FV capacity is zero for every finite round bound. The unrestricted capacity is $\ell$ bits.
+\end{proposition}
+
+\begin{IEEEproof}
+The observations of one witness and any one outer node determine $U$. The unrestricted claim follows from \Th{th:layered} and $H(X_1)=\ell$.
+
+For single-origin FV, every nonleader observation is individually independent of $U$. Thus each nonleader must accept every value in the image of $p$ at every possible local observation. In executions using only these contents, its outgoing records depend only on its incoming transcript.
+
+Fix distinct $u,v$ and let $x,y$ be the support points obtained with $U=u,v$, respectively, and $R=0$ in both cases. Form $A$ from one witness and $k-1$ outer nodes. Split the remaining nodes into $B,C$, each with one member of $W$ and $f-1$ outer nodes, placing 1 in $B$. Consider three executions $E_x,E_y,E_*$ with records $x,y,y$ and faults $C,A,B$, respectively. In $E_x$ have $C$ copy to $A$ the packets sent by $C$ in $E_*$. In $E_*$ have $B$ copy to $A$ the packets sent by $B$ in $E_x$. For recipients in $C$, have $A$ in $E_y$ copy $A$ in $E_*$ and have $B$ in $E_*$ copy $B$ in $E_y$. Fill the other faulty slots with well-formed records having contents in the image of $p$. All sends are fixed inductively from earlier rounds, so only such contents occur.
+
+The outer inputs in $A$ differ between the first and third executions, so we must check the induction anew. Packets entering $A$ from outside match by construction. Packets sent within $A$ match whenever earlier incoming transcripts match, since every relay there supplies the same flag regardless of its observation. Consequently every node in $A$ sees identical incoming transcripts in the two executions. The witness in $A$ also has the same input $R=0$ and must decide $h(u)$ in the third execution. The inputs throughout $C$ coincide in $E_y$ and $E_*$. Packets entering $C$ from outside match by construction, so induction gives identical views there and forces $C$ to decide $h(v)$ in $E_*$. Agreement implies $h(u)=h(v)$. As $u,v$ were arbitrary, only constant targets are feasible.
+\end{IEEEproof}
+
+On the same source $I_C(P)=I_k^L(P)=0$. Every wrong label in the image of $h$ is compatible with every individual nonleader observation. This conclusion follows directly from the tests, independently of any message restriction.
+
+\subsection{A two-round coded realization}
+
+Take $k=2$ and write $Q=U\oplus R$. In round 1 the leader sends $U$ to all nodes and the $2f-1$ outer nodes send $Q$ to both witnesses. In round 2 each witness $i$ sends its direct leader report $e_i$ and
+\[
+        z_i=X_i\oplus \maj\bigl((r^i_j)_{j\in O}\bigr),
+\]
+where $r^i_j$ is its report from $j$. Use a strict majority of strings with a fixed $\ell$-bit default, and normalize invalid leader reports and echo fields to fixed strings. An honest leader decides $U$. Every other honest node takes equal echoes. On a disagreement it uses $z_i$ from a witness whose echo matches its direct leader report, choosing either witness if neither matches.
+
+With an honest leader at least one echo is correct, and a disagreement selects the honest witness. With a faulty leader both witnesses are honest and their echoes reach everyone consistently. A disagreement leaves at most $f-1$ outer faults, so each honest witness obtains $Q$ by majority and sends $z_i=U$. This proves correctness. In one round \Le{lem:tail} forces correctness for every fault set. Fix $R$ and split the leader and $2f-1$ outer nodes into two legal sets of size $f$. The two witnesses see only $R$ and cannot distinguish two values of $U$ when one set simulates the other value. Hence even unrestricted encoders need the second round.
+
+The distinction is the set of original senders. If each node can originate its own report as in the leaderless formulation~\cite{isit26}, the one-round decoder of \Th{th:all} can receive the observations directly. The single-origin separation uses the fixed slots and the compulsory acceptance of compatible proposals specified above.

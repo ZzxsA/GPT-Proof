@@ -1,0 +1,44 @@
+\section{Recursive broadcasts with passive recipients}\label{app:oral}
+
+We recall the oral-messages recursion of~\cite{lsp} to specify the handling of passive recipients and the change needed in \Se{sec:large}. All recursive calls are tagged by the broadcast stage, the excluded pair if present, the field, and the ordered path of distinct senders starting at the root. Replace malformed fields by fixed legal defaults. The recursion tree is finite and can be scheduled in advance.
+
+\subsection{The ordinary recursion}
+A call $\OM(d)$ has an active set of size $a$ containing the current sender and may have additional passive recipients. The input alphabet and a default value are fixed for the whole recursion of this call. The sender transmits its input directly to every other active node and to every passive recipient. At $d=0$ each recipient uses this value. We call delivery of an honest sender's value to every honest recipient \emph{integrity}. At $d\ge1$, each of the $a-1$ other active nodes, called lieutenants, broadcasts its direct report by $\OM(d-1)$ on the active set with the sender removed. The original passive recipients listen to every such call. A lieutenant uses its direct report for its own coordinate. Each recipient takes a strict majority over the $a-1$ coordinates, returning a fixed default if none exists. The honest sender of a call always records its own input as its own result for that call. All calls at a given depth run in parallel, so the cost is $d+1$ rounds.
+
+\begin{lemma}[Oral messages~\cite{lsp}]\label{lem:ordinary}
+Suppose that at most $p$ active nodes are faulty. If $a>2p+d$, an honest sender's value reaches all honest recipients. If $a>3d$ and $p\le d$, all honest recipients agree, including when the sender is faulty. Both conclusions include the passive recipients.
+\end{lemma}
+\begin{IEEEproof}
+For an honest sender, depth zero is immediate. At positive depth, $a-1>2p+d-1$ gives integrity by induction in the subcalls with honest lieutenants. They form a strict majority since $a-1>2p$. For agreement, an honest sender is covered by integrity. If the sender is faulty, then $d\ge1$, and each subcall has at most $d-1$ faults with $a-1>3(d-1)$. Induction gives a common result in each coordinate, including the coordinate used locally by an honest lieutenant. Passive recipients receive the same coordinates and add no votes.
+\end{IEEEproof}
+
+\subsection{Changing a tie at depth one}
+The tie rule must work in two different situations. With at most $c-1$ faulty active nodes, the recipients must resolve disputed marks consistently. With $c$ faulty active nodes, the leader is honest and all honest recipients already hold the correct mark. In this second situation the rule must preserve the mark of every honest sender.
+
+Consider the simultaneous mark broadcasts of \Se{sec:large} with initial depth $c-1$ and active set $M$ of size $3c-1$. Use the alphabet $F(\supp)\cup\{\blank\}$ for marks, with $\blank$ as default. Count $\blank$ as an ordinary value in every recursive majority. The only change concerns a call with remaining depth $d=1$ in which no value, including $\blank$, has a strict majority.
+
+The path from the root through the current sender contains $c-1$ senders. Let $R$ be the $2c$ active identities outside this path, namely the lieutenants of the current call. At recipient $i$, inspect the \emph{original direct round-2 marks} from $j\in R$ to $i$, using the local $u_i$ if $i\in R$. These packets come from the top-level calls rooted at $j$. They are available separately from the relayed values being tallied in the current call. Let $D_i$ be the set of distinct nonblank marks in those direct reports. On a tie return
+\begin{equation}
+ \begin{cases}
+  \blank & |D_i|=0,\\
+  \text{the sole element of }D_i & |D_i|=1,\\
+  u_i & |D_i|\ge2 .
+ \end{cases}
+ \label{eq:tie}
+\end{equation}
+At larger depths use the ordinary fixed default if there is no strict majority. All quantities in~\eqref{eq:tie} are already available, including at passive recipients. Here a tie means any absence of a strict majority, even if one value occurs more often than each of the others.
+
+\begin{lemma}[Delivery of marks]\label{lem:modified}
+With the marks of~\eqref{eq:marks} and $p$ faulty members of $M$, the modified calls have the following properties.
+\begin{enumerate}
+\item If $p\le c-1$, each honest root's mark is delivered correctly and every root's delivered mark is common to all honest recipients.
+\item If $p=c$, every honest root's mark is delivered correctly.
+\end{enumerate}
+\end{lemma}
+\begin{IEEEproof}
+The recursion starts with $3c-1$ active nodes and loses one at each step. At remaining depth $d$ the active population thus has size $2c+d$. For $p\le c-1$ this exceeds $2p+d$. The integrity argument of \Le{lem:ordinary} uses only strict majorities at honest senders, so it is unaffected by~\eqref{eq:tie}. To prove agreement, follow paths of faulty senders. As soon as an honest sender appears, integrity gives a common coordinate. At depth 1, if the entire path is faulty it exhausts $c-1$ faults, hence $p=c-1$. Every member of $R$ is honest, so all recipients have the same vector of relayed values and the same original reports from $R$. By \Le{lem:marks} those reports have at most one distinct nonblank value. Thus a tie is resolved identically without consulting a recipient-dependent value. Propagating the common coordinates back up the recursion proves agreement.
+
+Now let $p=c$. By \Le{lem:marks} every honest node, including each honest passive recipient, has mark $F(x)$. Starting at an honest root, consider paths consisting entirely of honest senders. Each sender on such a path transmits $F(x)$. We prove correct delivery on these paths by induction from depth zero. At depth $d\ge1$, at least $c+d-1$ of the $2c+d-1$ lieutenants are honest and give the correct coordinate by induction. For $d\ge2$ this is a strict majority. At $d=1$ it is at least half, so any strict majority is correct. In a tie the direct marks from $R$ include $F(x)$. If more than one nonblank value appears, the recipient's own mark is also $F(x)$. Thus~\eqref{eq:tie} gives the correct value in either case. This proves integrity at every honest root.
+\end{IEEEproof}
+
+For the $a$ field \Le{lem:ordinary} applies directly when $p\le c-1$, since $3c-1>3(c-1)$. The protocol uses no guarantee for this field when $p=c$.

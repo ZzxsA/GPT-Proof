@@ -1,0 +1,75 @@
+\section{Proof of the round bounds for relaxed placement}\label{app:relax}
+
+To prove \Th{th:relax-rounds}, fix $2\le t<k\le f$ and the family $\At$ of~\eqref{eq:family-t}. There are $m=n-1$ nonleaders and $|O|=2f+k-3$ outer nodes. We first construct a protocol, then prove a bound on pairs of inputs that any faster protocol must identify.
+
+\subsection{Two overlapping stages of broadcast}
+
+Let $F$ be feasible under $\Aw$ with honest-leader validity. By \Th{th:relax} this is precisely the class of targets we must implement under $\At$. The protocol uses the two-round decoder of \Se{sec:two} as a subroutine. We will also need a guarantee on its first round in executions outside $\Aw$.
+
+The extra rounds address a new problem. Both witnesses might be faulty. We therefore ask outer nodes to report what they heard from one another. Think of these reports as a matrix. Entry $(b,j)$ records what $b$ says it heard from $j$. If this entry differs from $(j,j)$, at least one of $b$ and $j$ is faulty. Excluding both from a broadcast reduces the possible number of active faults by at least one. Since the relevant pair will be known only later, we start the broadcasts for all pairs in parallel.
+
+\emph{Rounds 1 and 2.}
+Exchange observations. Node $i$ sets $a_i=F(y)$ for a supported $y$ matching the direct report from 1 and differing from its report vector in at most $f$ positions. Use $\bot$ if there is no candidate. This step places no separate bound on committee discrepancies. Any two candidates agree on a $k$-set containing 1. This group belongs to $\Ho$ for $c=1$, so \Th{th:main} gives a unique label. Hence if 1 is honest, every honest node obtains $a_i=F(x)$ even if both witnesses are faulty.
+
+In round 2, witnesses 2 and 3 send their $a_i$ values to every nonleader. Each node computes the decoder's output $d_i$, using fixed defaults on unspecified histories. Under $\Aw$ all honest $d_i$ coincide. In the same round each outer node $j$ sends $a_j$ to every nonleader. Outer node $b$ stores the row $v_b$ of these $|O|$ reports, including its own. For a row $v$, let $\mu(v)$ be the value occurring at least $2f$ times, or $\blank$ if none exists. The mark is unique since $|O|<4f$. The blank $\blank$ is distinct from all decoder values, including $\bot$.
+
+\emph{Broadcasts starting in round 3.}
+Every nonleader $i$ starts $\OM(t-1)$ on the $m$ nonleaders, sending $d_i$ together with $v_i$ if $i\in O$. From the initial packets of these calls, each witness $i$ computes $z_i$. If at least $f+1$ outer rows have the same nonblank mark, set $z_i$ to such a mark, breaking ties in a fixed order. Otherwise set $z_i=d_i$. These initial rows can differ from the rows eventually delivered by the broadcasts. A malformed packet or a default returned by the recursion is interpreted as a prescribed legal tuple for that sender, with a full row for an outer sender.
+
+\emph{Broadcasts starting in round 4.}
+For each unordered pair of distinct outer nodes, both witnesses broadcast their $z_i$ values using $\OM(t-2)$ on the nonleaders excluding that pair. The excluded pair listens passively as in Appendix~\ref{app:oral}. All these calls start in parallel. Both stages finish in round $t+2$. Before the first stage finishes, no recipient needs to know which pair it will use.
+
+\emph{Decision.}
+An honest leader decides $a_1$. Each other honest recipient uses the delivered data $\widehat d_i,\widehat v_b$ from the first stage. Set $w_j=\widehat v_j[j]$ for $j\in O$. If $\widehat v_b[j]\ne w_j$ for some $b\ne j$, use the two witness values from the call excluding the first such pair in a fixed order. Otherwise form two values locally, using $\mu(w)$ for both if it is nonblank and using $\widehat d_2,\widehat d_3$ otherwise. Apply the first applicable rule.
+\begin{enumerate}
+\item If at least $2f$ delivered rows have the same nonblank mark, adopt that mark.
+\item If the two witness values obtained above agree, adopt their value.
+\item Adopt the strict majority of the $m$ delivered $\widehat d_i$ values, with a fixed default if none exists.
+\end{enumerate}
+
+\subsection{Correctness}
+
+Since $m>2f+t-1$, every honest sender's first-stage data are delivered correctly. A conflicting pair $\{b,j\}$ contains a faulty node, since two honest outer nodes would report the same echo from $j$. Hence the selected second-stage calls have at most $f-1$ active faults. The inequality $m-2>2(f-1)+t-2$ guarantees integrity for honest witnesses. At a recipient with no conflict every honest outer row equals $w$. These integrity statements follow from \Le{lem:ordinary} even when different recipients find different conflicts.
+
+\emph{Honest leader.}
+All honest outer nodes echoed $F(x)$. An honest outer row cannot have an incorrect nonblank mark, since at most $f$ entries can differ from $F(x)$. If the fault set belongs to $\Aw$, all honest $d_i$ are correct. At most $f$ raw or delivered rows can have an incorrect mark. Thus rule 1 is safe and each honest witness uses the correct $z_i$. In the absence of a conflict, $w$ equals some honest row, so its mark is either correct or blank. In the latter case the local pair uses the delivered $\widehat d_i$ values of the witnesses. Thus in either branch the pair includes a correct entry from at least one honest witness. Equality then implies correctness in rule 2. Rule 3 is safe since the honest nonleaders form a strict majority. Outside $\Aw$ both witnesses are faulty and at most $t-2$ outer nodes are faulty. At least $|O|-(t-2)\ge2f$ honest outer rows then each have at least $2f$ truthful entries, forcing rule 1.
+
+\emph{Faulty leader and at most $t$ faults.}
+There are at most $t-1$ active faults in the first stage and, for any conflicting pair, at most $t-2$ in the corresponding second-stage calls. Since $m>3(t-1)$ and $m-2>3(t-2)$, the first-stage data are common and so are the selected pair and its delivered values, if needed. All decisions agree.
+
+\emph{Faulty leader and more than $t$ faults.}
+The fault set belongs to $\Aw$. Both witnesses are honest and at most $f-1$ outer nodes are faulty. Two distinct nonblank marks at honest outer nodes would require two sets of $2f$ echo senders with intersection at least $4f-|O|>f-1$. An honest sender in the intersection could not have sent both values. Thus only one nonblank mark can occur among honest rows.
+
+Every honest recipient obtains the actual pair $(z_2,z_3)$. For a recipient with a conflict this follows from integrity. Without a conflict all honest outer rows equal $w$, and there are at least $|O|-(f-1)\ge f+1$ such rows. If their mark is nonblank, both witnesses use it. If it is blank, neither sees enough other rows to change its $d_i$. In either case local reconstruction is exact.
+
+If any honest recipient applies rule 1, at least $2f-(f-1)=f+1$ honest rows carry its mark. Both witnesses must then use this mark, since no other mark has enough support. Every honest recipient adopts it by rule 1 or 2. Otherwise all use the same pair of witness values, and the honest $d_i$ agree and form a strict majority if rule 3 is needed.
+
+\subsection{A converse for shorter protocols}
+
+We now show why a shorter protocol fails. In the last rounds covered by \Le{lem:tail}, changing faulty packets cannot affect the decision. One round earlier, a weaker restriction survives. Under the conditions below, only packets addressed to the two witnesses can still matter. Prefixes in this argument specify the histories of honest nodes at a fixed source point. Whenever a comparison adds a faulty node, that node can emulate honesty up to the prescribed prefix. Each execution uses a static fault set.
+
+\begin{lemma}\label{lem:witness-invariance}
+Suppose $1\in B$, $B\cap\Wit=\varnothing$, $s=|B|\le t$, and $r=t+2-s$ rounds remain. Given a reachable prefix, the common decision depends on the remaining faulty packets only through the next packets from $B$ to nodes 2 and 3.
+\end{lemma}
+\begin{IEEEproof}
+Call the next two rounds $h$ and $h+1$. Once round $h$ is fixed, \Le{lem:tail} applies to the remaining $r-1$ rounds because $s+(r-1)-1=t$. It suffices to vary the round-$h$ packets from $B$ to one honest outer node $j$ at a time. Denote two choices by $u$ and $v$.
+
+We use descending induction on $s$. For $s=t$, just one round follows round $h$. Enlarge the faulty set to $B\cup\{j\}$, legal under $\Aw$ since $t+1\le f$. Have $j$ emulate honesty through its sends in round $h$. The remaining honest histories now agree through this round because $j$ cannot react to the change until round $h+1$. Apply the last-round case of \Le{lem:tail} to the two continuations that reproduce the original executions.
+
+Suppose $s<t$. Let $P$ and $Q$ be the rows of packets sent by honest $j$ in round $h+1$ after receiving $u$ and $v$, respectively. Fix identical packets from $B$ in round $h+1$, as permitted by \Le{lem:tail}. In executions with $B\cup\{j\}$ faulty, have $j$ emulate honesty through its sends in round $h$. The honest nodes have a common prefix through that round. The induction hypothesis at $s+1$ and $r-1$ shows that only the entries of the next row from $j$ to 2 and 3 can matter, given the fixed packets from $B$. In particular, all rows with entries $(P_2,Q_3)$ at the witnesses yield the same decision.
+
+Consider the row that equals $P$ everywhere except at 3, where it uses $Q_3$. Call this execution $E_j$. For comparison, construct $E_3$ with $B\cup\{3\}$ faulty. Here honest $j$ receives $u$ and sends $P$, and node 3 emulates honesty through its sends in round $h+1$. Use the same packets from $B$ towards the common honest nodes. Every node outside $B\cup\{j,3\}$ has identical histories in $E_j,E_3$ through round $h+1$. The differing packet to 3 cannot yet affect its sends. Maintain these equalities thereafter by using common packets from $B$ and letting the faulty copies of $j$ and 3 reproduce their respective honest counterparts' packets to the common honest nodes. The common honest set includes 2, so agreement gives the same decision in $E_j,E_3$.
+
+The honest prefix in $E_3$ through round $h+1$ also occurs if 3 simply emulates honesty throughout the original execution with choice $u$. Now \Le{lem:tail} applies with $r-2\ge1$ rounds left since $(s+1)+(r-2)-1=t$. Thus $E_j$ gives the original decision for $u$. Exchanging 2 and 3 and using the row equal to $Q$ except for $P_2$ at 2 gives the original decision for $v$. Both rows give the pair $(P_2,Q_3)$, so the induction hypothesis equates these decisions.
+\end{IEEEproof}
+
+For $2\le R\le t+1$, any target attainable in $R$ rounds under $\At$ must satisfy
+\begin{equation}
+ d_O(x,y)\le 2t-1-R\quad\Longrightarrow\quad F(x)=F(y).
+ \label{eq:relaxed-distance}
+\end{equation}
+Indeed, cover the differing outer coordinates by disjoint $J,K\subseteq O$ with $|J|=t+1-R$ and $|K|\le t-2$, padding $J$ if necessary. At least one outer node remains outside $J\cup K$.
+
+On $x$, corrupt $B=\one\cup J$ and fix its first packets to both witnesses to their fault-free values on $x$. Since $|B|=t+2-R$, \Le{lem:witness-invariance} forces the decision $F(x)$ by comparison with honest emulation. On $y$, corrupt $C=\Wit\cup K$. This set has size at most $t$ and the leader is honest, so the decision is $F(y)$. For each common honest outer recipient, the faulty senders in either execution copy their honest counterparts' packets from the other execution. This does not constrain the first packets to the witnesses. Synchronous causality permits precomputing these scripts. The common honest outer nodes have identical views, proving~\eqref{eq:relaxed-distance}.
+
+At $R=t+1$ this forces equality whenever $d_O(x,y)\le t-2$. The outer observations in~\eqref{eq:three-copies} are constant, so even after padding a faster protocol no nonconstant target is possible. One bit is feasible under $\Aw$ by majority among the three holders, hence is delivered in $t+2$ rounds by the protocol above. This proves \Th{th:relax-rounds}.

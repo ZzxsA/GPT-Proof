@@ -1,0 +1,159 @@
+\section{The general capacity theorem}\label{sec:general}
+
+Our starting point is a question about two records $x$ and $y$. Can any protocol give them different answers? Whenever the answer is no, we may merge the records. We will give two rules for making such mergers and prove that the resulting partition is itself attainable.
+
+\subsection{A graph on the support}
+
+Call a pair $(x,B)\in\supp\times\A$ a \emph{scenario}. It specifies the original record and who is faulty. An execution also specifies what the faulty nodes do. Call the scenario \emph{valid} when $B\in\V$, meaning that the protocol must return $F(x)$.
+
+Only $x_{H_B}$ is held by honest nodes. We say that the scenario \emph{matches} a vector $z\in\prod_i\XX_i$ when $x_{H_B}=z_{H_B}$. A collection of scenarios is \emph{compatible} if all of them match a single $z$. This is easy to check. For every two scenarios $(x,B),(y,C)$ in the collection, require
+\begin{equation}\label{eq:match}
+                  x_{H_B\cap H_C}=y_{H_B\cap H_C}.
+\end{equation}
+Indeed, each coordinate specified by any honest node then has a unique value. The remaining coordinates can be filled arbitrarily. We call $z$ a \emph{virtual record} because it may lie outside $\supp$.
+
+For $j=2,3$ write $Q^j$ for the condition that no $j$ members of $\A$ cover $N$. First assume $Q^2$, so that any two scenarios share an honest node. A \emph{cover} below means three members $B,C,D$ of $\A$ with $B\cup C\cup D=N$. Equivalently $H_B\cap H_C\cap H_D=\varnothing$.
+
+Build an undirected graph with vertex set $\supp$. Its edges require equality of the labels at their endpoints.
+
+\paragraph{The cover rule}
+For each cover $B,C,D$, join $x,y$ whenever~\eqref{eq:match} holds. The third set $D$ needs no record of its own. By downward closure, this rule tests the intersection $H_B\cap H_C$ exactly when that intersection is itself a legal fault set.
+
+\paragraph{The matching rule}
+Use groups of the following two forms.
+\begin{enumerate}
+\item A single valid scenario.
+\item Three scenarios whose fault sets cover $N$.
+\end{enumerate}
+Choose two groups, allowing repetition. If all scenarios in their union are compatible, join every pair of records occurring in that union.
+
+The cover rule uses only the possibility of a third fault set. Under the matching rule, the observations of every scenario in the comparison must match the same vector. In particular, comparing two valid singletons always invokes the matching rule, even if there is no cover. The proof below explains why certain triples have the same effect as singletons.
+
+\paragraph{The case in which $Q^2$ fails}
+Use the following replacement for both rules. If $n\ge3$, join $x,y$ whenever $x_i=y_i$ for at least one $i$. If $n=2$, use only coordinates $i$ for which $N\sm\{i\}\in\V$. Disjoint honest sets have no shared observer, so applying~\eqref{eq:match} to an empty intersection would give an unwarranted constraint.
+
+\subsection{The finest attainable answer}
+Let $K(x)$ be the connected component of $x$ in the graph just defined. To restrict the target to functions of $T$, add an edge whenever $T(x)=T(y)$ and denote the resulting component by $L(x)$. The letters $K,L$ also denote the random variables $K(X),L(X)$ when the argument is clear. The G\'acs--K\"orner common information $\GK(U,V)$ is the maximum entropy of a variable recoverable deterministically from either $U$ or $V$ separately~\cite{gk}.
+
+\begin{samepage}
+\begin{theorem}[General capacity]\label{th:general}
+In the model of \Se{sec:model}, a joint target is feasible in some finite number of rounds if and only if it is a function of $K$. With any prescribed statistic $T$, the feasible targets $F=g\circ T$ are exactly the functions of $L$. Every such target can be implemented within $f+3$ rounds. Consequently,
+\begin{equation}\label{eq:general}
+ \boxed{\ \co_\infty(P,\A,\V,T)
+       =H(L(X))=\GK(T(X),K(X))=\co_{f+3}(P,\A,\V,T).\ }
+\end{equation}
+When $Q^3$ holds, $f+1$ rounds suffice.
+\end{theorem}
+\end{samepage}
+
+To see how the entropy formula follows, suppose first that the statement about $K$ holds. A common function of $K$ and $T$ is constant along all edges defining $L$. Conversely $L$ is determined by each of $K$ and $T$. Choosing distinct names for its components attains their entropy. For a joint answer $T=X$, the capacity reduces to $H(K(X))$.
+
+Only the support enters the graph. The masses of its components determine the rate. With $M=|\A||\supp|$ explicit scenarios, direct enumeration of groups takes $O(nM^6)$ elementary operations under unit-cost symbol comparisons. This bound includes constructing the graph and finding its components. It says nothing about the size of the distributed decoder. We next prove necessity for an arbitrary protocol, then build a decoder for a particular exchange.
+
+\subsection{Converse via a chain of executions}\label{sec:necessity}
+
+Fix a correct protocol with deadline $r$. Extend its transition and decision maps arbitrarily to histories on which they were unspecified. For any vector $z$, let $U(z)$ be the calculation obtained by having all nodes run the honest algorithms on $z$. If $z\notin\supp$, no correctness condition applies to $U(z)$ itself.
+
+For each scenario $(x,B)$ matching $z$, have the nodes in $B$ replay their outgoing packets from $U(z)$. Induction gives every node of $H_B$ its view from $U(z)$. These nodes must agree. Under $Q^2$, the honest sets of any two matching scenarios intersect, so the common decision is the same for every matching scenario. Write $d(z)$ for it whenever a matching scenario exists. This definition concerns only nodes honest in at least one matching scenario. A valid match forces $d(z)=F(x)$. In particular $d(x)=F(x)$ on $\supp$.
+
+We now show why a cover can force a decision even in the absence of a valid match. The construction uses the indistinguishability principle of weak Byzantine agreement~\cite{weak,flm}. The choice of records on the two sides of the chain is essential here.
+
+\begin{lemma}[Joining two calculations]\label{lem:chain}
+Let $B,C,D$ be a cover whose honest sets intersect pairwise. Index a chain by $j=-r,\ldots,r+1$, with fault sets $B_j$ repeating $B,C,D$ in that order and $B_0=B$, $B_1=C$. Let $u,v$ agree on $H_B\cap H_C$. Suppose each position has a supported record $x^j$ matching $u$ under $B_j$ for $j\le0$, and matching $v$ under $B_j$ for $j\ge1$. There are legal executions at these positions with a common decision throughout the chain. The honest views at the two ends equal the corresponding views of $U(u)$ and $U(v)$, respectively.
+\end{lemma}
+\begin{IEEEproof}
+For each adjacent pair, keep every common honest recipient's view identical in the two executions. This holds at time zero, including across the boundary between 0 and 1. Suppose it holds before a round. A sender honest in both executions sends the same packet to that recipient by the induction hypothesis. If the sender is honest on only one side, copy that packet on the faulty side. If it is faulty on both sides, prescribe identical packets.
+
+At any position a given honest recipient can be subject to this constraint from at most one neighbor. Otherwise that recipient would be honest at three consecutive positions, contrary to the cover. Different recipients can be treated separately. This proves consistency of the construction, since sends use only earlier histories.
+
+Set unconstrained faulty packets to their values in the calculation for their side. For a sender faulty on both sides of a constrained pair, also use the common prescribed calculation if the pair lies on one side of the boundary, and choose any identical packets across the boundary. After $s$ rounds the honest views at $j\le-s$ still equal their views in $U(u)$, and those at $j\ge1+s$ still equal theirs in $U(v)$. Indeed, a copied packet in round $s$ can depend only on a neighboring execution at time $s-1$, where the same calculation applies in these ranges.
+
+At $s=r$ this proves the endpoint claim. Every adjacent pair has a common honest node with identical final views. Agreement within each execution now equates the decisions all the way along the chain. Each faulty script can be computed in advance and used at its own fixed fault set. The construction needs no access to another execution during the protocol.
+\end{IEEEproof}
+
+\paragraph{Necessity of the cover rule}
+Take $u=x$ and $v=y$, using $x$ throughout the left half and $y$ throughout the right half. At the ends the fault-free calculations give $F(x)$ and $F(y)$, since $\varnothing\in\V$. The lemma makes them equal. This argument needs pairwise intersections only for the three sets in the chosen cover.
+
+\paragraph{Necessity of the matching rule}
+Assume $Q^2$. Consider a compatible triple with fault sets $B,C,D$ and matching vector $z$. For its member $(x,B)$, use $x$ throughout the left half. On the right choose, at each position, the record assigned to its fault set by the triple. The boundary condition holds because $x_{H_B}=z_{H_B}$. The two endpoint decisions in \Le{lem:chain} are $F(x)$ and $d(z)$, so they coincide. Rotating the triple gives the same conclusion for its other members. A valid singleton already forces its label at $z$. Thus both groups in the matching rule force the same value.
+
+The two rules have distinct roles. Take three nodes, any one fault, $\V=\{\varnothing\}$ and support $\{000,011\}$. The two records agree at node 1, so the cover rule equates their labels. In contrast, a compatible triple in the matching rule must use the three singleton faults. The scenario hiding node 1 specifies an equal pair of bits at 2 and 3. The other scenarios both see node 1 and each sees one of these bits, so all three use that same record. The matching rule cannot join the two records. Section~\ref{sec:local} will show the converse phenomenon.
+
+\paragraph{When two fault sets cover the network}
+For $n\ge3$, partition $N$ into two nonempty legal sets by shrinking the two covering sets. For any $i$, split its part to isolate $\{i\}$, or split the other part if $\{i\}$ is already a part. This yields a partition into three nonempty legal sets. The complements of these parts intersect pairwise. Use the two parts other than $\{i\}$ as $B,C$ in the necessity proof for the cover rule. Then $H_B\cap H_C=\{i\}$, so $x_i=y_i$ forces $F(x)=F(y)$. Conversely, if each node can compute the target locally, zero rounds suffice.
+
+For $n=2$ both singleton faults are allowed. If $N\sm\{i\}\in\V$, silence by the other node forces $i$ to determine $F$ locally. In one round, exchange observations. Each node subject to this constraint always uses its local function. A node without the constraint uses the reported record if supported, and a default otherwise. Both honest nodes recover the target in the fault-free execution. A lone honest node has no agreement constraint with any other node, and meets validity whenever required. This proves both directions for the replacement rules.
+
+\subsection{Achievability in a bounded number of rounds}\label{sec:ach}
+
+Assume $Q^2$ and let $F$ respect the cover rule and the matching rule. Set $R=f+3$. We use a full-information protocol~\cite{fl}. In each round each honest node sends its entire previous view to every other node. Initially the view is the local observation. At each step the new view consists of the previous view and the received reports in sender order. The finite sets of report types are
+\begin{equation}\label{eq:typed}
+ \Omega_i^0=\XX_i,\qquad
+ \Omega_i^{t+1}=\Omega_i^t\times\prod_{p\ne i}\Omega_p^t .
+\end{equation}
+Replace silence and malformed reports by a fixed member of the expected type. Well-formed reports from faulty senders may be arbitrary and need not agree with previous reports. For an execution $e$, let $v_i^t(e)$ denote the view after $t$ rounds.
+
+\paragraph{What the decoder needs}
+Construct a finite graph of normalized executions. Join two executions if some node honest in both has the same final view in both. It suffices to show that all executions requiring validity in any one component prescribe the same label. Indeed, an honest node can look up the component of any execution containing its own identity and final view as an honest occurrence. All such executions are adjacent. Use the component's prescribed label, or $\bot$ if it has none. A view with no honest occurrence can be assigned $\bot$ as well. The table may be large, but the exchange and the lookup are finite.
+
+Fix a path of executions $e_0,\ldots,e_m$ whose two ends require validity. At position $a$ write $B_a$ for the fault set, $H_a=N\sm B_a$ for the honest set, $x^a$ for the actual record, and
+\[
+                         c_a=F(x^a)
+\]
+for the \emph{color} of that position. This is an analytical label. At a position without validity the actual decision need not equal its color. Our aim is to prove $c_0=c_m$, regardless of the length of the path.
+
+\paragraph{Comparing earlier views}
+On these same positions define graphs $G_s$, $0\le s\le f+2$, by
+\begin{equation}\label{eq:gs}
+ ab\in E(G_s)\quad\Longleftrightarrow\quad
+ v_i^{R-1-s}(e_a)=v_i^{R-1-s}(e_b)\quad
+       \text{for all }i\in H_a\cap H_b .
+\end{equation}
+The graphs are nested since views retain earlier views. All their edges are compatible pairs of scenarios. Every step of the original path lies in $G_0$. An honest recipient with equal final views received equal previous views from every common honest sender, and retained its own previous view.
+
+We use two facts repeatedly.
+\begin{enumerate}
+\item \emph{Propagation.} If a node $p$ is honest at every vertex of a path in $G_s$, its two ends are adjacent in $G_{s+1}$ for $s<f+2$. Along the path, the views of $p$ at time $R-1-s$ are equal. Reading that view one round earlier gives equality for every sender honest at both ends.
+\item \emph{Edges between different colors.} If $ab\in E(G_s)$ and $c_a\ne c_b$, then
+\begin{equation}\label{eq:mixed-strong}
+ H_a\cap H_b\cap H_D\ne\varnothing\qquad\text{for every } D\in\A.
+\end{equation}
+Otherwise $B_a,B_b,D$ form a cover and the cover rule forces equal colors. Thus a two-edge path with one edge between different colors always has a node honest at all three positions.
+\end{enumerate}
+
+\paragraph{Where to cut the original path}
+Mark each position requiring validity. Also mark every center $u$ of two edges $au,ub$ in $G_f$ such that $H_a\cap H_u\cap H_b=\varnothing$. Associate a valid position with its singleton scenario. For any other marked center choose one such triple $a,u,b$. The three colors agree by the cover rule applied to the two edges separately. At this stage $a,b$ may still be incompatible, so we cannot yet apply the matching rule.
+
+\begin{lemma}[Consecutive marks]\label{lem:compress}
+If $u,v$ are consecutive marked positions in the order of the original path, then $uv\in E(G_f)$.
+\end{lemma}
+\begin{IEEEproof}
+First take any interval $[l,r]$ with $l<r$ and no marked position strictly inside it. Suppose every strict interior position has a fault set containing the same set $D$ of size $d$ with $1\le d\le f$. We claim
+\begin{equation}\label{eq:gap}
+                          lr\in E(G_{f-d+1}).
+\end{equation}
+We prove this by descending induction from $d=f$ to 1. An empty interior gives an original step, hence an edge of $G_0$.
+
+For a nonempty interior, first suppose $p\in (H_l\cap H_r)\sm D$. List all positions of the interval at which $p$ is honest, including both ends. Between successive listed positions every interior fault set contains $D\cup\{p\}$. For $d=f$ there are no such interior positions. For $d<f$ apply the induction hypothesis with $d+1$. In either case successive listed positions are adjacent in $G_{f-d}$. Propagation along this list proves~\eqref{eq:gap}.
+
+If instead $H_l\cap H_r\subseteq D$, choose any strict interior position $w$. Both $H_l\cap H_w$ and $H_w\cap H_r$ are nonempty by $Q^2$, and both avoid $D$. Apply the first case, already established at the \emph{same} $d$, separately to $[l,w]$ and $[w,r]$. It follows that $lw,wr$ are edges of $G_{f-d+1}$ and hence of $G_f$. But $H_l\cap H_w\cap H_r=\varnothing$, so $w$ would be marked. This contradiction proves the claim.
+
+Now fix any $p\in H_u\cap H_v$ and list the positions from $u$ to $v$ where $p$ is honest. In each gap the interior fault sets contain $\{p\}$. By~\eqref{eq:gap} with $d=1$ the listed positions form a path in $G_f$. Empty gaps are original steps, covering also $f=0$. Along the list $p$ has the same view at time $R-1-f$. Repeat for \emph{each} common honest $p$. This is exactly~\eqref{eq:gs} for $uv$ at $s=f$, with no additional propagation step.
+\end{IEEEproof}
+
+\paragraph{Joining the two groups}
+If the ends have different colors, some consecutive marks $u,v$ have different colors. Let $U,V$ denote the groups of positions associated with $u,v$. All of $U$ has one color and all of $V$ the other. The lemma gives $uv\in E(G_f)$.
+
+For each $a\in U\sm\{u\}$, the path $a,u,v$ has a common honest node by~\eqref{eq:mixed-strong}. Propagation gives $av\in E(G_{f+1})$. Likewise $u$ is adjacent to every member of $V$ in $G_{f+1}$. All these cross edges join different colors.
+
+For $a\in U$ and $b\in V$ use $a,u,b$ in $G_{f+1}$. The edge $ub$ joins different colors, so $ab\in E(G_{f+2})$. Two members of $U$ are likewise adjacent via $v$, and two members of $V$ via $u$. Already adjacent positions need no extra step. Since $R-1-(f+2)=0$, all scenarios in the two groups agree on overlapping honest observations. They match a single virtual vector. The matching rule forces the colors to agree, a contradiction.
+
+The decoder is therefore well defined. The round bound uses one round to enter $G_0$, at most $f$ to connect consecutive marks, and two to obtain compatibility of both groups. Under $Q^3$ only valid positions are marked. With $R=f+1$, define the graphs only through $G_f$. The proof of \Le{lem:compress} is unchanged, and consecutive valid positions are already compatible. The matching rule for singletons finishes the proof of \Th{th:general}.
+
+\subsection{Independent samples}
+With a common static fault set throughout a block, let node $i$ receive the tuple of its observations from independent sources $P_1,\ldots,P_m$. Write $T^{[m]}$ for the tuple of their statistics. The block answer can be any joint function of this tuple. Then
+\begin{equation}\label{eq:add-general}
+ \co_\infty\bigl(\otimes_j P_j,\A,\V,T^{[m]}\bigr)
+          =\sum_{j=1}^m\co_\infty(P_j,\A,\V,T_j).
+\end{equation}
+Every block edge projects to an edge or equality in each coordinate. Conversely, lift a single-coordinate edge by fixing one supported value for each of the remaining samples throughout the comparison. All honest-coordinate agreements are preserved, as are equalities of statistics. For the matching rule, use the same fixed values in every scenario. Since the support is a product, paths can be lifted one coordinate at a time. Hence the block component index is exactly the tuple of individual indices, up to relabeling. Independence adds their entropies. Appendix~\ref{sec:views} proves additivity also at each fixed deadline.

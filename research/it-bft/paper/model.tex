@@ -1,0 +1,76 @@
+\section{Problem formulation}\label{sec:model}
+
+A consensus task in this paper has three specifications in addition to the source distribution. The fault family says who can fail. The validity rule says when the answer must be correct. The target statistic says which part of the source the answer may describe. 
+
+\subsection{Source and communication model}
+Number the nodes $N=[n]=\{1,\ldots,n\}$, where $n\ge2$. A source draws one vector $X=(X_1,\ldots,X_n)$ from a known distribution $P$ and gives node $i$ only its entry $X_i$. Each entry takes values in a finite set $\XX_i$. Uppercase letters denote random variables and lowercase letters denote their realized values. The support $\supp=\{x:P(x)>0\}$ consists of all observation vectors that can actually occur.
+
+For $S\subseteq N$, write $x_S=(x_i)_{i\in S}$ for the observations pooled by nodes in $S$. We will compare two records by counting the nodes whose observations change. Write $D(x,y)$ for the set of such nodes and $d_S(x,y)$ for their number in $S$. Thus
+\begin{equation}
+ D(x,y)=\{i:x_i\ne y_i\},\quad d_S(x,y)=|S\cap D(x,y)|,\quad d=d_N.
+\end{equation}
+
+Let $B$ denote the set of Byzantine nodes in one execution and put $H_B=N\sm B$. It is fixed before the draw and stays fixed throughout the protocol. The family $\A$ lists all allowed choices of $B$. It is nonempty, excludes $N$, and is downward closed, meaning that every subset of an allowed set is also allowed. Faulty nodes may coordinate, deviate arbitrarily, send inconsistent reports to different recipients, or remain silent. Write $f=\max_{B\in\A}|B|$ for the maximum fault count, unless a possibly larger budget is specified. We impose no computational bound. The converses use precomputed packets and hold even if the adversary cannot see honest messages in the current round.
+
+Communication uses a complete synchronous network of reliable point-to-point links. The receiver knows the immediate sender and detects an omission at the end of the round. A recipient cannot transfer a proof of what it received. There is no additional trusted setup. In round $t$, the message to $j$ from honest $i$ is an arbitrary deterministic function
+\begin{equation}
+ M^{(t)}_{i\to j}=\phi^{(t)}_{ij}\bigl(x_i,\mathsf{Hist}_i^{(t-1)}\bigr)
+\end{equation}
+of the observation $x_i$ and the history $\mathsf{Hist}_i^{(t-1)}$ of messages sent and received through round $t-1$. A node cannot react to a packet in the round in which it arrives.
+
+Packets are finite strings. The protocol has a fixed finite round bound, independent of the input and the attack. We may pad an early decision with prescribed idle behavior. We count a node's own entry locally whenever a procedure uses a vector of reports including that node. Missing or malformed entries are normalized deterministically. An erasure in an observation vector differs from every source symbol. We extend $D$ and $d_S$ to report vectors with erasures by the same coordinate comparisons.
+
+In particular, $\mathsf{Hist}_i^{(0)}$ is empty. An $r$-round protocol $\Pi$, with $r$ a nonnegative integer, consists of the send maps above and decision maps $\delta_i$. For a point $x$, a set $B$ and a Byzantine strategy $\sigma$, denote the decision of honest node $i$ by
+\begin{equation}
+ Y_i^\Pi(x,B,\sigma)=\delta_i\bigl(x_i,\mathsf{Hist}_i^{(r)}(x,B,\sigma)\bigr).
+\end{equation}
+The adversary can choose its messages adaptively. Correctness will be required for every possible choice of these messages.
+
+\subsection{Task and validity}
+
+Fix a statistic $T:\supp\to\ttt$ with finite range. Before the source is drawn, choose a map $g$ and prescribe the answer $F=g\circ T$. We call $F$ the \emph{target} and a value $F(x)$ a \emph{label}. The decision alphabet is $F(\supp)\cup\{\bot\}$, where $\bot$ is a distinct default. Fix a validity family $\V$ with $\varnothing\in\V\subseteq\A$.
+
+\begin{definition}[Zero-error IT-BFT]\label{def:task}
+A protocol implements $F$ by round $r$ if for every $x\in\supp$, every $B\in\A$ and every strategy $\sigma$, all honest nodes decide by round $r$ and, for every $i,j\in N\sm B$,
+\begin{align}
+ Y_i^\Pi(x,B,\sigma)&=Y_j^\Pi(x,B,\sigma) &&\text{(agreement)},\label{eq:agreement}\\
+ B\in\V\quad &\Longrightarrow\quad Y_i^\Pi(x,B,\sigma)=F(x) &&\text{(validity)}.\label{eq:validity}
+\end{align}
+A target is feasible at deadline $r$ if such a protocol exists, and feasible without a deadline if some finite $r$ suffices.
+\end{definition}
+
+The point $x$ includes the original observations of faulty nodes, even if they never report them. For $B\notin\V$ any common decision in the decision alphabet is allowed. We distinguish
+\begin{align}
+ \V&=\A &&\text{(all-execution validity)},\nonumber\\
+ \V&=\Vo(\A):=\{B\in\A:1\notin B\} &&\text{(honest-leader validity)}.\label{eq:vo}
+\end{align}
+We abbreviate $\Vo(\A)$ to $\Vo$ when $\A$ is understood. We also write $T=X_1$ for the projection $x\mapsto x_1$ and $T=X$ for the identity $x\mapsto x$. The first choice permits a \emph{leader target} $h(x_1)$. The second permits any \emph{joint target} $F(x)$. In either case, the protocol may use all observations. Node 1 may determine when validity applies even if its observation alone cannot determine the answer.
+
+\subsection{Relation to classical Byzantine agreement}
+
+Classical Byzantine broadcast prescribes the sender's entire input when the sender is honest~\cite{lsp}. This is the special case $F(x)=x_1$, $\V=\Vo$ with arbitrary sender inputs independent of the other observations. In Byzantine consensus with unanimity validity, honest nodes proposing a common value must decide that value. Here the source instead specifies which records can occur, and a target assigns an answer even to records on which honest observations are all different. Requiring that answer even for faulty leaders can make the task stricter. Choosing the target and restricting the support can make it easier.
+
+Why index validity by fault sets? If the leader alone sees a private bit and can be faulty, it can send the same messages for either value of that bit. No other node can then be required to return the true bit in both cases. All-execution validity asks whether the other observations remove that ambiguity. Honest-leader validity allows both executions to have the same decision, while retaining the full agreement requirement. We will see that this distinction can matter even with a fixed source and a fixed target.
+
+\subsection{Rate and capacity}
+
+A constant target is always feasible. To distinguish it from recovering part or all of a record, we measure the information retained by the prescribed answer. We write $H$ for Shannon entropy and $I$ for mutual information. All logarithms have base two.
+
+\begin{definition}[Consensus rate and capacity]\label{def:rate}
+For a correct protocol implementing $F$, the rate is $R=H(F(X))$. For $r\ge0$, define
+\begin{equation}
+ \co_r(P,\A,\V,T)=\max_{\substack{F=g\circ T\\F\ \text{feasible in at most }r\text{ rounds}}} H(F(X)),
+ \qquad \co_\infty=\sup_{r\ge0}\co_r .
+ \label{eq:rate}
+\end{equation}
+\end{definition}
+The rate counts bits per source sample. A \emph{round} is one simultaneous communication step within that sample's consensus instance. Recovering three independent fair bits in two rounds gives rate 3. The rate measures information retained per record. A throughput measure would also charge for elapsed time or communication. Message length and computation are unpriced, and reports need not be secret.
+
+For each fixed attack with $B\in\V$, the decision $Y$ equals $F(X)$, so its mutual information with $X$ is $I(X;Y)=H(F(X))$. This explains why the rate is a property of the target. An encoder may discard information and thereby make a target unattainable. Two protocols that correctly implement the same target have the same rate. We need no distribution on attacks and make no such assertion about $Y$ when $B\notin\V$.
+
+A fault-free run fixes $F$ on the support. Relabeling its outputs changes neither feasibility nor entropy. There are only finitely many partitions of $\supp$ into equal-output classes, so some finite deadline attains $\co_\infty$.
+
+In the terminology of~\cite{isit25,isit26}, one consensus instance corresponds to one sample here. The leader proposal in~\cite{isit25} corresponds to $h(X_1)$. In~\cite{isit26}, composing the local proposals with the decision map yields a joint $F(X)$, and identity proposals allow every joint map.
+
+The distinction between the target and the transcript is essential. Appending one's observation to every message may increase transcript entropy without changing the decision. Counting such messages would give credit for information on which the honest nodes never agree. Definition~\ref{def:rate} credits only $F(X)$. Section~\ref{sec:general} also shows that measuring one sample entails no loss under joint coding of independent copies.
+

@@ -1,0 +1,148 @@
+\section{Sharp deadlines and explicit protocols}\label{sec:rounds}
+
+How long must the nodes interact to attain the capacity? We keep $n=2f+k$ with $1\le k\le f$ throughout this section. A committee can attain capacity in a number of rounds determined by the local fault budget. We first give the result for $\Ac$ of~\eqref{eq:committee}. We then show that allowing a few failures anywhere can increase that number even when the capacity stays fixed.
+
+\begin{theorem}[Committee deadlines]\label{th:rounds}
+Under $\Ac$ and honest-leader validity, the targets $F=g\circ T$ feasible in one round are exactly those determined by every group in $\Ha$. The following bounds hold uniformly over finite sources and statistics.
+\begin{enumerate}
+\item If $k\le c$, then $\co_1=\co_\infty$. The worst-case deadline is one round except when $n=3$ and $c=1$, in which case zero rounds suffice.
+\item If $k>c$, then $\co_{c+1}=\co_\infty$. For each positive integer $\ell$ there is a source with $T=X_1$ for which $\co_c=0$ and $\co_{c+1}=\ell$.
+\end{enumerate}
+In both cases the stated sufficient deadline implements every feasible target.
+\end{theorem}
+
+\subsection{What a short deadline forces}\label{sec:short}
+We use the following local version of the argument behind the round lower bound of Fischer and Lynch~\cite{fl}. Say that $B$ \emph{forces correctness} for a protocol if the decision is $F(x)$ for every supported $x$ and every behavior of $B$. Some sets can force correctness even when validity makes no such demand.
+
+\begin{lemma}[Independence of the remaining faulty messages]\label{lem:tail}
+Fix a source point, a static fault set $B$, and a reachable prefix of honest histories with $r\ge1$ rounds left. Suppose every superset of $B$ obtained by adding at most $r-1$ nodes is legal and leaves at least two honest nodes. For any protocol satisfying agreement, the common decision is independent of all remaining packets from $B$.
+\end{lemma}
+\begin{IEEEproof}
+For $r=1$, vary the faulty packets to one honest recipient at a time. Another honest recipient retains its entire view and hence its decision. Agreement proves the claim.
+
+For $r>1$, the induction hypothesis for $B$ makes the behavior after the next round immaterial once that round is fixed. Again change only the next packets to a single honest node $j$. Reproduce the two executions with $B\cup\{j\}$ faulty, having $j$ emulate its previous honest behavior up to and including its sends in the changed round. The remaining honest nodes have identical histories through that round because $j$ cannot react to the change until the following round. The induction hypothesis for $B\cup\{j\}$ with $r-1$ rounds left applies to the two continuations, including the continuations that reproduce the two original executions. Thus the decisions agree. All enlarged sets are static in their respective executions.
+\end{IEEEproof}
+
+At the empty prefix, compare the faulty behavior with honest emulation by the same nodes. In the latter case the honest views coincide with a fault-free execution, which requires the answer $F(x)$. Thus every $B$ satisfying the lemma's hypothesis forces correctness. In particular, if every legal set leaves at least two nodes honest, a one-round protocol already satisfies all-execution validity whenever it requires correctness at $\varnothing$. Here $n-f=f+k\ge2$. The one-round characterization therefore follows from \Th{th:main} and the decoder of \Th{th:all}.
+
+For $k\le c$, $\Ho=\Ha$ since $q=c$. Every group tested is a $c$-subset of $W$. If an outer node exists, give a fair bit to all committee members and constants to all outer nodes. The bit passes every test but an outer node needs a message to learn it. If $W=N$ and $c\ge2$, give the bit to everyone except one nonleader. Again the bit passes every test and zero rounds fail. If $W=N$ and $c=1$, every node determines every feasible target on its own. This proves the first case of \Th{th:rounds}.
+
+\begin{proposition}\label{prop:deadline}
+For $1\le r\le c$, a target attainable in $r$ rounds under $\Ac$ and honest-leader validity must satisfy
+\begin{equation}
+ \left.
+ \begin{aligned}
+ d(x,y)&\le2f-r+1\\
+ d_W(x,y)&\le2c-r+1
+ \end{aligned}
+ \right\}\quad\Longrightarrow\quad F(x)=F(y).
+ \label{eq:rounddistance}
+\end{equation}
+\end{proposition}
+\begin{IEEEproof}
+Split $D(x,y)$ between $B,C$ with total capacities $f-r+1,f$ and committee capacities $c-r+1,c$, respectively. Place 1 in $B$ if it differs, then allocate all other committee positions first and fill the remaining spaces with outer positions. This is possible by the two inequalities, and $C$ avoids 1. Every enlargement of $B$ by up to $r-1$ nodes is legal and leaves at least two honest nodes. Thus $B$ forces correctness by \Le{lem:tail}, while $C$ does so by validity. Complete the common honest entries to a vector $z$ with $z_{N\sm B}=x_{N\sm B}$ and $z_{N\sm C}=y_{N\sm C}$. The all-honest computation on $z$ can be replayed by the faulty nodes in either scenario. A node outside $B\cup C$ exists since $n>2f$. It has identical views and must give both labels.
+\end{IEEEproof}
+
+To see the lower bound when $k>c$, let $U$ be uniform on $\{0,1\}^\ell$. Give $U$ to node 1 and to a fixed set of $2(f-c)+1$ outer nodes. Give every other node a constant. Exactly $k-c-1$ outer nodes lack $U$. Every group in $\Ho$ sees $U$, either at 1 or among its $k-c$ outer nodes. Thus \Th{th:main} gives capacity $\ell$ with $T=X_1$. Yet distinct support points differ in only one committee position and $2(f-c)+1$ outer positions. Their total distance is $2f-2c+2\le2f-c+1$. Equation~\eqref{eq:rounddistance} at $r=c$ forces the same label at all support points. This proves the lower bound.
+
+For example, when $c=1$ and $k>1$, the best feasible answer on this source is constant in one round, yet a second round yields all $\ell$ bits, as we show next. Assume $k>c$ and fix a target $F$ determined by each group in $\Ho$. In every exchange we replace missing or malformed fields by fixed defaults and use a fixed ordering for any remaining choices.
+
+\subsection{Two rounds for three committee members}\label{sec:two}
+
+Let $c=1$ and $W=\{1,2,3\}$. The two witnesses, nodes 2 and 3, first compute the answer they would expect if the leader were honest. Each echoes that provisional answer. If the echoes disagree, a committee fault has consumed one unit of the global fault budget. The decoder can then use the outer reports with an error budget of $f-1$.
+
+In the protocols below, $r^i_j$ is the observation that node $j$ reports to node $i$ in round~1, with an erasure for a missing or malformed report. Node $i$ records $r^i_i=x_i$ for itself. Its vector of all $n$ reports is $r^i$.
+
+\emph{Round 1.} Exchange observations. Each node $i$ computes a provisional label $a_i=F(y)$ from any $y\in\supp$ with
+\begin{equation}
+             y_1=r^i_1,\qquad d(r^i,y)\le f.
+             \label{eq:provisional}
+\end{equation}
+Use $\bot$ if no point qualifies. Two candidates agree on at least $k$ coordinates including 1, so their labels agree. In particular, if 1 is honest, every honest $a_i$ equals $F(x)$. This last statement needs only the global fault limit. We deliberately impose no local discrepancy bound in~\eqref{eq:provisional}.
+
+\emph{Round 2.} Each witness sends its $a_i$ to all nonleaders. The honest leader decides $a_1$. A nonleader $p$ includes its own echo if it is a witness. If the two echoes agree, it decides that value. Otherwise it selects a witness $i$ whose echo equals $a_p$ if one exists, choosing either witness by a fixed rule if neither matches. It decides $F(y)$ from any supported point satisfying
+\begin{equation}
+          y_i=r_i^p,\qquad d_O(r^p,y)\le f-1 .
+          \label{eq:disagree}
+\end{equation}
+Use $\bot$ on an empty candidate set. For total decision rules, break any ambiguity on unreachable inputs by a fixed ordering.
+
+If 1 is honest, at least one witness is honest and its echo is correct. Equal echoes are then correct, and a disagreement selects an honest witness. If 1 is faulty, both witnesses are honest. The two echoes therefore arrive consistently at all honest nodes, so they all see the same branch. In the equal case agreement suffices. In the unequal case the selected witness is again honest. In either situation unequal echoes at an honest recipient imply a committee fault, leaving at most $f-1$ outer faults. The true point qualifies in~\eqref{eq:disagree}. Any two candidates agree at $i$ and on at least
+\[
+           |O|-2(f-1)=k-1
+\]
+outer positions. The corresponding test in $\Ho$ gives the true label at every honest recipient, even if different witnesses were selected.
+
+\emph{Leader targets.} For $F(x)=h(x_1)$ the leader can simply send $h(x_1)$ in round~1. Each nonleader $i$ uses its direct leader report as $a_i$, with $\bot$ for a malformed label. The other nodes still send their observations. The witnesses echo the label as received. The leader decides its own value. The argument above uses only the correctness of honest provisional answers when the leader is honest, so it applies to this simpler version as well.
+
+\begin{samepage}
+\emph{An execution with unequal echoes.} Return to the draw $(U,V,Z)=(1,0,1)$ in Table~\ref{tab:copies} and take the full three-bit target. Let 1 and 4 be faulty. Node 1 reports $(1,0)$ to witness 2 and $(1,1)$ to witness 3. Node 4 reports $(1,1)$ to both. Nodes 5 and 6 truthfully report $(0,1)$.
+\begin{itemize}
+\item Witness 2 finds the candidate $(1,0,1)$. Only node 4's report disagrees with it.
+\item Witness 3 finds $(1,1,1)$. The two disagreements are at nodes 5 and 6, within the first decoder's budget of two.
+\end{itemize}
+The echoes differ. Now either witness supplies the true pair $(U,Z)=(1,1)$, and at most one outer report can be wrong. Nodes 5 and 6 settle the remaining bit, $V=0$. All honest nodes obtain $(1,0,1)$.
+\end{samepage}
+
+\subsection{A protocol for a committee of size \texorpdfstring{$3c$}{3c}}\label{sec:large}
+For $c\ge2$, set $M=W\sm\one$. Only the $3c-1$ members of $M$ act as senders in the recursive broadcasts below. The leader and all outer nodes listen without relaying these broadcasts. Write $p$ for the number of faults in $M$. The difficulty is that $p=c$ exceeds the usual agreement guarantee for this population. In that case the leader must be honest. We use this implication to supply an additional field whose honest values settle the decision.
+
+Each node computes both a provisional label $a_i$ and a mark $u_i$. The mark asks whether the label still fits the reports if the committee uses up all $c$ faults allowed within it. This leaves only $f-c$ faults outside. A blank mark means that the stronger check failed. If the committee actually contains $c$ faulty nodes, this check will help even when the ordinary broadcast procedure has too few honest relays for its usual guarantee.
+
+\emph{Round 1.} Exchange observations. Node $i$ forms the list
+\begin{equation}
+ L_i=\{y\in\supp:y_1=r^i_1,\ d(r^i,y)\le f,\ d_W(r^i,y)\le c\}.
+\end{equation}
+Two entries agree in at least $k$ positions overall and at least $c$ in $W$, including 1. They have the same label by~\eqref{eq:ho}. Set $a_i$ to that label, or $\bot$ if $L_i$ is empty. Node $i$ also computes a mark
+\begin{equation}
+ u_i=
+ \begin{cases}
+  a_i & \text{if some }y\in L_i\text{ has } d_O(r^i,y)\le f-c,\\
+  \blank & \text{otherwise}.
+ \end{cases}
+ \label{eq:marks}
+\end{equation}
+The blank $\blank$ is distinct from every label and from $\bot$. All nodes compute a mark, even the passive recipients.
+
+\begin{lemma}[Properties of the marks]\label{lem:marks}
+The following statements hold at honest nodes.
+\begin{enumerate}
+\item If 1 is honest, every $a_i$ equals $F(x)$ and every nonblank $u_i$ equals $F(x)$.
+\item If $p=c$, every $u_i$ equals $F(x)$.
+\item If $p=c-1$, every nonblank $u_i$ equals $F(x)$, including when 1 is faulty.
+\end{enumerate}
+\end{lemma}
+\begin{IEEEproof}
+With an honest leader the true point is in $L_i$. For $p=c$ the leader is honest and at most $f-c$ outer nodes are faulty, so $x$ passes the stronger test as well. For $p=c-1$ and a faulty leader, at most $f-c$ faults are outer. Compare $x$ with any point $y$ certifying a mark. Among the active nodes the two points agree on at least
+\[
+        (3c-1)-(c-1)-c=c
+\]
+positions. Among the outer nodes they agree on at least $\max(0,|O|-2(f-c))=b$ positions. Together these form a test in $\Ho$ excluding 1.
+\end{IEEEproof}
+
+\emph{Rounds 2 through $c+1$.} Each $j\in M$ broadcasts $a_j$ using the oral-messages recursion $\OM(c-1)$ of~\cite{lsp} and $u_j$ using the modification in Appendix~\ref{app:oral}. In both cases the $3c-1$ active nodes exchange reports along paths of distinct senders for $c$ rounds, then compute majorities from the leaves up to the root. All calls run in parallel with distinct tags. The modification changes a tie rule near the bottom of the recursion. It uses the original round-2 reports of the marks and the recipient's own mark. Lemmas~\ref{lem:ordinary} and~\ref{lem:modified} give the following guarantees.
+\begin{itemize}
+\item For $p\le c-1$, all honest nodes deliver the same two vectors, with correct entries for all honest senders.
+\item For $p=c$, each honest sender's mark is preserved at every honest recipient.
+\end{itemize}
+
+\emph{Decision.} Use a nonblank strict majority of the delivered marks if one exists, counting blanks in the denominator. Otherwise use a strict majority of the $a$ vector, with $\bot$ if none exists. All majorities are over the $3c-1$ active identities.
+
+For $p=c$, the $2c-1$ honest active nodes form a strict majority because $c\ge2$. Their delivered marks are all $F(x)$. For $p\le c-1$, common vectors guarantee agreement. If 1 is honest, any nonblank majority includes an honest mark and is correct. The fallback is correct as well since the honest $a$ entries form a strict majority. This gives the required $c+1$ rounds.
+
+Together with the two-witness case and the lower bound in \Se{sec:short}, this proves \Th{th:rounds}.
+
+\emph{Intermediate validity.} The same deadline suffices for $\Vo\subseteq\V\subseteq\Ac$. To compute $a_i$, use all $y\in\supp$ with $D(r^i,y)\subseteq B$ for some $B\in\V$. Any two candidates have the same label by the additional tests $\HH(\V)$ in \Se{sec:committee}. Under a valid fault set the true point qualifies. For $c=1$ keep the second-round rule unchanged. If the leader is faulty in a valid execution, both witnesses honestly echo the correct answer. For $c\ge2$, compute $u_i$ by the original test~\eqref{eq:marks} on $L_i$. Each entry of $L_i$ also qualifies for the enlarged list, since its discrepancy set avoids 1 and is legal. Thus all honest nonblank marks are correct on valid executions. The other mark properties and the agreement proofs still apply.
+
+\subsection{Relaxing the placement guarantee}\label{sec:relaxed-deadline}
+
+For $c=1$, consider the family $\At$ in~\eqref{eq:family-t}. It allows any $t$ faults, while a larger fault set must still respect the limit of one fault in $W$. In the range $2\le t<k$, \Th{th:relax} guarantees that all targets feasible under $\Aw$ remain feasible. Achieving the same rate can take longer.
+
+\begin{theorem}[Deadline under relaxed placement]\label{th:relax-rounds}
+Let $2\le t<k$. Under $\At$ and honest-leader validity, every feasible target is attainable in at most $t+2$ rounds. The bound is sharp even for a leader target. For the source in~\eqref{eq:three-copies} with one shared fair bit and $T=X_1$,
+\[
+              \co_{t+1}=0,\qquad \co_{t+2}=1 .
+\]
+\end{theorem}
+
+The two-round protocol relied on having at least one honest witness. Now both witnesses may be faulty, in which case at most $t-2$ faults lie outside the committee. We use the outer nodes' reports to detect a value in this case. To cope with inconsistent reports we run two overlapping stages of recursive broadcast. For the lower bound, the key is to show that suitably restricted first messages to the witnesses determine the decision in a shorter protocol. Appendix~\ref{app:relax} gives the construction and the converse.

@@ -1,0 +1,58 @@
+\section{A finite characterization at any deadline}\label{sec:views}
+
+Here we give an exact finite procedure for each deadline $r$, including those below the bound in \Th{th:general}. The graph now includes all possible views. We reuse the exchange of \Se{sec:ach} and first show why no other encoders improve on it.
+
+\begin{lemma}\label{lem:views}
+Every target feasible in at most $r$ rounds is feasible by $r$ rounds of the full-information exchange followed by local decision maps.
+\end{lemma}
+\begin{IEEEproof}
+Fix a protocol padded to $r$ rounds. Assign arbitrary transitions to any undefined histories. For each $v_i^s$ compute a simulated local state. At depth zero use the prescribed initialization at the reported observation. At depth $s+1$ start from the simulated state for the first factor of~\eqref{eq:typed}. For each incoming report $w_j\in\Omega_j^s$, recursively compute the simulated state of $j$ and apply its round-$(s+1)$ encoder for recipient $i$. Feed these packets into the transition for $i$. The recursion also determines all of $i$'s own simulated sends.
+
+In any execution of the exchange, this procedure produces exactly the honest states of one execution of the original protocol. To see this, prescribe the translated packets on links from faulty to honest nodes. They are allowed to be different at different recipients and inconsistent across time. Honest-to-honest packets are correct by induction. Thus applying the original decisions to the simulated states works for every behavior in the exchange. Restricting malformed packets to a single replacement causes no difficulty, since every translated faulty packet is permitted by the original model.
+\end{IEEEproof}
+
+\subsection{Connecting the decisions that must agree}
+If node $i$ sees the same view in two executions, it must make the same decision in both. We can record this constraint by using a single vertex $(i,v)$ for every occurrence of a given view $v$ at node $i$.
+
+Build an undirected graph $\G_r$ with one source vertex per $x\in\supp$ and one view vertex per $(i,v)$ with $v\in\Omega_i^r$. Each edge represents a required equality. Use three rules.
+\begin{enumerate}
+\item \emph{Target.} Join $x$ and $y$ whenever $T(x)=T(y)$.
+\item \emph{Agreement.} In each execution, join all pairs of honest final views $(i,v_i^r)$.
+\item \emph{Validity.} If that execution has $B\in\V$, also join its source point $x$ to every honest final view.
+\end{enumerate}
+Enumerate every source point, every allowed fault set, and every sequence of well-formed packets from faulty nodes to honest ones over the $r$ rounds. This is finite. An execution in which validity is absent still contributes agreement edges. Those edges can connect two prescribed answers through shared views.
+
+\begin{theorem}[Capacity at a fixed deadline]\label{th:views}
+Let $L_r(x)$ be the component of the source vertex $x$ in $\G_r$. For arbitrary $\A,\V,T$ in \Se{sec:model}, the feasible targets in at most $r$ rounds are exactly the functions of $L_r$. Consequently
+\begin{equation}
+                    \co_r(P,\A,\V,T)=H(L_r(X)).
+                    \label{eq:viewcap}
+\end{equation}
+\end{theorem}
+\begin{IEEEproof}
+By \Le{lem:views}, any feasible target admits local decisions on the view vertices. Assign its labels to the source vertices. The statistic constraint, agreement, and validity give equal values across each of the three kinds of edges. Conversely, a target constant on the source vertices of each component defines a decision on every view vertex of that component. Use $\bot$ on components containing no source vertex. Each execution gives a clique of honest view vertices, attached to the correct source whenever validity applies. This implements the target. Choosing distinct labels for distinct source components attains~\eqref{eq:viewcap}.
+\end{IEEEproof}
+
+\subsection{Joint coding across independent samples}
+Let $X^{(1)},\ldots,X^{(m)}$ be independent source vectors with laws $P_1,\ldots,P_m$ on the same nodes. Each node receives its tuple of observations and the same static set is faulty throughout the block. Let $T^{[m]}$ be the tuple of statistics $T_j(X^{(j)})$. The block target may be any joint function of this tuple.
+
+\begin{corollary}[Additivity]\label{cor:product}
+For any common $\A,\V$ and $r\in\{0,1,\ldots\}\cup\{\infty\}$,
+\begin{equation}
+ \co_r\bigl(\otimes_j P_j,\A,\V,T^{[m]}\bigr)
+       =\sum_{j=1}^{m} \co_r(P_j,\A,\V,T_j).
+ \label{eq:add}
+\end{equation}
+\end{corollary}
+\begin{IEEEproof}
+Fix a finite $r$. By~\eqref{eq:typed} a view of a block is canonically a tuple of views, all at the same node. Represent every faulty transmission by its normalized, well-formed report before projection. Each coordinate of the resulting block execution is a legal execution with the same fault set. This step does not require different alphabet sizes to use compatible defaults. Thus any path between block source vertices projects to a path, allowing repetitions, in every coordinate graph.
+
+For the converse, fix support points in all but one coordinate. Lift a path in the remaining graph by augmenting each source vertex with these fixed points and every view vertex at node $i$ with $i$'s fault-free views on the fixed points. An edge due to equality of statistics remains such an edge. For an edge due to an execution, keep its fault set and script in the varying coordinate. In each fixed coordinate have even the faulty nodes send the fault-free packets. These are legal joint reports. They produce the required fixed views at every honest node regardless of which set was faulty for that edge. Thus successive edges lift consistently, even when their fault sets differ.
+
+Since the support is a product, we can concatenate these paths one coordinate at a time. The component of a block source point is therefore indexed exactly by its tuple of individual components. Independence gives~\eqref{eq:add} by \Th{th:views}. Taking the limit of the nondecreasing capacities proves the case $r=\infty$.
+\end{IEEEproof}
+
+For independent repetitions the best rate per sample is consequently unchanged by joint encoding, at the same communication deadline. The proof uses a full product of supported inputs and exact correctness even on rare inputs. The uniform bound in \Th{th:general} comes from the path argument in \Se{sec:ach}.
+
+\subsection{Independent randomness at zero error}
+All deterministic results in this paper extend to the same bounded-round model with private or public random tapes independent of the observations and the fault set, if correctness holds with probability one for every fixed attack and support point. Indeed, there are only countably many fixed faulty scripts of finite strings, and finitely many sets and source points. Fix all tapes in the intersection of their probability-one correctness events. Any violating execution of the resulting deterministic protocol, including one with adaptive messages, would induce a violating fixed script by recording its faulty packets. This reduction uses the fixed deadline and zero error. It gives no small-error converse.

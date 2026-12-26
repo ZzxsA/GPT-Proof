@@ -30,7 +30,11 @@ For example, $100=88+8+4=(3^4+7)+(1+7)+(3+1)$. At target 8, setting $b=0$ allows
 
 Sun's second assertion of 1(ii) requires pairwise nondivisibility for summands of the form $3^a+5^b$. This folder proves distinctness. Conjecture 2 in the same entry asks about all sufficiently large even integers. Its quantifier allows the finite failures at 4 or 8. [OEIS A362861](https://oeis.org/A362861)
 
-T. D. Noe tabulated the allowed summands in 2013. Brown's 1961 criterion supplies the positive-case argument. Searches using Sun's entry number, equivalent expressions for the summands, and the three-pair classification did not locate an earlier explicit proof of the specific claim. [OEIS A226816](https://oeis.org/A226816) · [Normalized summands](https://oeis.org/A226791) · [Brown's paper](https://doi.org/10.2307/2311150)
+T. D. Noe tabulated the allowed summands in 2013. Brown's 1961 criterion supplies the positive-case argument. [OEIS A226816](https://oeis.org/A226816) · [Normalized summands](https://oeis.org/A226791) · [Brown's paper](https://doi.org/10.2307/2311150)
+
+Other proofs for $(3,7)$ include those by [mrtea7300-netizen](https://github.com/mrtea7300-netizen/resolved-open-conjectures/blob/bb8c016e6924e196f43530a8a6690e2a635d90c7/proofs/A362861/README.md) and [EricSpencer00 (with Claude Opus 5.5)](https://github.com/HorneSci/oeis-proofs/blob/edaf348e4496629256974523f0d1b8668bb81633/proofs.md#L5-L8), [Krgrocon (with Codex)](https://github.com/lefttosolve2/open-math-agents/blob/f392cc98bb7bf0863585f66fb415067190b372d7/proofs/oeis-a362861.lean) and [Smart-turtle](https://github.com/Smart-turtle/oeis-lean-proofs/blob/c643bab3bc8938f78615e80677dbe76261a69d70/A362861.lean). For $(3,5)$, see also [Kerr, Sun and Huang, Example 1.1](https://hexagonmath.org/2612.07910v1).
+
+Krgrocon's [`complete_fixed`](https://github.com/lefttosolve2/open-math-agents/blob/f392cc98bb7bf0863585f66fb415067190b372d7/proofs/oeis-a362861.lean#L282-L289) uses $k-1$ columns after an initial block. Smart-turtle's [`powerParameters`](https://github.com/Smart-turtle/oeis-lean-proofs/blob/c643bab3bc8938f78615e80677dbe76261a69d70/A362861.lean#L521-L532) uses $k-1$ offsets for eventual representation. The note [*Sharp exponent bounds for universal sums of powers of two odd bases*](https://hexagonmath.org/2612.08066v1) determines the minimum number of second exponents needed for universality in each ordering of the bases, and proves a sharp stability bound. The Lean files here cover the classification and the two-column constructions for $k=3$.
 
 ## Reproduce
 

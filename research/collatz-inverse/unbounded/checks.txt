@@ -1,0 +1,10 @@
+$ python3 check.py
+matched witnesses and intersecting enclosures 18
+depth 1 exact maximum witness 1 value 1.000000000
+depth 2 exact maximum witness 1 value 1.142857143
+depth 3 exact maximum witness 10 value 1.778143990
+depth 4 exact maximum witness 37 value 1.547181133
+depth 5 exact maximum witness 118 value 2.265312309
+depth 6 exact maximum witness 658 value 1.971361252
+finite upper quantile tests 7
+adjusted records and unit extensions 849

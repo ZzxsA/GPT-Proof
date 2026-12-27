@@ -5,6 +5,7 @@ caps, parameters, targets, visits, peak equalities: 50 8 7160 38763 458
 $ python3 check_extra.py
 Local {'cases': 25885, 'kept': 24901, 'frontier': 12659, 'intermediate_cap_failure': 334}
 Cores {'actual_records': 5595, 'synthetic_records': 1504, 'accepted_empty_core': 1510, 'rejected': 3410, 'equal': 0}
+Nonconsecutive cores [0, 3] gap ratio 88/81 height at 62 checked
 Merged synthetic dates 5040
 Renewal exact coefficients 343
 Spectral check (finite truncation only)

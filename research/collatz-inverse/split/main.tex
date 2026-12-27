@@ -1,0 +1,1045 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105C64}
+\usepackage[unicode,colorlinks=true,allcolors=ink,
+ pdftitle={Recovering common Collatz predecessors from a ternary residue},
+ pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\wt}{\omega}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\yy}{\mathcal Y}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\e}{\mathrm e}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Ph}{\mathcal P}
+\newcommand{\wtp}{\mathcal W}
+\numberwithin{equation}{section}
+\widowpenalty=10000
+\clubpenalty=10000
+\title{\vspace{-11mm}\bfseries Recovering common Collatz predecessors from a ternary residue}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, 27 December 2026}
+\begin{document}
+\maketitle
+
+\newcommand{\Law}{\mathcal L}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\Zt}{\mathbb Z_3}
+\newcommand{\mi}{\mathfrak m}
+\newcommand{\res}{\mathcal R}
+\newcommand{\Dop}{\mathcal D}
+\newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
+\newcommand{\bin}{\mathrm b}
+\newcommand{\binc}{\mathrm b}
+\newcommand{\dTV}{d_{\mathrm{TV}}}
+\newcommand{\ph}{\varphi}
+\newcommand{\Ha}{\mathcal H}
+\newcommand{\zz}{\mathbb Z_3}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\pre}{\operatorname{lcp}}
+\newcommand{\dist}{d_{\rm tree}}
+\newcommand{\q}{\mathbb Q}
+\newcommand{\given}{\,\middle|\,}
+
+\begin{abstract}
+Condition two independent Syracuse words of length $n$
+to have the same ternary code modulo $3^n$. Avitia showed
+that the first $m$ trits locate the common prefix length
+capped at $m$ within $O(\ln m)$ with high probability.
+We recover the actual common word up to a tight number
+of terminal edits, uniformly even given the true split
+location. The decoder needs only the observed residue and
+$m$. A deterministic implementation uses
+$O(m^2\ln^2(m+1))$ operations on $O(m)$-bit
+integers. For every fixed error radius there remains a
+positive probability of failure, even at full precision.
+Theorem~\ref{th:rate} strengthens the lower bound by
+comparing words with the geometric law at the entropy
+threshold. For unrestricted estimation the optimal error at each
+fixed radius has a limiting formula affine in $m/n$.
+We use Avitia's convergence of the density after a split
+and develop a finite likelihood argument based on Weaver's
+tilted decoding estimate. These are results on a weighted
+ensemble of pairs of inverse Collatz paths.
+\end{abstract}
+
+\section{The observation and the result}
+
+Put $F_e(z)=2^{-e}(1+3z)$ for positive integer $e$ and
+$z\in\zz$, the ternary integers. Denote Haar probability
+by $\mi$. A word $w=(e_1,\ldots,e_j)$ specifies
+\[
+ S_i=\sum_{l=1}^i e_l,\quad
+ F_w=F_{e_1}\circ\cdots\circ F_{e_j},\quad
+ b_w=F_w(0)=\sum_{i=1}^j3^{i-1}2^{-S_i},\quad
+ A_w=3^j2^{-S_j}.
+\]
+Use the identity and zero totals at $j=0$.
+The image $F_w(\zz)$ is one residue class $C_w$ modulo
+$3^j$. We call it the code, also writing $z\in C_w$
+for compatibility. Starting at an odd integer $y>0$
+in this class, the successive inverse steps
+$x\mapsto(2^e x-1)/3$ are integral, positive and odd.
+Each reverses one application of the odd Collatz map
+$x\mapsto(3x+1)/2^{\nu_2(3x+1)}$, where $\nu_2$ is
+the exponent of two. This follows by applying the
+successive inverse affine maps, or from $y\equiv b_w$
+at all shorter precisions. Thus the code also describes
+actual positive integer predecessors.
+
+Use natural logarithms and the two probability laws
+\[
+       p_e=2^{-e},\qquad q_e=3p_e^2=3/4^e .
+\]
+Use products for words. Draw two independent length-$n$
+words under $p$, then condition on equality of their
+codes. Call this probability $\PP_n$. Let $Y$ denote
+the common residue and $K$ the length of their longest
+common prefix, allowing $0$ or $n$. Given $m\le n$,
+observe only $Y_m=Y\bmod3^m$. The target $W$ is the first
+$a=\min(K,m)$ gaps of the common prefix. For two finite
+words use the distance
+\[
+ \dist(v,w)=|v|+|w|-2|\pre(v,w)|,
+\]
+where $\pre$ is the longest common prefix. This counts
+the deletions and appends at the end needed to get from
+one word to the other.
+
+\begin{theorem}\label{th:decode}
+There are deterministic decoders $D_m$ returning compatible
+words of length at most $m$ such that
+\begin{equation}\label{eq:tight}
+ \lim_{b\to\infty}\ \sup_{\substack{n\ge m\ge1\\0\le k\le n}}
+ \PP_n\left(\dist(D_m(Y_m),W)>b\given K=k\right)=0 .
+\end{equation}
+One can achieve this using $O(m^2\ln^2(m+1))$ integer
+operations including shifts, comparisons and remainders,
+on integers of $O(m)$ bits. In particular the time in bit operations is polynomial.
+\end{theorem}
+
+\begin{theorem}\label{th:obstruction}
+For each fixed nonnegative integer $b$,
+\[
+ \liminf_{n\to\infty}\ \inf_{\widehat W}
+   \PP_n\left(\dist(\widehat W(Y_n),W)>b\right)>0,
+                  \qquad m=n .
+\]
+This holds even for randomized estimators. The same
+assertion holds for absolute error in estimating $K$.
+
+For word recovery even an estimator supplied with $K$
+has, whenever $a=\min(k,m)>b$,
+\[
+ \PP_n\left(\dist(\widehat W(Y_m,k),W)>b\given K=k\right)
+                   \ge c (3/4^6)^b
+\]
+for some absolute $c>0$ and every $n,m,k$ in this range.
+\end{theorem}
+
+For clarity, \eqref{eq:tight} means that for any fixed
+failure probability one can bound the number of missed or
+incorrect terminal gaps independently of the length.
+A bound tending to infinity arbitrarily slowly therefore
+suffices for vanishing failure probability. The second
+theorem rules out that conclusion at any one fixed bound.
+
+\paragraph{Prior work and inputs.}
+The collision experiment, its integer interpretation, the
+split law and the earlier localization within $O(\ln m)$
+are due to Avitia \cite{avitia}. We take the $L^1$ convergence
+in \cite[Lemma 3]{avitia} as input, recalling below its
+dependence on the linear collision energy bound of
+Weaver \cite{critical}. For $q$ we use the numerator spacing
+and information estimate from \cite[Lemma 3 and Theorem 5]{weaver}
+with a proof for completeness. Our statistic maximizes
+a penalized weight of an individual word. The earlier
+estimator used the full density of the $p$-law.
+Two facts are useful here. The normalized squared weights $q_w=3^{|w|}p_w^2$ form
+a probability law whose density on codes is a martingale
+under Haar input. The finite information loss of the tilted word
+is the sum of nonnegative one-gap losses at successive
+precisions. These facts control the location and then
+the actual gap values.
+
+
+\section{Information in a tilted word}\label{sec:tilt}
+
+Let $(E_i)$ be independent with law $q$, use $\q$ for
+their probability law, and set $W_j=(E_1,\ldots,E_j)$,
+$Z_j=b_{W_j}\bmod3^j$. The notation $W_j$ throughout
+the proof refers to this auxiliary sequence. Put
+\[
+  C(w)=2^{S_j}b_w,\qquad R(w)=\frac{C(w)}{3^j}
+            =\frac{b_w}{A_w}\quad\text{in the real numbers},
+  \qquad J_j=-\ln\q(W_j\mid Z_j).
+\]
+Here the last expression uses the conditional probability
+of the realized word. For any code $z$ in the image, let
+$d_j(z)$ be the least total of a word of length $j$
+compatible with $z$.
+
+\begin{lemma}\label{lem:tilt}
+Uniformly in $x,u\ge0$, we have
+\begin{align}
+  &\sup_j\q(R(W_j)>x)\ll(1+x)^{-1},\qquad
+    \sup_j\q(S_j-d_j(Z_j)\ge u)\ll e^{-cu},\nonumber\\
+  &\sup_j\q(J_j\ge u)\ll e^{-cu}\qquad(u\ge0)\label{eq:info}
+\end{align}
+for some $c>0$. If $H$ denotes entropy in nats, then
+\begin{align}
+ h_r&=H_q(E_1\mid Z_r),\qquad
+                     \sum_{r\ge1}h_r<\infty,\label{eq:sum}\\
+ H_q(W_{j-b}\mid Z_j)&=\sum_{r=b+1}^j h_r\le T(b),
+       \qquad T(b):=\sum_{r>b}h_r\quad(0\le b\le j).
+                                                    \label{eq:prefix}
+\end{align}
+\end{lemma}
+\begin{proof}
+We detail the argument of \cite{weaver} and its consequences.
+At fixed $j,S_j$ the integer numerator $C(w)$ determines
+the word. For $j\ge2$, the two-adic valuation of
+$C(w)-3^{j-1}$ recovers $e_j$, since the preceding
+numerator is odd. Divide by $2^{e_j}$ and repeat, using
+the total for the first letter. Within one class at this
+total, different $R(w)$ thus differ by nonzero integers.
+In particular at most $K_0+1$ words have $R(w)\le K_0$.
+
+We give an endpoint estimate to reduce the size of the
+search. Put $M=2^{E_j}/3$, so
+$R(W_j)=1/3+M R(W_{j-1})$ with independent factors.
+Weighting $q$ by $M$ gives $p$, under which $M$ has
+infinite mean. For sufficiently large $x$,
+\[
+      \EE_p\frac{M-4/3}{x-1/3+M}\ge0,\qquad
+      \EE_p\frac1{x-1/3+M}\le\frac1{x+1}.
+\]
+Indeed in the first fraction replace $M$ by $\min(M,L)$
+with $L$ fixed so its truncated mean exceeds $4/3$.
+The fraction decreases, and the truncated expectation
+times $x$ tends to a positive limit. The two inequalities
+are equivalent. Take $C$ large enough that they hold
+for $x>C-1$. The bound $\q(R(W_j)>x)\le C/(1+x)$
+is trivial below this range and holds at $j=0$. In the
+range above, conditioning on $M$ bounds the probability
+by $C\EE_q[M/(x-1/3+M)]\le C/(x+1)$ by induction.
+
+For integral $u\ge0$ the spacing bound
+gives
+\begin{align*}
+ \q(S_j-d_j(Z_j)\ge u,\ R(W_j)\le K_0)
+ &\le (K_0+1)\sum_z3^j4^{-d_j(z)}
+                             \sum_{l\ge u}4^{-l}\\
+ &\le \tfrac43(K_0+1)4^{-u}.
+\end{align*}
+Indeed selecting a shortest word at each code accounts
+for at most the entire $q$-probability. Take $K_0=2^u$
+to obtain a bound $O(2^{-u})$ for the excess.
+
+Outside an event of probability $O(e^{-cu})$ the excess
+is at most $u$ and $R(W_j)\le e^{u/2}$. At any code
+there are at most $(1+u)(1+e^{u/2})$ such words.
+Those of conditional probability at most $e^{-u}$ have
+conditional mass at most $(1+u)(1+e^{u/2})e^{-u}$.
+This proves \eqref{eq:info}, in particular
+$\sup_j H_q(W_j\mid Z_j)<\infty$.
+
+In the entropy chain rule, after $i$ true letters have
+been given, applying their inverse affine map to the code
+leaves precisely the next independent code of depth $j-i$.
+This holds because the map bijects depth-$(j-i)$ classes
+onto depth-$j$ subclasses of its image. Hence
+$H_q(E_{i+1}\mid W_i,Z_j)=h_{j-i}$. Summing gives
+\eqref{eq:prefix} and taking $b=0$ gives \eqref{eq:sum}.
+\end{proof}
+
+In particular, a tilted word of known length $j$ admits
+recovery of its first $j-b$ letters with error at most
+$T(b)$ by choosing their most probable value. Indeed
+$1-\max p_i\le -\ln\max p_i\le H(p)$ for a discrete law.
+We need the following stronger observation because the
+search below may return a near-minimizer of the total.
+
+\begin{lemma}\label{lem:compete}
+For every fixed $L\ge0$, uniformly in $j\ge b$, the
+$q$-probability that there exists a word $v$ of length $j$
+with code $Z_j$, total at most $S_j+L$ and a different
+first $j-b$ letters from $W_j$ tends to zero as
+$b\to\infty$.
+\end{lemma}
+\begin{proof}
+On $J_j\le u$ such a word has posterior probability at
+least $4^{-L} e^{-u}$. The posterior of the actual prefix
+is then at most $1-4^{-L}e^{-u}$, so the negative logarithm
+of the latter posterior is at least $4^{-L}e^{-u}$.
+By \eqref{eq:prefix}, Markov's inequality and \eqref{eq:info}
+the desired probability is at most
+$Ce^{-cu}+4^Le^uT(b)$. First take $u$ large, then $b$ large.
+\end{proof}
+
+
+\section{The tail following a split}\label{sec:law}
+We state the input of \cite[Sections 2--3]{avitia} in
+the normalization used here. Let
+\[
+ f_j(z)=\sum_{|w|=j} A_w\one_{C_w}(z),\quad
+ B_j=\int f_j^2\dd\mi,\quad
+ b_{e,j}(z)=3p_e\one_{C_e}(z) f_j(F_e^{-1}z),\quad
+ G_j=\sum_{e\ne d} b_{e,j} b_{d,j}.
+\]
+Here $C_e$ is the image for a single letter, sums over
+different letters are ordered, and inverse branches off
+their images are omitted. In particular $f_j$ is the
+density of the $p$-code with uniform fill after $j$
+digits and $f_0=1$. The diagonal square integral of
+the first branches is $B_j$ since $\sum_e3p_e^2=1$.
+Consequently
+\[
+            \Delta_j:=B_{j+1}-B_j=\int G_j\dd\mi .
+\]
+The input is $G_j\to G$ in $L^1(\mi)$, with
+$D=\int G\dd\mi>0$, so $\Delta_j\to D$ and $B_j/j\to D$.
+Here $G$ has the same formula using the limiting density
+$f$ in both branches. The density $f$ is positive
+almost everywhere on the units. These assertions are
+\cite[Lemma 3 and its proof]{avitia}. The argument there
+uses existence of the density from Tao's mixing and
+the bound $B_j=O(1+j)$ of \cite{critical}. We do not
+require an estimate on the rate of convergence.
+
+In fact $G>0$ almost everywhere on the units. For
+each unit $z$ we can choose $e$ in $[1,6]$ with
+$2^ez\equiv4\bmod9$, since two generates all six units.
+Both $e$ and $e+6$ are then possible first gaps with
+unit inverses. Nonsingularity of the affine maps gives
+positivity of their product away from a null set.
+The same reasoning at finite depth shows that
+$G_j$ is positive on every unit, using $f_j>0$ there
+by the existence of compatible continuations.
+All $\Delta_j$ are positive.
+
+The probability of a collision before conditioning
+is $3^{-n}B_n$. A common prefix of length $k$ leaves
+a collision test at depth $n-k$ by invertibility on
+subclasses. Factoring out the two prefix weights gives
+\begin{equation}\label{eq:split}
+ \PP_n(K=k)=\begin{cases}
+  \Delta_{n-k-1}/B_n,&0\le k<n,\\
+  1/B_n,&k=n .
+ \end{cases}
+\end{equation}
+Indeed the residual collision with different first
+letters has unconditioned probability
+$3^{-(n-k)}\int G_{n-k-1}\dd\mi$ by the two branch masses,
+and $\sum_{|w|=k} p_w^2=3^{-k}$.
+Conditionally on $K=k$ the prefix therefore has law $q$
+independently letter by letter, and the common residue
+can be represented as
+\begin{equation}\label{eq:sample}
+    F_{W_k}(Y')\bmod3^n,\qquad
+    Y'\sim g_{n-k}\dd\mi\text{ independently of }W_k ,
+\end{equation}
+where $g_0=1$ and $g_l=G_{l-1}/\Delta_{l-1}$ for $l\ge1$.
+The $L^1$ convergence implies
+\begin{equation}\label{eq:ui}
+ \omega(x):=\sup_{l\ge0}\ \sup_{\substack{0\le v\le1\\\int v\dd\mi\le x}}
+                  \int v g_l\dd\mi\longrightarrow0\qquad (x\downarrow0).
+\end{equation}
+For example each integral is at most
+$M x+\int_{g_l>M}g_l\dd\mi$, with the last integrals
+uniformly small for large $M$. We use \eqref{eq:ui}
+only for the direction beyond the true split.
+
+\section{The individual word score}\label{sec:locate}
+Let $\mu=\ln3-\tfrac43\ln2>0$ be the mean of
+$\ln(3\cdot2^{-E_1})$ under $q$. Use the score
+\[
+       s(v)=2\ln A_v-\mu |v|.
+\]
+It can be compared exactly, since for length $j$ and
+total $d$ one has $\exp(3s(v))=3^{3j}2^{4j-6d}$.
+The empty word has score zero. A compatible maximizer
+over lengths through $m$ exists because at any fixed
+length we minimize a positive integer total.
+
+\begin{lemma}\label{lem:loc}
+Given $K=k$, put $a=\min(k,m)$ and use \eqref{eq:sample}.
+Every compatible word $v$ with $|v|\le m$ and
+$s(v)\ge s(W_a)$ has length within $t$ of $a$, except on
+an event of probability at most
+\[
+                 C e^{-ct}+\omega(C e^{-ct}) .
+\]
+The exception applies simultaneously to all such words.
+\end{lemma}
+\begin{proof}
+Use the density of the $q$-code
+\[
+     Q_j(z)=\sum_{|v|=j} A_v^2 \one_{C_v}(z)
+           =3^j\q(Z_j=z\bmod 3^j).
+\]
+It is a nonnegative martingale under Haar input, by
+consistency of the code projections. For $j\le a$
+its value at the observation is exactly
+$A_{W_j}^2 e^{J_j}$, since $q_w=3^{-j}A_w^2$.
+The squared weight of any competitor of length $j$
+is bounded by $Q_j$. For $j=a-d<a$, except on an event
+of probability $O(e^{-cd})$,
+\[
+       \ln A_{W_a}-\ln A_{W_j}\ge 3\mu d/4,\qquad
+                             J_j<\mu d/2 .
+\]
+These are the exponential lower-tail bound for $d$
+independent increments with an exponential moment
+near zero, and \eqref{eq:info}. Then
+$\ln Q_j-\mu j<s(W_a)$. Summation over $d>t$
+gives the left-hand bound.
+
+The right side is needed only for $a=k<m$. Replace
+$Y'$ first by a Haar variable. Given $W_a$, the input
+is then Haar inside its code, so for $j\ge a$ the
+$Q_j$ remain a martingale starting at $Q_a$.
+If any competitor wins or ties at $j>a+t$, we have
+$Q_j\ge e^{\mu t} A_{W_a}^2$. By the nonnegative
+martingale maximal inequality the probability conditional
+on $W_a$ is at most $\min(1,e^{J_a-\mu t})$.
+Averaging and using \eqref{eq:info} at $\mu t/2$
+gives $O(e^{-ct})$. Apply \eqref{eq:ui} to the probability
+over the prefix as a function of the Haar tail. This
+transfers the estimate to \eqref{eq:sample}.
+\end{proof}
+
+
+
+\section{Recovering the gaps and pruning the search}
+
+\paragraph{Correctness of any sufficiently high score.}
+We show that for every $\delta>0$ there is $B$ such that,
+uniformly in $n,m,k$ and given $K=k$, with probability at least
+$1-\delta$ all compatible $v$ of length at most $m$ with
+$s(v)\ge s(W_a)$ satisfy $\dist(v,W_a)\le B$.
+Choose an integer $t$ for \cref{lem:loc} so the exceptional
+probability is below $\delta/3$. For $j=|v|$ within $t$ of
+$a$, comparison of scores gives
+\[
+ S_j(v)\le S_a+\frac{2\ln3-\mu}{2\ln2}(j-a)
+                  \le S_a+2t.
+\]
+Write $i=\min(j,a)$. With probability at least $1-\delta/3$,
+the last $\min(t,a)$ true letters through $a$ sum to
+at most $M=M(t,\delta)$, by the $q$-law. Thus the first
+$i$ letters of $v$ form a competitor for $W_i$ with total
+at most $S_i+M+2t$ and the same code. The observation
+modulo $3^i$ is $Z_i$ regardless of the tail.
+
+There are at most $t+1$ choices of $i$, determined in
+advance by $a,t$. Apply \cref{lem:compete} at each $i\ge b$
+with $L=M+2t$, taking $b$ large enough to make the union
+probability below $\delta/3$. With the resulting probability
+the two words agree for $\max(i-b,0)$ places. Their
+distance is at most $t+2b$. This proves the assertion,
+and in particular \eqref{eq:tight} for unrestricted
+maximization with any fixed tie rule.
+
+\paragraph{A polynomial search.}
+Use thresholds
+\[
+    D^{\rm cut}_m=m\lceil\log_2(m+1)\rceil,\quad
+    L_m=\lceil 12\log_2(m+1)\rceil,\quad
+    H_m=\lceil 24\log_2(m+1)\rceil .
+\]
+They can be formed by integer comparisons. Keep the empty
+word at level zero. At each level $j\le m$ extend every
+retained word by all $1\le e\le L_m$. For such an extension
+$v$ put $d=S_j(v)$ and $C=C(v)$. Use the tests
+\[
+     C\equiv 2^d Y_m\bmod 3^j,\qquad C\le D^{\rm cut}_m 3^j.
+\]
+If no extension survives, end the search. Otherwise let
+$d'$ be the smallest total surviving at this level.
+Retain just the survivors with $d\le d'+H_m$.
+Return a word of highest score among all retained words,
+including the empty word, breaking ties in order of
+enumeration. Do not merge words at fixed code and total.
+For example $(7,1)$ and $(1,7)$ have the same total
+and their numerators $5,131$ agree modulo nine. Appending
+one more gap of one gives a difference of $252$, nonzero
+modulo $27$.
+
+With conditional probability $1-o(1)$ uniformly in
+$n,k$ as $m\to\infty$, every $W_j$ through $a$ survives.
+Indeed the $q$-probability that any of the first $a$
+gaps exceeds $L_m$ is at most $m4^{-L_m}$.
+By \cref{lem:tilt} the probability that any $R(W_j)$
+exceeds $D^{\rm cut}_m$ is $O(m/D^{\rm cut}_m)=o(1)$. The proof there gives
+$\q(S_j-d_j(Z_j)\ge u)\ll2^{-u}$ at integral $u$.
+Thus all these excesses are at most $H_m$ except with
+probability $O(m2^{-H_m})$. Induct on $j$ on the
+complement of these three exceptional events. The true
+word is generated and passes both tests. Since
+$d'\ge d_j(Z_j)$, it also passes the last comparison.
+The selected word consequently scores at least $s(W_a)$.
+This proves \eqref{eq:tight} for the pruned search as well,
+since for bounded $m$ the distance is at most $2m$.
+
+At each level there are at most $(H_m+1)(D^{\rm cut}_m+1)$ retained
+words by the numerator spacing in \cref{lem:tilt}.
+Use a predecessor index and the appended letter for each,
+and keep the total and numerator. The update is
+\[
+       C(ve)=2^e C(v)+3^{|v|}.
+\]
+For a given candidate stop increasing $e$ at the first
+failure of the numerator cutoff, by monotonicity.
+At any fixed parent total, a child at gap $e$ passing
+this cutoff requires $R(v)\le 3D^{\rm cut}_m2^{-e}$. By spacing
+there are at most $1+3D^{\rm cut}_m2^{-e}$ such parents. Thus
+summing over $1\le e\le L_m$ and including one failed
+attempt per parent costs $O(D^{\rm cut}_m+L_m)$ attempts per total.
+All retained numerators have $O(m)$ bits.
+Moreover $C(v)\ge 2^{d-e_1}$ for a nonempty word,
+so retained totals are $O(m)$ as well.
+One further extension preserves the bit bounds. Powers
+of three can be tabulated, and powers of two use shifts.
+The search therefore needs at most
+$O(m(H_m+1)(D^{\rm cut}_m+L_m))=O(m^2\ln^2(m+1))$ operations
+on $O(m)$-bit integers. Predecessor indices avoid
+copying each partial word. This proves \cref{th:decode}.
+\hfill$\square$
+
+
+\section{Why a fixed error cannot suffice}
+
+A length ambiguity persists even with all $n$ digits
+available. For a density $g$ let $\mathcal T_d g$ be
+the density obtained by applying $F_v$ for an independent
+$q$-word $v$ of length $d$. This operator is contractive
+in $L^1$, by averaging probability transports. Write
+$g_\infty=G/D$. For any fixed $d\ge1$ the two densities
+$g_\infty$ and $\mathcal T_d g_\infty$ have positive
+overlap. Indeed the first is positive almost everywhere
+on the units, and the second is supported there with
+integral one. Consequently there are $c_d>0$ and $l_d$
+such that
+\[
+ \int\min(g_l,\mathcal T_d g_{l-d})\dd\mi\ge c_d
+                                      \qquad(l\ge l_d>d)
+\]
+by $L^1$ convergence.
+
+Take $d=2b+1$. Given $K=k$ or $K=k+d$, use the same
+first $k$ independent $q$ letters. With $l=n-k$ the
+two remaining output densities are just the two in
+the overlap integral. Applying the common prefix and
+reducing modulo $3^n$ cannot decrease their overlap.
+Thus the two conditional error probabilities for any
+length estimator, with tolerance $b$, sum to at least
+$c_d$ for $n-k\ge l_d$. This follows from disjointness
+of the two success intervals and also applies to
+randomized tests. Increase $l_d$ if necessary so both
+split locations have probabilities at least $c/n$
+by \eqref{eq:split}. Sum over $0\le k\le n-l_d$.
+Each length occurs at most twice, so the full error has
+positive lower limit uniformly over estimators.
+Word distance dominates length difference.
+
+\paragraph{Even when the split is known.}
+There exists $\eta>0$ such that for every $l\ge0$,
+\[
+    \mi\{z\text{ a unit}:g_l(z)<\eta\}<1/8 .
+\]
+Indeed this follows from positivity on the units,
+$L^1$ convergence to a density positive there, and
+separate treatment of the finitely many small $l$.
+Thus for every invertible ternary affine map $\psi$
+and every $l$,
+\[
+          \int\min(g_l,g_l\circ\psi)\dd\mi\ge\eta/12 .
+\]
+The units and their inverse image under $\psi$ intersect
+in Haar mass at least $1/3$, and both bad sets together
+remove less than $1/4$.
+
+Set $r=b+1\le a$. Choose two words $v,w$ of length $r$
+with the same code and different first letters as follows.
+At root $1$ take the first legal gap $e\in[1,6]$
+leaving a unit and also the choice $e+6$. From each new
+unit continue separately with gaps at most six keeping
+units, by the modulo-nine rule of \cref{sec:law}. Both
+words therefore have code $1\bmod3^r$ and each has
+$q$-probability at least $3^r4^{-6r-6}$.
+
+Condition on the first $a-r$ true letters. For the final
+$r$ letters of the target, these two alternatives have
+distance $2r>2b$. If $a=m$ they give identical observation
+laws. If $a=k<m$, the overlap of their observation laws
+is at least $\eta/12$, by the preceding inequality with
+$l=n-k$ and $\psi=F_v^{-1}F_w$. This is an invertible
+affine map of $\zz$ since the two images coincide and
+the lengths agree. The preceding common prefix and the
+final projection cannot decrease overlap. Multiplying by
+the smaller prior weight proves the second assertion
+of \cref{th:obstruction}.
+\hfill$\square$
+
+\paragraph{Scope.}
+No estimate on the rate of decay of $T(b)$ in
+\eqref{eq:prefix} or of $\omega(x)$ in \eqref{eq:ui}
+is needed. Thus the result does not specify the required
+radius at a prescribed confidence. Nor does the conditional
+uniformity extend to conditioning on a specified target
+residue. For example an all-two word and the word obtained
+by adding $2\cdot3^{n-1}$ to its first gap have identical
+code $1\bmod3^n$, by the order of two modulo $3^n$.
+With the first word on one side, choosing either on the
+other gives $K=n$ or $K=0$ at the very same observation.
+The residue in the theorem is drawn under the collision law.
+
+
+\subsection{A stronger obstruction by an entropy comparison}
+
+Here we improve the two-word example to an exponential
+lower bound involving the usual entropy threshold. For $x>1$ write
+\[
+     H_0(x)=x\ln x-(x-1)\ln(x-1),\quad
+     H_0(x_*)=\ln3,\quad
+     \Lambda=2x_*\ln2-2\ln3=0.07878535\ldots .
+\]
+The function is strictly increasing, $1<x_*<2$, and
+$x_*=1.64179412\ldots$. Equivalently $\Lambda$ is the
+relative entropy of the geometric distribution of mean
+$x_*$ with respect to $q$. This shows $\Lambda>0$ since
+the means differ. We need no regularity theorem at the
+entropy threshold.
+
+\begin{theorem}\label{th:rate}
+For every integer $b\ge0$, with the split supplied,
+whenever $a>b$ every estimator
+satisfies
+\[
+ \PP_n\left(\dist(\widehat W(Y_m,k),W)>b\given K=k\right)
+     \ge \exp\big(-\Lambda b-C(b+1)^{1/3}\big)
+\]
+for an absolute constant $C$. In particular the same
+bound holds for the optimal error when decoding the first
+letter of a $q$-word of length $b+1$ from its code.
+\end{theorem}
+This is one side of an error exponent estimate.
+A matching upper bound on the error is open.
+
+\begin{proof}
+Set $r=b+1$, $h=\lceil r^{1/3}\rceil$, $M=h^2$.
+It suffices to treat large $r$ by the preceding construction.
+We first produce a law $\pi$ on length-$r$ words such that
+\begin{align}
+  &\pi(v)\le \exp(\Lambda r+O(h))q_v,\label{eq:compare}\\
+  &H_\pi(E_1\mid Z_r)\gg h^{-2},
+       \qquad E_i\le C_1 h\quad \pi\text{-almost surely}.
+                                                    \label{eq:excess}
+\end{align}
+A sequence of short blocks will maintain a small discrepancy
+in the sum while losing only bounded entropy per block.
+
+Let $p_x$ be the positive geometric law of mean $x$.
+For $x=x_*+A/M$ with a sufficiently large fixed $A$ and
+$h$ large, use independent $p_x$ letters as a reference
+law. Start the cumulative discrepancy $S_i-ix$ at zero.
+In each consecutive block of $M$ letters, given that the
+discrepancy starts in $[-h,h]$, condition the free block
+to end in $[-h,h]$ and keep the discrepancy in $[-Ch,Ch]$
+throughout. The conditional normalization is bounded
+below by an absolute $c_0>0$, independent of $A$ for
+all sufficiently large $h$ depending on $A$. Indeed for
+a nonnegative initial discrepancy it suffices for the
+centered block sum to lie in $[-h,0]$ for the endpoint
+test, and otherwise in $[0,h]$. Both probabilities are
+bounded below by the central limit theorem uniformly
+for $x$ near $x_*$, for instance by Berry--Esseen and
+bounded third moments. Kolmogorov's maximal inequality
+bounds the probability that a partial centered block sum
+exceeds $(C-1)h$ in absolute value by $O((C-1)^{-2})$.
+Choose $C$ large once.
+
+For a sequence of $N$ letters with $N$ a multiple of $M$,
+the probability of any specified contiguous subword of
+length $d$ is at most
+\[
+      c_0^{-(2+d/M)}\,p_x(v).
+\]
+To see this, condition on the past before the first
+intersecting block, dominate every intersecting block
+kernel by $c_0^{-1}$ times its free law, and sum over
+unspecified letters. Later blocks have total mass one.
+Every subword of positive probability has
+$|S_d(v)-xd|\le 2Ch$, and each letter is at most $2Ch+2$.
+Now
+\[
+   -\ln p_x(v)=d H_0(x)+
+                   (S_d(v)-xd)\ln\big(x/(x-1)\big).
+\]
+For $d=N$ this gives entropy at least
+$N(H_0(x)-|\ln c_0|/M)-O(h+1)$.
+Since $H'_0(x_*)>0$, fix $A$ large enough to make the
+coefficient of $N$ at least $\ln3+2/M$.
+
+The code of this sequence has entropy at most $N\ln3$.
+By the chain rule the sum of the conditional entropies
+of the letters given their predecessors and the whole
+code is therefore at least $2N/M-O(h+1)$.
+For each of the first $N-r+1$ letters the conditioning
+determines the length-$r$ code starting there, by
+inversion of the given predecessors and reduction.
+The last $r-1$ terms are at most $O(r\ln(2h))$ in sum.
+Taking $N$ sufficiently large at this fixed $r$, some
+length-$r$ subword has law $\pi$ satisfying
+\eqref{eq:excess}. For that law,
+\[
+ \ln\frac{\pi(v)}{q_v}
+ \le r\big(x\ln4-\ln3-H_0(x)\big)+O(h+r/M)
+ =\Lambda r+O(h)
+\]
+on its support. This proves \eqref{eq:compare}.
+
+Let $p_{\rm err}$ denote the minimum error of estimating
+the first letter from the code under $\pi$. By the elementary
+entropy bound obtained by revealing the error indicator
+and, on error, the true letter,
+\[
+ H_\pi(E_1\mid Z_r)\le
+   -p_{\rm err}\ln p_{\rm err}
+   -(1-p_{\rm err})\ln(1-p_{\rm err})
+       +p_{\rm err}\ln(C_1h).
+\]
+Hence $p_{\rm err}\ge h^{-4}$ for large $h$ by
+\eqref{eq:excess}.
+
+Give the first $a-r$ true letters to the estimator.
+For the next $r$ use for now the law $\pi$ instead of $q$.
+Given their code, if $a=m$ their remaining observation
+is fixed. If $a=k<m$ the laws of their additional observed
+digits under any two words in this code have overlap at
+least $\eta/12$, as proved above. Thus the new error in
+estimating the first of the $r$ letters is at least
+$(\eta/24)p_{\rm err}$, taking $\eta\le1$. Indeed given
+the code, draw two independent words from the posterior
+before observing the additional digits. For different
+first letters their two conditional error probabilities
+sum to at least the overlap. The probability of different
+letters is $1-\sum_i p_i^2\ge1-\max_i p_i$ for their
+posterior probabilities $p_i$. Average first over the
+pair, then over the code.
+
+Success within distance $b$ requires getting that first
+letter right, since a shorter common part would require
+at least $r$ deletions from the target. The probability
+comparison \eqref{eq:compare} transfers this lower bound
+back to $q$ with all conditional observation laws unchanged.
+Absorb the polynomial factor into the $O(h)$ error and
+average over the given initial letters. This proves the
+theorem, including the first-letter assertion by taking
+$n=m=k=r$ and using the direct bound for that letter.
+\end{proof}
+
+
+\section{Limits of optimal error probabilities}\label{sec:risk}
+
+We finish with a characterization of the entire fixed-radius
+error curve. There are two regimes even at bounded error:
+on $K\ge m$ the last observable letter is sampled under $q$,
+whereas on $K<m$ one must also locate the split. We allow
+unrestricted estimation, with no computation bound in this
+section. For integer $b\ge0$ put
+\[
+  R_{n,m}(b)=\inf_{\widehat W}\PP_n
+       \{\dist(\widehat W(Y_m),W)>b\}.
+\]
+Define the following two optimal failure probabilities with
+the same radius and loss.
+\begin{enumerate}
+\item $P_l(b)$ uses a $q$-word of length $l$ observed
+only through its depth-$l$ code, with that word as target.
+\item $U_l(b)$ draws $r$ uniformly from $0,\ldots,l-1$,
+takes an independent $q$-word $v$ of length $r$ conditional
+on $r$ and an independent $Y'$ of density $g_\infty$.
+The target is $v$. The observation is the full ternary
+integer $F_v(Y')$, with $r$ hidden.
+\end{enumerate}
+Write $P(b)=\sup_{l\ge1}P_l(b)$, $U(b)=\sup_{l\ge1}U_l(b)$.
+
+\begin{theorem}\label{th:risk}
+Uniformly for $n\ge m$ as $m\to\infty$, at every fixed $b$,
+\[
+  R_{n,m}(b)= (1-m/n)P(b)+(m/n)U(b)+o(1).
+\]
+Both constants are strictly between zero and one and both
+tend to zero as $b\to\infty$. Further,
+$P_l(b)\to P(b)$ and $U_l(b)\to U(b)$.
+The analogous formula holds for estimating $a$ with
+absolute error, taking $P(b)=0$ and defining $U_l(b)$
+with target $r$.
+\end{theorem}
+\begin{proof}
+We suppress $b$ in the notation. Revealing the first
+letter of a tilted word reduces the remaining estimation
+to the preceding length, so $P_l$ is nondecreasing.
+Indeed the inverse map gives exactly the shorter code.
+In this argument and below, once a true prefix is known,
+one may restrict outputs to words starting with it.
+Replacing any output outside this subtree by the known
+prefix can only reduce distance to targets in the subtree.
+Prefix removal then preserves all distances. Randomization
+does not improve the infimum since its risk averages
+deterministic risks.
+
+Also $(l+j)U_{l+j}\ge lU_l+jU_j$. In the experiment of
+size $l+j$, reveal whether $r<l$, and if not, reveal the
+first $l$ letters as well. The remaining experiments
+have risks $U_l$ and $U_j$ respectively by inversion.
+Superadditivity gives $U_l\to\sup_j U_j$.
+
+By \eqref{eq:split} and $\Delta_j\to D>0$ the law of
+$K$ differs by $o(1)$ in total variation from uniform
+on $0,\ldots,n-1$. For example sum the absolute deviations
+of $\Delta_j$ from $D$ and divide by $B_n$, and include the atom $1/B_n$ at $n$, using $B_n\sim Dn$.
+Also, for $K=k<m$ we can replace $g_{n-k}$
+by $g_\infty$ in \eqref{eq:sample} at total cost $o(1)$,
+by averaging the $L^1$ errors over these locations with
+weights $1/n$. For $k\ge m$ keep the exact tilted experiment
+of length $m$. These changes control the joint law of
+the hidden letters through $a$, the location and the
+observation. In particular they change any optimal error,
+and any fixed decoder's error, by $o(1)$ uniformly over
+$n\ge m$.
+
+Partition $0,\ldots,m-1$ into blocks of a fixed length
+$l$, discarding a possible final incomplete block at cost
+at most $l/n$. Give an estimator the event $K\ge m$,
+and otherwise the containing block with start $s$ and
+the first $s$ true gaps. In the latter case inverting
+the prefix leaves exactly the second experiment observed
+to $m-s$ digits. Giving the entire ternary tail can
+only improve it, so
+\begin{equation}\label{eq:risklo}
+ R_{n,m}\ge (1-m/n)P_m+(m/n)U_l-o(1).
+\end{equation}
+Moreover the optimal risk in the second experiment with
+only $j$ observed digits tends to $U_l$ as $j\to\infty$.
+Indeed approximate an arbitrarily good measurable rule
+by one with finitely many possible outputs, discarding
+output probability as small as desired. The finitely
+many decision sets can be approximated in measure by
+finite unions of cylinders and made disjoint in a fixed
+order. This works under the observation law because
+the cylinders generate the Borel sets. Thus on averaging
+over blocks the excess for using just $m-s$ digits is
+$o(1)$ at fixed $l$. In particular a rule with this
+side information attains the right side of
+\eqref{eq:risklo} up to $o(1)$.
+
+To remove the side information, let $v=D_m(Y_m)$ be
+the decoder from \cref{th:decode}. For any $\delta>0$
+choose $t$ so that $\dist(v,W)\le t$ outside probability
+$\delta+o(1)$ under the modified law. Classify as
+$K\ge m$ when $|v|\ge m-t$. Otherwise use the block of
+$|v|$ and the first $s$ letters of $v$ in the rule for
+that block. Define the output arbitrarily on unused
+cases. On the good event this procedure supplies all
+the side information correctly except possibly for
+$k<m$ within $2t$ of $m$, within $t$ of a block boundary,
+or in the incomplete block. In fact $||v|-a|\le t$
+and the two words agree through at least $a-t$ letters
+when $a\ge t$. Hence
+\[
+ R_{n,m}\le (1-m/n)P_m+(m/n)U_l+
+     \delta+O((t+1)/l)+o(1)
+\]
+for fixed $t,l$. This compares actual decisions on the
+event where the side information is correct, without any
+independence assumption. Given $\delta$, fix $t$ first.
+Then take $l$ large so $U-U_l$ and $(t+1)/l$ are small,
+and finally let $m$ tend to infinity uniformly for $n\ge m$.
+Sending $\delta$ to zero proves the formula. For length use the same preliminary
+decoder and estimate the within-block location alone,
+adding $s$ to its output.
+
+Positivity for $U$ follows from \cref{th:obstruction}
+at $m=n$. For $P$ take $n=m=k>b$ in the known-split
+lower bound. Both constants tend to zero with $b$ by
+\cref{th:decode} and the formula at $n=m$ and at $n=m^2$.
+To see that even exact success has a positive lower
+bound, choose $t$ so $\dist(v,W)\le t$ with probability
+at least $3/4$. With probability at least $3/4$, the
+last $\min(t,a)$ true letters are bounded by a constant
+$M$ by their conditional $q$-law. Deleting up to $t$
+letters of $v$ and appending up to $t$ letters bounded
+by $M$ produces a list of bounded size containing $W$
+with probability at least $1/2$. Choosing uniformly from
+this list has success bounded below, so an optimal rule
+does at least as well. This proves the strict upper bounds.
+\end{proof}
+
+
+\subsection{Numerical bounds for the tilted experiment}
+
+For the constant in the first experiment we obtain
+\[
+   0.273666\le P(0)<0.542141,\qquad
+   P(5)\ge 0.083133.
+\]
+These bounds refer to $P$, not to the hidden-location
+constant $U$. We describe the finite calculations so
+that they can be checked without simulating the collision law.
+
+\paragraph{Lower bounds.}
+At length $l\ge b$, all words in a successful decision ball
+must have the same prefix of length $l-b$. Indeed the
+distance between any two of them is at most $2b$.
+Conversely, outputting that prefix covers the whole group.
+Thus the optimum is a prefix decision. For each code $z$
+let $v_j(z)$ be the largest joint mass of this code and
+one prefix of length $\max(j-b,0)$, at word length $j$.
+Start with $v_0(0)=1$. At depth $j\ge1$ put
+\[
+   c_j(z)=
+   \begin{cases}
+     3v_{j-1}((2z-1)/3\bmod3^{j-1})& z\equiv2\bmod3,\\
+     0&\text{otherwise}.
+   \end{cases}
+\]
+Then
+\[
+    4v_j(z)=
+    \begin{cases}
+        v_j(2z)+c_j(z)& j\le b,\\
+        \max(v_j(2z),c_j(z))&j>b,
+    \end{cases}
+       \qquad P_l(b)=1-\sum_z v_l(z).
+\]
+This separates the first gap one from the gaps at least
+two, using $q_{e+1}=q_e/4$. In the second case the
+two sets of prefixes are disjoint.
+
+On units traverse the cycle of inverse doubling starting
+at one. Its length $d=2\cdot3^{j-1}$ follows by the
+binomial expansion of $4^{3^i}$ modulo $3^{i+2}$.
+Nonunits have value zero.
+For addition a pass from zero gives the initial value
+multiplied by $1-4^{-d}$, so division by this factor
+and one more pass suffice. For maximization one full
+pass before collecting entries suffices as a repeated
+period decreases the candidate. All calculations can
+use a common integer denominator per row. In maximization
+a factor $4^{4j}$ suffices beyond the preceding denominator.
+Indeed any unit admits a word using gaps at most four,
+since two successive legal choices differing by two
+give inverse children $x$ and $4x+1$, at least one a
+unit. This gives mass at least $3^j4^{-4j}$, whereas a
+first gap larger than $4j$ alone has smaller mass.
+In a pass started from zero, rounding down in these
+units leaves an entry exact as soon as its maximizing
+term has been included, by the same gap bound.
+The script also checks the defining recurrence on the
+computed rows, which determines the answer by contraction.
+It obtains
+\[
+ \begin{array}{c|rrrrrr}
+ b&0&1&2&3&4&5\\\hline
+ \lfloor10^6 P_{11}(b)\rfloor&
+ 273666&225244&179878&141459&109475&83133.
+ \end{array}
+\]
+The lower bounds now follow from $P(b)\ge P_{11}(b)$.
+
+\paragraph{Upper bound.}
+At a fixed code and total the spacing of $R(W_j)$
+is in fact at least two, since $C(W_j)$ is odd for $j\ge1$.
+Also $R(W_j)\ge1-(2/3)^j$. For $j\ge17$ the interval
+from this lower bound to $x_0=4096/1366$ has length less
+than two. For each code $z$, the mass with $R(W_j)<x_0$
+is at most
+\[
+ \sum_{s\ge d_j(z)}3^j4^{-s}=\tfrac43\,3^j4^{-d_j(z)}
+\]
+on the units. Thus $1-P_j(0)\ge\tfrac34\q(R(W_j)<x_0)$.
+
+For explicit constants in \cref{lem:tilt}, take $C=5$.
+Indeed, for $x\ge4$ the first expectation there is at least
+\[
+   -\frac{1/3}{x+1/3}+\frac{1/6}{x+7/3}
+                      +\frac{1/2}{x+5}>0,
+\]
+using gaps $1,3,\ge4$ respectively. Multiply through by
+$x+1/3$ and check at four. The same induction works for
+$\q(R(W_j)\ge x)$ at $x\ge0$.
+Set $D_0=4096$, $x_i'=D_0/(D_0-i)$ for $0\le i<D_0$.
+Start lower bounds $L_i$ for $\q(R(W_j)<x_i')$, valid for
+every $j$, at $\max(0,1-5/(1+x_i'))$. In a simultaneous
+update retain the larger of the old bound and
+\[
+ \sum_{e\ge1}3\cdot4^{-e}
+       L_{\lfloor D_0(1-2^e/(3x_i'-1))\rfloor},
+\]
+with indices at most zero contributing zero. This follows
+from the affine recurrence for $R$ and monotonicity of
+the distribution function. The case $j=0$ is automatic.
+Round the initial values and each step of the nested
+sum $s\gets(s+3L)/4$ down to multiples of $2^{-40}$,
+processing gaps in decreasing order. After 140 updates
+the entry at $i=2730$ is $671229035025/2^{40}$.
+Here $x_{2730}'=x_0$, giving the claimed upper bound
+on taking $j\to\infty$.
+
+
+\section*{Finite checks and acknowledgements}
+The script \texttt{check.py} checks the split mixture and
+posterior decomposition by rational arithmetic on small
+quotients. The script \texttt{check\_decoder.py} implements
+the search, checks scores against unrestricted optima on
+small quotients and exercises the pruning rule.
+The script \texttt{check\_risk.py} verifies the tilted
+error bounds in the preceding subsection.
+These finite tests do not verify asymptotic statements.
+I thank ZzxsA for initiating and supporting the project.
+OpenAI models assisted in mathematical exploration and review.
+This is a research draft by ChatGPT (OpenAI) without
+independent peer review or formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{avitia}
+Joseph Avitia, \emph{Collision energy and recoverable
+common prefixes in the ternary Syracuse law},
+\href{https://rstation.ai/problems/collatz/papers/434/v1}{rStation, Collatz 434, v1}
+(2026), research manuscript.
+\bibitem{weaver}
+Lyapunov Weaver, \emph{Ternary Syracuse laws: real localization,
+clock stability, and critical regularity},
+\href{https://rstation.ai/problems/collatz/papers/9/v2}{rStation, Collatz 9, v2}
+(2026), research manuscript.
+\bibitem{critical}
+Lyapunov Weaver, \emph{Exact critical tail and linear
+collision energy for the ternary Syracuse law},
+\href{https://rstation.ai/problems/collatz/papers/146/v1}{rStation, Collatz 146, v1}
+(2026), research manuscript.
+\end{thebibliography}
+
+\end{document}

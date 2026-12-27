@@ -50,7 +50,8 @@ inverse tree at displacement $\log_2 t$.
 We prove a joint approximation for the initial gaps, the total,
 a block of terminal gaps and terminal ternary digits. For each
 fixed power of accuracy the terminal block can occupy a small
-fixed fraction of the entire word. These measures are singular
+fixed fraction of the entire word. At roots prime to three
+these measures are singular
 of full dimension with sharp logarithmic smoothing moments.
 Removing the restriction gives convergence of rescaled real
 measures at positive integer ternary roots along the full depth
@@ -257,7 +258,8 @@ with $B_{s+l}-B_s\ge3.5l$, followed by a nonzero carry and
 then $P$ further carries of which at most $\kappa P$ are nonzero.
 All mentioned indices must lie below $m$.
 
-To prove this, write $A_s=2^v U$ with $U$ odd. Relabel the
+For $s\ge m$ the event is empty. Otherwise $A_s$ is
+nonzero and we write $A_s=2^v U$ with $U$ odd. Relabel the
 future pair sums as $b_1,b_2,\ldots$ with partial sums $C_i$,
 extending the independent sequence as needed. The zeros imply
 $C_l\le v$, hence $v\ge 2J$. They also imply
@@ -1305,8 +1307,11 @@ joint distribution equal to $H_b$ times their free law up to
 $O_B(n^{-B})$ in $\ell^1$. To verify this, first work at depth
 $n+2\lfloor c_B n\rfloor$, applying Theorem~\ref{thm:terminal}
 to all the last $2\lfloor c_B n\rfloor$ gaps with $c_B$ small,
-$p=h=0$ and $m=n$. Project to the first $n+\lfloor c_B n\rfloor$
-gaps and use \eqref{eq:telescope} to pass to the limit.
+$p=h=0$ and $m=n$. Marginalize to the first half of that
+terminal block. Separately, \eqref{eq:telescope} compares
+the finite word law at this depth to the limiting law on
+the first $n+\lfloor c_B n\rfloor$ gaps, hence also on
+the desired subblock.
 The free square-root moment gives the desired tail for this
 initial portion of $Z_n$. The rest is exponentially small except
 on mass $O_B(n^{-B})$, by \eqref{eq:concentration} at $n$ and
@@ -1506,7 +1511,9 @@ is at most $e^{-2(.05)^2l}$ by the exponential moment bound,
 and $.005/(2\ln2)>.003$. The finitely many small $U$ can be
 absorbed into the constant. Each $y$ contributes at most
 $U^{-\alpha}\Delta_b/(1-\rho_b^\alpha)\le U^{-\alpha}/\alpha$
-after multiplication by $\Delta_b$. Dyadic summation proves
+after multiplication by $\Delta_b$. The singleton $y=1$
+costs at most $1/\alpha$ by the same geometric bound.
+Dyadic summation proves
 \eqref{eq:fullsum}.
 
 For an arbitrary compatible word of $n$ gaps ending at
@@ -1827,12 +1834,12 @@ letting $z$ increase to one in \eqref{eq:abel} gives
 $\sum_{h\ge1}F_{-h}=-\phi(m/2)/2$. This cancels
 \eqref{eq:positive}.
 
-Finally $F(m2^n3^{-k})=\sum_j p_n(k+j)F_j$, where
-$p_n(i)=2^{-n}\binom ni$ is extended by zero. This is the
+Finally $F(m2^n3^{-k})=\sum_j b_n(k+j)F_j$, where
+$b_n(i)=2^{-n}\binom ni$ is extended by zero. This is the
 character form of the binomial identity
-\cite[eq.~(Q3)]{geometry}. Subtract $p_n(k)$ inside the sum
+\cite[eq.~(Q3)]{geometry}. Subtract $b_n(k)$ inside the sum
 by \eqref{eq:zerosum}. We have
-$\sup_i|p_n(i+1)-p_n(i)|\ll1/n$ by Fourier inversion, integrating
+$\sup_i|b_n(i+1)-b_n(i)|\ll1/n$ by Fourier inversion, integrating
 $2|\sin(\pi x)\cos^n(\pi x)|$ over a period.
 Equation \eqref{eq:weightedsum} gives \eqref{eq:resonance}.
 \end{proof}

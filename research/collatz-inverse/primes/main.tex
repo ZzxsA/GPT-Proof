@@ -80,8 +80,8 @@ In particular, for every fixed $\gamma>0$,
 \]
 For integral $X$ and any shift $\xi\in[0,1)$
 the orthonormal Fourier expansion in the characters
-$\e((j+\xi)x/X)$, $0\le j<X$, has all but $o(1)$ of the normalized
-squared norm on $X^{o(1)}$ characters.
+$\e((j+\xi)x/X)$, $0\le j<X$, can be truncated to $X^{o(1)}$ characters
+with absolute normalized mean-square error $o(1)$.
 \end{theorem}
 The second assertion follows by positivity. For the third,
 we prove the same entropy bound on every shifted grid. Parseval
@@ -102,6 +102,8 @@ residue class, with its own normalization.
 
 Taking indicators for $\sigma=1$ proves Conjecture~P
 of Petojevi\'c and Tamura \cite[Conjecture~12.52]{pt}.
+Indeed if $G$ is $T$-invariant of natural density $d$, the
+proportion of primes through $X$ in $G$ tends to $d$.
 Their Problem~14.4 asks for the uniform comparison. Their
 Theorem~12.53 gives the uniform comparison under
 the Riemann hypothesis. Here the estimate is unconditional.
@@ -648,7 +650,8 @@ Use $w([r,s])=w(r)w(s)\sum_{l\mid(r,s)}1/g(l)$.
 Choose the inner sum on the right to equal $\mu_{\rm M}(l)g(l)/G$
 with $\mu_{\rm M}$ the M\"obius function. Inversion on multiples
 gives $\lambda_1=1$ and $|\lambda_r|\le1/w(r)\le z$.
-Thus the count is at most $Y/G+O(z^6)$.
+Including at most $z$ pairs with $p\le z$ gives a total
+at most $Y/G+O(z^6)$.
 
 To bound $G$ from below, form
 $\prod_{\ell\le u,\,\ell\nmid 2d}(1-2/\ell)^{-1}$ for
@@ -684,7 +687,11 @@ $J/a=Y^{9/10+o(1)}$. The classical prime number theorem in such
 intervals for fixed progressions gives
 $(V*K_J)(n)=1+O_q((\ln X)^{-2})$ uniformly. For example, use
 \cite[estimate~(2) and Theorem, pp.~529--530]{pps} at exponent
-$4/5$ and fixed modulus. Subdivide the prime interval into
+$4/5$ and fixed modulus. For $x/2\le z\le x$, $0\le h\le x^{4/5}$
+and any fixed reduced class $r\bmod q$, the von Mangoldt
+sum in this class on $(z,z+h]$ is
+$h/\phi(q)+O_{q,C}(x^{4/5}(\ln x)^{-C})$ for every $C>0$.
+Subdivide the prime interval into
 pieces of length up to $x^{4/5}$ with a common upper scale
 $x=Y^{1+o(1)}$ chosen so that all starts belong to $[x/2,x]$.
 Its length exceeds $x^{4/5}$, so the sum of the errors with
@@ -913,7 +920,9 @@ The input \cite[Lemma 2.2]{joint} at equal depth and
 modulus precision says that the joint law of
 $(S_l,Y_l\bmod3^l)$ is within $O_A(l^{-A})$ in
 $\ell^1$ of its reduction by one trit followed by a
-uniform fill of that trit. Reflection handles the minus
+uniform fill of that trit. One can equivalently use the
+independent \cite[Theorem A.1]{grid} with $b=N=l$,
+$m=l-1$ there for $l\ge2$. Reflection handles the minus
 sign. For any $j\ge l$, $Y_j$ has the same reduction
 modulo $3^l$ and $S_j$ is obtained by adding an independent
 sum. Thus the estimate still holds for $(S_j,Y_j)$
@@ -1163,6 +1172,7 @@ exact clocks there, with a separate nonarrival mark, for
 every $\ln(2+K)\le B$. In particular, taking $K=1$
 gives the full joint distribution of total stopping
 time and odd count, with a mark for failure to reach one.
+For the unshortened map add the odd count to the shortcut time.
 \item For the positive sign, the orbit minimum and the
 two exact clocks of its first occurrence.
 \end{enumerate}
@@ -1421,7 +1431,8 @@ For the general limit take
 $\eta=\max(\sqrt{D/N},\sqrt{\ln y/N})$ and project from $Y$.
 For $D=O(B)$ one may take
 $\eta=N^{-1/6}(\ln N)^{2/3}$, giving an error
-$O(N^{-1/12}(\ln N)^{1/3})$ in both comparisons. All the
+$O(N^{-1/12}(\ln N)^{1/3})$ in both comparisons for $2\le y\le Y$
+with this choice of $\eta$. All the
 continuations used in \cref{cor:clocks} are functions of the
 mark, except on an event of probability $o(1)$ for the
 minimum. This gives the last assertion.
@@ -1480,8 +1491,9 @@ $\sum_i V_i\le U$, $\sum_i c_i\le1$ for large $X$, and
 Indeed, omit $n\le X^{1-\epsilon/2}$ and those divisible by
 a prime square above $Y$. On the remaining set all counted
 $p$ exceed $Y$ and divide $n$ just once. Hence every coefficient
-uses the correct label and all primes $p\mid n$ with
-$p\ge X^\epsilon$ are counted. The expected missing logarithm
+uses the correct label. If this label was excluded,
+all $V_i(n)$ and $I_i(n)$ vanish. For a retained label
+all primes $p\mid n$ with $p\ge X^\epsilon$ are counted. The expected missing logarithm
 is at most $\sum_{\ell\le X^\epsilon}(\ln\ell)/(\ell-1)
 \ll\epsilon N$, while $\ln n/N=1+O(\epsilon)$ there.
 
@@ -2772,7 +2784,7 @@ is at most $2^{L_B}$, and each covers at most $L_B$ visits.
 All other zero departures contribute at least $\sqrt B$
 to \eqref{eq:drift}. Taking $\sqrt B>2C$ proves
 $\EE Z_l=O(1)$ uniformly, and \eqref{eq:drift} now bounds
-the expected entire real-time occupation at $D=0$ before
+the expected real-time occupation at $D=0$ from $t_0$ until
 absorption since there $V\ge1$.
 
 To finish, suppose $t_0\le m/2$ and let $R=\lceil\sqrt m\rceil$.

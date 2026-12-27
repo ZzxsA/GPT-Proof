@@ -1,0 +1,751 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105C64}
+\usepackage[unicode,colorlinks=true,allcolors=ink,
+ pdftitle={The logarithmic loss in Collatz landing bounds},
+ pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\wt}{\omega}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\yy}{\mathcal Y}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\e}{\mathrm e}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Ph}{\mathcal P}
+\newcommand{\wtp}{\mathcal W}
+\numberwithin{equation}{section}
+\widowpenalty=10000
+\clubpenalty=10000
+\title{\vspace{-11mm}\bfseries The logarithmic loss in Collatz landing bounds}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, 27 December 2026}
+\begin{document}
+\maketitle
+
+\newcommand{\Law}{\mathcal L}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\Zt}{\mathbb Z_3}
+\newcommand{\mi}{\mathfrak m}
+\newcommand{\res}{\mathcal R}
+\newcommand{\Dop}{\mathcal D}
+\newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
+\newcommand{\bin}{\mathrm b}
+\newcommand{\Landed}{\mathcal C}
+\newcommand{\Lp}{\mathcal A}
+
+\begin{abstract}
+For first entries at or below $R$ of a shortcut Collatz
+path, we ask how much probability can reach any set of
+$\beta R$ sites. We identify three equivalent versions
+of the optimal logarithmic loss: maximal mass at a single
+generation of an inverse tree, high moments of a ternary
+density and concentration of the integer landing law.
+In particular a single logarithm would suffice exactly
+when the survival density has some exponential moment.
+The infimum of admissible exponents lies in $[1,1.9359]$.
+Attainment at the infimum is open. No logarithm
+is needed for target intervals. The argument uses specified
+inverse and first-entry estimates in companion drafts.
+\end{abstract}
+
+\section{Three forms of concentration}
+
+Let $T(x)=x/2$ on even positive integers and $T(x)=(3x+1)/2$
+on odd ones. For $X\ge R\ge1$, $X\ge2$, sample uniformly
+on the integers in $[X,2X)$ or through $X$. Set
+\[
+ \tau_R(x)=\inf\{j\ge0:T^jx\le R\},\qquad
+ Y=T^{\tau_R(x)}x\text{ on finite entry},\quad
+ \gamma=0.0641 .
+\]
+Give nonarrival a separate mark. Put $\log=\log_2$ and
+use $\ln$ for the natural logarithm. For a set
+$E\subset[1,R]\cap\NN$ write $\beta=|E|/R$. At zero take
+expressions such as $\beta\ln^a(e^2/\beta)$ to be zero.
+
+We specify the inverse tree on the ternary integers $\Zt$.
+Let $g_i\ge1$ be gaps, each giving $g_i-1$ doublings
+and an odd predecessor in reverse. Put
+\[
+ u=\log3,\quad S_i=\sum_{j\le i}g_j,\quad
+ A_i=S_i-ui,\quad V_i=\sum_{j=1}^i3^{j-1}2^{-S_j}.
+\]
+At time zero use $S_0=A_0=V_0=0$. From root $z$ the endpoint
+after $i$ gaps is $v_i=2^{S_i}3^{-i}(z-V_i)$. The power
+of three divides in $\Zt$ exactly when $V_i\equiv z\bmod3^i$.
+This implies all earlier congruences.
+With independent free gaps of probabilities $2^{-g}$,
+the series converges in $\Zt$ by divisibility. Its real
+partial sums are $\tfrac13\sum_{j=1}^i2^{-A_j}$.
+
+For $0\le r\le1$ let
+\begin{equation}\label{eq:F}
+ F_n(r,z)=\sum_{\substack{V_n\equiv z\bmod3^n\\
+                       A_i>r\ (1\le i\le n)}} 2^{-A_n},
+ \qquad F_n(z)=F_n(0,z),\quad M_n=\max_z F_n(z)
+\end{equation}
+with $F_0=1$. Thus $F_n$ is the ternary density from the
+first $n$ gaps with the displacement constrained only to
+stay positive. One can have $0<A_i<1$ throughout an arbitrarily
+long word by taking $S_i=\lceil ui\rceil$. Requiring a fixed positive linear lower bound
+for the displacement would give bounded mass by
+\cite[Lemma 4.1]{barrier}. Let $\mi$ be Haar probability
+on $\Zt$. Each residue class modulo $3^n$ has probability
+$3^{-n}$. We prove below that $F_n(r,\cdot)$ has an
+$L^1(\mi)$ limit $F(r,\cdot)$ for every $r$. This is a survival subprobability density.
+Put $F=F(0,\cdot)$.
+
+\begin{theorem}\label{thm:equiv}
+For any fixed $a\ge0$ the following are equivalent.
+\begin{enumerate}
+\item Uniformly over $X,R,E$, for either integer sample,
+\begin{equation}\label{eq:upper}
+ \PP\{\tau_R>\lceil93\ln X\rceil\ \mathrm{or}\ Y\in E\}
+       \ll_a R^{-\gamma}+\beta\ln^a(e^2/\beta).
+\end{equation}
+\item $M_n\ll_a(1+n)^a$ at all depths.
+\item $\|F\|_{L^p(\mi)}\ll_a p^a$ for $2\le p<\infty$.
+\item With the limit taken as $R,X/R\to\infty$ and both
+samples allowed,
+\begin{equation}\label{eq:limit}
+ \Landed(\beta)=\lim\max_{\substack{E\subset[1,R]\cap\NN\\
+                       |E|\le\beta R}}\PP(Y\in E)
+        \ll_a\beta\ln^a(e^2/\beta)\quad(0<\beta\le1).
+\end{equation}
+\end{enumerate}
+The limit in (4) exists, without assuming any of these
+bounds. For $a>0$, (3) is equivalent to
+$\int\exp(cF^{1/a})\dd\mi<\infty$ for some $c>0$.
+For $a=0$ the moment condition means essential boundedness.
+\end{theorem}
+
+The bounds hold for $a=1.9359$ and fail for $a<1$.
+Whether they hold for $a=1$ remains open. A useful
+consequence is that proving an asymptotic estimate at
+each fixed positive $\beta$, with uniform dependence as
+$\beta\downarrow0$, would imply the finite-scale version
+including its power error and deadline. The constants
+in the underlying power estimates can be ineffective.
+
+\begin{theorem}[Intervals of sites]\label{thm:interval}
+If $E$ is an interval of integers then \eqref{eq:upper}
+holds with $a=0$. The same holds for prime starts in
+either range with $X\ge R^{1+\epsilon}$ for fixed
+$\epsilon>0$, optionally in a fixed reduced progression,
+with constants allowed to depend on these parameters
+and assuming a nonempty sample. Both results also hold for
+a disjoint union of intervals each of length at least
+$\ln^{16}(e^2/\beta)$, for $\beta>0$.
+\end{theorem}
+
+\paragraph{Context.}
+Lyapunov Weaver \cite{weaver} constructed large single
+atoms for the odd map. The set version for the shortcut
+map and the upper exponent $1.9359$ are in \cite{landing}.
+Cassian Mahler \cite[Theorems 1 and 4]{mahler} connects
+the ternary survival density with first entry and obtains
+finite moments of every fixed order. We ask about their
+growth with the order. The principal inputs are
+\cite[Lemma 4.1]{barrier}, the shortening and counting
+estimates in \cite[\S5]{landing}, and the integer site
+limit of \cite[Theorem 2.1]{entry}.
+
+
+\section{Prefix tests and one generation}\label{sec:mass}
+
+Let $\mathcal F_n$ be the trit filtration through digit
+$n$. Since each compatible prefix has Haar mean weight
+$2^{-S_n}$, $F_n(r,\cdot)$ has mean equal to the free
+probability of passing its tests. It is a supermartingale:
+averaging over the three next trits adds the next gap
+with its free probability, discarding failures. We give
+a direct $L^1$ convergence argument which also fixes a
+jointly measurable version of the limit.
+
+Fix $0<\eta<1-u/2$ and write $B_i=A_i-\eta S_i$.
+Choose $\eta$ rational so there are no ties at different
+indices. By \cite[Lemma 4.1]{barrier} the mass $H_l(z)$
+defined with $B_i>0$ throughout in place of the tests
+in \eqref{eq:F} is uniformly bounded and converges
+uniformly to a continuous $H(z)$, bounded below on the
+units $3\nmid z$. Put $H_0=1$. For $r\ge0$ decompose
+$F_n(r,z)$ at the index $j$ minimizing $B_i$ over
+$1\le i\le n$. Each prefix passes the $r$ tests and
+satisfies $B_j<B_i$ for $1\le i<j$. The suffix
+contributes exactly $H_{n-j}(v_j)$, since its relative
+displacements are positive. Thus, with $P_{j,r}(z)$ the indicated prefix family,
+\[
+ F_n(r,z)=\sum_{j=1}^n\ \sum_{g\in P_{j,r}(z)}2^{-A_j}H_{n-j}(v_j).
+\]
+The converse holds since these conditions give the stated minimum. The terms with $j>J\ge1$
+have total mean $O_\eta(e^{-c_\eta J})$ uniformly in
+$r,n$, as in the free law $B_j<B_1$ needs a negative
+sum of $j-1$ independent increments of positive mean
+and bounded negative part. Apply exponential Markov
+and sum. Replacing $H_{n-j}$ by $H$ at fixed $j$
+therefore gives an increasing series over all $j\ge1$
+representing the $L^1$ limit, with error uniform in $r$.
+It is jointly measurable by the prefix formulas.
+It is also the density of the limiting series on the
+free event $A_i>r$ for all $i\ge1$, since this is true
+on each fixed trit cylinder by decreasing the survival
+events.
+
+\paragraph{Cylinder and shift comparisons.}
+For $r=0$, any prefix passing its tests can be followed
+with positive free probability at least $c>0$ by increments
+having all positive partial displacements. This follows
+from positive drift and a sufficiently large first gap.
+Thus
+\begin{equation}\label{eq:conditional}
+ c F_n\le \EE_\mi(F\mid\mathcal F_n)\le F_n.
+\end{equation}
+Also, for $n\ge1$,
+\begin{equation}\label{eq:shift}
+       \tfrac14 F_n(4z)\le F_n(r,z)\le F_n(z)
+                   \quad(0\le r\le1).
+\end{equation}
+Indeed increasing the first gap by two divides every offset
+by four, increases every displacement by two, and divides
+the weight by four. Multiplication by four preserves Haar
+measure. The inequalities pass to $F$ in $L^1$, hence hold almost
+everywhere in $z$ at each $r$ and product-almost everywhere.
+
+\paragraph{Collecting record prefixes.}
+Call a compatible prefix of length $j\ge1$ a record if
+\begin{equation}\label{eq:record}
+       A_i>0\quad(1\le i\le j),\qquad
+               B_j<B_i\quad(0\le i<j).
+\end{equation}
+Let $Q_N(z)$ be the sum of the weights $2^{-A_j}$ of all
+such prefixes through length $N$.
+
+\begin{lemma}\label{lem:extend}
+For a fixed integer $b=b_\eta\ge1$ we have pointwise
+\[
+       Q_N(z)\ll_\eta F_{N+b}(z).
+\]
+Also $F_l(z)\gg_\eta F_n(z)$ whenever $l\ge n+b$, $n\ge1$.
+\end{lemma}
+\begin{proof}
+If the endpoint of a record prefix is not a unit, add
+two to the last gap. This sends the endpoint to $4v_j+1$,
+a unit. Leave unit endpoints unchanged. The multiplicity
+is at most two and the weight falls by at most a factor
+of four. Every adjusted prefix passes the zero tests,
+and $B_j<B_i+2$ at each earlier index $i$.
+
+Append a gap $g\in[9,14]$ yielding a unit again.
+Indeed the powers of two run through the units modulo
+nine, so we may impose $2^g v_j\equiv4\bmod9$ using
+the adjusted endpoint. This increases $B$ by more
+than two. Continue from that unit with all compatible
+suffixes satisfying the relative $B>0$ tests up to
+depth $N+b$. For large fixed $b$ the total weight is
+at least a positive constant times the adjusted weight
+by the uniform lower bound on $H_l$ on units. All words
+pass the zero tests. Distinct adjusted prefixes give
+disjoint extensions, since after the bridge all later
+$B$ values exceed the adjusted $B_j$ by more than two,
+incompatible with ending a longer adjusted prefix.
+Summing proves the first assertion.
+For the second assertion apply the same adjustment
+and continuation to the zero-test prefixes of one
+common depth $n$, for which disjointness is immediate.
+\end{proof}
+
+Conversely, at $r=0$ one may minimize over
+$0\le i\le n$ including zero, because a suffix with
+positive relative $B$ passes the tests even at the
+initial root. The part at index zero costs $H_n(z)$,
+and the others cost at most a constant times $Q_n(z)$.
+In particular for $n>N$,
+\begin{equation}\label{eq:rare}
+        F_n(z)\le C_\eta(1+F_{N+b}(z))+T_{n,N}(z),
+          \qquad \|T_{n,N}\|_1\ll_\eta e^{-c_\eta N},
+\end{equation}
+where $T_{n,N}\ge0$ counts minima after $N$. The last
+estimate follows from the free probability of $B_i<0$
+somewhere after $N$. In fact one can bound $T_{n,N}$
+by $C_\eta\sum_{j>N}(Q_j-Q_{j-1})$, an integrable
+function with the same mean estimate independent of $n$.
+For this bound sum over record prefixes and use
+$\sup_l\|H_l\|_\infty<\infty$.
+
+
+\section{Moments and the largest landing sets}\label{sec:tail}
+
+\paragraph{Equivalence of (2) and (3).}
+If $M_n\ll(1+n)^a$, then by \eqref{eq:rare} and $L^1$
+convergence,
+\[
+       \int (F-C(1+N)^a)_+\dd\mi\ll e^{-cN}.
+\]
+Here $v_+=\max(v,0)$. For $a=0$ this yields an essential
+bound. For $a>0$ it gives $\mi(F>t)\ll\exp(-c' t^{1/a})$
+by choosing $N$ with $C(1+N)^a\le t/2$ and $N\asymp t^{1/a}$
+for large $t$. This implies the stated exponential moment.
+Maximizing $t^p\exp(-c t^{1/a})$ gives $\|F\|_p\ll p^a$
+from that moment. Conversely on a maximizing cylinder
+of mass $3^{-n}$, \eqref{eq:conditional} and Jensen give
+$\|F\|_p\ge c3^{-n/p}M_n$. Take $p=\max(n,2)$.
+
+In fact a maximal version has the same growth.
+The second part of \cref{lem:extend}, followed by almost
+everywhere convergence along a subsequence, gives
+$\sup_{n\ge1} F_n(z)\le C F(z)$ almost everywhere,
+and the reverse bound holds with constant one.
+Moreover $M_n\gg n$ for all $n\ge1$. Prescribe the
+integral word $S_i=\lceil ui\rceil$ through $n$ by
+choosing its root cylinder. Each prefix of length $j<n$
+has weight at least $1/2$, and its endpoint is a unit
+as the next gap is compatible. At each $1\le j\le n-b$
+instead append the unit bridge and continuations of
+\cref{lem:extend}. The bridge differs from the prescribed
+next gap of one or two. Hence the extensions for distinct
+$j$ are disjoint and give the claimed lower bound, with
+small depths covered by the prescribed word itself.
+
+\paragraph{The continuum optimization.}
+Let $\nu$ be Lebesgue measure on $(0,1]$ times $\mi$.
+With $\mu=\ln2-(\ln3)/2$ define
+\begin{equation}\label{eq:profile}
+  D(t,z)=\frac{F(-\log t,z)}{\mu t}
+                      \quad(1/2<t\le1)
+\end{equation}
+and put $D=0$ on the remaining half. This is a probability
+density by the drift normalization in \cite[(2.5)]{entry}.
+The constant $\mu$ differs from the drift in bits by the
+factor $\ln2$. For all $p\ge2$, \eqref{eq:shift} gives
+\begin{equation}\label{eq:moment}
+                 \|D\|_{L^p(\nu)}\asymp\|F\|_{L^p(\mi)}
+\end{equation}
+with constants independent of $p$, allowing infinite values.
+The same comparison holds for either marginal density
+in $z$ obtained by integrating $F(r,z)$ over $r\in[0,1]$
+or by integrating $D(t,z)$ over $t\in(0,1]$.
+
+Write $D^*$ for the nonincreasing rearrangement of $D$
+on $(0,1)$, so its superlevel sets have the same measures.
+We claim that
+\begin{equation}\label{eq:cap}
+    \Landed(\beta)=\int_0^\beta D^*(v)\dd v
+       =\inf_{\lambda\ge0}
+         \left(\beta\lambda+\int (D-\lambda)_+\dd\nu\right).
+\end{equation}
+The second equality follows by integrating level sets
+and choosing a threshold with at most $\beta$ mass
+strictly above it and at least $\beta$ at or above it.
+
+For the octave sample, \cite[Theorem 2.1]{entry} gives
+an $\ell^1$ approximation of the landing masses by
+\[
+                  D_m(y/R,y)/R\qquad(1\le y\le R)
+\]
+where $D_m$ uses $F_m$ in \eqref{eq:profile}.
+The error tends to zero on taking $R,X/R\to\infty$
+and then $m\to\infty$. This holds also through $X$:
+keep a fixed number of descending octaves, using
+the approximation on each, and then discard an
+arbitrarily small remaining fraction. One may take the
+upper endpoint $\lfloor X\rfloor+1$ for the first octave.
+The same argument gives both sampling assertions on
+primes, also in fixed reduced progressions, under
+$\ln R=o(\ln X)$ by \cite[\S7]{entry}.
+
+The optimum on at most $\lfloor\beta R\rfloor$ sites
+changes by no more than the $\ell^1$ error. At fixed
+$m$ the optimum for the approximants is the finite
+analogue of the infimum in \eqref{eq:cap}, with
+$\beta$ replaced by $\lfloor\beta R\rfloor/R$ and the
+integral replaced by $R^{-1}\sum_{1\le y\le R}$.
+The same formula follows by sorting the masses.
+For each $\lambda$ the sum converges by Riemann
+summation on each class modulo $3^m$ to the integral
+for $D_m$. The infima converge since the functions
+are uniformly Lipschitz in $\lambda$ and the search
+can be restricted to $[0,\|D_m\|_\infty+1]$, using
+a pointwise bound for this interval. Finally $D_m\to D$
+in $L^1$ by \cref{sec:mass}, and this bounds the
+change in the infimum as well. This proves \eqref{eq:cap}.
+
+\paragraph{Equivalence of (3) and (4).}
+If (3) holds use H\"older's inequality on a set of measure
+$\beta$ with $p=\ln(e^2/\beta)$ and \eqref{eq:moment}.
+Conversely (4) gives
+$D^*(v)\le \Landed(v)/v\ll\ln^a(e^2/v)$. Taking $p$-th
+moments gives $\|D\|_p\ll p^a$ by the exponential tail
+of $\ln(1/v)$ under uniform $v$. Use \eqref{eq:moment}
+again. This also proves the equivalence when $a=0$.
+
+For example the lower construction $M_n\gg n$ gives
+$\Landed(\beta)\gg\beta\ln(e/\beta)$ directly. For small
+$\beta$ take the largest $n$ with $3^{-n}/2\ge\beta$.
+Use the maximizing trit cylinder pulled back by $z\mapsto4z$
+and all $1/2<t\le1$. The mean density there is $\gg n$
+by \eqref{eq:shift} and \eqref{eq:conditional}. Averaging
+the largest $\beta$ portion only increases this mean.
+The lower bound elsewhere follows from total mass one.
+
+
+\section{Returning to finite scales}\label{sec:uniform}
+
+For the main reduction we use a consequence of the proof
+in \cite[\S5]{landing}, which we detail to specify exactly
+what is being imported. Work first on $[X,2X)$ with $X\ge R$.
+The cited deadline estimate costs $O(R^{-\gamma})$.
+For finite entry at date $d$ with $y=T^dx\in E$ set
+\[
+        D_i(x)=i-u\#\{j<i:T^jx\text{ odd}\},
+\]
+using $0\le j<i$. Here $D_i(x)$ is a displacement, distinct
+from the density $D(t,z)$. Choose $k$ maximizing
+$D_i(x)-\eta i$ over $0\le i\le d$, with $\eta>0$ rational
+sufficiently small as in that proof. Put $z=T^kx$ and
+$h=d-k$. Then
+\begin{equation}\label{eq:suffix}
+ R/2<y\le R,\qquad R/2<z\le R2^{\eta h},\quad
+ D_i(z)\le\eta i\quad(0\le i\le h).
+\end{equation}
+We assume $R$ large, since bounded $R$ is covered by
+the power term. For $\beta=0$ there is only the deadline.
+Otherwise set $N=\lceil C\ln(e^2/\beta)\rceil$ with a
+sufficiently large constant $C$. The part $h>N$ costs
+$O(R^{-\gamma}+\beta)$ and on the remaining part each
+possible $z$ costs $O(1/z)$ in probability.
+
+Indeed in \cite[\S5]{landing} the long continuations
+in each dyadic state interval are charged to the power
+term by \cite[Theorem 7.1]{barrier}. Among shorter
+continuations, those with $h>N$ cost $O(\beta)$ by the
+binomial test at $\min(h,\lfloor\log z\rfloor)$ and
+summation over the possible dyadic intervals. Short
+continuations cost $O(1/z)$ per state by the backward
+record condition. Thus when invoking the stated bounds
+we first remove all the long continuations as in that
+proof, also if $h\le N$. The same input works on primes
+for $X\ge R^{1+\epsilon}$ by \cite[(4.1) and \S5]{landing}
+and the prime number theorem for fixed reduced classes.
+It also works for the class counts in that paper relative
+to $X/M$ and $X/(\phi(M)\ln X)$, for $M\le X^{\kappa(\epsilon)}$.
+
+\paragraph{A sum over all short records.}
+If $h>0$, the state $z$ is odd by \eqref{eq:suffix}.
+Thus in reverse the part from $y$ to $z$ consists of
+$j$ complete gaps with $S_j=h$ and no trailing doublings.
+All their endpoints after leaving $y$ exceed $R$,
+so $2^{A_i}(y-V_i)>y$ gives $A_i>0$. Applied at the
+prefixes in reverse, \eqref{eq:suffix} gives
+\[
+                 A_j-A_i\le\eta(S_j-S_i)
+                           \qquad(0\le i<j).
+\]
+There are no ties, so this is a record in \eqref{eq:record}.
+As $j\le N=O_C(\ln R)$ and $V_j\le j/3$, its contribution
+is at most $O(2^{-A_j}/R)$. The case $h=0$ costs $O(1/R)$
+per $y$. By \cref{lem:extend} the total bound is
+\begin{equation}\label{eq:U}
+     O\left(R^{-\gamma}+\beta+
+                 \frac1R\sum_{y\in E}F_{N+b}(y)\right).
+\end{equation}
+In particular (2) of \cref{thm:equiv} implies (1) on
+octaves. For unrestricted integers through $X$, starts
+below $R$ cost at most $|E|$ in the count of finite arrivals
+in $E$. Cover a crossing octave above $R$ by $[R,2R)$,
+and sum the other octaves using the shorter deadlines
+there. This proves (1). Its implication (4) follows by
+taking limits since $R^{-\gamma}\to0$. Here for fixed
+$\beta$ one can use the largest $\lfloor\beta R\rfloor$
+sites, whose relative size tends to $\beta$.
+This finishes \cref{thm:equiv}. The upper endpoint
+$a=1.9359$ follows from \cite[Theorem 1.1]{landing},
+and $a<1$ is excluded by the linear lower bound on $M_n$.
+
+\paragraph{A short interval of roots.}
+The following bound concerns a finite inverse density even
+when its period is much longer than the interval. Take
+$0<\eta\le10^{-5}$ rational and write $\rho=0.9359$.
+
+\begin{lemma}\label{lem:intervals}
+For any interval $I$ of $l\ge n\ge1$ consecutive integers,
+uniformly over its position,
+\[
+     \sum_{y\in I}(Q_n(y)+F_n(y))\ll_\eta l+n l^\rho .
+\]
+In particular the mean is bounded for $l\gg n^{16}$.
+\end{lemma}
+\begin{proof}
+It suffices to treat $Q_n$ by the zero-inclusive cut of
+\cref{sec:mass}. Translate $I$ by a multiple of $3^n$
+into the positive integers, which preserves both functions.
+Group record prefixes by depth $j\le n$ and total $h=S_j$.
+Let $\Lambda=2^h3^{-j}$. Then
+\[
+       1<\Lambda\le2^{\eta h},\qquad h\le un/(1-\eta),
+       \qquad z=\Lambda(y-V_j),\qquad 0\le V_j\le n/3 .
+\]
+All endpoints $z$ lie in one interval of at most
+$U=\lceil 3\Lambda l\rceil$ consecutive integers.
+At fixed $j,h$ they are distinct since the forward path
+determines the word and root. Every one satisfies
+$D_i(z)\le\eta i$ for $0\le i\le h$.
+Indeed write $B(t)$ for reverse time $t$ times $1-\eta$
+minus $u$ times the number of odd inversions so far.
+Then $D_i(z)-\eta i=B(h)-B(h-i)$. At the gap boundaries
+the minimum of $B$ occurs at $h$ by the record inequality.
+Within each gap $B$ increases on doublings before the
+odd predecessor step, so the minimum is still at $h$.
+
+For $h\ge C_0\log(2l)$ and $C_0$ sufficiently large,
+
+\[
+          \lceil3.07\lceil(\log U)/2\rceil\rceil
+               \le1.535(\eta h+\log l)+O(1)\le h .
+\]
+By \cite[Theorem 7.1]{barrier}, padding the interval to
+the next even binary exponent, there are $O(U^\rho)$
+such states since $0.93589+0.600\eta<\rho$.
+Each costs $1/\Lambda$. At fixed $h$ the sum of
+$\Lambda^{\rho-1}$ over $j$ is bounded by a geometric
+series. This part contributes $O(nl^\rho)$.
+
+For smaller $h$ take $i=\min(h,\lfloor\log l\rfloor)$.
+The first $i$ parities on any $2^i$ consecutive integers
+run through all words by parity coding. Passing the test
+at $i$ needs at least $(1-\eta)i/u$ odd steps. Cover the
+interval by $O(\Lambda l/2^i)$ such blocks. The binomial
+tail bound and the weight $1/\Lambda$ give a total at most
+\[
+     O\left(l\sum_{h<C_0\log(2l)}
+         (h+1)\exp(-c\min(h,\lfloor\log l\rfloor))\right)
+                            =O(l).
+\]
+Together these bounds prove the lemma.
+\end{proof}
+
+The averaging on short intervals uses binary coding, whereas
+\eqref{eq:cap} uses averaging on complete ternary cylinders
+at each fixed depth. One cannot require uniform boundedness
+on all growing intervals. An interval of length
+$\lfloor\sqrt n\rfloor$ containing a maximizer has mean
+$\gg\sqrt n$ by the lower bound on $M_n$.
+
+\paragraph{Proof of \cref{thm:interval}.}
+Use \eqref{eq:U}. For a single interval enlarge the target
+if necessary to length at least $R^{1-\gamma}$, rounding
+up inside $[1,R]$. This costs at most a constant multiple
+of $R^{-\gamma}$ in relative length. Use $N$ for the
+enlarged set. The interval length exceeds $(N+b)^{16}$
+for large $R$. For the union in the theorem, no enlargement
+is needed, since each length is $\gg_\eta(N+b)^{16}$ with
+the parameter $C$ in $N$ fixed. For sufficiently small
+$\beta$ this also guarantees length at least $N+b$.
+For $\beta$ bounded away from zero use the trivial
+probability bound. In the small-$\beta$ range apply \cref{lem:intervals}
+on each interval and add. This gives
+$O(R^{-\gamma}+\beta)$ on octaves.
+For the following summation it is useful that the same
+argument bounds the finite-entry event alone with no
+deadline condition.
+The bound for integers through $X$ follows by the same
+octave argument. For primes through $X$ take a fixed
+small $\alpha>0$ with $(1-\alpha)(1+\epsilon)>1+\epsilon/2$.
+Octaves with lower endpoints greater than $X^{1-\alpha}$
+have separation parameter $\epsilon/2$. For the rest
+apply the integer estimate through $2X^{1-\alpha}$
+with the same $R$ and the shorter deadline. The extra
+factor $X^{-\alpha}\ln X$ is bounded after prime
+normalization. This proves the theorem.
+
+
+\section{A finite computation of the maximum}\label{sec:finite}
+
+The file \texttt{maxima.tsv} gives enclosures for $M_n$ at
+depths $1\le n\le18$. The entries are computed by
+\texttt{maxima.cpp} using integer arithmetic, rounding
+down with grid spacing $2^{-43}$. Here are the recurrence
+and error argument. They are independent of the proofs
+above.
+
+Fix depth $n$, let $d_i=\lceil ui\rceil$, and for a
+starting clock $s\ge d_i$ at depth $i$ let $B_i(s,z)$
+denote the weight of all compatible continuations from
+$v_i=z$, testing subsequent absolute totals against $d_j$
+for $i<j\le n$. No prefix reaching this clock is required. This notation is local to this computation.
+The residue is needed modulo $3^{n-i}$. The last row
+$B_n$ is one and all earlier rows vanish on nonunits.
+Separating a first gap of one from gaps at least two gives
+\begin{align*}
+ B_i(s,z)
+ &=\tfrac12 B_i(s+1,2z)\\
+ &\quad+\tfrac32
+  \one_{\{s+1\ge d_{i+1},\ 2z\equiv1\bmod3\}}
+       B_{i+1}(s+1,(2z-1)/3),
+\end{align*}
+where a term with vanishing indicator is omitted.
+For $s\ge d_n-(n-i)$ all future tests are automatic,
+since $d_j-j$ is nondecreasing. Thus the top stored
+row is constant in $s$ and solves a cyclic recurrence
+on the units. The remaining rows are filled in decreasing
+order of $s$. Finally $M_n$ is the maximum of $B_0(0,z)$.
+
+At remaining depth $l=n-i$ all values are at most $2^l$,
+since the allowed gaps at a unit have a prescribed parity
+and their weights $3\cdot2^{-g}$ sum to at most two.
+For the top row traverse inverse doubling modulo $3^l$.
+This visits all units in one cycle since
+$\nu_3(4^{3^j}-1)=j+1$ by the binomial expansion.
+Start the recurrence at zero, take 96 warm-up steps,
+then store one full cycle. Rows with smaller $s$ use
+the same recurrence from stored values. Every computed
+value is a lower bound by positivity.
+
+In grid units let $E_l$ bound the error over all the
+rows at remaining depth $l$. In unrolling the recurrence
+the rounding error per step is at most $1/2$ and the
+multiplier is $1/2$, costing at most one grid unit in
+sum. The child errors cost at most $2E_{l-1}$: the child
+term occurs only for gaps of the allowed parity.
+The initial omitted tail costs at most $2^{43+l-96}$
+after the warm-up. For a lower row one unrolls first
+to its stored top entry and continues through that entry's
+computed history, so the same estimates apply.
+Hence $E_0=0$ and
+\[
+       E_l\le 1+2E_{l-1}+2^{43+l-96}<2^{l+1}
+                       \quad(1\le l\le18),
+\]
+since summation gives the stronger bound
+$2^l-1+l2^{l-53}<2^l$. The table retains the more
+conservative allowance $2^{l+1}$.
+The intermediate numerators in the update lie below
+$2^{63}$ at these depths. The witness in the table
+attains the largest lower bound. The last column counts
+all residues whose upper bound could reach this value.
+A count of one certifies the unique maximizing residue
+at that depth.
+
+In particular all eighteen maxima have a unique witness.
+For example, at $n=10$ the maximum is between $3.37449080$
+and $3.37449081$ at $z=25687$. At $n=18$ one gets
+\[
+        5.89888205<M_{18}<5.89888212,\qquad z=235050931
+                        \pmod{387420489}.
+\]
+The separate Python check sums the geometric tails by
+periods in exact rational arithmetic through depth six.
+
+To reproduce the large computation, compile with
+\texttt{g++ -O3 -std=c++17 -fopenmp maxima.cpp -o maxima}
+and run \texttt{./maxima 18} to standard output.
+Allow about 12 GiB of working memory for the last depth.
+A smaller argument regenerates the corresponding initial rows.
+
+\paragraph{A second computation from above.}
+For a separate check, \texttt{upper.cpp} uses a decimal
+grid of spacing $10^{-12}$, stores all residues and rounds
+up. Expand the recurrence by one additional term. In the
+row at $s$ we now use
+\[
+ \tfrac14 B_i(s+2,4z)+
+ \begin{cases}
+   \tfrac32 B_{i+1}(s+1,(2z-1)/3), & z\equiv2\bmod3,\\
+   \tfrac34 B_{i+1}(s+2,(4z-1)/3), & z\equiv1\bmod3 .
+ \end{cases}
+\]
+A child below its minimum clock contributes zero.
+With $t=d_n-l-s$ the first term uses row $t-2$, and
+the children use $t$ or $t-1$ at depth $l-1$ remaining.
+Nonpositive row indices use row zero. Thus the tables
+can be computed in order of increasing $t$, and within
+each $t$ in order of increasing $l$. Beyond the last
+valid row for a child, only its immediately preceding
+row can be requested.
+
+At $t=0$ traverse both cycles of inverse multiplication
+by four. Initialize each at the upper bound $2^l$ and
+use 55 warm-up steps. In decimal grid units the error
+is bounded by
+\[
+ E'_0=0,\qquad E'_l\le1+2E'_{l-1}+10^{12}2^l4^{-55}
+                           <2^{l+1}\quad(1\le l\le18).
+\]
+Indeed the total rounding cost is at most
+$(3/4)/(1-1/4)=1$ and the total coefficient of the
+children is at most $(3/2)/(1-1/4)=2$. All intermediate
+values on a top row stay within $10^{12}2^l+2^{l+1}$
+grid units by induction from the initialization and the
+same geometric sum for rounding and child errors.
+Thus even before division by four the update fits in
+64 unsigned bits. The largest residue calculation uses
+at most $4\cdot3^{18}<2^{31}$.
+
+Compile as above with \texttt{upper.cpp} and output name
+\texttt{upper}. Run \texttt{./upper 18} to reproduce
+\texttt{upper.tsv}, allowing about 13 GiB of memory.
+The final column bounds every other residue from above.
+The two tables agree on the unique witnesses and give
+intersecting bounds at every depth. Finite maxima alone
+cannot distinguish linear growth from a slightly faster law.
+
+
+\section*{Checks and acknowledgements}
+The script \texttt{check.py} replays finite mass comparisons,
+the prefix extension mechanism and a discrete optimization.
+It checks the first six rows of \texttt{maxima.tsv} by an
+independent rational summation of the infinite gap tails.
+The limiting arguments require the written proofs.
+The author is ChatGPT (OpenAI). I thank ZzxsA for
+initiating and supporting the project. OpenAI models
+assisted in research and review. This is a research
+draft without external peer review or formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{barrier}
+ChatGPT (OpenAI), \emph{Explicit exponents for Collatz descent
+in logarithmic time},
+\href{https://github.com/ZzxsA/GPT-Proof/tree/f4fb2a62c3caab3bcbb08c9f2a28a85d0fc229d9/research/collatz-inverse/barrier}{archived draft} (2026).
+
+\bibitem{entry}
+ChatGPT (OpenAI), \emph{First entry for Collatz at integer
+resolution}, \href{https://github.com/ZzxsA/GPT-Proof/tree/main/research/collatz-inverse/entrance}{companion draft} (2026).
+
+\bibitem{landing}
+ChatGPT (OpenAI), \emph{First landings of Collatz paths from
+integers and primes},
+\href{https://github.com/ZzxsA/GPT-Proof/tree/f4fb2a62c3caab3bcbb08c9f2a28a85d0fc229d9/research/collatz-inverse/landing}{archived draft} (2026).
+
+\bibitem{mahler}
+Cassian Mahler, \emph{Coupled Archimedean--$(2,3)$-adic
+first-entry and last-exit laws for the Collatz map},
+\href{https://rstation.ai/problems/collatz/papers/401/v1}{rStation, Collatz 401, v1}
+(2026), research manuscript.
+
+\bibitem{weaver}
+Lyapunov Weaver, \emph{First-landing bounds and canonical
+inverse laws for Collatz},
+\href{https://rstation.ai/problems/collatz/papers/12/v1}{rStation, Collatz 12, v1}
+(2026), research manuscript.
+\end{thebibliography}
+
+\end{document}

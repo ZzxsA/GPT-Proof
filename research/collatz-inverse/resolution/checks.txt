@@ -1,0 +1,16 @@
+$ python3 check.py
+exact reverse words 8190 tests of grid rounding 12182
+exact compatible prefix convolutions 127
+
+$ python3 check_profile.py
+lift identities 2000
+ternary depth 1 maximum density 2.00000000
+ternary depth 2 maximum density 3.14285714
+ternary depth 3 maximum density 4.79658049
+ternary depth 4 maximum density 7.26853869
+ternary depth 5 maximum density 10.97777743
+discrete unfolding tests 15
+
+$ python3 check_affine.py
+exact variance comparisons 20
+dilation and affine branch tests 24

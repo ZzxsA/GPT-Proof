@@ -1,0 +1,40 @@
+$ python3 check.py
+split law 1 energy 1.6666667
+split law 2 energy 2.1428571
+split law 3 energy 2.6044318
+split law 4 energy 3.0686462
+split law 5 energy 3.5341612
+posterior factorizations on finite alphabets 19531
+
+$ python3 check_decoder.py
+ambiguity witnesses 128
+pruned vs exhaustive optimal scores 363
+tested partial words 30 retained levels 762
+largest retained list 931
+
+$ python3 check_risk.py
+radius 0 length 5 floor(10^6 error) 203542
+radius 0 length 8 floor(10^6 error) 249925
+radius 0 length 10 floor(10^6 error) 267384
+radius 0 length 11 floor(10^6 error) 273666
+radius 1 length 5 floor(10^6 error) 150445
+radius 1 length 8 floor(10^6 error) 199920
+radius 1 length 10 floor(10^6 error) 218543
+radius 1 length 11 floor(10^6 error) 225244
+radius 2 length 5 floor(10^6 error) 102222
+radius 2 length 8 floor(10^6 error) 153479
+radius 2 length 10 floor(10^6 error) 172877
+radius 2 length 11 floor(10^6 error) 179878
+radius 3 length 5 floor(10^6 error) 61329
+radius 3 length 8 floor(10^6 error) 114091
+radius 3 length 10 floor(10^6 error) 134183
+radius 3 length 11 floor(10^6 error) 141459
+radius 4 length 5 floor(10^6 error) 27642
+radius 4 length 8 floor(10^6 error) 81415
+radius 4 length 10 floor(10^6 error) 102000
+radius 4 length 11 floor(10^6 error) 109475
+radius 5 length 5 floor(10^6 error) 0
+radius 5 length 8 floor(10^6 error) 54547
+radius 5 length 10 floor(10^6 error) 75506
+radius 5 length 11 floor(10^6 error) 83133
+exact recovery error, uniform upper bound ceil(10^6 error) 542141

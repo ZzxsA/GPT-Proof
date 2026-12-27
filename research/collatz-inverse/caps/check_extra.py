@@ -69,6 +69,25 @@ def check_local():
                     partial+=1
     print("Local",dict(cases=calls,kept=kept,frontier=front,intermediate_cap_failure=partial))
 
+def check_skipped_dates():
+    seq=path(9)[:5]
+    assert seq==[9,14,7,11,17]
+    C=factors(seq)
+    M=list(accumulate((x/c for x,c in zip(seq,C)),max))
+    dates=[k for k in range(len(seq)-1) if M[k+1]>M[k]]
+    assert dates==[0,3]
+    k,l=dates
+    gap_ratio=C[l]*M[l]/(C[k]*M[k+1])
+    assert gap_ratio==C[l]/C[k]>C[k+1]/C[k]
+    p=path(27)[:6]
+    assert p==[27,41,62,31,47,71]
+    for theta in THETAS:
+        H=direct_heights(p[:5],theta)
+        assert H[2]==max(H)==62+F(2,3)*(1-theta)
+    D=factors(p)
+    assert D[4]*max(x/c for x,c in zip(p,D))==F(141,2)
+    print("Nonconsecutive cores",dates,"gap ratio",gap_ratio,"height at 62 checked")
+
 def check_cores():
     rng=Random(SEED)
     data=[]
@@ -215,6 +234,7 @@ def check_scale():
 if __name__=="__main__":
     check_local()
     check_cores()
+    check_skipped_dates()
     check_mergers()
     check_renewal()
     check_scale()

@@ -328,6 +328,8 @@ The same lower bound covers the shorter words.
 
 Use $R_0=1$ for the fixed clocks and $R_0=R$ for
 first entry. Put $z_y=\ln(y/R_0)$. Thus $z_y>-\ln2$.
+Whenever the floor sums include $z_y<0$, the additional
+harmonic weight from $R/2<y<R$ is $O(1)$ uniformly.
 In estimates below $c,C$ denote positive absolute
 constants which may change at each occurrence.
 
@@ -459,7 +461,7 @@ only $O(1)$ possibilities for $n$ per $k$. In particular
 for $l$ bounded above there are boundedly many words
 and $X\gg y$ whenever there are any. Hence consider
 $l\to\infty$, so $k\asymp l$. With $d=k-v$ the weight
-of the whole slice before testing the octave is
+of the restricted slice before the finite guard and the octave test is
 \begin{equation}\label{eq:slice}
               \frac{2^{-v}}{y}e^u e^{-A_n}|C^+_{n,d}(y)|.
 \end{equation}
@@ -484,8 +486,8 @@ Set
                                      e^{-\cost_l(k)}.
 \]
 For $|k-l/\mu|\le D$ and $v\le D$ one has $n\asymp l$,
-$|d-2n|=O(D)$ and \eqref{eq:local} applies, for instance
-with $\delta'=\delta/3$. Stirling's formula gives, uniformly
+$|d-2n|=O(D)$ and \eqref{eq:local} applies with
+an admissible $0<\delta'<\delta/2$. Stirling's formula gives, uniformly
 for fixed $v$,
 \begin{equation}\label{eq:stir}
         2^{-d}\binom{d-1}{n-1}
@@ -572,8 +574,12 @@ $(1+o(1))au/(\sigma^2 l)$ for $u=O(l/a)$, and at
 least $cau/l$ everywhere up to $D$. Since $l/a\to\infty$,
 another Riemann sum gives tail mass
 $(1+o(1))g_l(l/\mu\pm a)\sigma^2 l/a
-\sim\qq_\pm(l,a)$. In every case the largest weight
-is negligible. This proves the proposition.
+\sim\qq_\pm(l,a)$. In these sums the largest weight is negligible
+relative to the sum. For a singleton in the normal limit,
+the absolute bound $O(1/(y\sqrt l))$ follows directly
+from \eqref{eq:slice}, \eqref{eq:local} and the central
+bound after summing over $v$. This suffices also for
+degenerate intervals and proves the proposition.
 \end{proof}
 
 

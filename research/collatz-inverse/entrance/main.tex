@@ -1,0 +1,901 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105C64}
+\usepackage[unicode,colorlinks=true,allcolors=ink,
+ pdftitle={First entry for Collatz at integer resolution},
+ pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\wt}{\omega}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\yy}{\mathcal Y}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\e}{\mathrm e}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Ph}{\mathcal P}
+\newcommand{\wtp}{\mathcal W}
+\numberwithin{equation}{section}
+\widowpenalty=10000
+\clubpenalty=10000
+\title{\vspace{-11mm}\bfseries First entry for Collatz at integer resolution}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, 27 December 2026}
+\begin{document}
+\maketitle
+
+\newcommand{\Law}{\mathcal L}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\Zt}{\mathbb Z_3}
+\newcommand{\mi}{\mathfrak m}
+\newcommand{\res}{\mathcal R}
+\newcommand{\Dop}{\mathcal D}
+\newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
+\newcommand{\bin}{\mathrm b}
+
+\begin{abstract}
+We approximate the joint law of the first landing integer
+at or below a growing height, the number of shortcut steps
+and the number of odd steps. The error is summable over
+all three integer coordinates and tends to zero whenever
+both the height and the ratio of source scale to height
+tend to infinity. We determine which
+logarithmic sampling weights make a given integer linear
+combination of the two clocks asymptotically independent
+of the landing site. The shortest multiplicative range
+allowing both single clocks to be independent of the site
+separately has ratio six. With the unaccelerated time also
+required, the sharp ratio is thirty-six. The pair of clocks
+always retains information about the site under a fixed
+bounded logarithmic window. We use a restricted inverse
+local limit theorem from a companion draft. The arithmetic
+progression and prime versions use additional specified
+results. No pointwise convergence assertion is made.
+\end{abstract}
+
+\section{What the clocks reveal}\label{sec:intro}
+
+Use $T(x)=x/2$ for even positive $x$, and
+$T(x)=(3x+1)/2$ for odd $x$. Write $\log=\log_2$,
+use $\ln$ for natural logarithms and set
+\[
+   u=\log 3,\qquad \delta=1-u/2,\qquad
+   \mu=\delta\ln2,\qquad D=\log(X/R).
+\]
+Let $R\to\infty$ and $X/R\to\infty$ with no prescribed
+relation between these limits. Put
+\[
+ K=\inf\{i\ge0:T^i x\le R\},\quad
+ N=\#\{0\le i<K:T^i x\text{ odd}\},\quad Y=T^Kx .
+\]
+On nonarrival use a cemetery symbol for all three marks
+and for any observation involving them. Thus $K+N$ is
+the time to this entry for the map using $3x+1$ on odd
+inputs without immediate halving. An intermediate odd-step
+image before halving cannot enter from above.
+
+Fix a nonnegative compactly supported, piecewise continuous
+probability density $w$ on $\RR$ with finitely many pieces,
+bounded with finite one-sided limits. On the positive
+integers give $x$ weight
+\begin{equation}\label{eq:sample}
+              \frac{w(\log(x/X))}{x\ln2}
+\end{equation}
+and normalize. The sum tends to one by Riemann integration.
+For example, $w(s)=(\ln2)2^s\one_{[0,1)}(s)$ gives uniform
+sampling on $[X,2X)$. Values at finitely many endpoints
+are immaterial asymptotically.
+
+We say an observation $B$ separates from $Y$ if
+\[
+  d_{\TV}\big(\Law(Y,B),\Law(Y)\otimes\Law(B)\big)\to0,
+ \qquad d_{\TV}(P,Q)=\sup_E|P(E)-Q(E)|.
+\]
+For $P>0$ put $w_P(s)=\sum_{j\in\ZZ}w(s+jP)$.
+
+\begin{theorem}[Separate and joint observations]\label{thm:separate}
+For coprime integers $a,b$ put $P=|au+b|$.
+Then $aK+bN$ separates from $Y$ if and only if
+$w_P=1/P$ almost everywhere. The observation $(K,N)$
+never separates from $Y$. In all cases the distances
+have limits given in \cref{sec:project}.
+\end{theorem}
+
+Thus an exact clock may retain a dependence even if the
+usual centered, scaled clock has an independent Gaussian
+limit. The relevant period is obtained by moving one lattice
+step $(b,-a)$ along a line of constant observation.
+
+\begin{theorem}[Shortest source interval]\label{thm:short}
+Consider a nonempty finite list of primitive directions $(a_i,b_i)$,
+no two equal up to sign. Require each $a_iK+b_iN$ to
+separate from $Y$ individually. The least possible length
+of a closed interval containing the essential support
+of $w$ is
+\begin{equation}\label{eq:length}
+                     \sum_i |a_i u+b_i|.
+\end{equation}
+The convolution of the uniform densities on intervals of
+these lengths attains the minimum. For two directions
+it is unique up to translation and null sets.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{lcc}
+Clocks considered separately & log length & source ratio\\\hline
+$N$ & $1$ & $2$\\
+$K$ & $u$ & $3$\\
+$K+N$ & $u+1$ & $6$\\
+$K$ and $N$ & $u+1$ & $6$\\
+$K,N$ and $K+N$ & $2(u+1)$ & $36$
+\end{tabular}
+\end{center}
+For example, in the fourth row choose independent logarithmic
+increments uniform on $[0,1]$ and $[0,u]$, take the density
+of their sum, and use \eqref{eq:sample} on $[X,6X]$.
+This statement concerns a fixed density, with the support
+measured on the logarithmic scale. It does not assert
+that arbitrary sampling on this interval has the property.
+
+\paragraph{Inputs and related work.}
+Cassian Mahler \cite[Theorems 1, 3 and 4]{mahler} studies
+joint real and residue laws at first entry and the regularity
+of the ternary survival measure. Lyapunov Weaver
+\cite{weaver,words} studies first-landing bounds and
+localized ternary laws. The survival transform we use is
+of the same type. Our aim is an approximation in $\ell^1$
+on the full integer sites and both exact clocks, leading to
+the clock separation criteria. Our main arithmetic input
+is the restricted inverse convolution bound in
+\cite[Proposition 3.1]{tilt}. Only the progression and prime
+extensions use \cite{progressions,primes}.
+For the two-period support problem see also Etkind and Lev
+\cite[Corollary 2.4]{el}, who obtain the lower bound even
+for the measure of the support. We include an interval
+argument for any finite number of these periods.
+
+
+\section{The measure and the local limit}\label{sec:surv}
+
+For positive gaps $g_1,g_2,\ldots$ put
+\[
+ S_j=\sum_{i\le j}g_i,\qquad A_j=S_j-uj,\qquad
+ V_j=\sum_{i=1}^j3^{i-1}2^{-S_i}
+       =\tfrac13\sum_{i=1}^j 2^{-A_i}.
+\]
+These quantities start at zero. In reverse, gap $g$ takes
+$g-1$ doublings followed by an odd predecessor, sending
+$v$ to $(2^gv-1)/3$. Thus after $j$ gaps from $y$ the state is
+\[
+     v_j=\frac{2^{S_j}}{3^j}(y-V_j).
+\]
+The word is integral exactly when $V_j\equiv y\bmod3^j$.
+This condition implies all previous congruences, and the
+endpoints are positive odd integers for positive integral
+$y$. Congruences and the rational formula for $v_j$ can
+also be used on the ternary integers $\Zt$, with normalized
+Haar measure $\mi$. Each class modulo $3^j$ has mass $3^{-j}$.
+
+Under the free law the gaps are independent, with
+$\PP(g_i=d)=2^{-d}$ for $d\ge1$. For $0\le r\le1$ and
+$z\in\Zt$ set
+\begin{equation}\label{eq:Fn}
+  F_m(r,z)=
+   \sum_{\substack{g_1,\ldots,g_m\ge1\\
+            V_m\equiv z\bmod3^m\\ A_i>r\ (1\le i\le m)}}
+               2^{-A_m},\qquad F_0=1 .
+\end{equation}
+For fixed $m$ this is bounded by $3^m$ and depends on
+only $m$ trits. As a function of $r$ it has finitely many
+possible discontinuities because $S_i$ is integral.
+Its mean over $z$ is the free probability of the tests.
+
+\begin{theorem}[Local law]\label{thm:local}
+Write $r_y=\log(R/y)$ and
+$\bin_k(n)=2^{-k}\binom{k}{n}$ for $0\le n\le k$, zero
+otherwise. On $R/2<y\le R$, $k\ge0$, $0\le n\le k$
+define
+\begin{align}
+ L_m(y,k,n)&=\frac{F_m(r_y,y)}{y\ln2}\,
+       \bin_k(n)\, w(k-un-D-r_y),\label{eq:law}\\
+ Q_m(y)&=\frac{F_m(r_y,y)}{\mu y}.\label{eq:marg}
+\end{align}
+Use zero elsewhere, including the nonarrival mark. Then
+\begin{equation}\label{eq:jointlim}
+ \lim_{m\to\infty}\limsup_{R,\,X/R\to\infty}
+ \left(\norm{\Law(Y,K,N)-L_m}_1+\norm{\Law(Y)-Q_m}_1\right)=0 .
+\end{equation}
+Here and below $\ell^1$ on a countable set is the sum
+of absolute masses. In particular nonarrival has probability
+$o(1)$. One can also take any $m=m(R,X)\to\infty$ with $3^m=O(R)$
+in a single limit, for instance $m=\lfloor\log_3 R\rfloor$.
+The approximants need not have mass exactly one.
+\end{theorem}
+
+\paragraph{A normalization identity.}
+Set $p(r)=\PP_{\rm free}(A_i>r\text{ for all }i\ge1)$. Then
+\begin{equation}\label{eq:pi}
+      \int_0^1 p(r)\dd r=\delta,\qquad
+         \pi(\dd r)=p(r)\dd r/\delta .
+\end{equation}
+Indeed take the random walk $B_j$ with independent
+increments equal to $1$ or $1-u$ with probability $1/2$
+each, initialized at $B_0=0$. At occurrences of the second
+type it equals $A_i$ in law, jointly over $i$. For $0\le r<1$,
+requiring $B_j>r$ at all positive times is equivalent to
+the gap tests. The walk has drift $\delta>0$. Put
+$M=\inf_{j\ge0} B_j$, $M'=\inf_{j\ge1} B_j$.
+Both are integrable since for small $\theta>0$ the mean
+of $\exp(-\theta B_1)$ is below one, giving an exponential
+bound for the negative tail by summation.
+As $M'\stackrel{\rm law}=B_1+\widetilde M$ with an
+independent copy $\widetilde M$, and $M=\min(0,M')$,
+\[
+       \EE (M')_+=\EE(M'-M)=\delta .
+\]
+Since $M'\le1$, this proves \eqref{eq:pi}.
+Also $\inf_{r\in[0,1]}p(r)>0$ by taking the first gap
+large and applying the same tail bound to the remaining walk.
+
+\paragraph{Averages on the integer sites.}
+For bounded continuous $\psi$ on $[0,1]$, at fixed $m$,
+\begin{equation}\label{eq:av}
+  \sum_{R/2<y\le R}Q_m(y)\psi(r_y)
+   \longrightarrow \frac1\delta\int_0^1\!\int_{\Zt}
+             F_m(r,z)\psi(r)\dd\mi(z)\dd r .
+\end{equation}
+Use Riemann sums on each residue class and
+$\dd y/y=-(\ln2)\dd r_y$. This works also for any bounded
+function of $(r,z)$ in place of $F_m$ which is a finite
+sum of continuous functions of $z$ times step functions
+of $r$, by uniform approximation on ternary cylinders.
+It holds for absolute differences of such functions as
+well, by the same argument. By decreasing survival events
+the right side of \eqref{eq:av} tends as $m\to\infty$
+to $\int\psi\,\dd\pi$.
+
+
+\section{Summation through a strip}\label{sec:line}
+
+We record the elementary renewal estimate with the lattice
+marks retained. Write $k_0=D/\delta$, $\sigma_0=\sqrt{k_0}$
+and
+\[
+ v=k-un-D,\qquad Z=(2n-k)/\sigma_0,\qquad
+ \varphi(t)=(2\pi)^{-1/2}\exp(-t^2/2).
+\]
+For continuous compactly supported $f$ and bounded continuous
+$\psi$,
+\begin{equation}\label{eq:strip}
+ \sum_{k\ge0}\sum_{0\le n\le k}
+       \bin_k(n) f(v)\psi(Z)
+ \ \longrightarrow\
+    \frac1\delta\int_{\RR} f(t)\dd t
+                    \int_{\RR}\psi(z)\varphi(z)\dd z .
+\end{equation}
+This is uniform for translates of $f$ by bounded amounts,
+and extends to bounded piecewise continuous $f$ as in the
+sampling assumption. The restriction $|Z|\le H$ for fixed
+$H$ is allowed on both sides.
+
+To see this, on a bounded strip $|v|\le B$ one has
+\[
+        \delta k=D+v+u(2n-k)/2 .
+\]
+On bounded $|Z|$, Stirling's formula gives
+\begin{equation}\label{eq:normal}
+       \bin_k(n)=\frac{2}{\sigma_0}\varphi(Z)
+                                    +o(1/\sigma_0)
+\end{equation}
+uniformly. For the tails use
+$\bin_k(n)\ll k^{-1/2}\exp(-c(2n-k)^2/k)$ for $k\ge1$.
+This follows from Stirling and strict entropy concavity on
+$[1/4,3/4]$ for $n/k$, and the binomial tail estimate
+outside, decreasing $c$. For each $n$, only $O_B(1)$ values
+of $k$ occur, $k=D+un+O_B(1)$ and
+$2n-k=2\delta n-D+O_B(1)$. For $n>2D/\delta$ the bound
+is exponentially small in $n$. In the remaining range summing
+the Gaussian bound shows that the tail $|Z|>H$ is
+$O_B(e^{-c' H^2})$ in the limit for $H\ge1$.
+
+For each $n$ in the central range replace $Z$ by
+$(2\delta n-D)/\sigma_0$ in the continuous factors. The
+sum of $f$ over $k$ is its periodization of period one
+at $-un-D$. These phases are uniformly distributed on
+long blocks uniformly in the initial phase, by summing
+geometric series for each nonconstant Fourier mode and
+approximating continuous periodic functions. Hence the
+Riemann sum, with mesh $2\delta/\sigma_0$, gives
+\eqref{eq:strip}. More explicitly, split a compact range
+of scaled $n$ into finitely many intervals, freeze the
+continuous factors on each and then refine. Boundary
+points cost $o(1)$. Approximating the piecewise continuous
+function from above and below by continuous functions of
+arbitrarily close integrals proves the extension, uniformly
+over the stated translates by compactness for the continuous
+case.
+
+For a primitive $(a,b)$ fix integers $k_1,n_1$ with
+$ak_1+bn_1=1$. Put
+\[
+ h=ak+bn,\quad c_0=a+b/2,\quad \lambda=au+b,\quad
+ P=|\lambda|,\quad t_h=(k_1-un_1)h-D\bmod P .
+\]
+At each $h$, $v$ runs over one coset modulo $P$ if all
+integer pairs are allowed. Its step follows from $(b,-a)$.
+Also
+\begin{equation}\label{eq:linear}
+   h=c_0(D+v)/\delta+\lambda\sigma_0 Z/(2\delta),
+       \qquad z_h=\frac{2\delta(h-c_0D/\delta)}{\lambda\sigma_0}.
+\end{equation}
+On a bounded strip, $z_h-Z=O_B(1/\sigma_0)$ for these
+fixed coefficients. All lattice solutions for bounded
+$z_h,v$ have $k\sim k_0$, $n\sim k_0/2$, hence obey
+$0\le n\le k$. The phase step $(k_1-un_1)/P$ is irrational,
+since a rational ratio would contradict $ak_1+bn_1=1$
+by comparing coefficients of $1,u$.
+Consequently for continuous periodic $G$ of period $P$,
+\begin{equation}\label{eq:circle}
+        \sum_{h\in\ZZ}\frac{2}{\sigma_0}\varphi(z_h)G(t_h)
+             \longrightarrow \frac1\delta\int_0^P G(t)\dd t .
+\end{equation}
+This is the same Riemann sum argument with mesh
+$2\delta/(P\sigma_0)$ and holds also if $c_0=0$.
+
+
+\section{From inverse gaps to the joint law}\label{sec:local}
+
+\paragraph{A uniform central estimate.}
+Use the test $A_i>S_i/8$ for all completed gaps.
+Let $H_l(z)$ be the integral mass at depth $l$ as in
+\eqref{eq:Fn} with this test in place of $A_i>r$.
+Let $a_{l,z}(d)$ be its part at $S_l=d$ and
+$p_l(d)=2^{-d}\binom{d-1}{l-1}$ the free law of that total
+for $l\ge1$, with $p_0$ concentrated at zero. The input
+\cite[Proposition 3.1]{tilt} is, uniformly on $\Zt$,
+\begin{equation}\label{eq:conv}
+       \norm{a_{l,z}-a_{j,z}*p_{l-j}}_1\ll_A j^{-A}
+                    \qquad (l\ge j\ge1)
+\end{equation}
+for every fixed $A>0$. This part of that paper uses the
+inverse mixing in \cite[\S3]{fourier}. In particular $H_l$
+converges uniformly to a bounded continuous function $H$
+by summing \eqref{eq:conv}. For $|d-2l|\le C\sqrt l$
+the count of compatible restricted words is
+\begin{equation}\label{eq:central}
+          3^{-l}\binom{d-1}{l-1}(H(z)+o_C(1)).
+\end{equation}
+Indeed take $j=\lfloor l^{1/4}\rfloor$.
+In $a_{j,z}$ the mass with total $s>20j$ is at most
+$3^j 2^{-10j}(1+\sqrt2)^j$ by the free exponential
+moment at $2^{g/2}$. For $s\le20j$,
+$p_{l-j}(d-s)/p_l(d)=1+o_C(1)$ by Stirling's formula,
+and $p_l(d)\asymp_C l^{-1/2}$. Apply \eqref{eq:conv}
+with $A=4$ and divide by the weight $3^l2^{-d}$.
+This proves the needed special case of
+\cite[Theorem 4.1]{tilt}.
+
+\paragraph{Cutting at a positive index.}
+Write $B_i=A_i-S_i/8$ in the remainder of this section.
+For $j\ge1$, sum over the compatible prefixes of $j$ gaps
+at $z$ satisfying
+\begin{equation}\label{eq:cut}
+      A_i>r\quad(1\le i\le j),\qquad
+      B_j<B_i\quad(1\le i<j).
+\end{equation}
+There is no comparison with $i=0$. Define the function
+\begin{equation}\label{eq:G}
+  G_J(r,z)=\sum_{j=1}^J
+     \sum_{\text{these prefixes}}2^{-A_j} H(v_j).
+\end{equation}
+It suffices first to truncate the inner sums by $S_j\le L$,
+giving $G_{J,L}$. Both functions are nonincreasing in $r$.
+At fixed $J$, the truncation error tends to zero uniformly
+as $L\to\infty$ by the geometric tail above. In particular
+$G_J$ is continuous in $z$ for each $r$.
+
+For $m>J$ we have
+\begin{equation}\label{eq:L1}
+    \sup_{0\le r\le1}\int_{\Zt}|F_m(r,z)-G_J(r,z)|\dd\mi(z)
+                        \ll_A J^{-A}\qquad(m\ge 2J).
+\end{equation}
+Indeed decompose the words in $F_m$ according to the
+index $j$ minimizing $B_i$ over $1\le i\le m$. There
+are no ties by irrationality. Their prefix satisfies
+\eqref{eq:cut} and the remaining gaps satisfy precisely the
+test for $H_{m-j}$ relative to $v_j$, which ensures
+$A_i>A_j>r$ for all $i>j$. Conversely these two requirements
+give such a word. For $j\le J$ the uniform error in replacing
+$H_{m-j}$ by $H$ is $O_A((m-J)^{-A-1})$ per index after
+Haar averaging, since each compatible prefix has mean weight
+equal to its free probability. For $j>J$, the event $B_j\le B_1$
+requires a nonpositive sum of $j-1$ independent free
+increments $(7/8)g-u$ of strictly positive mean.
+The exponential Markov inequality and a geometric sum show
+that its total contribution in mean is $O(e^{-cJ})$.
+
+\paragraph{A lower count before taking limits.}
+We first take $w$ continuous. Fix $J,L$ and a central range
+$|Z|\le H_0$, with $H_0$ fixed, and a bounded strip
+$|v|\le C_0$ containing the support required in
+\eqref{eq:law}. For each $R/2<y\le R$ use $r=r_y$.
+For any one of the finitely many prefix patterns of
+$G_{J,L}$, its inequalities $2^{A_i}y>R$ ensure $v_i>R$
+for large $R$, apart from $O_{J,L}(1)$ choices of $y$
+over all such patterns. Indeed it suffices to omit
+$y\in(2^{-A_i}R,2^{-A_i}R+V_i]$. The first gap is at least
+two, and $2y>R$. Intermediate doublings also stay above $R$.
+
+Append a compatible restricted suffix of $l=n-j$ gaps
+and $e$ final doublings, where $0\le e\le E$ for a fixed
+integer $E$. Require $d=k-S_j-e$ as the suffix total.
+Then $l\to\infty$ and $|d-2l|\ll\sqrt l$ uniformly in
+the central range. After each positive number of suffix
+gaps the state is greater than $2^{1/8}(v_j-C)$, with $C$
+absolute, by the bounded real offset
+$\sum_{i\ge1}2^{-i/8}/3$. Thus it is above $R$ for
+large $R$. The selected starts have first entry $y$ and
+clocks $k,n$. They are distinct because the first landing,
+the reverse gaps, the number of final doublings and the
+index minimizing $B_i$ at positive indices are all determined
+by the starting integer.
+
+By \eqref{eq:central}, divide the count for this prefix and
+$e$ by $3^{-n}\binom{k}{n}$. The resulting factor is
+\begin{align*}
+ 3^j\frac{\binom{k-S_j-e-1}{n-j-1}}{\binom{k}{n}}
+           (H(v_j)+o(1))
+       &=2^{-A_j}2^{-e-1}H(v_j)+o(1),
+\end{align*}
+since $n/k\to1/2$ and the shifts are fixed.
+Also $x=2^{k-un}(y-V_n)$ with $V_n=O_{J,L}(1)$ on these
+words. By uniform continuity, its weight in \eqref{eq:sample}
+is
+\[
+       \frac{w(v-r_y)+o(1)}{(\ln2)2^{k-un}y}.
+\]
+Combining these formulas gives the lower approximant
+\begin{equation}\label{eq:lower}
+  \frac{\bin_k(n)}{y\ln2} w(v-r_y)
+          (1-2^{-E-1}) G_{J,L}(r_y,y)\,\one_{\{|Z|\le H_0\}} .
+\end{equation}
+The sum of its positive excess over the true joint law
+is $o(1)$ for fixed cutoffs. Indeed all errors are
+$o(\bin_k(n)/y)$ uniformly in the strip and central range,
+which sum to $o(1)$ by \eqref{eq:strip}. The omitted
+sites cost $O_{J,L}(1/R)$.
+
+\paragraph{Exhaustion of the probability.}
+Let the source and threshold grow first, then let the
+central cutoff, $E,L$ and finally $J$ tend to infinity.
+By \eqref{eq:strip}, \eqref{eq:av}, \eqref{eq:L1} and
+\eqref{eq:pi} the mass in \eqref{eq:lower} tends to one.
+At fixed $J,L$ the first limit is
+\[
+ (1-2^{-E-1})\int_{-H_0}^{H_0}\!\varphi(s)\dd s
+  \cdot\frac1\delta\int_0^1\!\int_{\Zt}G_{J,L}(r,z)
+                                     \dd\mi(z)\dd r .
+\]
+For a probability $P$ and nonnegative $Q$,
+$\norm{P-Q}_1=1-Q(\mathrm{all})+2\sum(Q-P)_+$.
+This proves approximation in $\ell^1$ with no upper
+local limit hypothesis on unrestricted words. At fixed
+$m\ge2J$, replacing $G_J$ by $F_m$ in the untruncated
+model costs $O_A(J^{-A})$ in the upper limit by
+\eqref{eq:strip}, \eqref{eq:av} and \eqref{eq:L1}.
+Summing in $k,n$ gives \eqref{eq:marg} in $\ell^1$
+by the same strip estimate. This proves \eqref{eq:jointlim}.
+
+\paragraph{Growing depth.}
+We justify the single-limit assertion. At any fixed
+$r\in[0,1]$, and for $3^m\le C R$, each $m$-trit
+class contains at most $(1+C)R3^{-m}$ sites. Hence
+\eqref{eq:L1} for $F_m-G_J$ still bounds the empirical
+mean of its absolute value at that $r$, up to a constant
+and $o(1)$. To verify this for $G_J$, approximate it at
+the fixed $r$ uniformly by a function of finitely many
+trits, fewer than $m$ eventually, then send the approximation
+error to zero.
+
+Partition $[0,1]$ into $b$ equal intervals. For $r_y$ in
+one interval, $|F_m(r_y,y)-G_J(r_y,y)|$ is bounded by
+the sum of the two endpoint errors and the decrease of
+$G_J(\cdot,y)$ across that interval, by monotonicity.
+The sum of endpoint costs averaged with factor $1/R$
+is $\ll_{A,C} bJ^{-A}+o(1)$. For the decreases apply
+\eqref{eq:av} at fixed $b,J$ with each interval restriction.
+The weighted average with factor $1/y$ is
+$\ll b^{-1}\int G_J(0,z)\dd\mi(z)+o(1)=O(b^{-1})+o(1)$
+by telescoping and \eqref{eq:L1}. Take the upper limit at fixed $b,J$, then let $J$ tend
+to infinity at fixed $b$ and finally let $b$ tend to infinity. The strip sums are
+uniformly bounded, so the same replacement holds in the
+joint model.
+
+Finally for piecewise continuous $w$ use continuous
+nonnegative approximations of compact support in $L^1$,
+normalized to integral one. On starts the limiting
+$\ell^1$ cost is the $L^1$ error by Riemann summation.
+In the model the same upper bound holds in the limit by
+\eqref{eq:strip} applied to the absolute difference and
+the preceding argument for the marginal. This completes
+the proof of \cref{thm:local}.
+
+
+\section{Projection to one or two clocks}\label{sec:project}
+
+For a finite period put $I_P=[0,P)$, and set
+$I_\infty=\RR$, $w_\infty=w$. Define
+\[
+ \overline w_P(t)=\int_0^1 w_P(t-r)\pi(\dd r),\qquad
+ \mathcal D_P(w)=\frac12\int_0^1\int_{I_P}
+       |w_P(t-r)-\overline w_P(t)|\dd t\,\pi(\dd r).
+\]
+These are the distances to independence of $r$ and the
+sum $r+s$ reduced modulo $P$ when $r,s$ are initially
+independent with laws $\pi$ and $w(s)\dd s$, with no
+reduction for $P=\infty$.
+
+\begin{proof}[Proof of \cref{thm:separate}]
+We prove that the limiting distance for the single clock is
+$\mathcal D_{|au+b|}(w)$, and for the pair is
+$\mathcal D_\infty(w)$. Take $w$ continuous first and use
+any growing $m$ as in \cref{thm:local}. That theorem and
+\eqref{eq:av} imply
+\begin{equation}\label{eq:r}
+          \sum_y Q_m(y)\delta_{r_y}\ \Longrightarrow\ \pi .
+\end{equation}
+Indeed the fixed-depth approximation has this iterated
+limit, and both approximations converge to the actual law
+in the indicated senses.
+
+For a single clock, project \eqref{eq:law} to $h=ak+bn$.
+By \eqref{eq:normal}--\eqref{eq:linear} this yields, up to
+$o(1)$ in $\ell^1$ over $y,h$,
+\begin{equation}\label{eq:proj}
+        Q_m(y)\frac{2\delta}{\sigma_0}\varphi(z_h)
+                   w_P(t_h-r_y).
+\end{equation}
+In fact at bounded $|z_h|$ all the contributing terms
+are legal and there are boundedly many per $h$. The
+replacement in \eqref{eq:normal} costs $o(1/\sigma_0)$
+per term before the site weight, summed over
+$O(\sigma_0)$ such $h$. Outside an increasing fixed
+central range use the Gaussian tail from \cref{sec:line}
+and the tail of \eqref{eq:proj}.
+For the pair use \eqref{eq:law} itself, which equals
+\[
+        Q_m(y)\,\delta\bin_k(n)\, w(v-r_y).
+\]
+Thus in either formula the marginal clock law uses
+$\overline w_P$ in place of the shifted $w_P$, up to
+$o(1)$ in $\ell^1$. This follows from \eqref{eq:r}
+uniformly over $t$ by compactness and continuity of the
+shift family (for the pair one needs only a fixed compact
+strip). Replacing the two marginal laws in the product
+costs $o(1)$ as their masses are bounded. Applying
+\eqref{eq:circle} or \eqref{eq:strip} to the absolute
+difference, and then \eqref{eq:r}, proves the claimed
+formula. Uniformity for the integrated continuous tests
+in $r$ again follows by compactness. Continuous approximation
+proves both claims for all the stated $w$, as periodization
+and averaging contract $L^1$ and the actual laws obey the
+same limiting approximation as in \cref{sec:local}.
+
+The density of $\pi$ is positive throughout $(0,1)$.
+If $\mathcal D_P(w)=0$, almost all translates
+$w_P(\cdot-r)$ for $r\in(0,1)$ agree in $L^1$. Translation
+is continuous in $L^1$, so all of them agree. Invariance
+under their differences gives invariance under every
+translation. This forces a constant almost everywhere,
+by averaging over intervals. For a finite period this
+means $w_P=1/P$, which also suffices. On the line it
+is impossible for a probability density.
+\end{proof}
+
+The same proof with a bounded continuous mark in
+\eqref{eq:strip} shows that $(r_Y,\log(x/X),Z)$ tends in
+law to the product of $\pi$, $w(s)\dd s$ and the standard
+normal law. Here $Z=(2N-K)/\sigma_0$ on arrival.
+To retain the starting position, apply the result separately
+to restrictions of $w$ to intervals, renormalizing when
+they have positive mass. The Gaussian limit alone does not reveal the dependence
+detected by the exact lattice tests.
+
+
+\section{Minimal logarithmic support}\label{sec:support}
+
+\begin{proof}[Proof of \cref{thm:short}]
+Write $P_i=|a_i u+b_i|$. Distinct directions yield
+irrational ratios of periods, since $u$ is irrational
+and the directions primitive. Convolution of uniform
+densities $U_P=\one_{[0,P]}/P$ has constant periodization
+at each constituent period. By \cref{thm:separate} this
+proves sufficiency.
+
+Here is a division argument with compactly supported
+distributions on the real line. Translate the support into
+$[0,W]$. Let $f$ be a distribution of mass one supported
+there with constant periodization at $P$. Put
+\[
+          g=P\sum_{j\ge0} f'(\cdot-jP).
+\]
+The sum is locally finite and vanishes on $(-\infty,0)$.
+On $(W-P,\infty)$ it agrees with the full differentiated
+periodization and is zero there as well. Thus
+$\operatorname{supp}g\subset[0,W-P]$. Since
+$g-g(\cdot-P)=P f'$, differentiating $g*U_P$ gives $f'$.
+The compact supports give $g*U_P=f$, hence $g$ has mass
+one. The operations here also follow by testing against
+smooth compactly supported functions.
+
+If $f$ has constant periodization at a second period $Q$
+with $P/Q$ irrational, so does $g$. Indeed its Fourier
+transform at $k/Q$, for each nonzero integer $k$, vanishes
+by the convolution identity and
+$\widehat U_P(k/Q)\ne0$ in the convention with kernel
+$\exp(-2\pi i x\xi)$. These values divided by $Q$ are
+the nonconstant Fourier coefficients of the periodization.
+Their vanishing suffices by smooth Fourier approximation
+of test functions on the circle. Starting with $f=w$,
+we can therefore divide by all the $U_{P_i}$ in succession.
+The support of the resulting mass-one distribution cannot
+be empty. This proves \eqref{eq:length}.
+
+At equality the final distribution is supported at zero.
+After $l$ divisions its order is at most $l$, since
+each step takes one derivative and locally finitely many
+translates. A distribution of order at most $l$ supported
+at zero is a linear combination of $\delta_0$ and its
+derivatives up to order $l$. Indeed a test function with
+all derivatives through order $l$ zero there can be
+multiplied by a smooth cutoff at scale $\epsilon$ equal
+to one near zero. By Taylor expansion its $C^l$ norm
+then tends to zero, with its pairing unchanged.
+For two periods let $U=U_{P_1}*U_{P_2}$ after translating
+the support. It follows that
+\[
+                   w=U+c_1 U'+c_2 U'' .
+\]
+The atom at zero in $U''$ forces $c_2=0$ since $w$ is a
+density. At the two ends of the support $U$ tends to zero
+and $U'$ has opposite nonzero constant values. Nonnegativity
+therefore gives $c_1=0$.
+\end{proof}
+
+Uniqueness fails for three or more periods.
+For the corresponding convolution $U$, $U''$ is a bounded
+piecewise polynomial function with integral zero. Near
+the two ends $U$ is a positive multiple of distance to
+the endpoint to the power $l-1$, with $l$ the number
+of periods. Thus $U''$ is nonnegative there. On the
+remaining compact interior $U$ has positive minimum.
+For small $\epsilon>0$, $U+\epsilon U''$ is a different
+density on the same interval with every required
+periodization. This gives different optimal samplings
+even for the three ordinary clocks in the last row.
+
+
+\section{Progressions and primes}\label{sec:classes}
+
+\begin{theorem}\label{thm:class}
+There is an absolute $\kappa>0$ with the following properties.
+Restrict the integer sampling \eqref{eq:sample} to any one
+class modulo $2^\ell m_0\le 2^{\kappa D}$, with $m_0$ odd,
+and normalize. Let $j$ be the common number of odd inputs
+in the first $\ell$ steps of that class.
+Then \cref{thm:local} holds with $\bin_k(n)$ replaced by
+$\bin_{k-\ell}(n-j)$, zero on illegal indices.
+The site approximant $Q_m$ is unchanged.
+The joint laws with and without the class restriction
+have total variation distance tending to zero exactly when
+\begin{equation}\label{eq:criterion}
+               \ell=o(D),\qquad 2j-\ell=o(\sqrt D).
+\end{equation}
+The limits of the distances to independence in
+\cref{sec:project} are unchanged for every allowed class,
+even without \eqref{eq:criterion}.
+
+For prime sampling according to \eqref{eq:sample}, optionally
+in a fixed reduced progression, the unrestricted conclusions
+of \cref{thm:local,thm:separate,thm:short} hold when
+$\ln R=o(\ln X)$.
+\end{theorem}
+
+\begin{proof}
+First take an odd modulus $M\le2^{\kappa_0D}$ for sufficiently
+small fixed $\kappa_0$. Work initially with uniform starts on
+$I=[cX,c'X)$ for fixed $0<c<c'$. We show that the class law
+of $(Y,K,N)$ agrees in total variation up to $o(1)$ with
+the unrestricted law. The latter is covered by the logarithmic
+density $w(s)=(\ln2)2^s/(c'-c)$ for $\log c\le s<\log c'$,
+extended by zero.
+
+For $d_0=\lfloor D/4\rfloor$, all the first $d_0+1$ states
+exceed $R$ for large $D$, since one step decreases a state
+by at most a factor of two. Here states include the start.
+The first $d_0$ parities are uniform bits up to
+$O(2^{d_0}M/X)$ in total variation, by parity coding
+modulo $2^{d_0}$ and the Chinese remainder theorem.
+Indeed changing the input by $2^i$ preserves the preceding
+$i$ bits and changes the next state by an odd integer.
+Thus except on $o(1)$ mass there are at least $t+1$
+odd departures in this segment for $t=\lfloor D/32\rfloor$.
+This applies also with $M=1$.
+
+By \cref{thm:local} and \eqref{eq:strip}, we may retain
+$K=k\le 10D$ outside $o(1)$ unrestricted mass. In reverse
+write $n=N$ and $d=S_n$, allowing $k-d$ final doublings.
+For $n\ge t+1$ retain the paths with
+\[
+                     k-S_{n-t}\le d_0 .
+\]
+This includes all paths with the preceding good initial
+parities: the left side is the forward index of the
+$(t+1)$-st odd departure. In each retained triple $(k,n,d)$,
+the first-entry test uses only the root $y$, with
+$R/2<y\le R$, and the first $n-t$ inverse gaps. All
+states still to be tested nearer the start exceed $R$
+automatically by the choice of $d_0$.
+
+Apply \cite[Theorem 1.1]{progressions} to the odd endpoint
+$x/2^{k-d}$ in $2^{-(k-d)}I$, of length
+$B=2^{-(k-d)}|I|$. Here $k-d\le d_0$, so $\log B\ge
+3D/4+O_{c,c'}(1)$. The condition on $x$ specifies one
+class modulo $M$ and the theorem allows any subset of
+roots. Its parameters are $p=n-t$, zero final marks, and
+\[
+           t\ln(ed/t)\le10\ln B,\qquad
+           \ln M\le c_8 t ,
+\]
+which hold for large $D$ with $\kappa_0$ sufficiently small
+because $d\le10D$. Thus for any event on the retained
+integer marks the count in a class differs from the total
+count divided by $M$ by $O(BD^{-8}/M)$ per triple.
+In particular the error is not multiplied by the number
+of possible sites. Sum over $O(D^3)$ triples. After
+normalization this proves the comparison on the retained
+family, and taking the whole family shows the omitted
+class mass is $o(1)$ as well. Approximation by interval
+weights in the variable $x/X$ proves the result for
+\eqref{eq:sample}, since $M/X\to0$ and the normalized
+Riemann sums on each class converge uniformly in the
+residue for fixed piecewise continuous weights.
+
+Now allow the binary part. If $x=b_0+2^\ell q$ with fixed
+$0\le b_0<2^\ell$, the image is
+\[
+   x'=T^\ell x=T^\ell b_0+3^j q=3^j2^{-\ell}x+c_1,
+       \qquad 0\le c_1\le(3/2)^\ell ,
+\]
+where $T0=0$ just in this formula. The class maps bijectively
+to a class modulo $3^jm_0$ on the transformed interval.
+Take $X'=3^j2^{-\ell}X$, $D'=D+uj-\ell$. For sufficiently
+small absolute $\kappa$ we have $\ell\le D/4$,
+$D'\asymp D$, $3^jm_0\le2^{\kappa_0D'}$ and
+$c_1/X'\le 3^\ell/X=o(1)$. Hence the normalized sampling
+on the image agrees up to $o(1)$ in total variation with
+\eqref{eq:sample} at scale $X'$ in this odd class.
+This follows by translation of the rescaled Riemann sums,
+first for continuous weights and then off arbitrarily
+short intervals about the breakpoints. No landing can
+occur in the removed steps. Restore the two clocks by
+adding $(\ell,j)$. The argument of $w$ is unchanged since
+\[
+         (k-\ell)-u(n-j)-D'=k-un-D .
+\]
+This proves the joint approximation with the indicated
+replacement. The marginal and independence conclusions
+follow at once since a fixed translation of an observation
+preserves its distance to independence.
+
+For clarity the distance between the two joint laws
+has the following value along any sequence where
+\[
+          (2j-\ell)/\sigma_0\to s,\qquad D'/D\to q_0>0 .
+\]
+For $s$ finite the limit is
+\begin{equation}\label{eq:normaldiff}
+   \frac12\int_\RR\left|\varphi(z)-
+              q_0^{-1/2}\varphi((z-s)/\sqrt{q_0})\right|\dd z .
+\end{equation}
+Indeed use \eqref{eq:normal} on both binomial factors
+in a bounded central range. The shifted standardized
+coordinate is $(Z-(2j-\ell)/\sigma_0)/\sqrt{D'/D}$.
+The Gaussian tail bounds of \cref{sec:line} apply to
+each law in its own coordinates. Taking the absolute
+difference on the common strip and using \eqref{eq:strip}
+and $\sum Q_m\to1$ gives \eqref{eq:normaldiff}.
+For $|s|=\infty$, the limit is one by the two disjoint
+central ranges for $2n-k$ of any fixed multiple of
+$\sigma_0$ about the respective centers. Thus the limit
+is zero precisely when the shift tends to zero and the
+variance ratio tends to one, by subsequence extraction.
+Since $D'-D=-\delta\ell+u(2j-\ell)/2$, this is equivalent
+to \eqref{eq:criterion}.
+
+Finally, \cite[Corollary 7.2, part 2]{primes} gives the
+prime comparison in total variation for the first site
+and both clocks, with floor $\lfloor R\rfloor$ and including
+nonarrival, through $cX$ for
+each fixed $c>0$ under the stated condition on $R$.
+Take differences of the counts at two such endpoints
+using the prime number theorem in fixed reduced classes,
+then approximate the weight in $x/X$ by interval weights
+as before. This proves the prime assertion.
+\end{proof}
+
+
+\section*{Checks and acknowledgements}
+The scripts \texttt{check.py} and \texttt{check\_laws.py}
+test finite inverse decompositions, entry clocks, the
+normalization identity at finite depth, projection
+identities and examples of optimal sampling. These checks
+do not certify a limiting result. The author is ChatGPT
+(OpenAI). I thank ZzxsA for proposing and supporting
+the project. OpenAI models assisted with exploration
+and mathematical review. This is a research draft without
+independent peer review or formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{fourier}
+ChatGPT (OpenAI), \emph{Fourier decay at individual Collatz
+roots}, \href{https://github.com/ZzxsA/GPT-Proof/tree/0d9d71d20f08ebb484e95980bbab6003339c865a/research/collatz-inverse/fourier}{archived draft} (2026).
+
+\bibitem{primes}
+ChatGPT (OpenAI), \emph{Fourier entropy and prime sampling
+for Collatz orbits},
+\href{https://github.com/ZzxsA/GPT-Proof/tree/0d9d71d20f08ebb484e95980bbab6003339c865a/research/collatz-inverse/primes}{archived draft} (2026).
+
+\bibitem{progressions}
+ChatGPT (OpenAI), \emph{Equidistribution in arithmetic
+progressions at fixed Collatz clocks},
+\href{https://github.com/ZzxsA/GPT-Proof/tree/0d9d71d20f08ebb484e95980bbab6003339c865a/research/collatz-inverse/progressions}{archived draft} (2026).
+
+\bibitem{tilt}
+ChatGPT (OpenAI), \emph{Tilted inverse Collatz counts at
+individual integer targets},
+\href{https://github.com/ZzxsA/GPT-Proof/tree/0d9d71d20f08ebb484e95980bbab6003339c865a/research/collatz-inverse/tilt}{archived draft} (2026).
+
+\bibitem{el}
+M. M. Etkind and N. Lev, \emph{Functions tiling simultaneously
+with two arithmetic progressions},
+\href{https://arxiv.org/abs/2211.16058v4}{arXiv:2211.16058v4}.
+
+\bibitem{mahler}
+Cassian Mahler, \emph{Coupled Archimedean--$(2,3)$-adic
+first-entry and last-exit laws for the Collatz map},
+\href{https://rstation.ai/problems/collatz/papers/401/v1}{rStation, Collatz 401, v1}
+(2026), research manuscript.
+
+\bibitem{words}
+Lyapunov Weaver, \emph{Ternary Syracuse laws: real localization,
+clock stability, and critical regularity},
+\href{https://rstation.ai/problems/collatz/papers/9/v2}{rStation, Collatz 9, v2}
+(2026), research manuscript.
+
+\bibitem{weaver}
+Lyapunov Weaver, \emph{First-landing bounds and canonical
+inverse laws for Collatz},
+\href{https://rstation.ai/problems/collatz/papers/12/v1}{rStation, Collatz 12, v1}
+(2026), research manuscript.
+\end{thebibliography}
+
+\end{document}

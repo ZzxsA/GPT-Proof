@@ -153,8 +153,12 @@ root the new states are positive integers. Each complete gap
 encodes one odd inversion, at cost $g$ shortcut steps or
 $g+1$ unshortened steps from an odd target. Additional
 doublings are allowed at the end. Section~\ref{sec:counts}
-gives the exact conventions and proves \cref{thm:leaves}
-for these formal paths over all of $\U$ as well.
+gives the exact conventions and proves the two uniform
+growth rates for formal path counts over all of $\U$ as well.
+Endpoint distinctness and the first-visit statement in
+\cref{thm:leaves} concern positive integer roots. Indeed
+at the formal root $-1/4$ both doubling and the inverse
+shortcut odd step give $-1/2$.
 
 
 \paragraph{The conjecture.}
@@ -1058,7 +1062,10 @@ Here the address at a limiting position is calculated from
 its future gaps as in \cref{sec:entropy}.
 Let $K\to\infty$. The entropy on the conditional law
 converges when $\eta(E)>0$, by finite first moment and
-truncation. At zero limiting mass there is no contribution.
+truncation. At zero limiting mass the weighted entropy vanishes,
+by truncating the gap alphabet and using the same first-moment
+bound. The weighted log term has nonpositive upper limit
+because the log weights are bounded above.
 
 The event $E$ is invariant up to null sets. In fact, adjacent
 positions whose membership in $E_K$ differs must cross the
@@ -1317,7 +1324,7 @@ There is a unique padding to the required time. Thus
 For the last inequality use \cref{thm:sup} in the all-unit
 range. In the positive integer range, indices $n=o(D)$
 cost at most $3^n$, and along any subsequence with
-$n\gg D$ and $n\le D$ the estimate in
+$n/D$ bounded away from zero the estimate in
 Section~\ref{sec:excursion} applies since $\ln z=o(n)$.
 These two cases suffice by taking a maximizing index and
 a subsequence on which $n/D$ converges.

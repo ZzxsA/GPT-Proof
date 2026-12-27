@@ -1066,7 +1066,7 @@ On the path from a fixed $b$ define
 \]
 We take an interval with right endpoint no larger than its
 left endpoint to be empty. Use every $k$ with the vertices
-through $k+1$ distinct. A new maximum at $k+1$ is necessary
+through $k+1$ distinct. A new actual maximum at $k+1$ is necessary
 for a nonempty accepted interval. Ignoring \eqref{eq:weak},
 the accepted intervals for a sink at date $k$ are
 \[
@@ -1075,6 +1075,13 @@ the accepted intervals for a sink at date $k$ are
 Indeed the lower endpoint enforces the entire height test and
 dominates all actual values up to $k$. Each $\mathcal I_k$ is contained
 in $J_k^0\subset J_k^\theta$.
+
+For example, from $b=27$ the path starts
+$27,41,62,31,47,71$. For $k=4$ the height assigned to
+$62$ is $62+2(1-\theta)/3$. At cap $62$ admission thus
+depends on whether $\theta=1$. In fact, before taking logarithms,
+$J_4^1$ spans $[62,71)$, $J_4^0$ spans $[188/3,71)$,
+and $\mathcal I_4$ spans $[188/3,141/2)$.
 
 \begin{lemma}[Length loss]\label[lemma]{lem:clock}
 On $[S,S+h]$ the total length of $J_k^\theta\setminus \mathcal I_k$
@@ -1114,9 +1121,12 @@ $O_h(2^{(1-\eta_1)S})$ such records by the distinct-visit
 argument of \cref{lem:tails}, proving the first assertion.
 
 The translated cores are $[M_k,M_{k+1})$. On an escaping
-path $M_k\to\infty$ and the unshifted cores leave gaps of
-length $c_{k+1}-c_k$ at their successive endpoints. Their
-total gap length is finite, proving the window assertion.
+path $M_k\to\infty$. If $k<l$ are successive indices of
+nonempty cores, then $M_l=M_{k+1}$. Hence the gap in the
+original coordinate has length $c_l-c_k$. These lengths
+telescope over the nonempty cores and have finite sum since
+$c_k$ is bounded. Their tail tends to zero, proving the
+window assertion.
 \end{proof}
 
 \paragraph{Changing to integer caps.}

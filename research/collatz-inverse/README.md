@@ -36,6 +36,37 @@ We use the shortcut map $T(x)=x/2$ at even inputs and $T(x)=(3x+1)/2$ at odd inp
 | First landings from integers and primes | [PDF](landing/main.pdf) | [TeX](landing/main.tex) | [check.py](landing/check.py) · [output](landing/checks.txt) |
 | Twisted residue sums for mechanical itineraries | [PDF](mechanical/main.pdf) | [TeX](mechanical/main.tex) | [check.py](mechanical/check.py) · [output](mechanical/checks.txt) |
 | Critical parity and the distribution of logarithmic corrections | [PDF](profiles/main.pdf) | [TeX](profiles/main.tex) | [check.py](profiles/check.py) · [check_cut.py](profiles/check_cut.py) · [output](profiles/checks.txt) |
+| First entry at integer resolution | [PDF](entrance/main.pdf) | [TeX](entrance/main.tex) | [check.py](entrance/check.py) · [check_laws.py](entrance/check_laws.py) · [output](entrance/checks.txt) |
+| A ternary cutoff for the last gaps before entry | [PDF](resolution/main.pdf) | [TeX](resolution/main.tex) | [check.py](resolution/check.py) · [check_affine.py](resolution/check_affine.py) · [check_profile.py](resolution/check_profile.py) · [output](resolution/checks.txt) |
+| The logarithmic loss in landing bounds | [PDF](unbounded/main.pdf) | [TeX](unbounded/main.tex) | [check.py](unbounded/check.py) · [output](unbounded/checks.txt) |
+| Recovering common predecessors from a ternary residue | [PDF](split/main.pdf) | [TeX](split/main.tex) | [check.py](split/check.py) · [check_decoder.py](split/check_decoder.py) · [check_risk.py](split/check_risk.py) · [output](split/checks.txt) |
+
+## First entry, the last parity bits and common predecessors
+
+[Entry at integer resolution](entrance/main.pdf) approximates the joint law of the first integer $Y$ at or below $R$, the shortcut time $K$ and the number $N$ of odd departures through entry. The sum of absolute errors over **all** sites and times tends to zero as $R,X/R\to\infty$. Integer starts $x$ have mass proportional to $w(\log_2(x/X))/x$ for a fixed, bounded, compactly supported piecewise continuous density $w$ as specified there.
+
+For coprime $a,b$, the clock $aK+bN$ becomes independent of the site in total variation exactly when the translates of $w$ by multiples of $|a\log_2 3+b|$ sum to a constant almost everywhere. To obtain independence for $K$ and $N$ **each separately**, the shortest possible source interval has endpoint ratio six. One may use the density of the sum of independent uniforms on $[0,1]$ and $[0,\log_2 3]$. Requiring the same of $K+N$ raises the minimum to 36. Observing the pair $(K,N)$ always retains information about $Y$. See [tilted counts](tilt/main.pdf), Proposition 3.1, for the main arithmetic input.
+
+[The last gaps](resolution/main.pdf) compares the actual process with independent fair bits, using the multiplicative walk without the additive correction for the latter. Both stop at first entry. Assume $w$ has bounded variation. This includes uniform integer sampling on $[X,2X)$. For the full parity word and $R=X^\theta$ with $0<\theta<1$, the limiting total variation distance is one below $\theta=\log_4 3$, zero above and one half at equality. Section 6 gives an elementary proof.
+
+For the record consisting of $(K,N)$ and the last $\ell$ odd gaps in reverse order, retaining all gaps if fewer were seen, the distance is
+
+$$
+\Phi\left(\frac{D-(2-u)L}{\sqrt{2L}}\right)\mathcal H_w(R/3^\ell)+o(1),
+\qquad D=\log_2(X/R),\quad u=\log_2 3,\quad L=\log_3 R.
+$$
+
+Here $\Phi$ is the normal distribution function. The continuous profile $\mathcal H_w$ is strictly between zero and one at any positive finite argument and decreases strictly under multiplication of the argument by any integer greater than one. Section 8 uses [Weaver's tail estimate](https://rstation.ai/problems/collatz/papers/146/v1) to give $\mathcal H_w(\lambda)\ll_w\sqrt{(1+\ln\lambda)/\lambda}$ for $\lambda\ge2$. Theorem 1.2 gives a quantitative sampler rounding the multiplicative landing to a ternary class.
+
+[The logarithmic loss](unbounded/main.pdf) studies the specified-site bound below. For an interval of sites, it improves to $O(R^{-0.0641}+\beta)$, also valid for disjoint intervals of at least $\ln^{16}(e^2/\beta)$ integers each. For prime starts the same power separation $X\ge R^{1+\epsilon}$ is needed. For arbitrary sets at least one logarithm is necessary. **One suffices in the integer bound if and only if $M_n=O(n)$**. Here $M_n$ is the maximum over roots of the sum of $3^n/2^{S_n}$ over compatible inverse gap words with every $2^{S_i}>3^i$, where $S_i$ is the total of the first $i$ gaps. Equivalently, the limiting ternary density must have some exponential moment. Section 3 characterizes the optimal asymptotic capture probability at each fixed fraction of sites. Two computations with opposite rounding directions agree on the unique maximizers up to depth 18. At the last depth the maximizing residue is 235050931 modulo 387420489 and $5.89888205<M_{18}<5.89888212$. The growth question is open.
+
+[Common predecessors](split/main.pdf) takes two independent words of length $n$ with gap probabilities $2^{-e}$ and conditions on equality of their codes modulo $3^n$. The observation consists of the first $m$ low ternary digits of this code. The target is their common prefix capped at $m$. [Avitia](https://rstation.ai/problems/collatz/papers/434/v1) localized its length to logarithmic error. Using his Lemma 3 and information estimates of [Weaver](https://rstation.ai/problems/collatz/papers/9/v2), we recover the actual word up to a tight number of terminal deletions and appends in $O(m^2\ln^2(m+1))$ operations on $O(m)$-bit integers. No fixed error radius suffices for vanishing failure probability. At fixed radius $b$, optimal failure is $(1-m/n)P(b)+(m/n)U(b)+o(1)$ as $m\to\infty$. For the known-length tilted experiment in Section 7, $0.273666\le P(0)<0.542141$ and $P(5)\ge0.083133$. These probabilities concern a random code under the specified law. They give no guarantee at an individual root.
+
+### Corrections to earlier drafts
+
+- [Capped trees](caps/main.pdf), Lemma 6.1, now counts gaps between successive **nonempty** intervals, even when their indices are nonconsecutive. The orbit segment $9,14,7,11,17$ shows the distinction. Telescoping over the nonempty intervals preserves the estimate.
+- [Parity](parity/main.pdf), Section 9, now requires $X_n\to\infty$. An unbounded sequence can return repeatedly to a small sample. The [threshold draft](threshold/main.pdf) specifies the union of allowed alphabets in the general path statement.
+- [Prime sampling](primes/main.pdf) spells out the retained labels, the small primes, the short-interval input and the mixing needed in Section 6. [Growth](growth/main.pdf) distinguishes formal paths from integer leaves. [Fourier decay](fourier/main.pdf) and [clock tails](deviations/main.pdf) clarify projections, endpoints and singleton cases.
 
 ## Descent, first landings and critical parity
 
@@ -244,6 +275,17 @@ With $L$ binary digits and $L$ ternary digits available, [Decoding](decoding/mai
 From this directory, run `python3 check_all.py` with Python 3.10 or later and assertions enabled. The runner uses only the standard library. It checks SHA-256 digests, then executes the finite tests and compares their output with the included logs. Numerical columns in the final spectral table for capped trees may differ in the last few digits across systems.
 
 Each paper has a standalone `main.tex` with references included inline. Run `latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex` in a copy of the paper's directory. The included PDFs were built with pdfLaTeX. A local rebuild may change metadata and the PDF digest.
+
+The Python runner compares both saved tables for [the logarithmic loss](unbounded/main.pdf) and independently sums the infinite tails at depths one to six. To regenerate the two tables through depth 18, run the following commands sequentially in `unbounded` with a C++17 compiler supporting OpenMP and at least 13 GiB of available memory. Pass a smaller depth to produce just the initial rows.
+
+```sh
+g++ -O3 -std=c++17 -fopenmp maxima.cpp -o maxima
+./maxima 18 > m.tsv
+cmp m.tsv maxima.tsv
+g++ -O3 -std=c++17 -fopenmp upper.cpp -o upper
+./upper 18 > u.tsv
+cmp u.tsv upper.tsv
+```
 
 ### Scope and sources
 

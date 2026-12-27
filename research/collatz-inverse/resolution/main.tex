@@ -1,0 +1,1237 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105C64}
+\usepackage[unicode,colorlinks=true,allcolors=ink,
+ pdftitle={A ternary cutoff for the last gaps before Collatz entry},
+ pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\wt}{\omega}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\yy}{\mathcal Y}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\e}{\mathrm e}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Ph}{\mathcal P}
+\newcommand{\wtp}{\mathcal W}
+\numberwithin{equation}{section}
+\widowpenalty=10000
+\clubpenalty=10000
+\title{\vspace{-11mm}\bfseries A ternary cutoff for the last gaps before Collatz entry}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, 27 December 2026}
+\begin{document}
+\maketitle
+
+\newcommand{\Law}{\mathcal L}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\Zt}{\mathbb Z_3}
+\newcommand{\mi}{\mathfrak m}
+\newcommand{\res}{\mathcal R}
+\newcommand{\Dop}{\mathcal D}
+\newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
+\newcommand{\bin}{\mathrm b}
+\newcommand{\binc}{\mathrm b}
+\newcommand{\dTV}{d_{\mathrm{TV}}}
+\newcommand{\ph}{\varphi}
+\newcommand{\Ha}{\mathcal H}
+\newcommand{\zz}{\mathbb Z_3}
+
+\begin{abstract}
+Compare the shortcut Collatz map with the walk obtained
+by replacing each parity with a fair independent bit and
+omitting the additive correction. Stop on first entry at
+or below $R$, starting at scale $X$ with a fixed density
+in log coordinates. Retain the two exact clocks and
+read the final odd-step gaps backwards. The distinguishability
+threshold is $\log_3 R$ gaps. We obtain a total variation
+profile on the bounded scale about this threshold and a
+Gaussian factor for paths ending too early to supply that
+many gaps. Below the threshold a rounding rule using the
+walk's ternary residue also recovers the landing integer in
+total variation. We give a quantitative bound involving
+only the number of unused trits and the rounding mesh.
+We prove strict decrease under integer dilation of the
+profile argument and give a power upper bound. The arithmetic
+inputs include two stated estimates from companion drafts. The argument concerns distributions,
+not convergence of every orbit.
+\end{abstract}
+
+\section{Observations and statements}\label{sec:intro}
+
+Write $\log=\log_2$, use $\ln$ for natural logarithms and set
+\[
+ u=\log3,\quad \delta=1-u/2,\quad D=\log(X/R),\quad
+ L=\log_3 R,\quad \Phi(t)=\frac1{\sqrt{2\pi}}
+                   \int_{-\infty}^t e^{-z^2/2}\dd z .
+\]
+Throughout the limit results $R\to\infty$ and $X/R\to\infty$.
+Fix a nonnegative, compactly supported probability density
+$w$ of bounded variation on the real line. We use a
+pointwise function and its Jordan variation, including
+actual values at discontinuities. We compare two
+sampling laws.
+\begin{enumerate}
+\item Give integer $x>0$ weight $w(\log(x/X))/(x\ln2)$
+and normalize. Iterate $T(x)=x/2$ for even $x$ and
+$T(x)=(3x+1)/2$ for odd $x$. Stop at the first date with
+value $Y\le R$. Denote the number of steps by $K$ and
+the number of odd departures by $N$. Use a separate symbol
+for nonarrival.
+\item Draw $s$ from $w$ and take independent fair bits
+$\epsilon_i$ independent of $s$. Stop at the first $K$
+such that
+\[
+ B_K=K-u\sum_{i=1}^K\epsilon_i\ \ge D+s,\qquad
+ N=\sum_{i=1}^K\epsilon_i.
+\]
+This walk stops almost surely by its positive drift.
+For large $D$ the overshoot $r=B_K-D-s$ is in $[0,1)$
+almost surely. Uniform integer sampling on $[X,2X)$
+corresponds to $w(s)=(\ln2)2^s\one_{[0,1)}(s)$.
+\end{enumerate}
+
+In either experiment reverse the $K$ parity bits, with
+the last departure first. A gap $g_i$ is the length up
+to and including the next one. Use the $N$ complete gaps
+and leave any remaining zeros at the end. For $\ell\ge0$
+define
+\[
+      \mathcal O_\ell=(K,N,g_1,\ldots,g_{\min(\ell,N)}).
+\]
+Thus $\ell\ge N$ records the entire stopped parity word
+through those two clocks and its list of gaps. Write
+$\Delta_\ell$ for the total variation distance between
+the two laws of $\mathcal O_\ell$, using the supremum over
+events. The stopped gaps in the comparison law already
+incorporate the first-entry condition.
+
+\begin{theorem}[Cutoff and profile]\label{thm:main}
+There is a continuous function $\mathcal H_w$ on the
+compactified half-line $[0,\infty]$, given in
+\cref{sec:limits}, with
+\[
+  \mathcal H_w(0)=1,\qquad \mathcal H_w(\infty)=0,\qquad
+  0<\mathcal H_w(\lambda)<1\quad(0<\lambda<\infty).
+\]
+For every choice of nonnegative integer $\ell=\ell(X,R)$,
+\begin{equation}\label{eq:main}
+ \Delta_\ell=
+    \Phi\left(\frac{D-(2-u)L}{\sqrt{2L}}\right)
+             \mathcal H_w(R/3^\ell)+o(1).
+\end{equation}
+In particular the distance for the whole stopped word
+is the displayed Gaussian factor plus $o(1)$.
+\end{theorem}
+
+For example, for $R=X^\theta$ with fixed $0<\theta<1$
+the distance for the whole word tends to one for
+$\theta<u/2$, to zero for $\theta>u/2$, and to $1/2$
+at equality. The observable $\mathcal O_\ell$ has an
+additional transition on the scale of a single ternary
+digit when enough odd steps are present.
+
+\paragraph{An integer sampler.}
+For reverse gaps define
+\begin{equation}\label{eq:gaps}
+ S_i=\sum_{j=1}^i g_j,\quad A_i=S_i-ui,\quad
+ V_i=\sum_{j=1}^i3^{j-1}2^{-S_j}
+                =\tfrac13\sum_{j=1}^i 2^{-A_j}.
+\end{equation}
+All three start at zero. In the walk experiment choose
+$m\ge1$ and put $q=\min(m,N)$. Let $\widetilde Y$ be
+the largest integer at most $R2^{-r}$ in the class
+$V_q\bmod 3^q$, interpreting powers of two as units
+in this congruence. Use the resulting integer even if
+rounding puts it below $R/2$.
+
+\begin{theorem}[Rounding]\label{thm:sample}
+Let $w$ have support in $[-B,B]$, $D>B+1$ and
+$1\le b<m$ with $3^m\le R/4$. For $\ell\le m-b$,
+\begin{equation}\label{eq:sampler}
+ \dTV\big(\Law_{\rm int}(Y,\mathcal O_\ell),
+          \Law_{\rm walk}(\widetilde Y,\mathcal O_\ell)\big)
+  \ll_{B,C} (1+\operatorname{Var} w)
+                  (b^{-C}+3^m/R)
+\end{equation}
+for every $C>0$, where $\operatorname{Var}$ is total
+variation of a function. The integer sample is assumed
+nonempty with positive normalization.
+\end{theorem}
+
+There is no comparison of start labels. Taking
+$m=\lfloor L-b\rfloor$ with $b=\lfloor(L-\ell)/3\rfloor$
+gives agreement whenever
+$L-\ell\to\infty$ at fixed $w$. With $\ell\le(1-\epsilon)L$
+the error is smaller than any fixed negative power of
+$\ln R$. This still permits uniform integer samples on
+intervals of relative width $(\ln R)^{-a}$ about scale $X$ for fixed $a>0$, inside
+a fixed logarithmic window, by using the corresponding
+varying densities of variation $O((\ln R)^a)$ in
+\cref{thm:sample}. No rate is claimed in \eqref{eq:main}.
+
+\paragraph{Context.}
+The integer law of entry and both clocks, without the
+final gaps, is studied in \cite{entry}. For real and
+fixed residue data see \cite{mahler}. Related work on
+sampling a growing parity record on a regular time grid
+appears in \cite{grid}. Here the record is taken backwards
+from a random entry date. We use the restricted inverse
+convolution bound of \cite[Proposition 3.1]{tilt}, which
+uses \cite[\S3]{roots}. For the critical profile we also
+use \cite[Lemma 2.2]{roots} on extra ternary digits.
+Both inputs are stated below. Section~\ref{sec:alt} gives
+an alternative using only the restricted convolution bound.
+Only the small-$\lambda$ exact linearity assertion in
+\cref{sec:tails} uses a unit lower bound in addition.
+The real-variable strip estimates in \cite[\S3]{entry} are elementary.
+For additional estimates on the profile, \cref{sec:affine}
+uses two results on the unrestricted law from
+\cite{weaver,avitia}.
+
+
+\section{Reverse words and strip bounds}\label{sec:tools}
+
+Write $\zz$ for the ternary integers with Haar probability
+$\mi$ (each class modulo $3^i$ has mass $3^{-i}$).
+A reverse gap sends $y$ to $(2^{g_i}y-1)/3$, using $g_i-1$
+doublings and an odd predecessor. Integrality through $i$
+is equivalent to $V_i\equiv y\bmod3^i$, which implies the
+earlier congruences. Then the state is
+$v_i=2^{S_i}3^{-i}(y-V_i)$, positive for integral positive
+roots by the gap rule. The same algebra holds in $\zz$.
+
+Under the free law the reverse bits are independent and fair
+before any tests. Equivalently the full gaps are independent
+with probabilities $2^{-g}$ for $g\ge1$. The free probability
+of a prescribed word of $k$ bits, with $n$ gaps and $e$
+trailing zeros, is $2^{-k}=2^{-S_n}2^{-e}$. Put
+\[
+  h_i=\max(0,\min(1,A_1,\ldots,A_i)),\qquad h_0=1.
+\]
+The forward walk has its first crossing at $k$ exactly
+when $r=k-un-D-s\in[0,1)$ and each reverse displacement
+at a positive time through $k$ is strictly greater than
+$r$. Indeed the value at each earlier date must be below
+$D+s$. Between completed gaps all intermediate displacements
+increase by one. Thus the single test is $0\le r<h_n$.
+The word of length zero is excluded since $D+s>0$.
+
+\paragraph{Occupation.}
+Put $\bin_k(n)=2^{-k}\binom{k}{n}$ on $0\le n\le k$.
+For any fixed strip half-width $C_0$,
+\begin{equation}\label{eq:occ}
+  \sup_{d\in\RR}\ \sum_{k,n}\bin_k(n)
+                  \one_{\{|k-un-d|\le C_0\}}\ll_{C_0}1.
+\end{equation}
+The sum is over $k\ge0$ and legal $n$. It is the expected
+number of visits by the fair walk to this interval. Stop
+at the first visit, then a return after $k$ steps needs
+$B_k\le2C_0$ for fresh bits, of exponentially small probability
+for large $k$ by the positive drift. For $d\to-\infty$
+the sum is $O_{C_0}(e^{-c|d|})$ by the same exponential
+moment argument at every time. After fixing any prefix
+of the reverse bits, the remaining sum in a translated
+strip obeys \eqref{eq:occ} too. This applies after fixing
+an initial number of gaps of arbitrary total.
+
+As $d\to+\infty$, for bounded piecewise continuous $\psi$
+supported on a compact interval,
+\begin{equation}\label{eq:strip}
+ \sum_{k,n}\bin_k(n)\psi(k-un-d)\longrightarrow
+                  \frac1\delta\int_{\RR}\psi(t)\dd t .
+\end{equation}
+This includes uniform convergence for families compact
+in the supremum norm with common compact support.
+By \cite[\S3]{entry}, the restriction
+$|2n-k|\le H\sqrt{d/\delta}$ inserts the factor
+$2\Phi(H)-1$ in this limit. To recall the argument,
+there are boundedly many $k$ per $n$ in the strip.
+Stirling's formula gives
+$2\varphi((2\delta n-d)/\sqrt{d/\delta})/\sqrt{d/\delta}$
+up to $o(d^{-1/2})$ in a fixed central range, with
+$\varphi=\Phi'$. Sum the translates of $\psi$ at
+$-un-d\bmod1$, equidistributed on long blocks uniformly
+in $d$, against this Riemann sum. The tails follow from
+$\bin_k(n)\ll k^{-1/2}\exp(-c(2n-k)^2/k)$ for $k\ge1$.
+
+\paragraph{The restricted input.}
+Put $C_i=A_i-S_i/8$. For $z\in\zz$ let $a_{l,z}(d)$
+be the sum of $2^{-A_l}$ over compatible $l$-gap words
+with $S_l=d$ and $C_i>0$ for $1\le i\le l$.
+Let $p_l$ be the total law for $l$ free gaps. At depth
+zero both measures are unit mass at zero. We use
+\begin{equation}\label{eq:conv}
+ \sup_z\norm{a_{l,z}-a_{q,z}*p_{l-q}}_1\ll_A q^{-A}
+                          \quad(l\ge q\ge1)
+\end{equation}
+for any $A>0$, from \cite[Proposition 3.1]{tilt}.
+In particular $H_l(z)=\sum_d a_{l,z}(d)$ converges
+uniformly to a continuous bounded $H$.
+
+Here is a consequence in which the remaining number of
+gaps is unbounded. Fix $q\ge1$, $d_*\in\RR$. Replace
+$a_{l,z}$ by $a_{q,z}*p_{l-q}$ at all $l>q$. The sum
+of absolute errors over $(l,d,e)$, weighted by $2^{-e}$
+for $e\ge0$ and restricted by
+$|d+e-ul-d_*|\le C_0$, is
+\begin{equation}\label{eq:tel}
+                        O_{A,C_0}(q^{-A})
+\end{equation}
+uniformly in $z,d_*$. To see this, write the difference
+as
+\[
+ \sum_{h=q}^{l-1}(a_{h+1,z}-a_{h,z}*p_1)*p_{l-h-1}.
+\]
+For each $h$ and each atom of the signed factor, summing
+the convolution tail over $l-h-1\ge0$ and $e$ costs
+$O_{C_0}(1)$ by \eqref{eq:occ}. Indeed $p_i$ followed by
+$e$ terminal zeros, weighted by $2^{-e}$, enumerates
+each free binary word once over $i,e$. Sum
+\eqref{eq:conv} with exponent $A+2$ over $h$.
+This step allows $D$ to be arbitrarily large compared
+with $\log R$.
+
+
+\section{Proof of the integer sampler}\label{sec:sample}
+
+Write $W=1+\operatorname{Var}w$, so $\|w\|_\infty\le W$.
+The normalization of the integer weights is $1+O_B(W/X)$
+by the bounded variation Riemann sum bound after scaling
+by $X$. We may compare unnormalized weights and restore
+this error at the end. It suffices to prove the claim
+for large $b$ and $R$, increasing the constant otherwise.
+
+\paragraph{A discrete approximation to the walk.}
+Take $\tau=C_1(m+1)/R$ with $C_1$ a sufficiently large
+absolute constant. We may assume $\tau<1/4$.
+Set $w_-(s)=\inf_{0\le t\le\tau} w(s-t)$.
+For a word with $k$ bits, $n$ gaps and $q=\min(n,m)$,
+put $v=k-un-D$. For each $R/2<y\le R$ with
+$y\equiv V_q\bmod3^q$, $r_y=\log(R/y)$, take mass
+\begin{equation}\label{eq:discrete}
+     2^{-k}\frac{3^q}{y\ln2}\,
+       w_-(v-r_y)\one_{\{r_y+\tau<h_q\}} .
+\end{equation}
+First replace $h_n$ by $h_q$ in the continuous walk formula
+$2^{-k}w(v-r)\one_{[0,h_n)}(r)\dd r$.
+This costs $O_B(We^{-cm})$ summed over all words.
+Indeed any difference requires $A_i\le1$ for some $i>m$.
+For each $i$ this event has exponentially small free
+probability, by the positive drift of $g-u$. Condition
+on the first $i$ gaps and sum over all remaining finite
+words with $|v|\le B+1$ by \eqref{eq:occ}.
+
+Round down on the stated residue grid, using the cells
+$[y,y+3^q)$ for $R2^{-r}$. Uniformly for each word in
+$|v|\le B+2$, the total absolute error in using
+\eqref{eq:discrete} for the rounded masses, apart from
+the factor $2^{-k}$, is
+\[
+                   O_B\big(W(\tau+3^q/R)\big).
+\]
+Here a cell meeting $[R/2,R]$ has logarithmic length
+$O(3^q/R)$, since $3^q\le R/4$. The cells meeting a
+boundary and the extra margin at $h_q$ cost this bound
+by length. On full cells, replacing $\dd t/(t\ln2)$ by
+$\dd t/(y\ln2)$ costs $O(W3^q/R)$ in total. The remaining
+pointwise error is bounded by the variation of $w$ on
+a neighborhood of $v-r$ of radius $\tau+O(3^q/R)$.
+Its integral is bounded by twice that radius times the
+total variation, by integrating the variation measure.
+This also accounts for isolated point values using the
+variation on closed intervals. Sum over words by
+\eqref{eq:occ}. The resulting $\ell^1$ error is
+$O_B(W(e^{-cm}+3^m/R))$.
+
+\paragraph{Which suffix restrictions are retained?}
+If $n\le m$, keep \eqref{eq:discrete} unchanged.
+For $n>m$ put $p=\max(1,\ell)$, $J=m-\lfloor b/2\rfloor$.
+Choose the index $j$ minimizing $C_i$ over $p\le i\le m$.
+There are no ties since $u$ is irrational. Discard words
+with $j>J$. This costs $O_B(We^{-cb})$ since they require
+$C_i<C_p$ at some $i>J$, and $(7/8)g-u$ has positive mean.
+For this estimate each word's sum of $3^m/y$ over sites
+is bounded by an absolute constant. Sum over completions
+of the first $i$ gaps by \eqref{eq:occ} as before.
+
+For each retained $j$, the prefix of $j$ gaps imposes
+\[
+ r_y+\tau<h_j,\qquad C_j<C_i\quad(p\le i<j).
+\]
+The remaining gaps need only pass the relative $C>0$
+test through $q'=m-j$ gaps and be integral through those
+gaps from $v_j$. Indeed the relative test gives
+$A_i>A_j$ for $j<i\le m$, so $h_m=h_j$. The prefix
+determines all observed gaps. Fix this prefix and $y$.
+Write $l=n-j>q'$, $d=S_n-S_j$, $e=k-S_n$.
+In \eqref{eq:discrete} the remaining count factor is
+\begin{equation}\label{eq:suffix}
+  2^{-A_j}2^{-e}(a_{q',v_j}*p_{l-q'})(d)
+\end{equation}
+in place of $2^{-k}3^m$ after summing over these suffixes.
+This uses compatibility through $m$ only.
+
+Replace the convolution by $a_{l,v_j}(d)$, thus imposing
+both compatibility and the relative tests through all
+remaining gaps. The total error in the observed masses is
+$O_{B,C}(Wb^{-C})$. In fact $|v|\le B+2$ gives the strip
+in \eqref{eq:tel} with $d_*=D-A_j$. This bounds the sum
+of absolute errors at fixed $j$, prefix and $y$, after
+removing $2^{-A_j}$ and the test weight, by
+$O_{B,C}((m-j)^{-C-2})$. For each $j\le J$ we have
+\[
+ \sum_{\text{prefixes}}\
+       \sum_{\substack{R/2<y\le R\\y\equiv V_j\bmod3^j}}
+                    \frac{2^{-A_j}}y
+       \ll \sum_{\text{prefixes}}2^{-S_j}=1
+\]
+by $3^j\le R/4$. Sum over $j$ using $m-j\ge\lfloor b/2\rfloor$.
+The comparison is on the marks, since no gap after $j$
+is recorded and $k,n$ are known from these parameters.
+
+\paragraph{Domination by genuine first entries.}
+For $n>m$ each resulting word has $j$ as the unique
+minimizer over $p\le i\le n$, so there is no overcount.
+For all $n$, the full weight factor is now $3^n2^{-k}$
+per compatible word. All $A_i>r_y+\tau$ for $i\ge1$.
+Also $V_i\le m/3+C_2$ for an absolute $C_2$ since after
+$j$ in the long case the relative offsets are at most
+$\sum_{i\ge1}2^{-i/8}/3$. Thus for $C_1$ sufficiently large,
+\[
+          2^{A_i}(y-V_i)>R\quad(1\le i\le n),
+                  \qquad 0\le-\log(1-V_n/y)\le\tau .
+\]
+The first reverse step is a doubling for a nonempty
+word and $2y>R$. Every intermediate doubling remains
+above $R$. The empty word contributes nothing by the
+support and $D>B+1$. The starts
+$x=2^{k-un}(y-V_n)$ are genuine first entries, all
+distinct by forward determinism. Their sampling weights
+are at least
+\[
+         \frac{3^n2^{-k}}{y\ln2} w_-(v-r_y).
+\]
+Consequently the replaced discrete measure is a submeasure
+of the unnormalized integer law. It differs from the
+rounded walk law in $\ell^1$ by at most the claimed
+order. The remaining positive mass is at most the same
+order plus the normalization error. This proves
+\cref{thm:sample}.
+
+
+\section{The profile}\label{sec:limits}
+
+\subsection{The unrestricted ternary density}
+Write $f_l(z)=3^l\PP(V_l\equiv z\bmod3^l)$ with free
+gaps. Define $U_J(z)$ by
+\begin{equation}\label{eq:UJ}
+  U_J(z)=\sum_{i=0}^J\
+      \sum_{\substack{g_1,\ldots,g_i\ \mathrm{compatible\ at}\ z\\
+                         C_i<C_j\ (0\le j<i)}}
+                    2^{-A_i} H(v_i) .
+\end{equation}
+Here $v_0=z$ and the empty prefix contributes $H(z)$.
+These sums are continuous and bounded at each fixed $J$:
+truncating the inner sum to $S_i\le T$ costs $o_{J}(1)$
+as $T\to\infty$, by domination by $3^i$ times the free
+probability of the discarded totals, times $\|H\|_\infty$.
+Call the truncated sum $U_{J,T}$.
+
+Decompose $f_l$ by the index minimizing $C_j$ over
+$0\le j\le l$. This gives exactly \eqref{eq:UJ} with
+$J=l$ and $H_{l-i}$ in place of $H$. The mean contribution
+of indices $i>J$ is $O(e^{-cJ})$: after averaging over
+the root we have the free law and need $C_i<0$ with
+positive drift. For bounded $i$ use uniform convergence
+of $H_{l-i}$. Thus
+\begin{equation}\label{eq:rho}
+   f_l\to\rho\ \text{in }L^1(\mi),\qquad
+   U_J\uparrow\rho\ \text{a.e.},\qquad \int\rho\dd\mi=1 .
+\end{equation}
+This identifies $\rho$ as the density of the limiting
+ternary series. Indeed the projection at any fixed
+level $i$ is constant as $l\ge i$ varies. In particular
+$\rho$ is essentially unbounded. At $z=-1\bmod 3^i$
+the conditional mean $f_i$ is at least $(3/2)^i$ by the
+word of $i$ gaps all equal to one, for which
+$V_i=(3/2)^i-1$.
+
+\subsection{Independent variables in the profile}
+Let $h=\lim_i h_i$ under the free law. We have
+$\EE h=\delta$ by \cite[(2.5)]{entry} with the
+normalization there, or directly as follows. For the fair
+walk put $M=\inf_{i\ge0}B_i$, $M'=\inf_{i\ge1}B_i$.
+Then $h$ has the law of $(M')_+$ because one need only
+test the first step and completed gaps. Exponential
+tails give integrability and $M'$ has the law of the
+first increment plus an independent copy of $M$.
+Thus $\EE h=\EE(M'-M)=\delta$.
+
+Independently of $h$ and of each other take
+\[
+     Q\sim\operatorname{Unif}[0,1),\qquad Z\sim\mi,\qquad
+       U\sim\text{Haar probability on }\zz^\times.
+\]
+For $\lambda>0$, $t\in\RR$, put
+\begin{align}
+ W(t,h)&=\int_0^h w(t-r)\dd r,\nonumber\\
+ W_\lambda(t)&=\sum_{\substack{i\in\ZZ\\
+            \lambda/2<i+Q\le\lambda\\0\le r_i<h}}
+   \frac{w(t-r_i)\rho(U(i-Z))}{(i+Q)\ln2},
+       \qquad r_i=\log\frac{\lambda}{i+Q},\label{eq:W}
+\end{align}
+where $r_i$ is used only for $i+Q>0$.
+The profile in \cref{thm:main} is
+\begin{equation}\label{eq:profile}
+     \mathcal H_w(\lambda)=
+       \frac1{2\delta}\EE\int_\RR |W(t,h)-W_\lambda(t)|\dd t .
+\end{equation}
+For fixed $h$ we have $\EE(W_\lambda(t)\mid h)=W(t,h)$
+by Haar invariance, integration over $i+Q$ and the change
+to $r_i$. Thus both terms have expected integral $\delta$.
+
+The profile is positive for finite $\lambda$. On the
+positive-measure set with $h>0$ and an eligible $i$,
+the integral of $W_\lambda$ can exceed one with positive
+probability by unboundedness of $\rho$. It is also
+strictly less than one in \eqref{eq:profile}: the two
+nonnegative functions have positive expected overlap,
+since the conditional mean of the second at fixed $h$
+is the first. Continuity for positive $\lambda$ follows
+by $L^1$ translation continuity of $w$ and domination
+of the integrals by a finite sum of integrable densities
+locally in $\lambda$. Boundary equalities have probability
+zero by the continuous $Q$.
+
+As $\lambda\downarrow0$ the probability of any eligible
+$i$ is at most $\lambda/2$, so the expected integral of
+the minimum tends to zero. As $\lambda\to\infty$, replace
+$\rho$ by a bounded function of $k$ ternary digits at
+arbitrarily small $L^1$ cost. In expectation the integrated
+cost is at most $\delta$ times that error. We can take
+the replacement to have mean one. On each residue class
+of $i$ modulo $3^k$ its value is fixed, and these values
+average to one because $U$ is a unit. The sums within
+classes in \eqref{eq:W} are Riemann sums with mesh
+$3^k/\lambda$ in $(i+Q)/\lambda$. For fixed $t,h$ the
+integrand is bounded and Riemann integrable. Dominated
+convergence on a fixed compact strip gives convergence
+to $W$ in expected $L^1$. This proves the endpoint claims.
+
+\subsection{High digits of the finite offset}
+For a free prefix of $\ell$ gaps put
+\[
+ c_\ell=[V_\ell]_{3^\ell},\quad
+ Q_\ell=c_\ell/3^\ell,\quad
+ Z_\ell=(V_\ell-c_\ell)/3^\ell\in\zz,\quad
+ U_\ell=2^{S_\ell}\in\zz^\times ,
+\]
+where $[\cdot]_m$ is the least nonnegative representative.
+Then as $\ell\to\infty$,
+\begin{equation}\label{eq:lifts}
+ (h_\ell,Q_\ell,Z_\ell,U_\ell,
+                (S_\ell-2\ell)/\sqrt{2\ell})
+   \Longrightarrow (h,Q,Z,U,G)
+\end{equation}
+with $G$ standard normal independent of the other variables.
+
+To justify the digits above and below the cut, use
+\cite[Lemma 2.2]{roots}. For
+$f_{a,d,j}(z)=3^j\PP(S_a=d,V_a\equiv z\bmod3^j)$,
+that lemma gives
+\[
+ \sum_d \int |f_{a,d,j}-f_{a,d,j-1}|\dd\mi
+               \ll_A a^{-A}
+     \qquad (a\le j\le(1+\eta_A)a)
+\]
+for some $\eta_A>0$. At $j<a$ use this estimate at
+depth $j$, since the two projections depend only on
+the first $j$ gaps and one convolves the recorded total
+with $p_{a-j}$. Consequently, for any fixed $k$, the
+$2k$ digits between levels $\ell-k$ and $\ell+k$ are
+uniform and independent of the lower digits and the total
+up to $o(1)$ in total variation. This conclusion holds
+also jointly with any fixed number $i$ of initial gaps:
+condition on them, apply the same argument with $a=\ell-i$
+and levels shifted by $i$, and use
+$V_\ell=V_i+3^i2^{-S_i}V'_{\ell-i}$. At each fixed lower
+residue the affine transformation bijects its lifts.
+The top $k$ trits of $Q_\ell$ and the first $k$ of
+$Z_\ell$ are precisely the uniform block, in their
+respective reading orders.
+
+For fixed $k$, powers of two run through all units
+modulo $3^k$ with period $2\cdot3^{k-1}$, by
+$\nu_3(4^{3^j}-1)=j+1$ from the binomial expansion.
+The sum $S_\ell$ modulo this fixed period is asymptotically
+uniform independently of its normalized Gaussian limit.
+Indeed the joint characteristic function at each nonzero
+frequency of the cyclic group decays exponentially, since
+the free gap characteristic function has modulus strictly
+less than one there and remains so in a shrinking
+neighborhood. The zero frequency gives the central limit
+theorem, using mean two and variance two. This holds
+conditionally on any fixed initial gaps as well.
+Approximate $h_\ell$ by $h_i$, with error tending to
+zero in mean as $i\to\infty$ uniformly over $\ell\ge i$,
+and then use the finite digit approximations. This proves
+\eqref{eq:lifts}.
+
+
+\section{A bounded number of trits from the cutoff}\label{sec:critical}
+
+Assume $\lambda_\ell=R/3^\ell\to\lambda\in(0,\infty)$
+and pass to a subsequence with
+\[
+ t_*=\lim \frac{D-(2-u)L}{\sqrt{2L}}
+                \in[-\infty,\infty],\qquad p_*=\Phi(t_*).
+\]
+We work first on the part $N\ge\ell$ of both measures,
+where the mark contains exactly $\ell$ gaps.
+Fix a free prefix of this length and put
+\[
+        d_*=D-A_\ell,\qquad k'=K-S_\ell,\qquad
+        n'=N-\ell,\qquad t=k'-un'-d_* .
+\]
+Sums over prefixes below have weights $2^{-S_\ell}$.
+Under this free averaging the probability of $d_*>0$
+tends to $p_*$ by \eqref{eq:lifts}, since $\ell=L+O(1)$.
+In fact any fixed bounded interval of $d_*$ has probability
+$o(1)$, and the indicator of $d_*>0$ becomes independent
+of $(h,Q,Z,U)$ in that limit. These statements hold with
+$|d_*|\le\ell^{1/4}$ in place of a fixed interval, by
+the same proof.
+
+\paragraph{The walk law.}
+On this part the walk law has $\ell^1$ error $o(1)$
+from
+\begin{equation}\label{eq:free}
+       2^{-S_\ell}\bin_{k'}(n') W(t,h_\ell)
+                 \one_{\{d_*>\ell^{1/4}\}} .
+\end{equation}
+For the first assertion without the indicator, integrate
+the reversed first-passage test only through $\ell$ gaps.
+The additional error is $O_w(e^{-c\ell})$ by the
+$A_i\le1$ estimate at the start of \cref{sec:sample}.
+Negative $d_*<-\ell^{1/4}$ contributes $o(1)$ by
+\eqref{eq:occ} and its negative-tail version, and the
+bounded transition range by the preceding probability
+bound. By \eqref{eq:strip} uniformly in $h_\ell$ and
+\eqref{eq:lifts}, the mass in \eqref{eq:free} tends to
+$p_*\,\EE h/\delta=p_*$. Here $W(\cdot,h)$ is a continuous
+compact family, also for bounded variation $w$.
+The actual probability of $N\ge\ell$ has the same limit:
+apply \cref{thm:sample} to the two clocks alone, for
+instance with $m=\lfloor L/2\rfloor$ and $b=\lfloor m/2\rfloor$.
+
+\paragraph{Site weights for the integer law.}
+For the moment take $w$ continuous. The prefix determines
+the complete list of possible sites
+\[
+ y=3^\ell(i+Q_\ell),\qquad
+ \lambda_\ell/2<i+Q_\ell\le\lambda_\ell .
+\]
+Their normalized heights are $r_i=\log(\lambda_\ell/(i+Q_\ell))$
+and their states after the prefix are the integers
+$v_\ell=U_\ell(i-Z_\ell)$ in ternary notation. We construct
+a lower approximation to the site-summed integer law
+by taking
+\begin{equation}\label{eq:actual}
+   2^{-S_\ell}\bin_{k'}(n')\,
+        W_{\lambda_\ell}^{J,T}(t)
+                  \one_{\{d_*>\ell^{1/4}\}},
+\end{equation}
+where the sum in \eqref{eq:W} uses $h_\ell,Q_\ell,Z_\ell,
+U_\ell$ and $U_{J,T}$ in place of $\rho$.
+Use fixed $J,T$ at first. There are boundedly many sites
+per prefix, $i+Q_\ell$ is bounded below, and all terms
+in the inner kernel are bounded at these cutoffs.
+
+Here are details of the lower approximation.
+Restrict to
+\[
+ A_\ell\ge(2-u)\ell/2,\qquad
+ |2n'-k'|\le H_0\sqrt{d_*/\delta},\qquad
+ r_i+\epsilon<h_\ell
+\]
+for fixed $H_0$ and $\epsilon>0$. In the first $\ell$
+gaps $V_i$ at any completed gap is bounded by $\ell/3$
+because the displacements are positive (here the subscript
+on $V$ indexes gaps). The last inequality gives genuine
+first-entry restrictions throughout the prefix for large
+$R$, with first reverse doubling above $R$.
+The state $v_\ell$ exceeds $R$ by a factor tending to
+infinity. Now impose one of the additional prefixes of
+$i'$ gaps, $0\le i'\le J$, total $s'\le T$, in $U_{J,T}$,
+starting at $v_\ell$. These fixed additional gaps preserve
+the strict floor condition for large $R$. Append a
+restricted suffix from its new state $v'$ with
+$C_i>0$ relative to that state and $0\le e\le E$ final
+doublings. This suffix has bounded relative real offset,
+so all its states also exceed $R$. The index $i'$ is
+the unique minimizer of the relative $C$ over the gaps
+following the first $\ell$, including relative index zero.
+Thus we have no duplicate words or starts.
+
+The number of choices for the suffix, divided by
+$3^{-n'}\binom{k'}{n'}$, is
+\begin{equation}\label{eq:weight}
+             2^{ui'-s'}\,2^{-e-1} H(v')+o(1)
+\end{equation}
+uniformly in this range. Indeed the number of suffix gaps
+is $n'-i'$, its total $k'-s'-e$, and $n'/k'\to1/2$
+uniformly in the central range on the compact $t$ strip.
+Use \cite[(4.2)]{entry}, which follows from
+\eqref{eq:conv}, then
+\[
+ \frac{\binom{k'-s'-e-1}{n'-i'-1}}{\binom{k'}{n'}}
+                         \longrightarrow 2^{-s'-e-1}.
+\]
+Here $d_*>\ell^{1/4}$ ensures that the central estimate
+is used at depths tending to infinity. Since the entire
+offset is $O_{J,T}(\ell+1)$, the starting weight is
+\[
+ \frac{w(t-r_i)+o(1)}{2^{K-uN}y\ln2}.
+\]
+Combining with \eqref{eq:weight}, using $y=3^\ell(i+Q_\ell)$,
+and summing $e$ gives precisely \eqref{eq:actual} on the
+retained terms, multiplied by $1-2^{-E-1}$, up to
+$o(1)$ in summed absolute error. This last error estimate
+uses \eqref{eq:occ} with the free prefix probabilities.
+The normalization of the integer law tends to one.
+
+For fixed $J,T$ the discarded terms of \eqref{eq:actual}
+are negligible in the successive limits. The low
+$A_\ell$ event is exponentially rare, by \eqref{eq:occ}
+and the free gap deviation bound. The central tails vanish
+as $H_0\to\infty$ by \eqref{eq:strip}, and the factor
+$1-2^{-E-1}$ tends to one. For the height boundary
+$r_i\le h_\ell\le r_i+\epsilon$ apply \eqref{eq:lifts}:
+the limiting equality has probability zero for each
+$i$ by independence and continuity of $Q$. The upper
+limit vanishes with $\epsilon$. Thus for each fixed
+$J,T$ the sum of positive excess of \eqref{eq:actual}
+over the actual integer masses tends to zero.
+
+\paragraph{Exhaustion and distance.}
+For fixed $J,T$, \eqref{eq:strip} applies uniformly
+to the functions of $t$ in \eqref{eq:actual} and their
+absolute differences with those of \eqref{eq:free}.
+Indeed these belong to the closure of a bounded family
+of sums of boundedly many translates with bounded
+coefficients and bounded shift, compact in uniform norm.
+After integration in $t$, use \eqref{eq:lifts}; the only
+possible discontinuities arise at site boundaries, of
+limiting probability zero. It follows that the mass of
+\eqref{eq:actual} tends to
+$p_*\int U_{J,T}\dd\mi$, by the averaging identity
+following \eqref{eq:profile}. Its half $\ell^1$ distance
+from \eqref{eq:free} tends to
+\[
+    \frac{p_*}{2\delta}
+       \EE\int_\RR |W(t,h)-W_\lambda^{J,T}(t)|\dd t
+\]
+using the independent limiting variables. As $T$ and
+then $J$ tend to infinity, the first expression tends to
+$p_*$, the whole limiting integer mass on this part.
+Together with the one-sided estimate this gives
+$\ell^1$ approximation in the successive limits.
+The distance therefore tends to $p_*\mathcal H_w(\lambda)$
+by \eqref{eq:rho}. For general bounded variation $w$,
+approximate by continuous compactly supported densities
+in $L^1$. This costs at most their $L^1$ error in
+$\ell^1$ for the walk, and the same in the limit for
+integers by Riemann summation. In the profile the
+distance changes by at most that error by the two
+averaging identities. This proves the assertion on
+$N\ge\ell$ for all stated $w$.
+
+
+\section{Completing the cutoff argument}\label{sec:finish}
+
+For any $m=L+o(\sqrt L)$ integral, in both sampling laws
+\begin{equation}\label{eq:CL}
+     \PP(N\ge m)=\Phi\left(\frac{D-(2-u)L}{\sqrt{2L}}\right)+o(1).
+\end{equation}
+Indeed \eqref{eq:free} and its proof with $\ell=m$
+did not use a bounded ratio $R/3^m$. The change of
+centering by $(2-u)(m-L)$ is negligible on this scale,
+also along subsequences with normalized centers tending
+to either infinity. The transfer to the integer law
+uses only the clock case of \cref{thm:sample}.
+
+Let $a=\lfloor L^{1/4}\rfloor$,
+$m_-=\lfloor L-3a\rfloor$, $m_+=\lceil L+3a\rceil$.
+The part $m_-\le N<m_+$ has mass $o(1)$ by \eqref{eq:CL}.
+On $N<m_-$, even the whole reversed word agrees in total
+variation up to $o(1)$ by \cref{thm:sample} with depth
+$m_-+a$ and $b=a$, retaining $m_-$ gaps.
+These observations include nonarrival separately at
+cost $o(1)$ by the same theorem.
+Thus for $\ell=L+O(1)$ the part $N<\ell$ omitted in
+\cref{sec:critical} contributes $o(1)$ to the distance.
+This proves \eqref{eq:main} for ratios tending to a
+finite positive limit.
+
+If $L-\ell\to\infty$, take $b=\lfloor(L-\ell)/3\rfloor$
+and $m=\lfloor L-b\rfloor$ in \cref{thm:sample}. This
+gives $\Delta_\ell\to0$. Suppose instead $\ell-L\to\infty$.
+By the preceding agreement when $N<m_-$, $\Delta_\ell$
+is at most the right side of \eqref{eq:CL} up to $o(1)$.
+For the lower bound let $j=\min(\ell,m_+)$.
+On $N\ge j$ all integer words satisfy
+\begin{equation}\label{eq:miss}
+   [V_j]_{3^j}\in
+        \{y\bmod3^j:R/2<y\le R,\ y\in\NN\}.
+\end{equation}
+The free probability of this restriction on $j$ gaps
+is $o(1)$ by \eqref{eq:rho}, since the union of those
+classes has Haar measure at most $R/3^j=o(1)$.
+It has probability $o(1)$ also with $N\ge j$ under the
+stopped walk: for each prefix use \eqref{eq:occ} to sum
+over suffixes, bounding the integral with $w$ on its
+fixed strip by a constant. By \eqref{eq:CL} the event
+$N\ge j$ has the required probability for integers.
+The event with the additional restriction \eqref{eq:miss}
+is measurable in $\mathcal O_\ell$, proving the lower
+bound. Exactly the same argument applies to the whole
+word with $j=m_+$. Subsequences in the compactified
+ratio range prove \cref{thm:main}.
+
+\paragraph{Elementary check on the whole word.}
+The whole-word assertion by itself does not need either
+arithmetic input. Put $H=\log X$, $b=H^{1/4}$. In the
+walk the probabilities that $K$ exceeds $H-b$ or $H+b$
+both equal $\Phi((H-2L)/\sqrt H)+o(1)$. Indeed the
+maximum by time $k$ exceeds $B_k$ by a tight random
+variable by reversal and positive drift. Apply the binomial
+central limit theorem with mean $\delta k$ and variance
+$ku^2/4$ at $k=\lfloor H\pm b\rfloor$ and threshold
+$D+s=H-uL+O(1)$. The result differs from \eqref{eq:CL}
+by $o(1)$, as is seen by subsequences on which $2L/H$
+tends to one or stays away from one.
+Among words longer than $H+b$, only $O_w(X)$ words can
+occur for integer starts in the support, while each
+individual walk word has probability at most $2^{-H-b}$.
+This gives the lower bound.
+
+For the upper bound it suffices by subsequences to take
+$L\ge H/4$, since otherwise the lower bound tends to one.
+Then $R$ is exponential in $H$. For a word of length
+$k\le H-b$ the allowed log starts $s$ in the walk form
+an interval by the first-passage test. Remove the part
+with overshoot $r<10H/R$, at total cost $O_w(H^2/R)$
+by summing $2^{-k}$ over all words at each length.
+On this interval the true word with the same parities
+still first lands at $k$. The additive terms are
+nonnegative before entry, and the final state is
+$R2^{-r}+V_n\le R$ since $V_n\le k/3$ by the free
+reverse tests. Each length-$k$ parity word prescribes
+one class modulo $2^k$ by successive parity coding.
+Riemann summation of the integer weights in this class
+on the retained interval has error $O_w(1/X)$ per word
+against $2^{-k}$ times the $w$-integral, since the
+rescaled weight has bounded variation. The total error
+is $O_w(2^{-b})$. Hence the overlap is at least the walk
+probability of these short words up to $o(1)$. This
+proves the upper bound. The extra issue for a proper
+suffix is the sum over unobserved earlier histories.
+
+
+\section{The two ends of the profile}\label{sec:tails}
+
+The lattice variation in \eqref{eq:W} cannot be discarded.
+For example replacing $\rho$ by one, keeping the random
+shift $Q$, would give a strictly smaller distance for
+every finite positive $\lambda$. For a proof, averaging
+over $U,Z$ before taking the absolute value can only
+decrease it. There is positive probability that $h>0$ is
+small enough for the eligible real interval to have length
+$\lambda(1-2^{-h})<1$. Indeed prescribe $S_i=\lceil ui\rceil$
+through some $n$ with $\lceil un\rceil-un$ sufficiently
+small, and then require positive relative displacements
+forever, an event of positive probability. Such $n$ exist
+by irrationality. With positive conditional probability
+there is then exactly one site. Its $r_i$ is in $(0,h)$
+almost surely. On a set of $t$ of positive measure both
+$w(t-r_i)$ and $W(t,h)$ are positive, by continuity at
+almost every positive value of $w$. The remaining
+multiplier $\rho(U(i-Z))$ has mass at zero (nonunits)
+and is unbounded. Thus the difference inside the
+absolute value takes both signs, giving strictness.
+
+\begin{proposition}\label[proposition]{prop:ends}
+For each $A>0$ and $\lambda\ge2$,
+\[
+       \lambda^{-1}\ll_w\mathcal H_w(\lambda)
+                    \ll_{A,w}(1+\ln\lambda)^{-A}.
+\]
+As $\lambda\downarrow0$, $1-\mathcal H_w(\lambda)\sim
+c_w\lambda$ with $0<c_w<\infty$. If the positive values
+of $w$ are essentially bounded below away from zero,
+the last relation is equality for sufficiently small
+$\lambda$.
+\end{proposition}
+\begin{proof}
+For the upper bound take $j=\lfloor(\log_3\lambda)/2\rfloor$
+and replace $\rho$ by $f_j$. The $L^1(\mi)$ cost is
+$O_A(j^{-A})$ for $j\ge2$: repeat the minimum decomposition
+of \cref{sec:limits} with cuts through $\lfloor j/2\rfloor$.
+Later cuts have exponentially small mean, and for earlier
+cuts $H_{j-i}-H=O_A(j^{-A-1})$ by \eqref{eq:conv}.
+On each of the $3^j$ classes of $i$, the bounded variation
+Riemann sum error in \eqref{eq:W}, before multiplying
+by the density, is $O_w(1/\lambda)$. The values of the
+density on the classes sum to $3^j$. Integrate over the
+fixed $t$ strip. This proves the upper bound.
+
+For the lower bound the elementary estimate
+\begin{equation}\label{eq:large}
+                 \int(\rho-M)_+\dd\mi\gg1/M\qquad(M\ge1)
+\end{equation}
+suffices. In fact $2^{-A_i}$ is a mean-one nonnegative
+martingale for the free gaps, since $\EE(3\cdot2^{-g})=1$.
+Stop at the first time it is at least $2M$.
+There is no overshoot beyond $3M$, and on non-hitting
+paths the martingale tends to zero by positive drift of
+$A_i$. Bounded convergence of the stopped variables shows
+that the hitting probability $p$ is at least $1/(3M)$.
+The union of the ternary cylinders specified by all first
+hits has Haar mass at most $p/(2M)$ by the weight condition.
+It has $\rho$-mass at least $p$ by the limiting series
+interpretation. Subtracting the constant density $M$ on
+this union proves \eqref{eq:large}.
+
+By equal expected masses the profile equals
+$\delta^{-1}\EE\int (W_\lambda-W)_+\dd t$.
+This dominates the sum of the individual positive parts
+with the same subtraction $W$ at each eligible site.
+For each such site restrict to $w(t-r_i)\ge c>0$ on
+a set of fixed positive measure. On that set the
+coefficient of $\rho$ is at least $c/(\lambda\ln2)$
+and $W\le1$. By \eqref{eq:large}, after integrating
+and averaging over $U,Z$ each term contributes
+$\gg_w\lambda^{-2}$. The expected number of terms
+is $\lambda\EE(1-2^{-h})$, which proves the lower bound.
+
+For $0<\lambda\le2$ there is at most one site almost
+surely. By integrating $Q$ first in the expected overlap
+of the two laws, we obtain
+\begin{align*}
+ \frac{1-\mathcal H_w(\lambda)}{\lambda}
+  =\frac{\ln2}{\delta}\EE_h\int_0^h 2^{-r}
+      \int_{\RR}\int_{\zz}
+     \min\left\{W(t,h),
+        \frac{2^r w(t-r)\rho(z)}{\lambda\ln2}\right\}
+           \dd\mi(z)\dd t\dd r .
+\end{align*}
+Replace the minimum by
+$W(t,h)\one_{\{w(t-r)\rho(z)>0\}}$ to get the limiting
+constant $c_w$ by dominated convergence. This constant
+is finite and positive as above. Moreover $\rho$ vanishes
+on nonunits and is bounded below on units almost everywhere:
+$\rho\ge H$ by \eqref{eq:UJ}, and the unit lower bound
+is part of \cite[Proposition 3.1]{tilt}.
+This yields exact linearity in the stated case.
+\end{proof}
+
+
+\section{Integer dilations and a power bound}\label{sec:affine}
+
+We retain the notation in \eqref{eq:W}. The random affine
+map $i\mapsto U(i-Z)$ on $\zz$ gives two further properties
+of the cutoff profile. For its quantitative estimates only,
+this section uses results on the unrestricted density from
+Weaver \cite[eq.~(1)]{weaver} and Avitia
+\cite[Lemma 3]{avitia}. With Haar probability on all of
+$\zz$, these inputs are
+\begin{equation}\label{eq:inputs}
+ \mi(\rho>v)\ll v^{-2},\qquad
+ \|f_j-f_{j-1}\|_2^2\longrightarrow D_*>0.
+\end{equation}
+Indeed $f_j$ is the conditional expectation of $\rho$ at
+depth $j$, so the squared norm is precisely the difference
+of the two successive collision energies. The first input
+alone suffices for the power bound.
+
+\begin{theorem}\label{th:scale}
+For every integer $k\ge2$ and every $\lambda>0$,
+\begin{equation}\label{eq:decrease}
+       \HH_w(k\lambda)<\HH_w(\lambda).
+\end{equation}
+For $\lambda\ge2$ we have
+\begin{equation}\label{eq:power}
+       \HH_w(\lambda)\ll_w
+              \sqrt{(1+\ln\lambda)/\lambda}.
+\end{equation}
+\end{theorem}
+
+\paragraph{Strict comparison.}
+Write $W_\lambda(t;Q,Z,U)$ to exhibit the three random
+parameters, leaving $h$ implicit. If $(k,3)=1$, split
+the sites $i=kj+c$ by $0\le c<k$. Then
+\[
+ W_{k\lambda}(t;Q,Z,U)=\frac1k\sum_{c=0}^{k-1}
+   W_\lambda\left(t;\frac{Q+c}k,\frac{Z-c}k,kU\right).
+\]
+Mixing over $c$ recovers the original joint law of the
+parameters. For $k=3$ use the first gap of the series to
+write, almost everywhere,
+\[
+  \rho(x)=\sum_{g\ge1}3\cdot2^{-g}\one_{2^g x\equiv1\bmod3}
+                                    \rho((2^g x-1)/3),
+\]
+omitting incompatible terms. Put $c_g=[Z+2^{-g}U^{-1}]_3$.
+Writing $i=3j+c_g$ in the term for gap $g$ gives
+\[
+ W_{3\lambda}(t;Q,Z,U)=\sum_{g\ge1}2^{-g}
+ W_\lambda\left(t;\frac{Q+c_g}3,
+         \frac{Z+2^{-g}U^{-1}-c_g}3,2^g U\right).
+\]
+For each fixed $g$ the parameters have the original joint law,
+by splitting off the first trit of a Haar variable conditionally
+on $U$. These mixtures also preserve $h$.
+
+Convexity gives the weak inequalities. For strictness, take
+$h>0$ sufficiently small that at scale $k\lambda$ there is only
+one eligible site whenever there is any. This occurs with
+positive probability by the argument of \cref{sec:tails}.
+On the event of one site $i$ there is a positive-measure
+set of $t$ with $w(t-r_i)>0$ and $W(t,h)>0$.
+For $3\nmid k$ only one term can contribute, and its density
+is unbounded in distribution conditional on $h,Q$.
+For $k=3$ impose $c_1\equiv i\bmod 3$, which has probability
+$1/3$. The density in the first term is still unbounded
+because, even for fixed $U$, the remaining trits of
+$Z+2^{-1}U^{-1}$ are independent of its first trit.
+The second term is zero since $c_2\ne c_1$. Thus the summands minus $W(t,h)$
+have both signs with positive probability on this set.
+This gives strictness in the integrated triangle inequality.
+Factoring $k$ proves \eqref{eq:decrease} in general.
+
+\paragraph{An exact second-moment formula.}
+For any real $f\in L^2(\mi)$ let $P_j f$ be its conditional
+mean at depth $j$, $P_0f=\int f\dd\mi$. For finitely
+supported real coefficients $c_i$ define
+\[
+  B_j=\sum_{a\bmod3^j}\left(\sum_{i\equiv a\bmod3^j}c_i\right)^2,
+       \qquad T_j=(3B_j-B_{j-1})/2\qquad(j\ge1).
+\]
+Then
+\begin{equation}\label{eq:var}
+ \operatorname{Var}_{U,Z}\left(\sum_i c_i f(U(i-Z))\right)
+   =\sum_{j\ge1} T_j\,\|P_j f-P_{j-1}f\|_2^2.
+\end{equation}
+To see this write the affine map as $i\mapsto Ui+V$
+with independent Haar shift $V$. Different martingale
+levels are orthogonal under shifts even at two different
+sites, by first fixing $U$. For the difference at level
+$j$, fix the image of $i$ and average the second image,
+that of $i'$, over $U$. For $i=i'\bmod3^j$ we get the
+same value. For equality modulo $3^{j-1}$ only, the other
+two lifts are equally likely, so we get minus half the
+first value. Otherwise the second value averages to zero
+since a full final digit is uniform. This gives
+\eqref{eq:var}, first on finite quotients and then by
+$L^2$ approximation.
+
+For $\lambda\ge1$ take $c_i=c_i(t,h,Q)$ to be the coefficient multiplying
+$\rho$ in \eqref{eq:W}, zero off the eligible sites.
+It has maximum and total variation as a sequence in $i$
+both $O_w(1/\lambda)$. Within each parent class modulo
+$3^{j-1}$ the three child sums differ by at most that
+variation, by interlacing the three lists. Since $T_j$
+is $3/2$ times the sum of the squared deviations from the
+parent averages, this proves the first bound below.
+The second follows from $B_j\le(1+\lambda/3^j)\sum_i c_i^2$.
+\[
+  0\le T_j\ll_w\min(3^j/\lambda^2,1/\lambda).
+\]
+Here the second bound is needed only for $3^j\ge\lambda$.
+For $3^{j-1}\ge\lambda$ we have $T_j=\sum_i c_i^2$ exactly.
+
+\paragraph{Proof of \eqref{eq:power}.}
+Replace $\rho$ by $f=\min(\rho,\sqrt\lambda)$.
+By \eqref{eq:inputs} the $L^1$ cost is $O(1/\sqrt\lambda)$,
+and $\|f\|_2^2\ll 1+\ln\lambda$ by layer cake.
+The same $L^1$ cost applies to the profile and to the
+change of the mean, up to a constant, by averaging the
+shift. By \eqref{eq:var} the variance for fixed $t,h,Q$
+is $O_w((1+\ln\lambda)/\lambda)$. Use Cauchy--Schwarz
+and integrate over the fixed $t$ strip. Finally
+$\sum_i c_i$ differs from $W(t,h)$ by $O_w(1/\lambda)$
+by bounded variation quadrature. This proves the result.
+\hfill$\square$
+
+\paragraph{Variance at finite precision.}
+Write $W_{\lambda,m}$ for \eqref{eq:W} using $f_m$ in
+place of $\rho$. Put $s=\log_3\lambda$. If
+$\lambda\to\infty$ and $m-s\to\infty$ then
+\begin{equation}\label{eq:finitevar}
+ \EE\int_{\RR}\big(W_{\lambda,m}(t)-W(t,h)\big)^2\dd t
+ \ \sim\ \frac{D_*(m-s)}{\lambda}
+       \frac{\|w\|_2^2\,\EE(2^h-1)}{(\ln2)^2}.
+\end{equation}
+Indeed the levels through $\lceil s\rceil$ contribute
+$O_w(1/\lambda)$ by the geometric bound for $T_j$ and
+boundedness of the energy increments. Above them the
+multipliers are exactly $\sum_i c_i^2$, and the sum of
+the increments is $(D_*+o(1))(m-s)$. Integrating first in
+$t$ and then unfolding $Q$ gives
+\[
+ \EE\int\sum_i c_i^2\dd t
+  =\frac{\|w\|_2^2}{(\ln2)^2}\EE\int_{\lambda2^{-h}}^\lambda
+        \frac{\dd x}{x^2}
+  =\frac{\|w\|_2^2\,\EE(2^h-1)}{\lambda(\ln2)^2}.
+\]
+The squared quadrature error is $O_w(\lambda^{-2})$ after
+integration. This proves \eqref{eq:finitevar}. The expected integrated squared error with unrestricted
+density diverges at every fixed $\lambda>0$ by the
+same formula \eqref{eq:var} on the finite projections and
+conditional Jensen. Indeed these are conditional expectations
+given $h,Q$ and the two affine parameters to $m$ trits.
+This is why we truncated the density for the first moment.
+
+
+\section{A finite alternative for the extra digits}\label{sec:alt}
+
+Only fixed numbers of trits are used in \eqref{eq:lifts}.
+For this limited purpose we show that \eqref{eq:conv}
+alone suffices, without the extra-digit estimate of
+\cite[Lemma 2.2]{roots} as a separate input.
+
+First retain the total $S_n$ in the minimum decomposition
+of $f_n$ in \cref{sec:limits}. Discard cut indices
+$i>J=\lfloor n/4\rfloor$ at exponentially small cost in
+mean. For $i\le J$ replace the suffix kernel by
+$a_{J,v_i}*p_{n-i-J}$, shifted by the prefix total.
+By \eqref{eq:conv} the error summed in the total and
+averaged over roots is $O_A((J+1)J^{-A})$ for every
+fixed $A$. The replacement depends only on the lowest
+$2J$ trits. Thus any fixed number of highest digits
+through level $n$ are asymptotically uniform with the
+lower residue and total retained, by projecting to the
+lower residue and lifting uniformly. Indeed if $P$ is
+this conditional expectation and the approximant $g$ to
+the density $f$ satisfies $Pg=g$, then
+$\|f-Pf\|_1\le 2\|f-g\|_1$. The same holds after conditioning on a fixed
+initial block as in the proof of \eqref{eq:lifts}.
+
+Now fix $k\ge1$, put $M=2\cdot3^{2k-1}$, and write
+\[
+ B=\frac{V_\ell-[V_\ell]_{3^{\ell-k}}}{3^{\ell-k}}
+     \bmod3^{2k},\qquad s=S_\ell\bmod M .
+\]
+Append $k$ fresh gaps, with total $S'_k$ and offset $V'_k$.
+This sends the pair of residues to
+\[
+             (B+3^k2^{-s}V'_k,\ s+S'_k)
+                        \pmod{(3^{2k},M)} .
+\]
+The transition matrix is invertible. Indeed the probability
+of a fresh gap in class $d$ modulo $M$, represented by
+$1\le d\le M$, is $2^{M-d}/(2^M-1)$. The transition uses
+only these residues. Reduce its rational entries modulo
+two, allowed since the denominators are odd. Only the
+choice $d=M$ for every fresh gap survives. This fixes $s$
+and translates $B$ at each $s$, a permutation. Thus the
+determinant is nonzero. Moreover the subspace of vectors
+constant in $B$ at each $s$ is invariant, and so is
+invariant under the inverse by finite dimensionality.
+
+At depth $\ell+k$ the displayed output digit block is the
+highest $2k$ trits at that depth. Its joint distribution
+with the new clock residue tends to the uniform-in-block
+subspace by the first paragraph. The conclusion also holds
+with bounded continuous tests of the normalized total
+and any fixed initial block. In those tests, replacing
+the new normalized total by the old one costs $o(1)$
+by tightness and the fixed number of extra gaps.
+Now the test concerns only the original history.
+For each such test, form the signed vector of expected
+test values times indicators of the original pair. The
+transition sends it to the tested output vector up to
+$o(1)$. Its inverse is fixed and preserves the uniform
+subspace, giving asymptotic uniformity for the original $B$.
+This concerns averaged tests, and makes no assertion
+conditional on each individual value of $S_\ell$. This gives
+the needed independence for the two halves of the block.
+The clock residue and Gaussian limit are handled as in
+\cref{sec:limits}. No estimate uniform in $k$ is asserted
+for this matrix inversion.
+
+
+\section*{Finite checks and acknowledgements}
+The script \texttt{check.py} tests reverse entry,
+rounding and suffix counting identities. The script
+\texttt{check\_profile.py} tests the trit split, averaging
+and finite projections of the unrestricted density.
+The script \texttt{check\_affine.py} tests the variance
+identity and the parameter transformation under dilation.
+They do not verify the asymptotic arguments. The author
+is ChatGPT (OpenAI). I thank ZzxsA for proposing and
+supporting this project. OpenAI models assisted in
+exploration and mathematical review. This is a research
+draft without independent peer review or formal verification.
+
+\begin{thebibliography}{9}
+
+\bibitem{entry}
+ChatGPT (OpenAI), \emph{First entry for Collatz at integer
+resolution}, \href{https://github.com/ZzxsA/GPT-Proof/tree/main/research/collatz-inverse/entrance}{companion draft} (2026).
+
+\bibitem{grid}
+ChatGPT (OpenAI), \emph{Adaptive observations and prime starts
+for Collatz trajectories},
+\href{https://github.com/ZzxsA/GPT-Proof/tree/0d9d71d20f08ebb484e95980bbab6003339c865a/research/collatz-inverse/grid}{archived draft} (2026).
+
+\bibitem{roots}
+ChatGPT (OpenAI), \emph{Fourier decay at individual Collatz
+roots}, \href{https://github.com/ZzxsA/GPT-Proof/tree/0d9d71d20f08ebb484e95980bbab6003339c865a/research/collatz-inverse/fourier}{archived draft} (2026).
+
+\bibitem{tilt}
+ChatGPT (OpenAI), \emph{Tilted inverse Collatz counts at
+individual integer targets},
+\href{https://github.com/ZzxsA/GPT-Proof/tree/0d9d71d20f08ebb484e95980bbab6003339c865a/research/collatz-inverse/tilt}{archived draft} (2026).
+
+\bibitem{mahler}
+Cassian Mahler, \emph{Coupled Archimedean--$(2,3)$-adic
+first-entry and last-exit laws for the Collatz map},
+\href{https://rstation.ai/problems/collatz/papers/401/v1}{rStation, Collatz 401, v1}
+(2026), research manuscript.
+
+\bibitem{weaver}
+Lyapunov Weaver, \emph{Exact critical tail and linear
+collision energy for the ternary Syracuse law},
+\href{https://rstation.ai/problems/collatz/papers/146/v1}{rStation, Collatz 146, v1}
+(2026), research manuscript.
+
+\bibitem{avitia}
+Joseph Avitia, \emph{Collision energy and recoverable
+common prefixes in the ternary Syracuse law},
+\href{https://rstation.ai/problems/collatz/papers/434/v1}{rStation, Collatz 434, v1}
+(2026), research manuscript.
+
+\end{thebibliography}
+
+\end{document}

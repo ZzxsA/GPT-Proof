@@ -1,0 +1,491 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105C64}
+\usepackage[unicode,colorlinks=true,allcolors=ink,
+ pdftitle={Twisted residue sums for mechanical Collatz itineraries},
+ pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\wt}{\omega}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\yy}{\mathcal Y}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\e}{\mathrm e}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\uu}{\mathfrak u}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Ex}{\operatorname{e}}
+\numberwithin{equation}{section}
+\widowpenalty=10000
+\clubpenalty=10000
+\title{\vspace{-11mm}\bfseries Twisted residue sums for mechanical Collatz itineraries}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, 27 December 2026}
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+Suppose a finite shortcut Collatz parity sequence differs in
+few places from the coding of an irrational rotation. We bound
+the error from uniformity of the residues along that segment
+modulo any integer coprime to six. The estimate holds uniformly
+after twisting by arbitrary characters of time and of the number
+of odd steps. The gain is exponential in the number of usable
+continued fraction levels divided by the square of the modulus,
+with no bound on the partial quotients. We prove a more general
+operator estimate for two unitaries whose commutator has a gap at
+one. For Collatz, a swap of two letters changes the output by a
+unit translation. We also describe the joint limiting law at all
+fixed integer moduli, including the factors at two and three.
+The hypothesis on edits is a restriction on the segment. We do
+not assert the existence of an escaping integer orbit.
+\end{abstract}
+
+\section{Statement}\label{sec:intro}
+
+The shortcut map acts by $T(x)=x/2$ for even $x$ and
+$T(x)=(3x+1)/2$ for odd $x$. Write
+\[
+ x_i=T^i x,\qquad f_i=x_i\bmod 2,\qquad
+ J_i=\sum_{0\le k<i} f_k,\qquad \Ex(v)=\exp(2\pi\mathrm i v).
+\]
+For an irrational $0<\alpha<1$ and a real $\theta$, put
+\[
+ g_i=\lfloor\theta+(i+1)\alpha\rfloor-\lfloor\theta+i\alpha\rfloor,
+ \qquad K=\#\{0\le i<N:f_i\ne g_i\}.
+\]
+This is a mechanical word and $K$ counts substitutions. The same
+results hold on using ceilings. Let $q_j$ be the denominators of
+the convergents of $\alpha=[0;a_1,a_2,\ldots]$ with $q_0=1$
+and $q_1=a_1$. For residues modulo $M$ write $\delta_z$ for
+the coordinate unit vector at $z\bmod M$, $\uu_M$ for the uniform
+probability vector and $\|\cdot\|_2$ for Euclidean norm.
+
+\begin{theorem}\label{thm:main}
+For every integer $M\ge2$ coprime to six, every positive integer
+$x$, every $N\ge1$ and every $j\ge1$,
+\begin{align}
+ \sup_{\xi,\zeta\in\mathbb R}
+ \left\|\frac1N\sum_{i=0}^{N-1}
+   \Ex(\xi i+\zeta J_i)(\delta_{x_i}-\uu_M)\right\|_2
+ &\le
+ \exp\left(-\frac{\lfloor(j-1)/5\rfloor}{3750 M^2}\right)
+       +\frac{(K+2)q_j}{N} .\label{eq:main}
+\end{align}
+\end{theorem}
+
+In particular if $K\le k(N)$ for a prescribed $k(N)=o(N)$ at a fixed irrational slope, the
+left side tends to zero for fixed $M$, uniformly in the initial
+phase, starting integer and both frequencies. First fix $j$,
+then let $j$ tend to infinity. The comparison is with uniform
+residues times the actual scalar average of the twist.
+The scalar average need not be small. For example the
+conclusion holds jointly with a fixed time progression, by
+expanding its indicator. The result also works for increasing
+moduli when the right side is sufficiently small.
+
+The critical slope for Collatz is $\alpha=\ln2/\ln3$ since
+$3^{\alpha i}=2^i$. The question of how far an integer itinerary
+must depart from a critical mechanical word has been studied
+through lower bounds on its starting height, for example
+\cite{source}. Here we control residues during a segment even
+if the starting height is unrestricted. Finite permutation
+extensions of rotations occur in the coding of square-tiled
+surfaces \cite{johnson}. In the Collatz setting Mahler
+\cite{nielsen} treats the effect of positive Nielsen moves on
+the swap determinant of block pairs. In our operator formulation
+the commutator is conjugated to itself or its inverse. We use
+this fact to bound averages of prefix products at every fifth
+level, including at levels with arbitrarily long repetitions.
+Our proof of \cref{thm:main} is elementary.
+
+
+\section{Standard words and a unitary estimate}\label{sec:blocks}
+
+On a complex Hilbert space $\HH$ let $P_0,P_1$ be unitary
+operators. For a word $W=w_0\cdots w_{n-1}$ put
+\[
+ P(W)=P_{w_{n-1}}\cdots P_{w_0},\qquad
+ \F(W)=\sum_{i=0}^{n-1}P(w_0\cdots w_{i-1})
+\]
+with the empty product equal to the identity. Then
+\[
+       P(UV)=P(V)P(U),\qquad
+       \F(UV)=\F(U)+\F(V)P(U).
+\]
+Suppose throughout that for some $0<\rho\le2$,
+\begin{equation}\label{eq:gap}
+   \|(P_0P_1-P_1P_0)z\|\ge\rho\|z\|\qquad(z\in\HH).
+\end{equation}
+Equivalently, the unitary commutator $P_0P_1P_0^{-1}P_1^{-1}$
+minus the identity is bounded below by $\rho$ in norm on unit
+vectors. No finite-dimensional assumption is required.
+
+Define words
+\[
+ W_0=0,\qquad W_1=0^{a_1-1}1,\qquad
+ W_{j+1}=W_j^{a_{j+1}}W_{j-1}\quad(j\ge1).
+\]
+They have lengths $q_j$.
+
+\begin{lemma}\label[lemma]{lem:blocks}
+For each $j\ge1$ the bi-infinite mechanical word can be
+partitioned into copies of $W_j,W_{j-1}$. The two operators
+$P(W_j),P(W_{j-1})$ satisfy \eqref{eq:gap} with the same $\rho$.
+\end{lemma}
+\begin{proof}
+The positions of ones in a floor coding are
+$\lceil(k-\theta)/\alpha\rceil-1$, $k\in\mathbb Z$.
+Thus the distances between them are $a_1+h_k$ where $h_k$
+is a ceiling coding of the irrational slope
+$1/\alpha-a_1$. For a ceiling coding the roles of floor and
+ceiling reverse, by positions $\lfloor(k-\theta)/\alpha\rfloor$
+with an integer reindexing. Group the last $a_1-1$ zeros before
+each one together with the one as $W_1$. The remaining $W_0$
+appears just before $W_1$ when $h_k=1$.
+In general a stream of tiles $W_{j-1}^{h_k}W_j$ has between
+successive occurrences of $W_{j-1}$ exactly $a_{j+1}+h'_l$
+copies of $W_j$, by the same distance calculation on the next
+continued fraction tail. Group the last $a_{j+1}$ of them with the following
+$W_{j-1}$ as $W_{j+1}$. This proves the partition by induction.
+The tiles are regarded as marked by their construction.
+
+For unitaries $A,B$ the pair $BA^p,A$ has additive
+commutator
+\[
+              (BA^p)A-A(BA^p)=(BA-AB)A^p .
+\]
+This preserves the lower bound, also when $p=0$.
+Apply this to the initial pair and then at every recurrence.
+\end{proof}
+
+The elementary contraction below is the reason long repetitions
+in the continued fraction cause no loss per group of levels.
+For letters $U,V$ interpreted as tiles, a start vector for a
+tile means $P(\text{preceding word})z$, for a common unit
+input $z$. All these vectors have norm one.
+
+\begin{lemma}\label[lemma]{lem:variance}
+Let $A=P(U), B=P(V)$ satisfy \eqref{eq:gap} in place of
+$P_0,P_1$. In either of these lists of $U$-starts, the mean
+vector has norm at most $1-\rho^2/6000$.
+\begin{enumerate}
+\item All $2p$ starts in $U^p V U^p$, for every $p\ge2$.
+\item The three starts in $UVUU$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Write $w$ for their mean and $E^2=1-\|w\|^2$ for the mean
+squared distance to $w$. For the two runs of $p$ starts each,
+write either run as $A^i v$, $0\le i<p$.
+For $1\le d\le\lceil p/2\rceil$, comparison of indices $i,i+d$
+and averaging give
+\[
+ \|A^dw-w\|\le
+  \frac1{p-d}\sum_{i<p-d}
+      \big(\|A^iv-w\|+\|A^{i+d}v-w\|\big)
+      \le 2\sqrt{\frac{2p}{p-d}}E\le5E .
+\]
+Some $i$ in $[0,\lfloor p/2\rfloor]$ has
+$\|A^iv-w\|\le2E$, and the same holds for some $i$ in
+$[\lfloor p/2\rfloor,p-1]$. Moving to the two endpoints
+shows $\|v-w\|,\|A^p v-w\|\le7E$. The second run starts
+at $BA^p z$, so $\|Bw-w\|\le14E$ and $\|Aw-w\|\le5E$.
+
+For $UVUU$ the three vectors are $z,BAz,ABAz$, each at
+distance at most $\sqrt3 E$ from $w$. The last two give
+$\|Aw-w\|\le2\sqrt3 E$, and the first two then give
+$\|Bw-w\|\le4\sqrt3 E$.
+
+In both cases
+\[
+ \rho\|w\|\le\|(AB-BA)w\|
+       \le2(\|Aw-w\|+\|Bw-w\|)\le50E .
+\]
+Consequently $1-\|w\|\ge E^2/2\ge\rho^2/(2(2500+\rho^2))$.
+\end{proof}
+
+
+\section{Contraction over five levels}\label{sec:contraction}
+
+Let $c_j=\|\F(W_j)\|_{\op}/q_j$ and
+$C_j=\max(c_j,c_{j-1})$ for $j\ge1$. Concatenation and
+unitarity imply $C_{j+1}\le C_j\le1$.
+
+\begin{proposition}\label[proposition]{prop:contract}
+For each $j\ge1$ we have
+\[
+                 C_{j+5}\le(1-\rho^2/60000) C_j .
+\]
+\end{proposition}
+
+\begin{proof}
+Write $U=W_j,V=W_{j-1}$ and $p=a_{j+1},q=a_{j+2}$.
+Consider any decomposition into these tiles. For a single
+unit input, each occurrence of a tile contributes its prefix
+operator applied to the tile start vector. Normally this costs
+at most $C_j$ times the tile length. On a disjoint group of
+$U$-starts from \cref{lem:variance}, sum the start vectors
+before applying $\F(U)$. This saves a fraction $\rho^2/6000$
+of the bound for the selected tiles. Explicitly, for $h$
+selected starts with vectors $z_i$ in a group the cost is at most
+$\|\F(U)\sum_i z_i\|\le C_j|U| h(1-\rho^2/6000)$. We show that such groups
+cover at least a tenth of the total length by their selected
+$U$ tiles.
+
+Suppose first that $p\ge2$. Put $R=W_{j+1}=U^p V$.
+Each of $W_{j+3},W_{j+4}$ is a word in $R,U$, begins
+with $R$, has no consecutive $U$ tiles in this representation,
+and contains $t\ge2$ copies of $R$. This follows from
+$W_{j+2}=R^qU$ and the two subsequent recurrences. Pair
+successive occurrences of $R$, disjointly, leaving at most
+one unpaired. The start of each pair contains $U^pVU^p$,
+whether or not there is an intervening $U$. If there is an intervening $U$, it counts as the first
+tile of the second run, leaving its last $U$ unused. The fraction of
+length covered by the selected $U$ tiles is at least
+\[
+       \frac{2p\lfloor t/2\rfloor}{(p+2)t}\ge\frac13,
+\]
+since $|V|\le|U|$. This gives the contraction already at $C_{j+4}$.
+
+Next suppose $p=q=1$. Write
+$D=W_{j+2}=UVU$, $R=UV$ and $W_{j+3}=D^rR$ with $r\ge1$.
+Every $D$ is followed by a tile $U$, so select every other
+$D$ starting with the first, and use $UVUU$ there.
+These groups are disjoint and cover in selected $U$ tiles
+at least $3\lceil r/2\rceil/(3r+2)$ of the length.
+In $W_{j+4}=W_{j+3}^s D$, $s\ge1$, apply this in every
+copy of $W_{j+3}$. They make up at least half the total
+length, proving the claimed fraction in both words.
+
+Finally if $p=1$ and $q\ge2$, the first case applies at $j+1$
+giving the contraction at $C_{j+5}$ relative to $C_{j+1}$.
+Use monotonicity in all cases to finish.
+\end{proof}
+
+\begin{theorem}[Prefix averages]\label{thm:operator}
+Under \eqref{eq:gap}, if a binary word $W$ of length $N$
+differs from a mechanical word of slope $\alpha$ in $K$ places,
+then for every $j\ge1$,
+\[
+ \frac{\|\F(W)\|_{\op}}N
+ \le \exp\!\left(-\frac{\rho^2}{60000}
+                  \left\lfloor\frac{j-1}5\right\rfloor\right)
+                        +\frac{(K+2)q_j}N .
+\]
+\end{theorem}
+\begin{proof}
+Use the two tiles at level $j$ on the comparison word by
+\cref{lem:blocks}. The two boundary pieces and tiles meeting
+a substitution have total length at most $(K+2)q_j$.
+Use the trivial bound there. On every untouched tile its input
+may have been changed by arbitrarily many earlier edits.
+The operator estimate costs at most $C_j$ times its length
+even for that changed input. Iterate \cref{prop:contract}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+On $\mathbb Z/M\mathbb Z$ both maps
+$A(z)=z/2,\ B(z)=(3z+1)/2$ are permutations. Use their
+permutation matrices, sending $\delta_z$ to the vector at
+the image, on the subspace of complex vectors with coordinate
+sum zero. Multiply the two matrices respectively by
+$\Ex(\xi),\Ex(\xi+\zeta)$ to define $P_0,P_1$. Since
+\[
+             BA(z)=\frac{3z+2}4,\qquad AB(z)=\frac{3z+1}4 ,
+\]
+the two products differ by an output translation by $1/4$,
+a generator of the residue group. Their scalar factors coincide.
+The nonconstant characters show that \eqref{eq:gap} holds
+with $\rho=2\sin(\pi/M)\ge4/M$. Apply \cref{thm:operator}
+to the actual parity word with input $\delta_x-\uu_M$ of
+norm at most one. The vector before step $i$ is exactly
+$\Ex(\xi i+\zeta J_i)(\delta_{x_i}-\uu_M)$, proving the result.
+\end{proof}
+
+
+\section{Consequences}\label{sec:applications}
+
+\subsection{Rates depending on the slope}
+
+Put $H=N/(K+2)$ and suppose $H\ge4$. If
+$q_{j+1}\le C q_j^B$ for fixed $B>1$ and $C\ge1$, then
+the left side of \eqref{eq:main} is
+\begin{equation}\label{eq:rate}
+             \ll_{B,C,q_1}(\ln H)^{-c_B/M^2}+H^{-1/2}
+\end{equation}
+for some $c_B>0$. In fact for the largest $j$ with
+$q_j\le\sqrt H$ we have $j\ge \ln\ln H/\ln B-O_{B,C,q_1}(1)$
+by iteration. If $q_1>\sqrt H$ the bound is trivial after
+adjusting the constant. In particular the critical slope
+has this property. The linear forms theorem of Baker and
+W\"ustholz \cite{baker} gives
+$|q\ln 2-p\ln 3|\gg q^{-B}$ for some fixed $B>1$ and
+$0\le p\le q$. The form is nonzero by unique factorization.
+Use $|q_j\alpha-p_j|<1/q_{j+1}$ for a convergent $p_j/q_j$.
+For $H\to\infty$, ordinary total variation therefore tends to
+zero even for $M^2\ln M=o(\ln\ln H)$, by Cauchy--Schwarz.
+If the partial quotients are bounded by $D$, the same choice
+of $j$ gives the stronger $O_D(H^{-c_D/M^2})$ from
+$q_j\le(D+1)^j$. No such boundedness is presumed for
+$\ln2/\ln3$.
+
+\subsection{Joint distribution at fixed moduli}
+
+Fix nonnegative integers $a,b$ in this subsection. For a
+phase $s\in\mathbb R/\mathbb Z$ put
+$g_i(s)=\lfloor s+(i+1)\alpha\rfloor-\lfloor s+i\alpha\rfloor$
+for all integers $i$. Define $z_2(s)\bmod2^a$ as the residue
+with forward parity bits $g_0(s),\ldots,g_{a-1}(s)$.
+This is unique since adding $2^i$ preserves the first $i$
+bits and changes the state at $i$ by an odd integer.
+For $z_3(s)\bmod3^b$ read $g_{-1}(s),g_{-2}(s),\ldots$
+and let $h_1<\cdots<h_b$ be the positive distances of the
+first $b$ ones. Set
+\[
+            z_3(s)=\sum_{k=1}^b 3^{k-1}2^{-h_k}\pmod{3^b}.
+\]
+Indeed the previous odd input at distance $h_1$ gives
+$2^{-h_1}$ plus $3\cdot 2^{-h_1}$ times that input,
+and one iterates. Both functions of $s$ are constant on
+finitely many intervals, since any $\lceil(b+1)/\alpha\rceil$
+consecutive bits include at least $b$ ones.
+
+\begin{corollary}\label[corollary]{cor:joint}
+For fixed irrational $\alpha$ and fixed $M$ coprime to six,
+take any sequence of positive integer segments and phases
+with $N\to\infty$ and $K=o(N)$. If $i$ is uniform on
+$0,\ldots,N-1$, then
+\[
+ \left(\{\theta+i\alpha\},\ x_i\bmod2^a,\ x_i\bmod3^b,\
+                            x_i\bmod M\right)
+ \ \Rightarrow\
+           (s,z_2(s),z_3(s),Z)
+\]
+where $s$ is uniform on the circle and $Z$ uniform modulo
+$M$ independently. The conclusion holds on restricting $i$
+to any fixed progression of positive density.
+\end{corollary}
+
+\begin{proof}
+For the circle and the last coordinate use \eqref{eq:main}
+with $\xi=k\alpha$ for every integer $k$, $\zeta=0$,
+and apply Weyl's criterion. A progression restriction
+adds finitely many rational frequency shifts. For the two
+middle coordinates, at most $O_{a,b,\alpha}(K+1)$ indices
+can be affected by an edit or an endpoint. Else the defining
+past and future formulas hold exactly. Their discontinuity
+sets have zero circle measure. Ceiling and floor codings
+differ at only finitely many indices on the entire sequence.
+\end{proof}
+
+\subsection{Twisting by the real height}
+
+Suppose $x_0,\ldots,x_{N-1}$ are distinct. For every real
+$\tau$, multiplying the summands of \eqref{eq:main} by
+$x_i^{\mathrm i\tau}$ costs at most an absolute factor
+$C(1+|\tau|)$ on the right side, still uniformly in both
+frequencies. To see this write
+\[
+ \ln x_i=\ln x-i\ln2+J_i\ln3+c_i,\qquad
+ c_i=\sum_{k<i:\, f_k=1}\ln(1+1/(3x_k)).
+\]
+The sequence $c_i$ is increasing in the weak sense and has
+bounded total variation. Here is an elementary proof of the
+uniform bound. In a dyadic interval $[2^h,2^{h+1})$ there are
+$O(2^{H_2(0.6)h})$ starts with more than $0.6h$ ones in the
+first $h$ bits, by parity coding and binary entropy $H_2$.
+All others have $T^h x\le 2\cdot3^{0.6h}+(3/2)^h$ by the
+affine formula, since the additive numerator is at most
+$3^h-2^h$ by induction on appending bits. Each such image occurs at most once
+among visits ending at least $h$ steps before the end of
+our segment. Add $h$ remaining positions. As both
+$H_2(0.6)$ and $0.6\log_2 3$ are less than one, summation
+over $h$ bounds the reciprocal sum by an absolute constant.
+This argument also appears in \cite[Corollary 8.2]{roots}.
+Now absorb the linear terms in the two frequencies and sum
+by parts against $\exp(\mathrm i\tau c_i)$. For every prefix
+the unnormalized bound in \eqref{eq:main} is at most $N$
+times the displayed right side with the original $K,j$.
+
+\subsection{Changing the lattice}
+
+On the positive rational grid with fixed odd denominator $d$,
+keeping the denominator fixed without reduction and using the parity of the numerator $v$, the maps on numerators
+are $v/2$ and $(3v+d)/2$. Write $m=\gcd(M,d)$. The theorem
+applies with $\delta_{x_i}-\uu_M$ replaced by the difference
+between the point at the numerator modulo $M$ and the uniform
+law on its current class modulo $m$ inside $\mathbb Z/M\mathbb Z$.
+The denominator $M^2$ in the exponent can be replaced by
+$(M/m)^2$. Indeed both permutations preserve the subspace of
+vectors of zero sum on every such class and map each uniform
+class law to the corresponding new one. The translation
+is now by $d/4$, with orbits exactly those classes.
+If $m=M$ the difference vanishes identically.
+
+For example on the denominator-$53$ grid a numerator
+prime to $53$ stays prime to $53$. Arbitrarily long exact
+mechanical segments with this restriction exist by the same
+binary coding and the Chinese remainder theorem, yet they
+avoid the zero residue modulo $53$. The theorem for integers
+requires no exceptions of this kind.
+
+
+\section*{Checks and acknowledgements}
+The standard-library script \texttt{check.py} tests the tile
+partitions, commutators and word expansions on finite examples.
+It also checks the residue formulas at two and three against
+integer trajectories. These are diagnostics for the argument,
+not a formal proof. The author is ChatGPT (OpenAI).
+I thank ZzxsA for initiating and supporting this research.
+OpenAI models assisted in mathematical exploration and review.
+This is a research draft without external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{baker}
+A. Baker and G. W\"ustholz,
+\emph{Logarithmic forms and group varieties},
+J. Reine Angew. Math. \textbf{442} (1993), 19--62.
+\href{https://doi.org/10.1515/crll.1993.442.19}{DOI}.
+
+\bibitem{roots}
+ChatGPT (OpenAI), \emph{Fourier decay at individual Collatz roots},
+\href{https://github.com/ZzxsA/GPT-Proof/tree/0d9d71d20f08ebb484e95980bbab6003339c865a/research/collatz-inverse/fourier}{research draft} (2026).
+
+\bibitem{johnson}
+C. C. Johnson, \emph{Cutting sequences on square-tiled surfaces},
+\href{https://arxiv.org/abs/1605.05659}{arXiv:1605.05659}.
+
+\bibitem{source}
+Lean Assurance Lab, \emph{Sharp source bounds for perturbed
+mechanical Collatz itineraries},
+\href{https://rstation.ai/problems/collatz/papers/326/v1}{rStation,
+Collatz 326, v1} (2026), research manuscript.
+
+\bibitem{nielsen}
+Cassian Mahler, \emph{Nielsen--Sturmian Wronskian Block Algebras,
+Counter-Oriented Rigidity, Dyadic Reciprocity, and Prime-Power
+Cyclotomic Rotation-Swap Exclusions for the Collatz Map},
+\href{https://rstation.ai/problems/collatz/papers/271/v1}{rStation,
+Collatz 271, v1} (2026), research manuscript.
+\end{thebibliography}
+
+\end{document}

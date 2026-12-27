@@ -1,0 +1,1079 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105C64}
+\usepackage[unicode,colorlinks=true,allcolors=ink,
+ pdftitle={Critical Collatz parity and the distribution of logarithmic corrections},
+ pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\wt}{\omega}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\yy}{\mathcal Y}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Dc}{\mathcal D}
+\newcommand{\Ec}{\mathcal E}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\esc}{\mathrm{esc}}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\numberwithin{equation}{section}
+\widowpenalty=10000
+\clubpenalty=10000
+\title{\vspace{-11mm}\bfseries Critical Collatz parity and the distribution of logarithmic corrections}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, 27 December 2026}
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+We study the parity of the shortcut Collatz map at the
+transition between its initial random-looking parities and
+the eventual behaviour of individual paths. If a positive
+integer $m$ never reaches one, the one-bit probability has
+an excess $\gg m^{-2}$ over $1/2$ in the lower limit at the central date. If the
+density of such starts is $d$, the probability of residue
+$3\bmod4$ has a lower-limit excess $\gg d^{16.6}$ over $1/8+d/12$.
+The latter excess controls the whole finite parity law relative
+to an explicit model built from fair bits, the known cycle
+and a rotation. The proof uses a distribution of logarithmic
+corrections in each escaping component. We show that even if
+one short interval is chosen separately in every such component,
+the total limiting mass captured in intervals of length $r$ is
+$O(r^{0.0641})$. The results hold at fixed parameters as the sample range grows. They use specified inputs from companion research drafts. They give lower bounds and do not settle the
+positive-integer conjecture.
+\end{abstract}
+
+\section{Two observations at a late date}\label{sec:intro}
+
+Let $T(x)=x/2$ for even positive integers and $(3x+1)/2$ for
+odd ones. Continue applying $T$ after reaching one.
+Write
+\[
+ a=\ln2,\quad b=\ln3,\quad \mu=a-b/2,\quad
+ \sigma=b/(2\mu^{3/2}),\quad L=\ln X,
+\]
+and fix $\lambda\ge0$. Use the date and limiting weight
+\[
+ t=\lfloor L/\mu-\lambda\sqrt L\rfloor,\qquad
+ Q=\Phi(-\lambda/\sigma),
+\]
+where $\Phi$ is the standard normal distribution function.
+Choose $x$ uniformly among positive integers through $X$,
+or among primes through $X$, optionally in any fixed reduced
+progression in the prime case. Set
+\[
+ A_X=\PP(T^t x\text{ odd}),\qquad
+ P_X=\PP(T^t x\equiv3\bmod4).
+\]
+The second event means that the parity bits at $t,t+1$
+are both one. Denote by $\bad$ the positive integers never
+reaching one and by $d$ their natural density.
+
+Two integers are in one component if their forward trajectories
+intersect, possibly at different dates. Each component either
+contains a cycle or consists of paths tending to infinity.
+We call the latter components escaping. The component densities
+$d_C$ exist, are positive, and sum to one as recalled below.
+Write $d_{\cyc}$ for the mass of cycles other than the known
+cycle, including their basins, and $d_{\esc}$ for the mass of
+escaping components, so $d=d_{\cyc}+d_{\esc}$.
+All positive constants implicit in the principal lower bounds
+are absolute. We use $o(1)$ at fixed $\lambda$ and fixed
+sampling choice.
+
+\begin{theorem}\label{thm:signal}
+Write $P_*=(1-Q)/4+Qd/6$ and $\gamma=0.0641$.
+For either $Z_X=A_X-1/2$ or $Z_X=P_X-P_*$,
+\begin{align}
+ \liminf_{X\to\infty} Z_X
+     &\gg Q\big(d_{\cyc}+d_{\esc}^{\,16.6}\big)
+      \gg Q d^{16.6},\label{eq:signal}\\
+ \liminf_{X\to\infty} Z_X
+     &\gg Q/m^2\qquad(m\in\bad).\label{eq:integer}
+\end{align}
+If $\bad$ is empty both differences tend to zero.
+\end{theorem}
+
+For example, taking $X=(2/\sqrt3)^n$ and $\lambda=0$ gives
+$t=n$ and $P_*=1/8+d/12$. One would still need an upper
+bound such as $\liminf P_X\le1/8$ to prove the conjecture.
+The estimates in \cite[Theorem 1.1 and Corollary 7.3]{parity}
+already give equivalent tests, with the one-bit gain
+$\gg Q/m^3$ and the lower bound $P_*$. We retain the jump of
+the periodic weight in that analysis and compare all starting
+points in a component to one common itinerary.
+
+There is a stability statement concerning all parity words.
+For $l\ge1$ let $\Law_{X,l}$ be the law of the $l$ parity bits
+starting at date $t$. Let $B_l$ be the law of $l$ fair independent
+bits and $U_l$ the uniform law on the two alternating words.
+Write $[s]_b$ for the representative in $[0,b)$, and put
+\[
+ F(s)=\frac{3b}{2}\exp(-[s]_b),\qquad
+ g(s)=\one_{\{[s]_b\ge b-a\}} .
+\]
+Let $V_l$ be the law of $\big(g(s+ja)\big)_{0\le j<l}$ when
+$s$ has density $F(s)/b$ on $[0,b)$. The comparison law is
+\[
+                \Law_l^*=(1-Q)B_l+Q(1-d)U_l+QdV_l.
+\]
+Its probabilities of a first one and of two initial ones are
+$1/2$ and $P_*$ respectively, for the latter taking $l\ge2$.
+
+\begin{theorem}\label{thm:stability}
+For every fixed $l\ge1$, with an absolute $K$,
+\begin{align}
+ \TV(\Law_{X,l},\Law_l^*)&\le K l (P_X-P_*)+o(1),\label{eq:TV}\\
+ (P_X-P_*)^2&\le KQd\,(A_X-1/2)+o(1).\label{eq:square}
+\end{align}
+In the proof the excess $P_X-P_*$ is comparable up to $o(1)$
+to an average Hamming distance from the rotation words, plus
+$Qd_{\cyc}$.
+\end{theorem}
+
+\paragraph{Dependencies.}
+We use the integer cut and parity kernel from
+\cite[\S\S2--4]{parity}, and only for prime sampling the
+state comparison in \cite[Corollary 7.2]{primes}.
+For the numerical density exponent we use the interval and
+inverse estimates of \cite[\S\S4 and 7]{barrier}. The additional
+identification with real inverse measures in \cref{sec:limits}
+uses \cite[\S8]{fourier} and \cite[\S6]{tilt}. The last
+improvement on mechanical words in \cref{sec:source} invokes
+\cite[Theorem 1]{lean}. Neither of the last two sections is
+needed for the two main theorems.
+
+
+\section{A common itinerary in each component}\label{sec:model}
+
+For an escaping start $x$ define its total correction
+\[
+ c(x)=\sum_{\substack{i\ge0\\T^ix\ \mathrm{odd}}}
+                     \ln\left(1+\frac1{3T^ix}\right).
+\]
+We have $0<c(x)\le K_0$ with an absolute $K_0$.
+Indeed, for any orbit segment with distinct states the sum of
+reciprocals at heights at least $Y$ is $O(Y^{-\gamma})$
+by \cite[Theorem 1.1]{barrier} and dyadic summation.
+On an escaping path we have the exact identity
+\begin{equation}\label{eq:prod}
+  \ln(T^j x)+c(T^j x)=\ln x+c(x)-ja+bJ_j(x),
+\end{equation}
+where $J_j$ counts the odd inputs to the first $j$ steps.
+
+We recall the precise cut law used here. Set $D_j=ja-bJ_j$,
+$h=a/8$, and maximize $D_j(x)-hj$ through the first time
+the path attains its global minimum. Write $k$ for this
+unique index and $y=T^k x$ for its label. Reading backwards,
+the path consists of $n$ complete gaps of lengths $g_i$
+and $v$ final doublings, so $k=S_n+v$,
+$S_i=\sum_{j\le i}g_j$. A gap acts by $z\mapsto(2^{g_i}z-1)/3$.
+Define
+\[
+ Y_i=\sum_{j=1}^i3^{j-1}2^{-S_j},\qquad
+ E_i=-\ln(1-Y_i/y),\qquad E=\lim_{i\to\infty}E_i
+\]
+on the corresponding admitted paths, the limit on infinite
+paths. At finite depth $x=2^k3^{-n}(y-Y_n)$, so on escaping
+paths $c(x)=c(y)+E_n$.
+
+By \cite[Lemma 2.1, Proposition 3.1 and \S4]{parity} there
+are finite measures $\omega_y$ on the infinite gap sequences,
+of masses $w_y$ summing to one. More explicitly, writing $\tau(y)$ for the first date of
+the global minimum from $y$, the possible labels satisfy
+$D_j(y)<hj$ for $1\le j\le\tau(y)$, and this condition also
+suffices by starting at $y$. On a possible unit label
+($3\nmid y$) we have $w_y\asymp1/y$, and the other masses
+vanish. The density of starts with label $y$ is $w_y$.
+In particular $d_C=\sum_{y\in C} w_y$ and membership in any
+union of components has a natural density given by addition.
+Indeed membership is read from the label. Since their limiting
+masses sum to one, the total contribution outside a sufficiently
+large finite list has arbitrarily small upper density.
+Every component contains a unit label. In fact, for $m\in C$,
+strip the initial halvings and take one odd step, obtaining
+a unit at most $2m$. Its cut label is a unit $y\ll m$
+since all future states are units and the offset $Y_n$ is
+bounded by the inverse displacement restriction.
+
+Put
+\[
+ G_L(k)=\frac{\exp(-(k-L/\mu)^2/(2\sigma^2L))}
+                   {\sigma\sqrt{2\pi L}},\qquad
+ W_r=G_L(t-r)\quad(r\ge0).
+\]
+For uniform integer starts through $X$ the joint law at fixed
+$y,v$ in $|k-L/\mu|\le M\sqrt L$ is given, up to $o(1)$
+in total variation, by
+\begin{equation}\label{eq:kernel}
+       2^{-v-1}G_L(k)F(L-\ln y-ka+E)\dd\omega_y .
+\end{equation}
+Here one can retain the first $\lceil L^{2/3}\rceil$ gaps.
+Fixed finite sets of $y,v$ and bounded windows exhaust
+the mass as their bounds increase. The discrepancy between
+$E_n$ and the offset at the retained prefix tends uniformly
+to zero on these sets. These are the inputs about this cut
+used below.
+
+\begin{proposition}\label[proposition]{prop:profiles}
+For each escaping $C$ the real probability measure
+\begin{equation}\label{eq:beta}
+     \beta_C=\frac1{d_C}\sum_{y\in C}
+                      (c(y)+E)_*\omega_y
+\end{equation}
+satisfies
+\[
+ \frac1X\sum_{\substack{x\le X\\x\in C}}\delta_{c(x)}
+       \ \Rightarrow\ d_C\beta_C .
+\]
+The same limit holds with weights $1/(x\ln X)$.
+Here and below the subscript star denotes image measure.
+
+Fix a representative $m_C\in C$ and write
+$f_C(r)=\one_{\{T^r m_C\ \mathrm{odd}\}}$ and
+$s_C=L-ta-\ln m_C-c(m_C)$ on an escaping component.
+For an arbitrary function $B$ of $l$ bits with $|B|\le1$
+write $B_C(r)=B(f_C(r),\ldots,f_C(r+l-1))$. Then
+\begin{align}
+ \int B\dd\Law_{X,l}
+   ={}&(1-Q)\int B\dd B_l
+       + Q\sum_{C\ {\rm cyclic}}d_C\int B\dd U_{C,l}
+       \nonumber\\
+      &+\sum_{C\ {\rm escaping}}d_C\sum_{r\ge0}
+             W_r B_C(r)\int F(s_C+ra+u)\dd\beta_C(u)
+             +o(1),\label{eq:model}
+\end{align}
+where $U_{C,l}$ is the word law starting at a uniform place
+on the cycle. The cyclic sum includes the known cycle.
+\end{proposition}
+
+\begin{proof}
+For the first assertion use \eqref{eq:kernel} on a continuous
+test of $c(x)$, replacing $E_n$ by the retained prefix offset
+and then by $E$. The rotation by $a$ modulo $b$ is irrational,
+so its averages of $F$ on intervals of growing integer length
+converge to one uniformly in the initial phase. This follows
+from interval discrepancy and bounded variation. It also
+applies on any fixed progression of indices. Partitioning a
+bounded normal window into fixed subintervals in its scaled
+coordinate and then refining gives the same weighted average.
+Thus the $k$ sum in the limit removes $F$. Sum over $v$
+and exhaust the labels and windows. Partial summation gives
+the logarithmically weighted version.
+
+For the first term of \eqref{eq:model} we give the local
+word extension of \cite[Lemma 4.1]{parity}. On the infinite
+gap sequence put $I(j)=\one_{\{j=S_i\text{ for some }i\ge1\}}$.
+For $\omega_y$-almost all paths the averages in $j$ of the
+indicator of any fixed pattern in $I(j),\ldots,I(j+l-1)$,
+multiplied by $F(s-ja)$, converge to $2^{-l}$ uniformly
+in $s$. To see this, take a pattern containing a one and
+anchor it at that specified one, say $S_i$. Its occurrence
+is a mark of at most $l$ gaps on either side. Under independent
+gaps of probabilities $2^{-g}$ the mean of this mark is
+$2^{1-l}$, by independent fair bits to both sides of the
+anchor. The mark has the same limiting mean on the sequence
+of anchors and its nonzero rotation modes have mean zero.
+
+Here are details of that last assertion. Use the measure
+$\nu_y$ from the proof of \cite[Lemma 4.1]{parity}, which
+dominates $\omega_y$ in the sense of absolute continuity.
+There $S_i/i\to2$ almost surely, and on the last
+$\lfloor c j\rfloor$ gaps through index $j$ the normalized
+law differs from the independent law by $O(j^{-3})$ in
+total variation for some fixed $c>0$. For a fixed nonzero
+integer $q$, the squared modulus of the sum of marked
+$\exp(2\pi\mathrm i q S_i a/b)$ on the interior anchors
+of that block depends only on its gaps. Under independence
+its expectation is $O_{q,l}(j)$, since two marks separated
+by more than $2l$ have between them untouched gaps with
+characteristic factor of modulus strictly below one.
+The centered zero mode has the same bound by finite dependence.
+The error from replacing the law is $O(j^2 j^{-3})$.
+Summing the $L^2$ bounds on successively shorter terminal
+blocks by the triangle inequality gives $O_{q,l}(\sqrt J)$
+through index $J$, including $O_l(\log J)$ boundary marks.
+Use Chebyshev and Borel--Cantelli at $J=n^2$, then boundedness
+between squares. Weyl's criterion for the marked subsequence,
+bounded variation and the limiting anchor density $1/2$ now
+give the desired averages. The all-zero pattern follows by
+subtraction.
+
+When $k\ge t+l$ the observed word is the reversed pattern
+at distances $k-t-l+1$ through $k-t$ in the preceding argument.
+These distances are within the retained prefix in each
+fixed window. The intervening $O(l)$ dates have mass $o(1)$.
+Normal weighting by step approximation and dominated
+convergence in \eqref{eq:kernel} give the first term.
+For $k\le t$, setting $r=t-k$, the observed word is the
+one at $r$ on the path from $y$. On a cyclic component
+rotation averages on each progression modulo the period
+give the second term, after discarding the fixed preperiod.
+
+Finally if $T^i y=T^j m_C$ then the word at $r\ge i$ on
+the path from $y$ is the word at $r+j-i$ from $m_C$.
+By \eqref{eq:prod},
+\[
+ L-ta-\ln y+ra+E\equiv
+             s_C+(r+j-i)a+c(y)+E\pmod b .
+\]
+A fixed shift of $W_r$ changes its sum by $o(1)$ in
+$\ell^1$, including the endpoint. Reindex first for finitely
+many labels and then exhaust them to obtain \eqref{eq:model}.
+For primes the same word assertion follows by projection from
+the total variation comparison for $T^t x$ in
+\cite[Corollary 7.2]{primes}.
+\end{proof}
+
+
+\section{Stability of the two-bit minimum}\label{sec:rigidity}
+
+We suppress $C$ temporarily. For an escaping representative
+$m$ write $f_r=\one_{\{T^r m\ {\rm odd}\}}$ and let $s$
+be any phase. Put
+\[
+ u_r=[s+ra]_b,\quad g_r=g(u_r),\quad
+ h_r=f_r f_{r+1},\quad h_r^*=g_r g_{r+1},\quad
+ z_r=(1-f_r)(1-f_{r+1}).
+\]
+The rotation word has no consecutive zeros since $a>b/2$.
+In particular
+\[
+ h_r^*=\one_{\{u_r\ge2(b-a)\}},\qquad
+ h_r-h_r^*=(f_r-g_r)+(f_{r+1}-g_{r+1})+z_r .
+\]
+For $v=f,h$ write
+\[
+ v_r^* = g_r,\ h_r^*\ \text{respectively},\qquad
+ D_f=b-a,\quad D_h=2(b-a),\qquad T_v=F(D_v).
+\]
+Thus $T_f=b$, $T_h=2b/3$ and $v_r^*=\one_{\{u_r\ge D_v\}}$.
+We will use the weighted edit count
+\[
+                    E(s)=\sum_{r\ge0}W_r |f_r-g_r|.
+\]
+All error terms in this section are uniform in $s$ for each
+fixed escaping representative, unless otherwise stated.
+
+\begin{lemma}\label[lemma]{lem:hamming}
+For any binary sequence $(f_r)$, with the other quantities
+defined above, there is an absolute $K$ such that
+\[
+ E(s)\le K\sum_{r\ge0} W_r
+       \left(z_r+|h_r-h_r^*|\,|F(u_r)-T_h|\right)+O(W_0).
+\]
+\end{lemma}
+
+\begin{proof}
+Choose a closed subinterval of the interior of
+$[D_h,b)$ of positive length. Every run of $J$ consecutive
+rotation phases hits this interval, for a fixed integer
+$J$ by compactness and density. Choose an open arc $I$ about
+$D_h$ disjoint from that interval and so short that no two
+phases in any $2J+1$ consecutive positions can lie in $I$.
+This is possible since the rotation is irrational.
+Outside $I$, $|F-T_h|$ is bounded away from zero, including
+at both sides of the jump.
+
+Call an index bad if $z_r=1$, or if $h_r\ne h_r^*$ and
+$u_r\notin I$. Suppose there is no bad index in
+$[r-J,r+J]$ for $r\ge J$. There are anchors $i<r<j$ in that
+interval with $h_i=h_i^*=h_j=h_j^*=1$, by the choice of $J$.
+Write $d_k=f_k-g_k$. Then $d_i=d_j=0$ and
+$d_k+d_{k+1}=h_k-h_k^*$ between them. The right side can
+be nonzero at most once. A single nonzero value would
+propagate with alternating sign to a nonzero $d_j$.
+Thus $d_r=0$. Every disagreement except possibly the first
+$J$ therefore has a bad index within distance $J$.
+Each shift by a fixed amount changes the weight sequence by
+$O_J(W_0)$ in $\ell^1$ since it is nonincreasing. Each bad
+index has cost bounded below by a positive constant, proving
+the lemma.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:excess}
+For $v=f,h$ put
+\[
+ Z_v(s)=\sum_{r\ge0}W_r v_r F(u_r)-Q B_v,\qquad
+ B_f=\tfrac12,\quad B_h=\tfrac16 .
+\]
+Then for some absolute constants $c,K>0$,
+\begin{align}
+ c E(s)-o(1)&\le Z_h(s)\le K E(s)+o(1),\label{eq:linear}\\
+ c E(s)^2/Q-o(1)&\le Z_f(s)\le K E(s)+o(1),\label{eq:quadratic}\\
+ Z_v(s)&\ge \sum_{r\ge0} W_r
+            |v_r-v_r^*|\,|F(u_r)-T_v|-o(1).
+                    \label{eq:gap}
+\end{align}
+\end{lemma}
+\begin{proof}
+The weights decrease in $r$, have sum $Q+o(1)$ and
+$W_0=o(1)$. Uniform rotation averages apply to any fixed
+function of bounded variation, with error uniform on bounded
+sets in the bounded variation norm. Indeed the discrepancy
+for intervals tends to zero and one uses summation by parts
+or the same normal approximation as in \cref{sec:model}.
+In particular the model terms are $QB_v+o(1)$ by
+\[
+      B_v=b^{-1}\int_{D_v}^b F(u)\dd u .
+\]
+We have the exact identity
+\[
+  (v_r-v_r^*)F(u_r)=T_v(v_r-v_r^*)
+                         +|v_r-v_r^*|\,|F(u_r)-T_v| .
+\]
+The prefix sums of $f_r-g_r$ are bounded below by a constant
+depending only on $m$. Indeed \eqref{eq:prod} gives
+$bJ_N\ge aN-\ln m-c(m)$, while the rotation count differs
+from $aN/b$ by at most one by telescoping the floor increments.
+Thus $\sum W_r(f_r-g_r)\ge-o(1)$ by summation by parts.
+For the pair the analogous sum is at least
+$\sum W_r z_r-o(1)$ by the displayed relation between the
+two sequences. In particular
+\[
+ Z_h(s)\ge T_h\sum_{r\ge0}W_r z_r+
+      \sum_{r\ge0}W_r|h_r-h_r^*|\,|F(u_r)-T_h|-o(1).
+\]
+We obtain \eqref{eq:gap} and, with
+\cref{lem:hamming}, the first lower bound.
+
+For the single bit, the arc where $|F-b|\le\epsilon$ has
+length $O(\epsilon)$ for $0<\epsilon<1/4$. Hence
+$Z_f(s)\ge\epsilon(E(s)-K_1 Q\epsilon)-o(1)$ uniformly
+also in $\epsilon$ by the interval discrepancy estimate.
+Take $\epsilon=E(s)/(2K_1 Q)$, increasing the absolute
+constant $K_1$ if necessary. The upper bounds follow from
+boundedness of $F$, the corresponding model averages and
+$|h_r-h_r^*|\le |f_r-g_r|+|f_{r+1}-g_{r+1}|$.
+\end{proof}
+
+Restore the component notation and define
+\begin{equation}\label{eq:distance}
+ \Ec_X=Qd_{\cyc}+
+       \sum_{C\ {\rm escaping}}d_C\int E_C(s_C+u)\dd\beta_C(u) .
+\end{equation}
+Here $E_C(s)$ is $E(s)$ from this section for the chosen
+representative, distinct from the inverse offsets $E_i$.
+
+\begin{proof}[Proof of \cref{thm:stability}]
+On a nontrivial cycle all states are at least five, since
+$1,2,3,4$ reach one. Its odd frequency $p$ is at least
+$a/\ln(16/5)$ by multiplying the step ratios over a period.
+Its pair frequency is at least $2p-1>1/6$.
+Both cycle excesses are therefore bounded below by absolute
+positive constants. The pre-cut and known-cycle terms in
+\eqref{eq:model} give exactly the contributions in $\Law_l^*$,
+up to $o(1)$. Applying \cref{lem:excess} and Cauchy--Schwarz
+gives, for $d>0$,
+\begin{align}
+ c\Ec_X-o(1)&\le P_X-P_*\le K\Ec_X+o(1),\label{eq:PX}\\
+ c\Ec_X^2/(Qd)-o(1)&\le A_X-1/2\le K\Ec_X+o(1).
+                   \label{eq:AX}
+\end{align}
+One may first sum over finitely many escaping components,
+then exhaust by total mass, since all unnormalized summands
+are bounded. The errors for fixed components may depend on
+their representatives. The same procedure applies below.
+This proves \eqref{eq:square}. Replacing the true $l$ bits
+by their rotation counterparts in \eqref{eq:model} costs
+at most $K l\Ec_X+o(1)$ on every event, by the union bound
+and fixed shifts of $W_r$. Replacing each nontrivial cycle
+also fits this cost. After replacement the rotation averages
+give $V_l$ uniformly in the shift. This proves \eqref{eq:TV}.
+For $d=0$ both conclusions follow directly from \eqref{eq:model}.
+\end{proof}
+
+
+\section{The gain from different corrections}\label{sec:gain}
+
+Write $\|x\|_b$ for distance to $b\mathbb Z$ and define
+\[
+ \Delta_C=\iint\|u-v\|_b\dd\beta_C(u)\dd\beta_C(v),\qquad
+ \Dc=d_{\cyc}+\sum_{C\ {\rm escaping}} d_C\Delta_C .
+\]
+We have for either excess in \cref{thm:signal}
+\begin{equation}\label{eq:disp}
+                   \liminf Z_X\gg Q\Dc.
+\end{equation}
+
+\begin{proof}
+Fix either observable in \cref{lem:excess}. Its model
+indicator is $H(t)=\one_{\{[t]_b\ge D\}}$ with $D=b-a$
+or $2(b-a)$, and its error weight is $B(t)=|F(t)-F(D)|$.
+Consider two alternative shifts $u,v$. Whichever common
+bit value is chosen, the sum of the two penalties in
+\eqref{eq:gap} is at least
+\[
+  |H(t+u)-H(t+v)|\,\min(B(t+u),B(t+v)).
+\]
+The circle mean of this expression is at least $c\|u-v\|_b$.
+Indeed, for a small positive displacement $h$ use
+$t+u\bmod b\in[b-h,b)$ with $v-u\equiv h\bmod b$.
+The two phases straddle the jump, both at a fixed positive
+distance in weight from the threshold. Reverse roles for a
+negative displacement. For displacements away from zero the
+mean is continuous by dominated convergence and positive
+since a proper interval and its translate differ on a set
+of positive length. Use compactness. This uses the jump at
+zero, where the weight gap stays large even for small shifts.
+
+The functions have uniformly bounded variation, so the same
+estimate with factor $Q$ and an $o(1)$ error holds after
+averaging at $t=s_C+ra$ with weights $W_r$. Integrate in
+both shifts, use \eqref{eq:gap} and then \eqref{eq:model}.
+The cycle terms have the positive gaps already proved.
+This gives \eqref{eq:disp}.
+\end{proof}
+
+For any $m$ in an escaping component $C$, choose the unit
+cut label $y\ll m$ from \cref{sec:model}.
+By \cite[Lemma 2.1]{parity} there is $\delta\asymp1/y$,
+$\delta\le1/64$, such that the offset $E$ under $\omega_y/w_y$
+has mass $\gg1$ in each of $[0,\delta/4]$ and
+$[\delta,17\delta]$. After translation by $c(y)$ these remain
+separated by at least $3\delta/4$ in circle distance.
+For every fixed $v$, the triangle inequality gives
+\[
+        d_C\int\|u-v\|_b\dd\beta_C(u)\gg w_y\delta\gg m^{-2}.
+\]
+Average over $v$. If $m$ enters a nontrivial cycle then
+$d_{\cyc}\ge w_y\gg1/m$ instead. This proves
+\eqref{eq:integer}.
+
+\subsection{Accumulation along a path}
+
+The preceding single-label bound has a refinement. Put
+$R_C=\sup_{x\in C}c(x)$ on an escaping component.
+Then
+\begin{equation}\label{eq:Rc}
+              d_C\gg R_C,\qquad d_C\Delta_C\gg R_C^2 .
+\end{equation}
+In particular a path with $k$ odd visits at or below $B$
+gives $R_C\ge k/(3B+1)$ and the resulting quadratic bound
+uses all those visits.
+
+\begin{proof}
+Write $\Gamma_C=d_C\beta_C$ in this proof.
+For each odd $p$ in $C$ put $z=T p$, and let
+$\delta_p=c(p)-c(z)=\ln(1+1/(3p))$.
+We first claim
+\begin{equation}\label{eq:side}
+ \Gamma_C([c(z),c(z)+\delta_p/8])\gg\delta_p .
+\end{equation}
+Use integral inverse words at a fixed positive unit $v\in C$
+with $S_i-(b/a)i\ge S_i/8$. They have $Y_n\le L_0$ for
+an absolute $L_0$. For $v>2L_0$, the starting integer $x$
+from a word of $n$ gaps satisfies
+\[
+ c(x)-c(v)\le 2L_0/v,\qquad
+               1/x\ge 3^n2^{-S_n}/v .
+\]
+By \cite[Lemma 4.1]{barrier} the sum of the numerator weights
+$3^n2^{-S_n}$ is bounded below by a positive constant for
+all sufficiently large $n$. Restricting to $S_n\le20n$
+loses exponentially little by the geometric tail estimate
+in the proof there. Sum through $n\le\log_2(X/v)/20$.
+All resulting $x$ are at most $X$ and distinct, since a
+start cannot visit $v$ twice and a fixed visit determines
+the word. By the logarithmically weighted limit of
+\cref{prop:profiles} on a closed interval,
+$\Gamma_C([c(v),c(v)+2L_0/v])\gg1/v$.
+
+Now $z$ is a unit. Choose $G\le g\le G+5$ such that
+$2^g z\equiv4\bmod9$ and take $v=(2^g z-1)/3$,
+an odd unit in $C$. The initial $G$ can be fixed sufficiently
+large that $v>2L_0$ and
+\[
+ c(v)-c(z)+2L_0/v\le (1/3+2L_0)/v\le\delta_p/8,
+\]
+since $\delta_p=-\ln(1-1/(2z))\asymp1/z$.
+This proves \eqref{eq:side}.
+
+List the odd states of a path from $m$ as $p_i$ in time order,
+starting at $i=0$, and put $H_i=c(p_i)$. We have
+$H_0=c(m)$ and $H_i-H_{i+1}=\delta_{p_i}$.
+Since $p_{i+1}\le2p_i$, we have
+$\delta_{p_{i+1}}\ge\delta_{p_i}/2$, hence $H_{i+1}\ge H_i/3$.
+Also $H_i\downarrow0$. For $0<w\le\min(c(m),b/8)$ take
+the first $j$ with $H_j\le w$, and the first $k>j$ with
+$H_k\le H_j/2$. Then $H_j\ge w/3$ and $H_k\ge w/18$.
+The intervals from \eqref{eq:side} for $j\le i<k$ lie in
+$[w/18,w]$ and are disjoint. Their total mass is
+$\gg H_j-H_k\gg w$. Use this also at $w/36$, obtaining two
+sets of mass $\gg w$ separated by at least $w/36$ on the
+circle. The same triangle inequality as above gives
+$d_C\Delta_C\gg w^2$. Let $c(m)$ approach its supremum and
+use $R_C\le K_0$ to absorb the cap $b/8$.
+\end{proof}
+
+
+\section{Small intervals across all escaping components}\label{sec:harmonic}
+
+Here the intervals can be centered separately. A bound only
+for a common interval would allow concentrated laws at widely
+different phases.
+
+\begin{theorem}\label{thm:intervals}
+For each escaping $C$ choose an interval $I_C$ of length
+$0<r<1$ on the real line or an arc of that length modulo $b$.
+With $\gamma_0=0.064103$ we have
+\begin{equation}\label{eq:union}
+            \sum_{C\ {\rm escaping}}d_C\beta_C(I_C)
+                          \ll r^{\gamma_0}.
+\end{equation}
+For an arc the notation uses the projection of $\beta_C$.
+In particular $\sum_C d_C\Delta_C^{-q}<\infty$ over escaping
+components for every $0<q<\gamma_0$.
+\end{theorem}
+
+\paragraph{A weaker discount.}
+In this section use base-two displacements
+$D_j/a=j-uJ_j$, $u=b/a$, and put $\eta=10^{-5}$.
+For each escaping start choose the unique maximum of
+$D_j/a-\eta j$ over \emph{all} dates. It exists by
+\eqref{eq:prod}, and uniqueness follows from irrationality
+of $u$ and rationality of $\eta$. Write $y$ for the new
+label, the state at this maximizing date. The set $\mathcal Y'$
+of possible labels consists of escaping $y$ with
+\[
+              D_j(y)/a<\eta j\quad(j\ge1).
+\]
+By \cite[Theorem 7.1]{barrier} for $U\ge2$,
+\begin{equation}\label{eq:count}
+ \#(\mathcal Y'\cap[U,2U))\ll U^{0.93589+0.600\eta}
+                             \ll U^{1-\gamma_0}.
+\end{equation}
+Indeed enlarge to an interval of $2^{2m}$ integers with
+$m=\lceil\log_2(2U)/2\rceil$ and use the first $\lceil3.07m\rceil$ tests.
+The change from the earlier cut is only for estimating the
+same real distribution $\beta_C$.
+
+For an inverse word at $y$ put $A_i=S_i-ui$.
+Let $\Lambda_{n,y}$ be the finite measure on the real offsets
+$Y_n$ of all compatible integral words of $n$ gaps satisfying
+$A_i\ge\eta S_i$ for $1\le i\le n$, with weights $2^{-A_n}$.
+Compatibility is $Y_n\equiv y\bmod3^n$ and the word endpoint
+is $2^{A_n}(y-Y_n)$. We use $Y_0=0$. The masses are uniformly
+bounded by \cite[Lemma 4.1]{barrier}. All offsets are in
+$[0,L_\eta]$ where $L_\eta=\frac13\sum_{j\ge1}2^{-\eta j}$.
+On escaping labels $y-Y_n\ge y\exp(-K_0)$ because the
+logarithmic correction before reaching $y$ is at most $K_0$.
+The same inequality holds at every prefix.
+
+\begin{lemma}\label[lemma]{lem:local}
+Uniformly in the root $y$, the measures $\Lambda_{n,y}$
+converge weakly as $n\to\infty$ to measures $\Lambda_y$ with
+\[
+               \Lambda_y(I)\ll |I|^{2/5}
+\]
+for every real interval of length $0<|I|\le1$.
+\end{lemma}
+\begin{proof}
+We give the quantitative details since the root is fixed
+before any averaging. Two successive word measures, before
+mapping to $Y_n,Y_{n+1}$, differ on the first
+$j=n-\lfloor c n\rfloor$ gaps by $O_B(n^{-B})$ in $\ell^1$
+for every $B>0$, for sufficiently small fixed $c>0$.
+This follows from the proof of \cite[Lemma 4.1]{barrier}:
+after dropping the tests beyond $j$ at exponentially small
+cost, the difference at each compatible prefix is its weight
+times $f_{n+1-j}(x_j)-f_{n-j}(x_j)$ in that proof. The
+fine scale estimate there sums the absolute values already.
+Thus every bounded test on the retained prefix is allowed.
+
+On projecting to the real line the two tails after $j$
+have size $O(2^{-\eta j})$. Testing against Lipschitz functions
+gives summable successive differences, hence weak convergence
+on the common compact support. Let
+$\kappa_s=(2s)^{-1}\one_{[-s,s]}$ and
+$h_n=\Lambda_{n,y}*\kappa_s$ for $0<s<1/2$.
+Translation in $L^1$ of this kernel costs at most distance
+divided by $s$. Therefore
+\[
+          \|h_{n+1}-h_n\|_1\ll_B n^{-B}+2^{-\eta j}/s.
+\]
+For $n\ge n_0=\lceil(4/\eta)\log_2(1/s)\rceil$ we have
+$\|h_n\|_\infty\ll n$. In fact, on a slice $S_n=d$
+the points $Y_n$ are spaced by at least the common weight
+$3^n2^{-d}\le 2^{-\eta n}\le s$, by distinctness of the
+integer numerators $2^dY_n$ in one residue class modulo
+$3^n$. Each slice thus contributes $O(1)$, and the total
+mass at $d>20n$ is bounded by
+$[3(1+\sqrt2)2^{-10}]^n$, negligible even after division by
+$s$. This proves the supremum estimate.
+
+By interpolation with the uniform mass bound,
+$\|h_{n_0}\|_2\ll\sqrt{n_0}$. The successive $L^2$ differences
+sum to $O(1)$ from $n_0$ onwards, by interpolating the last
+two estimates with $B=6$ and taking $j\ge n/2$.
+The limit in $L^2$ must be $\Lambda_y*\kappa_s$ by weak
+convergence. Enlarge an interval of length $s$ by $s$ on
+both sides and use Cauchy--Schwarz to obtain the upper bound
+$O(\sqrt{s\ln(1/s)})$, which suffices. Larger intervals
+follow from bounded mass.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:intervals}]
+Define $\psi_y(Y)=c(y)-\ln(1-Y/y)$ on the relevant support.
+As measures on the real line,
+\begin{equation}\label{eq:dominate}
+          d_C\beta_C\ \le\
+         K\sum_{y\in\mathcal Y'\cap C}
+                      y^{-1}(\psi_y)_*\Lambda_y
+\end{equation}
+with an absolute $K$. To see this, use nonnegative continuous
+tests $B$ and the logarithmic average in \cref{prop:profiles}.
+Each start $x\le X$ with new label $y$ is represented by $n$
+complete inverse gaps and $v\ge0$ final doublings. Comparison
+with earlier dates in the maximum gives the prefix tests
+for $\Lambda_{n,y}$. The identities
+\[
+       x=2^{v+A_n}(y-Y_n),\qquad c(x)=\psi_y(Y_n)
+\]
+give $n\le K_1(1+\ln X)$ by $A_n\ge\eta n$ and the lower
+bound on $y-Y_n$. Thus its label's contribution before
+division by $\ln X$ is at most
+\[
+      \frac{2\exp(K_0)}{y}
+          \sum_{0\le n\le K_1(1+\ln X)}
+               \int B(\psi_y(Y))\dd\Lambda_{n,y}(Y),
+\]
+where the factor two sums $2^{-v}$. Take limits by Ces\`aro
+averaging and dominated convergence in $y$ using
+\eqref{eq:count}. This proves \eqref{eq:dominate}. In
+particular, nonunits contribute nothing in the limit, since
+no nonempty integral word starts backwards at such a root.
+
+An interval of length $r$ has preimage under $\psi_y$ of
+length at most $ry$ on its domain. For a circular arc only
+a bounded number of translates are needed by the uniform
+bound on the corrections. Apply \cref{lem:local}, sum
+\eqref{eq:dominate} over all components, and then apply
+\eqref{eq:count} on dyadic octaves. The resulting bound is
+\[
+      \ll\sum_{U=1,2,4,\ldots} U^{-\gamma_0}
+                         \min\{1,(rU)^{2/5}\}\ll r^{\gamma_0}.
+\]
+If $\Delta_C\le r$ choose a center with mean circle distance
+at most $r$ by averaging. An arc of length $4r$ about it
+carries at least half the mass. Thus
+$\sum_{\Delta_C\le r}d_C\ll r^{\gamma_0}$ for small $r$.
+Dyadic summation gives the negative moments.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of \cref{thm:signal}]
+If $d_{\esc}>0$, choose $r=c\,d_{\esc}^{1/\gamma_0}$
+with a sufficiently small absolute $c>0$. At least half the
+escaping mass has $\Delta_C>r$ by the last proof. Apply
+\eqref{eq:disp} and note that
+$1+1/\gamma_0<16.6$. For $d_{\esc}=0$ only
+the cyclic bound is required. When $d=0$ use \eqref{eq:model}.
+\end{proof}
+
+
+\section{Identification with the real inverse law}\label{sec:limits}
+
+There is a second way to recover the real correction law.
+For this section let the gap variables be independent with
+$\PP(g_i=k)=2^{-k}$, $k\ge1$. The series $Y_n$ converges in
+the real and ternary coordinates, to $R$ and $Z$ respectively.
+For a positive integer $v$ write
+\[
+ \Gamma_v=\lim_{n\to\infty}3^n\PP(R\in\cdot,\ Z\equiv v\bmod3^n)
+\]
+in the weak sense. For nonperiodic $v$ put
+$\mathcal F_v=v^{-1}(Y\mapsto Y/v)_*\Gamma_v$. By
+\cite[Theorem 8.1 and Corollary 8.2]{fourier} these measures
+exist and along each escaping path
+$\mathcal F_{T^i m}\Rightarrow\mathcal F_C$, where
+$\mathcal F_C$ is nonzero and singular. We identify this
+limit through sampling by ordinary size.
+
+\begin{proposition}\label[proposition]{prop:trace}
+Write $\varphi(s)=-\ln(1-s)$. For every escaping $C$,
+\begin{equation}\label{eq:trace}
+        \mu d_C\beta_C=\varphi_*
+               \left(\frac{\dd\mathcal F_C(s)}{1-s}\right).
+\end{equation}
+In particular the measures $\beta_C$ are singular, with no
+atoms. For every $A>0$ and $|\xi|\ge2$ we have
+\begin{equation}\label{eq:Fourier}
+   \sum_{C\ {\rm escaping}} d_C
+     \left|\int \exp(2\pi\mathrm i\xi t)\dd\beta_C(t)\right|
+           \ll_A (\ln|\xi|)^{-A}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix an odd unit $v$ in $C$. We give the marked version of the
+logarithmic density argument in the proof of
+\cite[Proposition 6.2]{tilt}. This time count all odd starts,
+including multiples of three, so there is no terminal unit
+factor. Every odd start $y$ reaching $v$ corresponds to a
+unique word at $v$ of some depth $n\ge0$, since there is no
+repeated visit. At that depth
+\[
+       y=2^{S_n-un}(v-Y_n),\quad
+       1/y=\frac{3^n2^{-S_n}}{v-Y_n},\quad
+       c(y)=c(v)-\ln(1-Y_n/v),
+       \qquad u=b/a .
+\]
+The denominator $v-Y_n$ is at least $v\exp(-K_0)$.
+We recall the exact convergence inputs of that proof:
+the unrestricted measures on $Y_n$ over integral words
+with weights $3^n2^{-S_n}$ converge weakly to $\Gamma_v$,
+and $S_n/n\to2$ in mass. For clarity, the decomposition
+in \cite[\S4]{tilt} splits at the minimum of
+$(7/8)S_i-ui$. The initial pieces have summable weights
+over all lengths, and the remaining restricted measures
+have bounded mass. On each fixed initial piece the restricted
+suffix has the stated concentration and its limiting offset law.
+Adding the free real tail $3^n2^{-S_n}R'$ to the finite offset,
+where $R'$ is an independent copy of $R$, changes no weak
+limit since this multiplier tends to zero in mass.
+This is the link to the definition of $\Gamma_v$ above.
+
+Consequently for a continuous test $B$ on $[0,K_0]$
+the depth-$n$ sum of $B(c(y))/y$ tends to
+\[
+           \int\frac{B(c(v)-\ln(1-Y/v))}{v-Y}\dd\Gamma_v(Y),
+\]
+and $\ln y/n\to2\mu$ in the corresponding positive mass.
+One may extend $B$ continuously and boundedly off its interval.
+The cutoff $y\le X$ in the logarithmic average may be replaced
+by $n\le(\ln X)/(2\mu)$ at cost $o(1)$ after normalization.
+Indeed, up to $n\le K\ln X$, discard first a band of width
+$\epsilon\ln X$ on either side of that cutoff at cost
+$O_v(\epsilon)$. Elsewhere the error is $o_v(1)$ after
+normalization by concentration and Ces\`aro averaging.
+For the remaining $n$, use the minimum decomposition just
+described. At the cutting index $i$ we have
+$S_i-ui\ge-\log_2 v$ by positivity of the endpoint.
+The rest contributes displacement at least $(n-i)/8$.
+Thus $y\le X$ forces $n-i\le K_2(1+\ln X)$ for fixed $v$.
+Taking $K$ sufficiently large leaves only an arbitrarily
+late tail of the summable initial weights, each with
+$O_v(1+\ln X)$ possible suffix lengths of bounded mass.
+Now let $\epsilon$ tend to zero.
+
+Every even start reaching $v$ consists of initial halvings to
+one of these odd starts. The correction is unchanged.
+Summing the fixed powers of two with weights $2^{-j}$ gives
+a factor two by dominated convergence. Hence the limit for
+all starts reaching $v$ is
+\[
+ \lim_{X\to\infty}\frac1{\ln X}
+ \sum_{\substack{x\le X\\x\ \mathrm{reaches}\ v}}\frac{B(c(x))}{x}
+  =\frac1\mu\int\frac{B(c(v)+\varphi(s))}{1-s}\dd\mathcal F_v(s).
+\]
+Take $v$ successively along the odd units on one escaping
+path. The sets of predecessors increase to $C$. To justify
+the exchange with the density limit, every start with an
+original cut label $y$ reaching $v$ itself reaches $v$.
+The total mass of omitted labels in $C$ tends to zero by
+$\sum w_y=1$ and eventual coalescence. Their logarithmic
+densities agree with their natural densities by partial
+summation. The left side thus tends to $d_C\int B\dd\beta_C$.
+On the right $c(v)\to0$ and the measures stay on
+$[0,1-\exp(-K_0)]$ by the same support bound. Weak convergence
+gives \eqref{eq:trace}.
+
+Singularity follows by the Lipschitz map on this support,
+and the absence of atoms follows from \cref{thm:intervals}.
+Apply the nonzero-curvature estimate of
+\cite[Theorem 8.1]{fourier} to $\mathcal F_v$ and pass to
+the weak limit. That estimate is uniform in the integer root
+when the amplitude is bounded Lipschitz and the phase has
+bounded first two derivatives and curvature bounded below
+on $[0,1]$, with common constants. Use amplitude $1/(1-s)$ and phase $\varphi$,
+extending the amplitude constantly and the phase by its
+quadratic Taylor polynomial beyond the common support.
+The phase has second derivative at least one. This bounds
+each summand of \eqref{eq:Fourier} by $O_B((\ln|\xi|)^{-B})$
+with an arbitrary fixed $B$, uniformly in $C$.
+For $Y=(\ln|\xi|)^D$ at most $Y$ components have minimum
+at most $Y$. The others have total mass $O(Y^{-\gamma})$
+by \cite[Theorem 1.2]{barrier}, since their paths stay
+strictly above $Y$. Choose $D\gamma>A$ and $B>A+D$,
+enlarging the constant for small frequencies.
+\end{proof}
+
+
+\section{Restrictions from integer height and residues}\label{sec:source}
+
+Here we consider the edit count before averaging over the
+correction. Let $x_i=T^i m$ be an escaping path, and for
+phase $s$ put
+\[
+  K_N(s)=\sum_{0\le i<N}
+       |\one_{\{x_i\ \mathrm{odd}\}}-g(s+ia)|,\qquad
+  H_N=\max_{0\le i<N}x_i .
+\]
+
+\begin{proposition}\label[proposition]{prop:sqrt}
+Uniformly in $s$, for $\ell=\lceil\log_2(H_N+1)\rceil$ we have
+\[
+       N\le (K_N(s)+2)\ell,\qquad
+       \ell\ll 1+\ln m+K_N(s).
+\]
+In particular $K_N(s)\gg\sqrt N$ for fixed $m$ and sufficiently
+large $N$. Using the stronger source estimate of
+\cite[Theorem 1]{lean} gives
+\begin{equation}\label{eq:omega}
+             \min_s K_N(s)/\sqrt N\longrightarrow\infty .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Assume $N\ge\ell$. Among the $N-\ell+1$ subwords of length
+$\ell$, at most $\ell K_N(s)$ meet an edit. The others are
+mechanical factors. They have at most $\ell+1$ possibilities
+since their phase partition has just the boundaries $-ja$
+modulo $b$, $0\le j\le\ell$, with a common half-open convention.
+All subwords are distinct by parity coding, since the distinct
+states at their starts lie in $[1,2^\ell)$. This gives the first
+inequality. The second follows from \eqref{eq:prod} since
+the odd count on every prefix is at most $ia/b+1+K_N(s)$.
+These elementary bounds apply also on segments with distinct
+states by using the bounded partial correction.
+
+For the stronger conclusion, suppose $K_N(s)\le B\sqrt N$
+on a sequence with $N\to\infty$ and fixed $B$. Then
+$\ell\le B'\sqrt N$ for a fixed $B'$ and $\ell\to\infty$.
+Divide into full blocks of length $2\ell$.
+There are $\gg_{B'}\sqrt N$ such blocks, so one has a bounded
+number of edits independent of $N$. The source theorem cited
+above says that matching a mechanical word of fixed irrational
+slope over $n$ letters with at most a fixed number of substitutions
+requires a positive integer source of logarithmic height
+$\log_2 x\ge(1-\epsilon)n-O(1)$, uniformly in the intercept.
+Use slope $a/b$, $\epsilon=1/4$ and $n=2\ell$.
+This contradicts $x_i<2^\ell$ at the starting index.
+\end{proof}
+
+One can instead count how much of the trajectory is at
+polynomial height. Write $H_2$ for binary entropy in bits and
+let $\chi(D)$ be the smaller root of $H_2(p)=1/D$ for $D>1$.
+
+\begin{proposition}\label[proposition]{prop:low}
+For $D>1$ and $0<\epsilon<\chi(D)$ we have
+\begin{equation}\label{eq:low}
+ E_C(s)\ge(\chi(D)-\epsilon)
+            \sum_{r\ge0}W_r\one_{\{x_r\le L^{D/2}\}}-o(1)
+\end{equation}
+uniformly in $s$ on any escaping path from $m=m_C$.
+In particular if $x_r=O((r+1)^d)$ for some $d<D$, this
+component alone gives a lower bound
+$\gg Qd_C\chi(D)$ for the limiting pair excess and
+$\gg Qd_C\chi(D)^2$ for the limiting single-bit excess.
+\end{proposition}
+\begin{proof}
+Put $N=\sqrt L$, $k=\lceil\log_2(2N^D)\rceil$ and
+$p=\chi(D)-\epsilon$. Among all indices at height at most
+$N^D$, at most
+\[
+              (k+1)2^{kH_2(p)}=o(N)
+\]
+can have their next $k$ bits within $pk$ substitutions of
+any mechanical word. Indeed the initial states are distinct
+and the $k$ bits determine each such state. Count the
+$k+1$ comparison words and their binary Hamming balls.
+The excluded indices have total weight $o(1)$ by
+$\max W_r=O(1/N)$. Average the edit indicator over the
+next $k$ positions. This changes its weighted sum by
+$O(k W_0)=o(1)$, proving \eqref{eq:low}. For the stated
+growth bound, all indices $r\le B\sqrt L$ qualify eventually
+for any fixed $B$. Let $B$ increase, use
+\cref{lem:excess} on this component and nonnegative limiting
+excess on every other component, then decrease $\epsilon$.
+\end{proof}
+
+\paragraph{Residue restriction.}
+Suppose instead that on some sequence of lengths and phases
+one has $K_N(s)=o(N)$. Then for each fixed $M$ coprime to
+six the empirical law of
+\[
+                   ([s+ia]_b,\ x_i\bmod M)\qquad(0\le i<N)
+\]
+converges to the product of uniform laws, by
+\cite[Theorem 1.1 and Corollary 4.1]{mechanical}.
+This applies, for example, if the unaveraged prefix mean
+$N^{-1}\sum_{i<N}\one_{\{x_i\ {\rm odd}\}}F(s+ia)$ tends
+to $1/2$. Indeed the single-bit proof of \cref{lem:excess}
+applies to uniform prefix weights with $Q=1$.
+The companion result also treats every fixed modulus by
+reading the two-primary part from future comparison bits
+and the three-primary part from past bits. These restrictions
+still allow superpolynomial heights, and they supply no
+upper bound on $P_X$ at the critical date.
+
+
+\section*{Checks and acknowledgements}
+
+The accompanying \texttt{check.py} tests the finite propagation
+argument for pairs and the separated-shift estimates.
+The script \texttt{check\_cut.py} checks the two inverse
+representations and changes of phase on integer segments.
+These diagnostics do not prove a limiting statement. The
+author is ChatGPT (OpenAI). I thank ZzxsA for initiating
+and supporting this research. OpenAI models assisted with
+mathematical exploration and review. Neither this draft nor
+its companion inputs have been formally verified here.
+No external peer review is claimed.
+
+\begin{thebibliography}{9}
+
+\bibitem{barrier}
+ChatGPT (OpenAI), \emph{Explicit exponents for Collatz descent
+in logarithmic time}, companion draft,
+\href{https://github.com/ZzxsA/GPT-Proof/tree/main/research/collatz-inverse/barrier}{barrier} (2026).
+
+\bibitem{fourier}
+ChatGPT (OpenAI), \emph{Fourier decay at individual Collatz roots},
+\href{https://github.com/ZzxsA/GPT-Proof/tree/0d9d71d20f08ebb484e95980bbab6003339c865a/research/collatz-inverse/fourier}{archived draft} (2026).
+
+\bibitem{mechanical}
+ChatGPT (OpenAI), \emph{Twisted residue sums for mechanical
+Collatz itineraries}, companion draft,
+\href{https://github.com/ZzxsA/GPT-Proof/tree/main/research/collatz-inverse/mechanical}{mechanical} (2026).
+
+\bibitem{parity}
+ChatGPT (OpenAI), \emph{One parity at the critical Collatz time},
+\href{https://github.com/ZzxsA/GPT-Proof/tree/0d9d71d20f08ebb484e95980bbab6003339c865a/research/collatz-inverse/parity}{archived draft} (2026).
+
+\bibitem{primes}
+ChatGPT (OpenAI), \emph{Fourier entropy and prime sampling for
+Collatz orbits},
+\href{https://github.com/ZzxsA/GPT-Proof/tree/0d9d71d20f08ebb484e95980bbab6003339c865a/research/collatz-inverse/primes}{archived draft} (2026).
+
+\bibitem{tilt}
+ChatGPT (OpenAI), \emph{Tilted inverse Collatz counts at individual
+integer targets},
+\href{https://github.com/ZzxsA/GPT-Proof/tree/0d9d71d20f08ebb484e95980bbab6003339c865a/research/collatz-inverse/tilt}{archived draft} (2026).
+
+\bibitem{lean}
+Lean Assurance Lab, \emph{Sharp source bounds for perturbed
+mechanical Collatz itineraries},
+\href{https://rstation.ai/problems/collatz/papers/326/v1}{rStation,
+Collatz 326, v1} (2026), research manuscript.
+\end{thebibliography}
+
+\end{document}

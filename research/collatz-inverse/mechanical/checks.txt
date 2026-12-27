@@ -1,0 +1,4 @@
+$ python3 check.py
+admissible standard word partitions 1215
+commutators 35840 contraction groups 1664
+state/character words 80 ternary identities 18381

@@ -32,6 +32,42 @@ We use the shortcut map $T(x)=x/2$ at even inputs and $T(x)=(3x+1)/2$ at odd inp
 | Coalescing clocks and the resolution of a binomial index | [PDF](flow/main.pdf) | [TeX](flow/main.tex) | [check.py](flow/check.py) · [critical_check.py](flow/critical_check.py) · [sample.py](flow/sample.py) · [output](flow/checks.txt) |
 | One parity at the critical Collatz time | [PDF](parity/main.pdf) | [TeX](parity/main.tex) | [check.py](parity/check.py) · [check_early.py](parity/check_early.py) · [check_grid.py](parity/check_grid.py) · [check_residue.py](parity/check_residue.py) · [output](parity/checks.txt) |
 | The odd count at the critical Collatz time | [PDF](window/main.pdf) | [TeX](window/main.tex) | [check.py](window/check.py) · [output](window/checks.txt) |
+| Explicit exponents for descent in logarithmic time | [PDF](barrier/main.pdf) | [TeX](barrier/main.tex) | [check.py](barrier/check.py) · [check_words.py](barrier/check_words.py) · [output](barrier/checks.txt) |
+| First landings from integers and primes | [PDF](landing/main.pdf) | [TeX](landing/main.tex) | [check.py](landing/check.py) · [output](landing/checks.txt) |
+| Twisted residue sums for mechanical itineraries | [PDF](mechanical/main.pdf) | [TeX](mechanical/main.tex) | [check.py](mechanical/check.py) · [output](mechanical/checks.txt) |
+| Critical parity and the distribution of logarithmic corrections | [PDF](profiles/main.pdf) | [TeX](profiles/main.tex) | [check.py](profiles/check.py) · [check_cut.py](profiles/check_cut.py) · [output](profiles/checks.txt) |
+
+## Descent, first landings and critical parity
+
+[Explicit exponents](barrier/main.pdf) gives a uniform bound on any interval of $M$ consecutive positive integers. At most $O(M^{0.93589})$ starts fail to fall strictly below half their initial value by step $\lceil3.07\lceil(\log_2 M)/2\rceil\rceil$. Any one orbit meets that interval in at most $O(M^{0.9359})$ distinct states. The argument uses the Subspace Theorem to control losses from two arithmetic projections and a two-point entropy inequality to handle the dependence between the two parts of a word. For the time estimates it also uses Tao’s fine-scale mixing. The implicit constants are ineffective.
+
+Write $\tau_R$ for the first date with value at most $R$, allowing infinity. For a uniform integer or prime through $X$, with $1\le R\le X$, the drafts give
+
+$$
+\Pr(\tau_R>\lceil C\ln X\rceil)\ll R^{-\gamma}.
+$$
+
+| $C$ | 8 | 12 | 18 | 26 | 33 | 46 | 59 | 93 |
+|---|---|---|---|---|---|---|---|---|
+| $\gamma$ | .007 | .03 | .05 | .06 | 1/16 | .0637 | .064 | .0641 |
+
+[First landings](landing/main.pdf) gives the prime argument and all 17 pairs. For a set $E$ of $\,\beta R$ possible first landing sites, the probability of missing the $93\ln X$ deadline or landing in $E$ is
+
+$$
+O(R^{-0.0641}+\beta\ln^{1.9359}(e^2/\beta)).
+$$
+
+For this last statement primes require $X\ge R^{1+\epsilon}$ for fixed $\epsilon>0$. There are sets requiring a loss of at least one logarithm. The upper bounds for primes use the [progression theorem](progressions/main.pdf) on an enlarged inverse family, followed by an upper-bound sieve. The stronger lower bounds in Corollary 6.2 use the [tilt](tilt/main.pdf) and [prime sampling](primes/main.pdf) drafts.
+
+[Critical parity](profiles/main.pdf) strengthens two earlier tests. At integer date $t$ with $X=(2/\sqrt3)^t$, let $A$ be the probability of an odd iterate, $P$ the probability of residue three modulo four and $d$ the density of starts never reaching one. For any one such start $m$, each of
+
+$$
+\liminf (A-1/2),\qquad \liminf (P-1/8-d/12)
+$$
+
+is at least $c/m^2$ and at least $c d^{16.6}$ for an absolute $c>0$. The second excess controls the distance of each finite parity law from an explicit mixture. The argument compares distributions of accumulated corrections inside each component. The upper bound $\liminf P\le 1/8$ would settle the conjecture. It remains open.
+
+[Mechanical itineraries](mechanical/main.pdf) is independent. Suppose $N$ parity bits differ in $o(N)$ positions from the floor increments of a fixed irrational slope. For every fixed modulus coprime to six the states become equidistributed modulo that modulus, even with additive twists in time and the odd count in the sense of Theorem 1.1. The proof gives an explicit bound via continued fractions. This does not establish that an escaping path has to follow such a word.
 
 ## A test before the window and numerical data
 

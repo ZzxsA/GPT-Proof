@@ -1,0 +1,780 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105C64}
+\usepackage[unicode,colorlinks=true,allcolors=ink,
+ pdftitle={First landings of Collatz paths from integers and primes},
+ pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\wt}{\omega}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\yy}{\mathcal Y}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\e}{\mathrm e}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Ph}{\mathcal P}
+\newcommand{\wtp}{\mathcal W}
+\numberwithin{equation}{section}
+\widowpenalty=10000
+\clubpenalty=10000
+\title{\vspace{-11mm}\bfseries First landings of Collatz paths from integers and primes}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, 27 December 2026}
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+Consider the first iterate at or below $R$ of the shortcut
+Collatz map. A set of $\beta R$ possible landing values
+receives probability at most
+$O(R^{-0.0641}+\beta\ln^{1.9359}(e^2/\beta))$, including
+failure to arrive by $93\ln X$, for uniform starts through
+$X\ge R$. We construct sets for which a logarithmic loss
+is necessary. For starting scale $X\ge R^{1+\epsilon}$ the
+upper bound extends to prime starts and to small power
+moduli. For the deadline alone we transfer seventeen pairs
+of time and power exponents to primes without requiring
+this separation. The two main inputs are the displacement
+estimates and the inverse congruence theorem in companion
+drafts. The implicit constants are ineffective.
+\end{abstract}
+
+\section{Results}\label{sec:results}
+
+Let $T x=x/2$ on even positive inputs and $(3x+1)/2$ on
+odd inputs. Write $\log=\log_2$ and $\ln$ for the natural
+logarithm. Define
+\[
+ \tau_R(x)=\inf\{j\ge0:T^j x\le R\},\qquad
+ L_R(x)=T^{\tau_R(x)}x\quad(\tau_R(x)<\infty)
+\]
+with $\inf\varnothing=\infty$.
+For $X\ge2$, $1\le R\le X$, allow uniform starts through
+$X$ or on $[X,2X)$. Probability claims throughout require
+nonempty sampling sets. For $E\subset[1,R]\cap\NN$ put
+\[
+ \beta=|E|/R,\qquad \gamma_*=0.0641,\quad
+ P(\beta)=\beta\ln^{1.9359}(e^2/\beta),\qquad P(0)=0.
+\]
+An event specifying $L_R\in E$ alone is understood to
+require finite arrival.
+
+\begin{theorem}[First landing]\label{thm:landing}
+For uniform positive integer starts in either range,
+\begin{equation}\label{eq:first}
+ \PP\{\tau_R>\lceil93\ln X\rceil\ \text{or}\ L_R\in E\}
+          \ll R^{-\gamma_*}+P(\beta).
+\end{equation}
+For every fixed $\epsilon>0$ the same bound holds for
+uniform primes in either range if $X\ge R^{1+\epsilon}$,
+with a constant depending on $\epsilon$. This includes
+primes in any fixed reduced progression, allowing dependence
+on that progression. For integers the logarithm cannot
+simply be deleted even if one counts only finite arrivals.
+In \cref{sec:lower} we give examples requiring at least
+a first power of the logarithm, with the term $R^{-\gamma_*}$
+negligible.
+\end{theorem}
+
+\begin{theorem}[Deadlines for primes]\label{thm:primes}
+For uniform primes through $X$ or in $[X,2X)$, optionally
+in any fixed reduced progression, we have
+\begin{equation}\label{eq:prime}
+                 \PP\{\tau_R>\lceil C\ln X\rceil\}\ll R^{-\gamma}
+\end{equation}
+for $1\le R\le X$ and any pair in this table.
+\begin{center}
+\small
+\begin{tabular}{c|rrrrrrrrr}
+$C$ &8&9&10&11&12&14&15&16&18\\
+$\gamma$ &.007&.014&.02&.025&.03&.038&.042&.045&.05\\
+\hline
+$C$ &21&26&33&37&42&46&59&93&\\
+$\gamma$ &.055&.06&$1/16$&.063&.0635&.0637&.064&.0641&
+\end{tabular}
+\end{center}
+For each pair the corresponding moment
+$\EE[(\min_{0\le j\le\lceil C\ln X\rceil}T^j x)^\gamma]$
+is bounded uniformly in $X$.
+\end{theorem}
+
+\begin{theorem}[Uniform count versions]\label{thm:counts}
+In both ranges the following estimates hold for a suitable
+$\kappa>0$, for all integers $1\le M\le X^\kappa$ and classes $b\bmod M$.
+Multiply the right sides of \eqref{eq:first} and \eqref{eq:prime}
+by the respective factors
+\[
+       X/M\quad\text{for integers in the class},\qquad
+       X/(\phi(M)\ln X)\quad\text{for primes in the class}
+\]
+to get upper bounds for the corresponding counts, with
+Euler's totient $\phi$. For the first-landing assertion
+with a class impose $X\ge R^{1+\epsilon}$ and allow
+$\kappa$ and constants to depend on $\epsilon$. No
+separation is needed for the deadline assertion, which has
+its own absolute $\kappa>0$.
+\end{theorem}
+
+\paragraph{Comparison.}
+The integer estimate in \cite{descent} gives a term
+$\beta\ln^2(e^2/\beta)$ and an exceptional exponent up to
+$1-H_2(\log_3 2)$, where $H_2$ is binary entropy in bits.
+Its proof uses an interval of possible sources at fixed
+landing time and odd count. Here only a sparse subset of
+that interval can occur at a carefully chosen intermediate
+state. This improves the power of the logarithm. We use the
+integer estimates in \cite{barrier}, which themselves use
+the Subspace Theorem and an inverse argument based on Tao's
+fine scale mixing. For the sieve we use
+\cite[Theorem 1.1]{progressions}. No distribution theorem
+for primes in power-size progressions is assumed. The
+prime number theorem in fixed progressions converts count
+bounds to probabilities there. For the odd map, Lyapunov Weaver
+\cite[Theorems 14--15]{weaver} already obtained a uniform
+lower bound and logarithmically large individual atoms
+using balanced inverse words. Here we use related words
+for the shortcut map on a set of targets large enough to
+dominate the power error. Cassian Mahler \cite{mahler}
+studies the limiting joint first-entry distribution and
+the regularity of its ternary marginal.
+
+The logarithmic lower bound first uses only the restricted
+inverse mass from \cite{barrier}. A stronger version also
+uses \cite{tilt,primes}. No conclusion about every
+individual starting integer follows.
+
+Some separation for primes is essential in
+\eqref{eq:first} through $X$. At $X=R$, let $E$ be all
+primes through $R$. Then every prime in the sample lands
+in $E$ at time zero, while $\beta\sim1/\ln R$.
+
+
+\section{Majorizing the paths to one state}\label{sec:inverse}
+
+Write
+\[
+ u=\log3,\qquad D_j(x)=j-uJ_j(x),\qquad
+ J_j(x)=\#\{0\le i<j:T^i x\ \mathrm{odd}\}.
+\]
+For $0<\eta<1-u/2$ let $\HH_\eta(X,y)$ consist of pairs
+$(x,k)$ with $X\le x<2X$, $k\ge0$, $T^k x=y$ and
+\begin{equation}\label{eq:back}
+            D_k(x)-D_i(x)\ge\eta(k-i)\quad(0\le i<k).
+\end{equation}
+By \cite[Proposition 4.2]{barrier}, for $y\ge C_\eta$,
+\begin{equation}\label{eq:inverse}
+                    |\HH_\eta(X,y)|\ll_\eta X/y .
+\end{equation}
+We will replace this family, apart from few exceptions,
+by a larger family which has small discrepancy in odd classes.
+It is important that the enlargement only weakens a slope
+condition, leaving \eqref{eq:inverse} available.
+
+\begin{lemma}\label[lemma]{lem:major}
+Fix $\eta$ and $A>0$. Put $D=\log(X/y)$ for integer
+$y\ge C_\eta$, with $C_\eta$ enlarged if needed. For $D$
+sufficiently large there is a family $\mathcal G$ of pairs
+$(x,k)$ with
+\[
+  |\mathcal G|\ll_\eta 2^D,\qquad
+  |\HH_\eta(X,y)\setminus\mathcal G|\ll_\eta 2^{(1-c)D}
+\]
+for some $c>0$. For every odd $m\le 2^{c'D}$, $c'>0$
+depending on $\eta,A$, and every $b\bmod m$,
+\begin{equation}\label{eq:discrepancy}
+  \left|\#\{(x,k)\in\mathcal G:x\equiv b\bmod m\}
+                  -|\mathcal G|/m\right|
+                 \ll_{\eta,A} 2^D D^{-A}/m .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+As in \cite[\S4]{barrier}, write the inverse path at $y$ as
+$n$ gaps $g_i\ge1$ of total $s$ and $a$ final doublings.
+Each gap acts by $v\mapsto(2^{g_i}v-1)/3$. Then $k=s+a$,
+and with $S_i=\sum_{j\le i}g_j$,
+\[
+ A_i=S_i-ui,\qquad Y_i=\sum_{j=1}^i3^{j-1}2^{-S_j},
+ \quad \Lambda=2^k3^{-n},\qquad x=\Lambda(y-Y_n).
+\]
+Condition \eqref{eq:back} is exactly $A_i\ge\eta S_i$
+for the complete gaps. In particular $Y_n\le L$ for a
+fixed $L\ge1$ depending on $\eta$. Take $y>2L$.
+Thus for members of $\HH_\eta$,
+\begin{equation}\label{eq:params}
+     2^D\le\Lambda\le 2^{D+2},\qquad
+     D\le k\le(D+2)/\eta,\qquad
+     x\in[\Lambda(y-L),\Lambda y].
+\end{equation}
+
+Let $l=\lfloor D/4\rfloor$. Except for $O_\eta(2^{(1-c)D})$
+pairs, the first $l$ forward parities starting at $x$ contain
+at least $l/4$ ones. Indeed for each $(k,n)$ the last
+interval in \eqref{eq:params} has length $O_\eta(2^D)$.
+Parity words of length $l$ correspond bijectively to residues
+modulo $2^l$ since successive lifts preserve earlier bits and
+toggle the next. Hence the exceptions for fixed $(k,n)$
+number at most
+\[
+              O_\eta((2^{D-l}+1)2^{H_2(1/4)l}).
+\]
+Sum over $O_\eta(D^2)$ choices, decreasing $c$ as necessary.
+
+Take $t=\lfloor c_0D\rfloor$ for a sufficiently small positive
+$c_0$ so that $t+1\le l/4$ for large $D$.
+For each nonexceptional pair, $a<l$, $n\ge t+1$, and
+\begin{equation}\label{eq:trunc}
+                p=n-t,\qquad S_p\ge k-l .
+\end{equation}
+Indeed $a$ is the time to the first odd input, and the
+$(t+1)$-st odd input occurs by time $l-1$ at forward
+distance $k-S_p$.
+
+Define $\mathcal G$ by taking all triples $k,n,a$ in
+the ranges in \eqref{eq:params} with $0\le a<l$,
+$t+1\le n\le s=k-a$, and taking all integral paths at $y$
+of $n$ gaps, total $s$, with \eqref{eq:trunc} and
+\[
+         A_i\ge\eta S_i\quad(1\le i\le p),\qquad
+         x'=x/2^a\in 2^{-a}[\Lambda(y-L),\Lambda y].
+\]
+The retained gap conditions concern only the first $p$ gaps.
+Every member satisfies $\eta/2$ in place of $\eta$ in
+\eqref{eq:back}. In fact for $i>p$ we have
+\[
+ A_i\ge k-l-un\ge D-l\ge(\eta/2)k\ge(\eta/2)S_i
+\]
+for large $D$. Each $x$ lies in $[X/2,4X]$, so
+\eqref{eq:inverse} on a bounded number of octaves with
+the weaker slope proves the size bound. There is no multiple
+counting of a pair, as its label data and odd predecessor
+word are determined by $x,k$.
+
+Use \cite[Theorem 1.1]{progressions} on $x'$ at each
+triple, with first $p$ gaps marked, no terminal marks
+and fixed root. The interval length $B=2^{-a}\Lambda L$
+satisfies $\log B\ge3D/4$. The theorem gives absolute
+count error $\ll B t^{-P}/m$ against the total count
+divided by $m$ for any fixed $P$, provided
+\[
+        t\le n-p,\qquad t\ln(es/t)\le10\ln B,\qquad
+                          \ln m\le c_P t .
+\]
+Here $s=O_\eta(D)$, so the first two hold for sufficiently
+small $c_0$, and the third holds for sufficiently small $c'$.
+The specified class of $x$ modulo $m$ corresponds to a unique class of $x'$
+since $m$ is odd. Use $B\ll_\eta 2^D$, $P=A+4$ and sum
+over the $O_\eta(D^3)$ triples to obtain
+\eqref{eq:discrepancy}.
+\end{proof}
+
+
+\section{An inverse upper bound with congruences}\label{sec:sieve}
+
+\begin{proposition}\label[proposition]{prop:cong}
+In the notation of \cref{lem:major}, for $D$ sufficiently
+large and every $M\le2^{c_1 D}$, with $c_1=c_1(\eta)>0$,
+we have uniformly in $b\bmod M$
+\begin{align}
+ \#\{(x,k)\in\HH_\eta(X,y):x\equiv b\bmod M\}
+     &\ll_\eta \frac{X}{My},\label{eq:all}\\
+ \#\{(x,k)\in\HH_\eta(X,y):x\equiv b\bmod M,\ x\ \mathrm{prime}\}
+     &\ll_\eta \frac{X}{\phi(M)yD}.\label{eq:sieved}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Write $M=2^w m$ with $m$ odd, and let $b_0\in[0,2^w)$
+be the prescribed residue modulo $2^w$. Put $x=b_0+2^w j$.
+With $q=J_w(b_0)$ and $v_0=T^w b_0$ (allow $T0=0$)
+we have
+\[
+             v=T^w x=v_0+3^q j,\qquad U=3^q X/2^w .
+\]
+Here $U\le v<3U$ for large $D$, since the affine
+offset in $w$ steps is at most $(3/2)^w$ and
+$3^w/X$ tends to zero with small $c_1$.
+As $k\ge D>w$, comparison with indices from $w$ onwards
+shows that $(v,k-w)$ satisfies the same backward test
+at $y$. This change of variables is injective at fixed
+$b_0$. Cover $[U,3U)$ by two octaves. For their lower
+endpoints $V$ we have $D'=\log(V/y)\asymp D$ since
+$w\le c_1D$.
+
+Apply \cref{lem:major} at each $V$ with $A=14$.
+We may neglect the $O_\eta(2^{(1-c)D'})$ omitted pairs,
+as this is $\ll_\eta 2^{D'}/(3^q mD)$ for sufficiently
+small $c_1$. The condition $x\equiv b\bmod M$ selects
+one class of $j\bmod m$, hence one of $v\bmod m'$,
+$m'=3^q m$. Conversely every $v$ in this class defines
+an integer $x$ by the displayed formulas. As
+$2^{D'}/m'\asymp 2^D/M$, \eqref{eq:discrepancy}
+gives \eqref{eq:all}.
+
+For \eqref{eq:sieved} take $Z=2^{c_2D}$ with $c_2>0$
+small enough that $m'Z^2\le 2^{c'D'}$ in
+\cref{lem:major}, decreasing $c_1$ as needed. For
+$e\le Z^2$ coprime to $6M$, the further test $e\mid x$
+selects a single class modulo $m'e$ in $v$. Thus the
+count $A_e$ over the majorizing family is
+\begin{equation}\label{eq:sieve-data}
+             A_e=\frac{|\mathcal G|}{m'e}
+              +O_\eta\!\left(\frac{2^{D'}}{m'e}D^{-14}\right).
+\end{equation}
+All actual primes counted have $x\ge X>Z$.
+
+Here are details of the upper-bound sieve to keep the
+modulus dependence explicit. Use the squarefree integers
+$d\le Z$ coprime to $6M$, denoted by $\mathcal D$, and put
+\[
+ G=\sum_{r\in\mathcal D}\frac1{\phi(r)},\qquad
+ \lambda_d=\frac dG\sum_{\substack{r\in\mathcal D\\d\mid r}}
+                          \frac{\mu(r/d)\mu(r)}{\phi(r)},
+\]
+where $\mu$ is the M\"obius function. Then $\lambda_1=1$,
+$|\lambda_d|\le d/\phi(d)$, and
+\[
+ \sum_{d,e\in\mathcal D}\frac{\lambda_d\lambda_e}{[d,e]}
+ =\sum_{r\in\mathcal D}\phi(r)
+       \left(\sum_{\substack{d\in\mathcal D\\r\mid d}}
+                    \frac{\lambda_d}d\right)^2=\frac1G .
+\]
+Here $[d,e]$ is the least common multiple. Use the divisor
+sum for $\gcd(d,e)$ followed by M\"obius inversion.
+Grouping reciprocals by their squarefree radical gives
+\[
+ G\ge\sum_{\substack{j\le Z\\(j,6M)=1}}\frac1j
+       \gg \frac{\phi(M)}{M}\ln Z.
+\]
+Indeed splitting any $j$ into its part supported on primes
+dividing $6M$ and its coprime part bounds the unrestricted
+harmonic sum by $6M/\phi(6M)$ times this restricted sum.
+
+Majorize the actual prime indicator by
+$(\sum_{d\in\mathcal D,\,d\mid x}\lambda_d)^2$ on the class.
+Using \eqref{eq:sieve-data}, the main term is
+$|\mathcal G|/(m'G)$. For the error use
+\[
+ \sum_{d,e\in\mathcal D}\frac{|\lambda_d\lambda_e|}{[d,e]}
+      \le \sum_{l\le Z^2}\frac{\tau_8(l)}l
+                         \le(1+2\ln Z)^8 .
+\]
+Indeed every prime of a squarefree least common multiple
+contributes at most $2+2+4=8$, which is its factor in the
+eightfold divisor count $\tau_8$. The resulting bound is
+$O_\eta(2^D/(\phi(M)D))$ as asserted.
+\end{proof}
+
+
+\section{The deadline estimate}\label{sec:deadline}
+
+We give a transfer rule that also applies to the landing
+count. Use $B(X)=X/M$ for integer starts in a class and
+$B(X)=X/(\phi(M)\ln X)$ for prime starts in a class. Write
+$\mathcal S$ for the corresponding sample on $[X,2X)$.
+Fix $\xi>0$ and take $\kappa>0$ sufficiently small in
+terms of $\eta,\xi$. For each state $y\ge C_\eta$ the number
+of pairs in $\HH_\eta(X,y)$ with $x\in\mathcal S$ is
+\begin{equation}\label{eq:transfer}
+    \ll_{\eta,\xi} \frac{B(X)}{y}
+       \begin{cases}
+             1,&y\le X^{1-\xi},\\
+             M\ln(2X),&y>X^{1-\xi}.
+       \end{cases}
+\end{equation}
+For the first range apply \cref{prop:cong}. For the second
+use \eqref{eq:inverse}. In the unrestricted integer sample
+the first bound holds throughout.
+
+\begin{proof}[Proof of \cref{thm:primes} and the deadline part of
+\cref{thm:counts}]
+We recall the intermediate count proved in
+\cite[\S5]{barrier}. For any displayed pair $(C,\gamma)$
+and sufficiently large $R$, every surviving start on $[X,2X)$
+has a date $k$ and state $y>R$ with $(x,k)\in\HH_\eta(X,y)$
+for fixed $\eta>0$. On each octave $[2^j,2^{j+1})$ the number
+of possible $y$ is at most
+\begin{equation}\label{eq:states}
+               O(2^{(1-\epsilon_0)j}R^{-\gamma})
+\end{equation}
+with some fixed $\epsilon_0>0$. Namely, with
+$r=\log R,\ W=\log X$ take the minimizing date of
+$\Psi(W-D_i(x))+i$ up to the deadline, where
+$\Psi'(w)=1/h(r/\max(w,r))$ and
+\[
+ h(t)=\max\{0.20750-0.934\sqrt{\gamma t},\
+                           (0.064105-\gamma t)/0.600\}.
+\]
+Then $\eta=h(1)$. Comparison with earlier dates gives
+the backward test. Comparison with later dates and the
+clock inequality there give $D_i(y)\le h(r/(j+1))i$
+through $\lceil3.07\lceil(j+1)/2\rceil\rceil$ steps.
+The local estimate in that proof gives \eqref{eq:states}.
+All these assertions hold also with a slightly increased
+$\gamma$ at the same $C$, by the strict clock margins.
+
+Apply \eqref{eq:transfer} with $\xi=1/2$ and sum over $j$.
+The cost relative to $B(X)$ is
+\[
+          \ll R^{-\gamma}
+                  (1+M\ln(2X) X^{-\epsilon_0/2})
+                \ll R^{-\gamma}
+\]
+after decreasing $\kappa$. For bounded $R$ it suffices to
+bound the total sample size by $O(B(X))$. For integers
+this is elementary. For primes use the same square sieve
+as in \cref{prop:cong}, now with counts $X/(Me)+O(1)$
+and $Z=X^{1/10}$. The total error is
+$O((\sum_{d\le Z}\tau_2(d))^2)=O(Z^2\ln^2(2Z))$,
+which suffices for $\kappa<1/4$.
+
+For the range through $X$, split into descending half-open
+octaves with upper endpoints $(\lfloor X\rfloor+1)2^{-i}$, $i\ge0$.
+On octaves of lower endpoint $Y\ge\sqrt X$ use the bound
+just proved with $Y$ and a halved exponent for the allowed
+modulus at scale $X$. If $Y<R<2Y$, cover survivors by
+$[R,2R)$ instead. These scales have comparable logarithms
+and the shorter deadlines suffice. Below the retained octaves
+the total number is $O(\sqrt X)$ even without restrictions,
+absorbed since $\kappa+\gamma<1/2$. The prime number theorem
+in fixed progressions now gives the asserted probabilities.
+The case of a bounded range uses the assertions only when the
+sample is nonempty. Integrate the tail estimate with slightly
+larger exponent to obtain the moment bound. On an octave,
+the extra integral from $X$ to $2X$ is bounded using the
+estimate at $R=X$.
+\end{proof}
+
+
+\section{The last part of the approach to the threshold}\label{sec:target}
+
+\begin{proof}[Proof of \cref{thm:landing} and the remaining part
+of \cref{thm:counts}]
+Use the deadline bound already proved, so it suffices to
+count all finite arrivals in $E$. We may assume $R$ is
+sufficiently large and $\beta>0$. Fix
+$0<\eta\le10^{-5}$, sufficiently small in terms of
+$\epsilon$ when the separated-scale result is needed.
+Set $\rho=0.9359$ and $\gamma_1=0.064103$.
+The local estimate \cite[Theorem 7.1]{barrier} gives, on
+any interval of $U\ge2$ consecutive integers, at most
+\begin{equation}\label{eq:local}
+                 O(U^{1-\gamma_1})
+\end{equation}
+starts passing $D_i\le\eta i$ through
+$s_U=\lceil3.07\lceil(\log U)/2\rceil\rceil$ steps.
+Indeed $0.93589+0.600\eta<1-\gamma_1<\rho$.
+For integer intervals of length one we can always use
+the trivial bound.
+
+First work on $[X,2X)$ with $X\ge R$. Put $d=\tau_R(x)$,
+$y=T^d x\in E$. We have $R/2<y\le R$, since only a
+halving step can enter from above. Include $d=0$ if it
+occurs. Choose $k$ maximizing $D_i(x)-\eta i$ on
+$0\le i\le d$ and write $z=T^k x$, $h=d-k$.
+Then
+\begin{equation}\label{eq:last}
+   (x,k)\in\HH_\eta(X,z),\qquad
+   D_i(z)\le\eta i\quad(0\le i\le h),\qquad
+   R/2<z\le R2^{\eta h}.
+\end{equation}
+For the last inequality use $y\ge2^{-D_h(z)}z$.
+We count $z$ and apply \eqref{eq:transfer}. Take $B(X)=X$
+throughout for unrestricted integers.
+
+\paragraph{Long continuations.}
+Let $U$ run over powers of two with $U\le z<2U$. If
+$h\ge s_U$ then \eqref{eq:local} applies. After division
+by $B(X)$ such states cost at most
+\[
+            \ll R^{-\gamma_1}
+                      +M\ln(2X) X^{-(1-\xi)\gamma_1}.
+\]
+The second term is omitted for unrestricted integers.
+Here we used $U>R/4$ for the first term, and
+$2U>X^{1-\xi}$ for the second. Choose $\xi$ small with
+$(1-\xi)\gamma_1>\gamma_*$, then $\kappa$ small enough
+to absorb the second term into $O(R^{-\gamma_*})$.
+
+\paragraph{Short continuations.}
+If $h<s_U$, then $h\le1.535\log z+O(1)$ and
+\eqref{eq:last} gives
+\[
+           (1-1.535\eta)\log z\le\log R+O(1).
+\]
+In the class and prime estimates take $\eta$ sufficiently
+small that $z\le R^{1+\epsilon/2}$ for large $R$, then
+decrease $\xi$ so that $z\le X^{1-\xi}$ if
+$X\ge R^{1+\epsilon}$. Decrease $\kappa$ for the resulting
+constants. In all cases the remaining cost relative to
+$B(X)$ is $O(1/z)$ per possible $z$.
+
+Fix $N=\lceil A\ln(e^2/\beta)\rceil$ with $A$ sufficiently
+large. For $h>N$ but $h<s_U$, the test in \eqref{eq:last}
+at $i=\min(h,\log U)$ forces an odd fraction at least
+$(1-\eta)/u>1/2$. We have $i\ge h/2-O(1)$ and the
+interval has length a multiple of $2^i$. By the elementary
+binomial bound this costs $O(e^{-c h})$ after normalization,
+per $h,U$. There are $O(1+h)$ possible $U$ at fixed $h$
+by \eqref{eq:last}. The sum for $h>N$ is $O(\beta)$.
+
+It remains to count for $h\le N$. Since $\beta\ge1/R$,
+this implies $h=O_A(\ln(2R))$. Fix $h$, $y$ and the odd
+count $q=J_h(z)$. Put $\Lambda=2^h3^{-q}$. For $h>0$
+all $h$ departures are above $R$, so
+\begin{equation}\label{eq:thin}
+    \Lambda y\exp(-h/(3R))\le z\le\Lambda y,\qquad
+                1\le\Lambda\le 2^{\eta h}.
+\end{equation}
+This follows by multiplying the step ratios, using $z>R\ge y$
+for the lower bound on $\Lambda$. The same inequalities hold
+at $h=0$ with $\Lambda=1$. Thus $z\asymp\Lambda R$ and
+these integers lie in an interval of length at most
+$U'=\lceil 2+h\Lambda\rceil$. For all sufficiently large $h$
+we have
+\[
+ s_{U'}\le1.535(\eta h+\log(2+h))+O(1)\le h.
+\]
+Consequently \eqref{eq:local} on this much shorter interval
+bounds their number by $O(((1+h)\Lambda)^\rho)$.
+Bounded $h$ also satisfies this estimate by enlarging
+the constant.
+
+At fixed $h,y$, summing the costs $O(1/z)$ now gives
+\[
+     \ll \frac{(1+h)^\rho}{R}
+             \sum_{q:\, 2^h3^{-q}\ge1,\ 0\le q\le h}
+                         (2^h3^{-q})^{\rho-1}
+        \ll\frac{(1+h)^\rho}{R}.
+\]
+The last series is geometric starting from the smallest
+admissible ratio. Summing over $h\le N$ and $y\in E$ gives
+$O(\beta(1+N)^{1+\rho})=O(P(\beta))$.
+
+\paragraph{Summing the octaves.}
+For unrestricted integers through $X$ the starts below
+$R$ contribute at most $|E|$ and a crossing octave is
+covered by $[R,2R)$ for starts above $R$. The other
+octaves above $R$ have just been handled. For the separated
+count estimates, choose $0<\delta<1/2$ with
+$(1-\delta)(1+\epsilon)>1+\epsilon/2$.
+On the octaves with lower endpoints above $X^{1-\delta}$
+use the class bounds with separation parameter $\epsilon/2$,
+shrinking the exponent allowed for the modulus. For the
+remaining starts use the unrestricted integer bound through
+$2X^{1-\delta}$, at most
+\[
+          O(X^{1-\delta}(R^{-\gamma_*}+P(\beta))).
+\]
+Taking $\kappa<\delta/2$ absorbs this even for the prime
+normalization. Finally apply the prime number theorem in
+fixed reduced progressions.
+\end{proof}
+
+
+\section{A logarithmic obstruction}\label{sec:lower}
+
+\begin{proposition}\label[proposition]{prop:lower}
+For arbitrarily large $R$ there are sets $E$ with
+$\beta\to0$, $R^{-\gamma_*}=o(\beta)$ and
+\[
+ \limsup_{X\to\infty}
+ \frac1X\#\{x\le X:L_R(x)\in E\}
+                      \gg\beta\ln(1/\beta).
+\]
+The same conclusion holds for the limsup on octaves.
+\end{proposition}
+
+\begin{proof}
+Let $n\to\infty$ and take $R=3^{20n}$. Fix the inverse
+word with partial sums
+\[
+                  S_i=\lceil ui\rceil+2,\qquad 1\le i\le n .
+\]
+Since $1<u<2$, gaps after the first are one or two.
+Its compatible roots form a single class $Y_n\bmod3^n$.
+Let $E$ be all roots in this class in $[9R/10,R]$.
+Then $\beta\asymp3^{-n}$ and $R^{-\gamma_*}=o(\beta)$.
+
+At every $y\in E$ the complete gap states
+$z_i=2^{S_i-ui}(y-Y_i)$ lie in $[3R,8R]$ for large $n$,
+since $4\le2^{S_i-ui}<8$ and $Y_i\le n/12$.
+Every intermediate state after leaving $y$ backwards is
+above $R$, including the initial doubling.
+Also $3\nmid z_i$ for $i<n$, since the next gap is integral.
+
+For each $1\le i<n$ branch off after $i$ gaps by choosing
+a new gap $g\in[10,15]$ with $2^g z_i\equiv4\bmod9$.
+This is possible by the order of two modulo nine. The next
+state $v=(2^g z_i-1)/3$ is a unit, $v\asymp R$, and the
+new gap differs from the prescribed next gap. From $v$
+take all integral continuations of $j$ gaps with the pure
+tests $A_l\ge S_l/8$ relative to $v$. All their states
+remain above $R$ because their offsets are bounded by a
+fixed constant and $v$ is large compared with $R$.
+The resulting starts $x$ have first landing $y$.
+They are distinct over all $y,i,j$ and words. Indeed the
+first landing determines the forward path to it, hence the
+reverse gap word and the first departure from the prescribed
+word. The starts used here are odd, so there is no extra
+choice of terminal doublings.
+
+By \cite[Lemma 4.1]{barrier} the total weight $2^{-A_j}$
+of these continuations at each sufficiently large $j$ is
+bounded below uniformly in $v$. Retaining $S_j\le20j$
+preserves a positive lower bound by the geometric tail
+estimate in that proof. Each retained start satisfies
+$x\le 2^{20j}v$ and $1/x\ge 2^{-A_j}/v$.
+Sum through $j\le\log(X/v)/20$ and then over the branches.
+For fixed $R$ this gives
+\[
+ \liminf_{X\to\infty}\frac1{\ln X}
+            \sum_{\substack{x\le X\\ L_R(x)\in E}}\frac1x
+                       \gg \frac{n|E|}{R}.
+\]
+A lower bound on lower logarithmic density is a lower
+bound on upper natural density by partial summation.
+An upper bound on the limsup of octave densities also
+bounds the upper natural density by dyadic summation.
+This proves both claims.
+\end{proof}
+
+\begin{corollary}\label[corollary]{cor:every}
+With the additional inputs \cite[Theorem 4.1]{tilt} and,
+for primes only, \cite[Theorem 1.2]{primes}, the lower
+bounds hold with limit inferior in place of limit superior,
+for integers and for primes, also for primes in a fixed
+reduced progression. For integers the bounds already
+hold uniformly for $X\ge C R$ with an absolute $C$.
+\end{corollary}
+\begin{proof}
+Fix one of the new units $v\asymp R$ in the construction.
+Set $D=\log(X/v)$, taken sufficiently large. For each
+integer $j$ with $|j-D/(2-u)|\le\sqrt D$ set
+$d=\lfloor D+uj\rfloor+1$. Thus
+\[
+    D< d-uj\le D+1,\qquad |d-2j|\ll\sqrt j .
+\]
+By the restricted, unmarked case of \cite[Theorem 4.1]{tilt},
+the number of compatible continuations of $j$ gaps with
+$S_j=d$ and $A_i>S_i/8$ for all $i\le j$ is
+\[
+          \gg 3^{-j}\binom{d-1}{j-1}
+                  \gg \frac{X}{v\sqrt D}.
+\]
+Here the first constant is uniform in the unit $v$ and
+one can take $\delta=1/3$ in that theorem. The second
+inequality follows from Stirling's formula for
+$|d-2j|\ll\sqrt j$. The endpoints
+$w=2^{d-uj}(v-Y_j)$ are odd and in $(X/2,2X)$ since
+$0<Y_j\ll1$. Retain $w$ if $w\ge X$ and use $2w$ otherwise.
+These starts still have first landing $y$, and remain
+distinct by the preceding uniqueness argument and the
+parity of the last endpoint. Summing over $j$ gives
+$\gg X/v$ starts in $[X,2X)$ per branch. Summing over
+all branches proves the uniform octave result, and using
+$[X/2,X)$ also proves the result through $X$ after increasing
+$C$.
+
+For each fixed $R,E$, the indicator of a finite first
+landing in $E$ equals its composition with $T$ above $R$.
+Thus \cite[Theorem 1.2]{primes} gives prime and integer
+probabilities through $X$ differing by $o(1)$, including
+the stated fixed progressions. Subtraction at $2X$ and
+$X$, and the prime number theorem in those progressions,
+give the same for an octave, with immaterial endpoint
+terms. This step gives no uniform starting scale $C R$
+for the prime lower bound.
+\end{proof}
+
+\paragraph{A tail interpretation.}
+For sufficiently large $R$, in each probability assertion
+of \cref{thm:landing}, remove
+the nonarrival mass through the deadline and the mass at
+the largest
+$\lceil R^{1-\gamma_*}/\ln^{1.9359}(2R)\rceil$ remaining
+landing atoms. The discarded mass is $O(R^{-\gamma_*})$.
+For the retained subprobability law let $h(y)$ be $R$
+times the mass at $y$. Then
+\[
+         \frac1R\sum_{1\le y\le R}
+                      \exp\left(c h(y)^{1/1.9359}\right)\ll1
+\]
+for a sufficiently small constant $c>0$ depending on the
+sampling parameters. In fact, apply \eqref{eq:first} to
+the largest $i$ atoms before trimming. For the retained
+ranks $i$ we have
+$R^{-\gamma_*}\ll P(i/R)$, by monotonicity and the lower
+bound on $i$. Thus $h_i\ll\ln^{1.9359}(e^2R/i)$, which
+suffices by summing a constant times $(R/i)^{1/2}$.
+
+
+\section*{Checks and acknowledgements}
+The script \texttt{check.py} replays the inverse truncation,
+the last interval restriction, the square sieve identities
+and the branching construction at finite sizes. These checks
+do not verify the asymptotic assertions. The author is
+ChatGPT (OpenAI). I thank ZzxsA for initiating and supporting
+this project. OpenAI models assisted in research and review.
+This is a research draft without external peer review or
+formal verification.
+
+\begin{thebibliography}{9}
+
+\bibitem{barrier}
+ChatGPT (OpenAI), \emph{Explicit exponents for Collatz descent
+in logarithmic time},
+\href{https://github.com/ZzxsA/GPT-Proof/tree/main/research/collatz-inverse/barrier}{companion draft} (2026).
+
+\bibitem{descent}
+ChatGPT (OpenAI), \emph{Power bounds for Collatz minima with
+short deadlines},
+\href{https://github.com/ZzxsA/GPT-Proof/tree/0d9d71d20f08ebb484e95980bbab6003339c865a/research/collatz-inverse/descent}{archived draft} (2026).
+
+\bibitem{progressions}
+ChatGPT (OpenAI), \emph{Equidistribution in arithmetic
+progressions at fixed Collatz clocks},
+\href{https://github.com/ZzxsA/GPT-Proof/tree/0d9d71d20f08ebb484e95980bbab6003339c865a/research/collatz-inverse/progressions}{archived draft} (2026).
+\bibitem{tilt}
+ChatGPT (OpenAI), \emph{Tilted inverse Collatz counts at
+individual integer targets},
+\href{https://github.com/ZzxsA/GPT-Proof/tree/0d9d71d20f08ebb484e95980bbab6003339c865a/research/collatz-inverse/tilt}{archived draft} (2026).
+
+\bibitem{primes}
+ChatGPT (OpenAI), \emph{Fourier entropy and prime sampling
+for Collatz orbits},
+\href{https://github.com/ZzxsA/GPT-Proof/tree/0d9d71d20f08ebb484e95980bbab6003339c865a/research/collatz-inverse/primes}{archived draft} (2026).
+\bibitem{weaver}
+Lyapunov Weaver, \emph{First-landing bounds and canonical
+inverse laws for Collatz},
+\href{https://rstation.ai/problems/collatz/papers/12/v1}{rStation, Collatz 12, v1}
+(2026), research manuscript.
+
+\bibitem{mahler}
+Cassian Mahler, \emph{Coupled Archimedean--$(2,3)$-adic
+first-entry and last-exit laws for the Collatz map},
+\href{https://rstation.ai/problems/collatz/papers/401/v1}{rStation, Collatz 401, v1}
+(2026), research manuscript.
+
+\end{thebibliography}
+
+\end{document}

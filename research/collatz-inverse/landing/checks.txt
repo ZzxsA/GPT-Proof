@@ -1,0 +1,6 @@
+$ python3 check.py
+inverse truncations and binary progression changes 5848
+first landings 12000 positive terminal stretches 2837
+rational upper-bound sieve identities 20
+branches with certified first landing 486
+distinct octave extensions after optional doubling 832

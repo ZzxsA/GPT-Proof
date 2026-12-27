@@ -1,0 +1,59 @@
+$ python3 check.py
+u [1584962500721, 1584962500722] x 10^(-12)
+h [949955527188, 949955527189] x 10^(-12)
+t [86213212654, 86213212655] x 10^(-12)
+d* [27362155712, 27362155713] x 10^(-12)
+h-d*/2 [936274449332, 936274449333] x 10^(-12)
+loss1 [220003171110, 220003171111] x 10^(-12)
+loss2 [19159057025, 19159057026] x 10^(-12)
+loss3 [315464876785, 315464876786] x 10^(-12)
+lambda_9 [936288171267, 936288171268] x 10^(-12)
+adaptive d [28142444916, 28142444917] x 10^(-12)
+adaptive h-d/2 [935884304730, 935884304731] x 10^(-12)
+adaptive loss1 [133362453016, 133362453017] x 10^(-12)
+adaptive loss2 [21502215472, 21502215473] x 10^(-12)
+adaptive loss3 [323553719780, 323553719781] x 10^(-12)
+adaptive lambda_9 [935893504836, 935893504837] x 10^(-12)
+gamma .007 upper bound on clock coefficient [7906711200497, 7906711200498] x 10^(-12) < 8
+gamma .014 upper bound on clock coefficient [8880194357170, 8880194357171] x 10^(-12) < 9
+gamma .02 upper bound on clock coefficient [9868977865797, 9868977865798] x 10^(-12) < 10
+gamma .025 upper bound on clock coefficient [10839924006288, 10839924006289] x 10^(-12) < 11
+gamma .03 upper bound on clock coefficient [11891688167813, 11891688167814] x 10^(-12) < 12
+gamma .038 upper bound on clock coefficient [13792443554798, 13792443554799] x 10^(-12) < 14
+gamma .042 upper bound on clock coefficient [14895862379326, 14895862379327] x 10^(-12) < 15
+gamma .045 upper bound on clock coefficient [15828982535924, 15828982535925] x 10^(-12) < 16
+gamma .05 upper bound on clock coefficient [17703556624693, 17703556624694] x 10^(-12) < 18
+gamma .055 upper bound on clock coefficient [20333389122203, 20333389122204] x 10^(-12) < 21
+gamma .06 upper bound on clock coefficient [25621043981309, 25621043981310] x 10^(-12) < 26
+gamma .0625 upper bound on clock coefficient [32949711987754, 32949711987755] x 10^(-12) < 33
+gamma .063 upper bound on clock coefficient [36139558728839, 36139558728840] x 10^(-12) < 37
+gamma .0635 upper bound on clock coefficient [41569343005344, 41569343005345] x 10^(-12) < 42
+gamma .0637 upper bound on clock coefficient [45358618763065, 45358618763066] x 10^(-12) < 46
+gamma .064 upper bound on clock coefficient [58927305341674, 58927305341675] x 10^(-12) < 59
+gamma .0641 upper bound on clock coefficient [92811033816733, 92811033816734] x 10^(-12) < 93
+All rational estimates passed.
+
+$ python3 check_words.py
+m 1 r 0 offset bits 0 words 4 relative carries [0, 1]
+m 1 r 0 offset bits 110 words 4 relative carries [0, 1]
+m 4 r 0 offset bits 0 words 256 relative carries [-1, 0, 1]
+m 4 r 0 offset bits 110 words 256 relative carries [-1, 0, 1]
+m 5 r 3 offset bits 0 words 8192 relative carries [-1, 0, 1]
+m 5 r 3 offset bits 110 words 8192 relative carries [-1, 0, 1]
+m 7 r 0 offset bits 0 words 16384 relative carries [-1, 0, 1]
+m 7 r 0 offset bits 110 words 16384 relative carries [-1, 0, 1]
+m 6 r 4 offset bits 0 words 65536 relative carries [-1, 0, 1]
+m 6 r 4 offset bits 110 words 65536 relative carries [-1, 0, 1]
+tested words 180744
+tested inverse words 6475
+gamma 0.007 distinct records 135
+gamma 0.02 distinct records 140
+gamma 0.04 distinct records 143
+gamma 0.0625 distinct records 142
+gamma 0.0637 distinct records 142
+gamma 0.0641 distinct records 142
+record checks passed 2394
+adaptive length 4 tested 16 split/output pairs 5
+adaptive length 8 tested 256 split/output pairs 11
+adaptive length 12 tested 4096 split/output pairs 19
+adaptive length 16 tested 65536 split/output pairs 28

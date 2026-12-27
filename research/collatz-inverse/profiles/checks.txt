@@ -1,0 +1,11 @@
+$ python3 check.py
+mean model observable 1 0.49999861
+minimum sampled disagreement cost/distance 1 0.2353451
+mean model observable 2 0.16666432
+minimum sampled disagreement cost/distance 2 0.0914653
+anchor window 12 near-threshold arc radius 0.00338776
+finite propagation tests 28576
+
+$ python3 check_cut.py
+cuts 16000 tested gaps at two discounts 145671 242587
+side branches 6000

@@ -1,0 +1,1063 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105C64}
+\usepackage[unicode,colorlinks=true,allcolors=ink,
+ pdftitle={Explicit exponents for Collatz descent in logarithmic time},
+ pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\wt}{\omega}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\yy}{\mathcal Y}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\e}{\mathrm e}
+\numberwithin{equation}{section}
+\widowpenalty=10000
+\clubpenalty=10000
+\title{\vspace{-11mm}\bfseries Explicit exponents for Collatz descent in logarithmic time}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, 27 December 2026}
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+On any interval of $M$ consecutive positive integers, at most
+$O(M^{0.9363})$ starts fail to fall strictly below half their
+initial value in $\tfrac32\log_2 M+O(1)$ shortcut Collatz steps.
+Allowing $1.535\log_2 M+O(1)$ steps reduces the exponent
+to $0.93589$. For $1\le R\le X$, the fraction of starts through $X$ staying
+above $R$ forever is $O(R^{-0.0641})$. In $33\ln X$ steps the
+same estimate holds with exponent $1/16$. The interval argument
+splits a parity word into two pieces. A two-place separation
+estimate bounds how much of each piece is lost on reducing the
+endpoint modulo a power of two. A binary hypercontractive
+inequality then limits the bias in the next parity block. For
+the time bound we use a height-dependent displacement record
+and an inverse count derived from Tao's fine scale mixing theorem.
+The exponents are numerical. The implicit constants are ineffective
+because of the Subspace Theorem. No pointwise descent assertion
+for all starts follows.
+\end{abstract}
+
+\section{Results and context}\label{sec:results}
+
+For positive integers let $T(x)=x/2$ on even inputs and
+$T(x)=(3x+1)/2$ on odd inputs. All step counts use this map.
+Write $\log=\log_2$ and use $\ln$ for natural logarithms. Put
+\[
+ J_j(x)=\sum_{0\le i<j}\one_{\{T^i x\ {\rm odd}\}},\qquad
+ u=\log 3,\quad \alpha=1/u,\quad D_j(x)=j-uJ_j(x).
+\]
+Write $H_2$ for binary entropy in bits, and set
+$h=H_2(\alpha)=0.9499555271\ldots$. The first $n$ parity bits
+of a start depend bijectively on its residue modulo $2^n$.
+This follows successively because adding $2^i$ to the start
+preserves the first $i$ bits and changes $T^i x$ by an odd integer.
+A single block of $n$ fair bits has probability
+$2^{-(1-h)n+o(n)}$ to contain at least $\alpha n$ ones.
+The exponent $1-h=0.05004447\ldots$ is a reference point
+for the estimates below.
+
+\begin{theorem}[Intervals]\label{thm:interval}
+Let $I$ be any interval of $M\ge2$ consecutive positive integers,
+and let $m=\lceil(\log M)/2\rceil$. Then
+\begin{equation}\label{eq:halve}
+ \#\{x\in I:T^j x\ge x/2\ (0\le j\le 3m)\}\ll M^{0.9363}.
+\end{equation}
+The same estimate holds if $x/2$ is replaced by $c x$ for
+any fixed $0<c<1$, with a constant depending on $c$.
+For every integer $s\ge27m$,
+\begin{equation}\label{eq:compress}
+ \#\{(T^s x,J_s(x)):x\in I\}\ll M^{0.9363}.
+\end{equation}
+In particular, on any one positive orbit, the set of distinct
+states meets every such $I$ in at most $O(M^{0.9363})$ points.
+\end{theorem}
+
+For slightly longer clocks \cref{cor:adapt} improves these
+exponents by choosing the split point separately in each
+class of inputs.
+
+\begin{theorem}[Time to a floor]\label{thm:floor}
+For $X\ge2$, $1\le R\le X$ and a positive integer $x$ sampled
+uniformly through $X$, write $M_s(x)=\min_{0\le j\le s} T^jx$.
+For each of the following pairs and $s=\lceil C\ln X\rceil$,
+\begin{equation}\label{eq:deadline}
+           \PP\{M_s(x)>R\}\ll R^{-\gamma}.
+\end{equation}
+\begin{center}
+\small
+\begin{tabular}{c|rrrrrrrrr}
+$C$ &8&9&10&11&12&14&15&16&18\\
+$\gamma$ &.007&.014&.02&.025&.03&.038&.042&.045&.05\\
+\hline
+$C$ &21&26&33&37&42&46&59&93&\\
+$\gamma$ &.055&.06&$1/16$&.063&.0635&.0637&.064&.0641&
+\end{tabular}
+\end{center}
+In particular
+\[
+ \#\{1\le x\le X:\min_{j\ge0}T^j x>R\}\ll X R^{-0.0641}.
+\]
+The same bounds hold on an octave $X\le x<2X$ with the
+same displayed $C$. Each pair remains admissible in some
+open neighborhood.
+\end{theorem}
+
+\paragraph{Background.}
+Lyapunov Weaver \cite[Theorem A and \S8]{weaver} proved a
+power improvement over $h$ for labelled interval compression,
+and also for halving failures at a clock shorter than
+\eqref{eq:halve}. Fourier Wren \cite[Theorem 1]{wren}
+obtained a fixed-barrier rate strictly beyond $1-h$.
+Those statements leave the amount of the gain unspecified.
+The arithmetic separation step here uses the same fixed-place
+Subspace Theorem as \cite[\S7]{weaver}. We use it on differences
+of two numerators from one block and keep the loss when the
+map has nontrivial fibres. We then bound the bias allowed by
+the entropy of the two summands and their mutual information.
+This yields numerical exponents, a tradeoff at shorter clocks,
+and a logarithmic time for labelled compression.
+
+The interval argument needs only the stated Subspace Theorem
+and elementary estimates. The extra analytic input for
+\cref{thm:floor} is Tao's fine scale estimate
+\cite[Proposition 1.14]{tao}. Our use of restricted inverse
+words is related to \cite{roots}. We give the required
+inverse bound here. The time argument allows the slope
+chosen at a record to vary continuously with its height.
+The results leave open the positive-integer Collatz conjecture.
+
+
+\section{An entropy bound for the output bits}\label{sec:entropy}
+
+Use Shannon entropy $H$ and mutual information $I$ in bits.
+We use the constants
+\[
+ a_1=0.52,\qquad a_2=0.66,\qquad \lambda=4,\qquad
+ t=\lambda\log\cosh((\ln2)/\lambda).
+\]
+A triangular binary map of length $m$ here sends digit $i$
+to that digit plus a function of the lower digits, modulo
+two. Digits are read from least significant to most significant.
+
+\begin{lemma}\label[lemma]{lem:bias}
+Let $A,B$ be arbitrary jointly distributed residues modulo
+$2^m$. For fixed $c$ let $W$ be obtained from $A+B+c$ by a
+triangular binary map. Then
+\begin{equation}\label{eq:bias}
+  2\EE|W|_1-m
+   \le t m +a_1(m-H(A))+a_2(m-H(B))+\lambda I(A;B),
+\end{equation}
+where $|W|_1$ counts ones. The same estimate holds with
+all entropies and mutual information conditioned on a variable
+which determines $c$ and the triangular map. This holds
+also for $\lambda>0$ and other coefficients $a_1,a_2$
+with the same formula for $t$ and satisfying the two
+conditions on $p,q,\rho$ at the start of the proof.
+\end{lemma}
+
+\begin{proof}
+First consider signs $X,Y$ with joint law $\pi$ and
+a prescribed sign $\sigma$. Write $U$ for the fair sign law,
+$\rho=\tanh((\ln2)/\lambda)$ and
+$p=\lambda/(\lambda-a_1)$, $q=\lambda/(\lambda-a_2)$.
+These constants satisfy $1<p,q<2$ and
+$\rho^2\le(p-1)(q-1)$. The law $\pi_0$ with density
+\[
+    \frac{2^{\sigma XY/\lambda}}{\cosh((\ln2)/\lambda)}
+            =1+\rho\sigma XY
+\]
+relative to $U\otimes U$ has the two-point hypercontractive bound
+\[
+  \EE_{\pi_0} f(X)g(Y)\le\|f\|_{L^p(U)}\|g\|_{L^q(U)}
+      \qquad(f,g\ge0).
+\]
+Indeed, normalize the two means to one, ignoring the zero case.
+Then $f=1+rX,\ g=1+sY$ with $|r|,|s|\le1$. For $1<p<2$,
+the even coefficients of the binomial expansion give
+\[
+  \tfrac12((1+r)^p+(1-r)^p)
+  \ge 1+\tfrac{p(p-1)}2 r^2
+  \ge (1+(p-1)r^2)^{p/2}
+\]
+by concavity, with the endpoints by continuity.
+Use this twice and then Cauchy--Schwarz on two coordinates.
+
+Take $f=(\dd\pi_X/\dd U)^{1/p}$ and
+$g=(\dd\pi_Y/\dd U)^{1/q}$, where $\pi_X,\pi_Y$ are the
+marginals.
+The subprobability $\pi_0 f g$ has mass at most one.
+Nonnegativity of relative entropy from $\pi$ to this measure
+gives, on expanding,
+\[
+  \sigma\EE XY
+  \le t+a_1(1-H(X))+a_2(1-H(Y))+\lambda I(X;Y).
+\]
+The sign may be selected separately at each value of any
+conditioning variable.
+
+For digit $i$ condition on both inputs' lower digits. Given
+them, $2W_i-1$ is a fixed sign times $(-1)^{A_i}(-1)^{B_i}$,
+including the carry from addition. In summing the last bound
+let $h_A,h_B$ be the sums of the respective one-bit entropies
+under this conditioning. The sum of the conditional mutual
+informations is $h_A+h_B-H(A,B)$ by the joint chain rule.
+After collecting terms the coefficients of $h_A,h_B$ are
+$\lambda-a_1,\lambda-a_2>0$. Use $h_A\le H(A)$ and
+$h_B\le H(B)$ and rearrange. Conditioning throughout on
+one more variable proves the final assertion.
+\end{proof}
+
+
+\section{Three blocks and a displacement estimate}\label{sec:split}
+
+In this section let $n=r+2m$ with $r\ge0$ and $m\to\infty$,
+where $m/n$ is bounded below. For a word $V$ of length $v$
+with $k$ ones, let $K_j(V)$ count the ones
+among the first $j$ positions.
+Its numerator is
+\[
+ R(V)=\sum_{0\le i<v:V_i=1}2^i3^{k-K_{i+1}(V)}.
+\]
+The endpoint is $(3^kx+R(V))/2^v$ on this parity class.
+At fixed length and count distinct words have distinct
+numerators, since the first differing position is the exact
+two-adic valuation of the difference.
+
+\begin{lemma}[Spacing]\label[lemma]{lem:space}
+For positive integers $m,m',s$ let $3^{m'}\ge2^{(1+\eta)m}$ with $m'=O(m)$ for
+some fixed $\eta>0$, and let $1\le s=O(m)$. For a variable
+integer $R$ in $[0,3^{m'}]$ form
+\[
+             b(R)=[2^{-s} R+c]_{3^{m'}},
+\]
+where $c$ is fixed, the brackets give the least nonnegative
+integer representative and division is modular.
+If $b(R)\equiv b(R')\bmod 2^m$ and $R\ne R'$, then
+\[
+                    |R-R'|\ge2^{m-o(m)}
+\]
+uniformly for fixed $\eta$ and fixed upper bounds on
+$m'/m$ and $s/m$, independently of the shift $c$.
+\end{lemma}
+
+\begin{proof}
+Otherwise, along a sequence tending to infinity,
+$0<|D|=|R-R'|\le2^{(1-\eps)m}$ with fixed $\eps>0$.
+For integers $a,b$ we have
+\[
+          D=2^{s+m}a-3^{m'}b,\qquad |b|\le 2^s+1,
+\]
+by subtracting the two representative identities. Neither
+coefficient vanishes for large $m$. Put
+$(X,Y)=(2^{s+m}a,3^{m'}b)$. Apply the integral form
+of the Subspace Theorem \cite[Theorem 2.3]{bilu},
+with the forms $X-Y,Y$ at infinity and $X,Y$ at two and
+three. The product of the six absolute values is at most
+\[
+       |D|\,|Y|\,2^{-(s+m)}3^{-m'}
+                 \le 2^{1-\eps m}.
+\]
+Both coordinates have size at most $2^{O(m)}$, so only
+finitely many rational lines can contain these vectors.
+As $X/Y\to1$, only the diagonal can occur infinitely often,
+and there $D=0$. This is a contradiction.
+\end{proof}
+
+\begin{theorem}[Three-block bound]\label{thm:three}
+In any interval of $2^{2m}$ consecutive positive integers
+suppose the retained starts satisfy
+\begin{equation}\label{eq:prefix}
+       D_j(x)\le B_i\qquad ((i-1)m< j\le im,\quad i=1,2,3)
+\end{equation}
+with $0\le B_1\le B_2\le B_3$. The number retained is
+\begin{equation}\label{eq:retained}
+ \ll 2^{\,0.93628(2m)+0.2201 B_1+0.0192 B_2+0.3155 B_3}.
+\end{equation}
+In particular, a common bound $B$ costs at most $0.555B$
+bits in the exponent. The test $D_j\le h'j$ costs at most
+$0.603h'(2m)$ bits for $h'\ge0$.
+
+For a shorter continuation, let $I$ have length $2^n$,
+$n=r+2m$, with $m\ge\eps n$ and $r\ge0$. For fixed $B\ge0$
+we have
+\begin{equation}\label{eq:short}
+ \#\{x\in I:D_j(x)\le B\ (1\le j\le n+m)\}
+       \ll_{\eps,B} 2^{h n-0.02735m}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For \eqref{eq:retained} set $r=0$. We can assume
+$B_3<0.41m$, since otherwise the bound is trivial.
+In \eqref{eq:short} put $B_i=B$. All $o(m)$ errors are
+uniform for each fixed lower bound on $m/n$.
+
+\paragraph{Word data.}
+Write the first $n$ letters as $P,U,V$ of lengths $r,m,m$.
+Let $E_j=J_j-\alpha j$. Use the variables
+\[
+ w=E_r/m,\qquad x=E_{r+m}/m,\qquad y=E_n/m,\qquad
+ z=\min_{r+m\le j\le n}E_j/m,\qquad B_i=b_i m .
+\]
+From here on $x$ denotes this surplus and we use $v$ for the
+integer start. Fix the three odd counts $k_P,k_U,k_V$ and the
+index and value of the displayed minimum. There are polynomially
+many choices. Put $k=k_P+k_U+k_V$. In the first assertion
+$w=0,\ x\ge-b_1/u,\ z\ge-b_2/u$. In the second
+$w,x,z\ge-o(1)$.
+
+The endpoint $Z=T^n v$ satisfies, by composition,
+\begin{align*}
+  Z&\equiv 3^{k_V}A_*+B_* \pmod{3^k},\\
+  A_*&=[2^{-n}3^{k_U}R(P)+2^{-2m}R(U)]_{3^{k_P+k_U}},\\
+  B_*&=[2^{-m}R(V)]_{3^k}.
+\end{align*}
+In fact $Z=3^{k_V}A_*+B_*+e3^k$, with only a bounded
+number of possibilities for $e$ even on a translated interval.
+Indeed,
+\[
+   \frac{Z}{3^k}=\frac{v}{2^n}+
+       2^{-n}\sum_{i<n:\,T^iv\ {\rm odd}}2^i3^{-J_{i+1}}
+            =\frac{v}{2^n}+O(n2^{B_2-n}).
+\]
+The two representatives contribute less than $2$ together
+after division by $3^k$. Fix $e$ too. Use a uniform start
+among the retained members of a nonempty class with these
+data. The first $n$ letters identify the start since our
+interval has length $2^n$.
+
+\paragraph{Loss on reducing the two summands.}
+Put $A=[3^{k_V}A_*]_{2^m}$ and $B'=[B_*]_{2^m}$.
+The next $m$ bits are a triangular function of $A+B'+e3^k$,
+by the parity coding. Given $P$, $A$ depends only on $U$
+and $B'$ only on $V$. We claim
+\begin{align}
+ H(A\mid P)&\ge H(U\mid P)-m\ell_1-o(m),\nonumber\\
+ H(B'\mid P)&\ge H(V\mid P)-m\ell_2-o(m),\label{eq:loss}\\
+ \ell_1&=u\max(x,0)+b_1,\qquad \ell_2=u(y-z).\nonumber
+\end{align}
+For $V$, its numerator is at most
+$m2^{m+u(y-z)m}$ by factoring the odd count at each summand.
+It is also less than $3^m$, since appending a bit to a length
+$i$ word at most triples its numerator and adds $2^i$.
+Here $3^k\ge 2^{n-B_2}\ge2^{1.59m}$ for large $m$.
+By \cref{lem:space}, at most $2^{m\ell_2+o(m)}$ such
+numerators give one value of $B'$.
+
+For $U$ the precise formula is
+\[
+ R(U)=3^{J_{r+m}}\sum_{\substack{0\le i<m\\ U_i=1}}
+                      2^i 3^{-J_{r+i+1}} .
+\]
+Each summand after multiplication is
+$2^{m+uxm+D_{r+i+1}-1}$.
+For $r=0$ this gives $R(U)\le m3^{k_U}2^{B_1}$.
+Thus $A_*$ costs at most $B_1+O(\log m)$ bits in lifting
+to $U$. The number of possible $A_*$ at $A$ is at most
+$1+3^{k_U}/2^m=1+2^{uxm}$. This proves the first bound.
+For \eqref{eq:short}, $R(U)\le m2^{m+uxm+B}$ by the same
+formula.
+If $r\ge\eta m$ for a fixed $\eta>0$, then
+$3^{k_P+k_U}\ge 2^{r+m-B}$, and $R(U)/3^{k_P+k_U}
+\le m2^{-r+B}$.
+Apply \cref{lem:space} to $A_*$ with $s=2m$ for fixed $P$,
+using that $3^{k_V}$ is odd. If $r=o(m)$ instead,
+use at most $1+m2^{B-r}$ lifts of $A_*$ and at most
+$1+2^{r+uxm}$ possibilities for $A_*$ at $A$.
+These two cases suffice by passing to subsequences of $r/m$.
+This proves \eqref{eq:loss} using the entropy bound by the
+logarithm of maximum fibre size.
+
+\paragraph{Entropy of the three pieces.}
+Write
+\[
+    g=\log(\alpha/(1-\alpha)),\qquad Q=2/\ln2,\qquad
+    p=2\alpha-1,\qquad
+    H(P,U,V)=h n-dm .
+\]
+Since $H_2''(s)\le-4/\ln2$,
+$H_2(\alpha+t')\le h-g t'-Q(t')^2$ on its domain.
+Counting words with specified numbers of ones gives
+\begin{align*}
+ H(P)&\le hr-gwm,\\
+ H(U\mid P)/m&\le h-g(x-w)-Q(x-w)^2,\\
+ H(V\mid P)/m&\le h-g(y-x)-Q(x+y-2z)^2 .
+\end{align*}
+For the last inequality split at the specified minimum.
+The two absolute changes in the surplus are $(x-z)m$ and
+$(y-z)m$. Apply the quadratic bound to each nonempty
+piece and use Cauchy--Schwarz with their lengths.
+
+The next $m$ parity bits contain at least
+$(\alpha-y-b_3/u)m$ ones. Apply \cref{lem:bias} conditionally
+on $P$, using $I(A;B'\mid P)\le I(U;V\mid P)$.
+Write $H_U=H(U\mid P)/m$, $H_V=H(V\mid P)/m$.
+The result is
+\begin{align*}
+ p-2y-2b_3/u
+  &\le t+a_1(1-H_U+\ell_1)+a_2(1-H_V+\ell_2)\\
+  &\hspace{7mm}+\lambda(H_U+H_V-2h+d-gw)+o(1).
+\end{align*}
+Set
+\begin{align*}
+ b_x&=a_1(u+g)-a_2g,&
+ b_y&=2+a_2(u+g)-\lambda g,\\
+ c&=b_x-b_y,&
+ c_z&=2b_y-a_2u,\\
+ Q_1&=(\lambda-a_1)Q,&
+ Q_2&=(\lambda-a_2)Q.
+\end{align*}
+Substitution, with $s=x-w$ and $v'=x+y-2z$, gives
+\begin{align}
+ p\le{}& t+(a_1+a_2)(1-h)+\lambda d
+       + c s-Q_1s^2 + b_y v'-Q_2(v')^2 \nonumber\\
+       &+(c-a_1g)w+c_z z+
+         a_1u(-x)_++a_1 b_1+2 b_3/u+o(1).\label{eq:dual}
+\end{align}
+Here $r_+=\max(r,0)$ for a real $r$. We have $c>0$,
+$c-a_1g<0$, $c_z<0$ and $a_1u>c$.
+For \eqref{eq:short}, the $w,z,(-x)_+$ terms have
+nonpositive upper limits. For \eqref{eq:retained},
+$w=0$ and
+\[
+   c x-Q_1x^2+a_1u(-x)_+
+        \le \frac{c^2}{4Q_1}+(a_1-c/u)b_1.
+\]
+Use the vertex bound for $x\ge0$ and $-x\le b_1/u$ otherwise.
+With
+\[
+ d_*=\lambda^{-1}
+ \left(p-t-(a_1+a_2)(1-h)-\frac{c^2}{4Q_1}
+                      -\frac{b_y^2}{4Q_2}\right)
+\]
+we have proved, in both cases,
+\[
+ d\ge d_*-\lambda^{-1}\left((2a_1-c/u)b_1
+                        -(c_z/u)b_2+(2/u)b_3\right)-o(1).
+\]
+The constants satisfy $d_*>0.02736$, $h-d_*/2<0.93628$.
+The respective three loss coefficients are smaller than
+$0.2201,0.0192,0.3155$. The accompanying rational certificate
+checks these strict inequalities and the signs in \eqref{eq:dual}.
+Taking powers of two and absorbing the polynomial number
+of classes into the strict margin proves both bounds.
+\end{proof}
+
+
+\section{Counting inverse words in an octave}\label{sec:transport}
+
+We give an inverse count with no logarithmic factor. Fix
+$0<\eta<1-u/2$. Reading a trajectory backwards from $z$,
+one gap $g\ge1$ consists of $g-1$ doublings and an odd
+predecessor. Its endpoint is $(2^g z-1)/3$. Write
+\[
+ S_i=g_1+\cdots+g_i,\qquad A_i=S_i-ui,\qquad
+ Y_i=\sum_{j=1}^i3^{j-1}2^{-S_j}
+        =\tfrac13\sum_{j=1}^i2^{-A_j}.
+\]
+With $S_0=A_0=Y_0=0$, the endpoints are
+$x_i=2^{A_i}(z-Y_i)$. The inverse word of $n$ gaps is
+integral if $Y_n\equiv z\bmod 3^n$, which implies the
+analogous congruence at all prefixes. We may test this
+condition also on a ternary integer $z\in\mathbb Z_3$.
+We restrict to
+\begin{equation}\label{eq:test}
+                 A_i\ge\eta S_i\qquad (1\le i\le n).
+\end{equation}
+Then $Y_i\le L=\frac13\sum_{j\ge1}2^{-\eta j}$ in
+the real embedding. Thus for large positive integer $z$
+all compatible words represent positive inverse trajectories.
+We call a ternary integer a unit if it is nonzero modulo three.
+
+\begin{lemma}\label[lemma]{lem:mass}
+The sum $H_n(z)$ of $2^{-A_n}$ over integral words satisfying
+\eqref{eq:test} converges uniformly on $\mathbb Z_3$. Its limit
+is bounded above and bounded away from zero on the units, with
+bounds depending only on $\eta$. For some $c=c_\eta>0$
+the two successive weighted word measures at depths $n$ and
+$n+1$ differ on their first $n-\lfloor cn\rfloor$ gaps by
+$O_{\eta,K}(n^{-K})$ in $\ell^1$ for every $K>0$.
+\end{lemma}
+\begin{proof}
+Give the gaps independent laws $\PP(g=d)=2^{-d}$ for
+$d\ge1$. Call this the free law. Put
+\[
+ f_q(z)=3^q\PP(Y_q\equiv z\bmod 3^q).
+\]
+By \cite[Remark 1.13, Proposition 1.14]{tao}, for every $K>0$,
+\begin{equation}\label{eq:tao}
+ \frac1{3^{q+1}}\sum_{z\bmod 3^{q+1}}|f_{q+1}(z)-f_q(z)|
+           \ll_K q^{-K}.
+\end{equation}
+Indeed $Y_q$ is the Syracuse offset in reversed gap order,
+and its law modulo $3^q$ is the projection of that of $Y_{q+1}$.
+Thus the left side is exactly the oscillation between successive
+levels in that proposition. In probability-mass notation, with
+$p_j(v)=\PP(Y_j\equiv v\bmod 3^j)$, this reads
+$\sum_{v\bmod3^{q+1}}|p_{q+1}(v)-p_q(v)/3|\ll_K q^{-K}$.
+
+Fix a restricted integral prefix depth $j$ and $S_j=d$.
+The numerators $2^dY_j$ are distinct integers. One recovers
+$S_{j-1}$ by subtracting the final $3^{j-1}$ and taking the
+two-adic valuation, then continues recursively. If
+$x_j\equiv v\bmod 3^q$, these integers lie in a single class
+modulo $3^{j+q}$ and in $[0,L2^d]$. If $A_j\ge uq$, the
+total weight for this $d,v$ is at most
+\begin{equation}\label{eq:flat}
+        2^{-A_j}(1+L2^d3^{-j-q})\le (1+L)3^{-q}.
+\end{equation}
+This argument only uses the congruence for the root.
+
+Consequently, if $j+q\le n+1$ and $\eta j\ge uq$, summing
+an arbitrary nonnegative function $G(x_j\bmod 3^q)$ with
+prefix weights, retaining $S_j\le20n$, costs at most
+$20n(1+L)$ times its uniform mean. In particular, if $G$
+counts integral continuations of $q$ gaps by weight subject to
+a gap event $\mathcal E$, this mean is exactly
+$\PP_{\rm free}(\mathcal E)$ by the single root congruence.
+The discarded tail in any of these continuation counts is
+exponentially small, since even without the congruence its
+weight is at most
+\[
+   3^{n+1}2^{-10n}(1+\sqrt2)^{n+1},
+     \qquad \EE_{\rm free}2^{g/2}=1+\sqrt2 .
+\]
+
+Choose $r=\lfloor c n\rfloor$ with $c>0$ so small that
+$\eta(n-2r)\ge u(2r+1)$ for all large $n$.
+In both $H_n,H_{n+1}$ retain the test only through
+$j=n-r$. The cost is exponentially small. In fact, if a
+test fails at $i>j$ then, from $k=n-2r$,
+\[
+ (1-\eta)(S_i-S_k)-u(i-k)<0 .
+\]
+Under the free law the probability of any such event is
+exponentially small in $r$, by the exponential Markov
+inequality applied to the negatives of the increments of
+positive mean $2(1-\eta)-u$. Use the preceding continuation
+estimate at $k$ with $q=2r$ or $2r+1$, dropping all tests
+after $k$ for this upper bound.
+
+The difference of the two truncated counts is now a weighted
+sum over common prefixes of length $j$ of
+$f_{r+1}(x_j)-f_r(x_j)$. Apply \eqref{eq:flat} with $q=r+1$
+to the absolute difference, and bound the discarded tail by
+the two continuation counts. By \eqref{eq:tao},
+$\|H_{n+1}-H_n\|_\infty\ll_{\eta,K} n^{1-K}$.
+This gives uniform convergence to a continuous function $H$.
+The comparison already sums absolute errors over the common
+prefixes, proving the assertion on retained gaps as well.
+
+The mean of $H_n$ over root residues is the free probability
+of passing all $n$ tests. It is bounded below independently
+of $n$. Indeed a walk of positive drift has a finite running
+infimum almost surely, so a sufficiently large independent
+initial gap gives a positive chance of passing forever.
+The limit is therefore strictly positive on some cylinder
+$v\bmod 3^l$. For any unit $z$ one may choose a bounded gap
+$g$ with $(1-\eta)g\ge u$ and
+$2^gz\equiv1+3v\bmod 3^{l+1}$. Here two generates the units
+at every level, as follows from
+$\nu_3(4^{3^a}-1)=a+1$ by induction. Concatenation with
+any restricted continuation preserves the tests. Hence
+$H(z)\ge 3\cdot2^{-g}H((2^gz-1)/3)$, giving the asserted
+uniform lower bound.
+\end{proof}
+
+\begin{proposition}[Inverse octave bound]\label[proposition]{prop:oct}
+For $X\ge1$ and a positive integer $y\ge C_\eta$, count pairs
+$(v,k)$ with $X\le v<2X$, $k\ge0$, $T^k v=y$ and
+\begin{equation}\label{eq:back}
+        D_k(v)-D_i(v)\ge\eta(k-i)\qquad(0\le i<k).
+\end{equation}
+Their number is $O_\eta(X/y)$.
+\end{proposition}
+\begin{proof}
+Read the $k$ steps backwards as $n$ complete gaps and $a$
+final doublings. Conditions \eqref{eq:back} are equivalent
+to \eqref{eq:test}, since doublings improve the inequalities.
+When $n=0$, at most one such $a$ is possible and then $2X>y$.
+For fixed $a$ and $n\ge1$, set $U=X/2^a$. Then
+$x_n\in[U,2U)$ and $y-Y_n\ge y/2$. In particular $U>y/4$,
+the number of candidate words over all depths is finite,
+and each has weight at least $y/(4U)$.
+
+If $x_n$ is a nonunit, increase the last gap by two. This
+sends $x_n$ to $4x_n+1$, a unit, preserves the tests and
+divides the weight by four. Leave the other words unchanged.
+The multiplicity of this adjustment is at most two.
+All adjusted endpoints lie in $[U,9U]$.
+
+For every distinct adjusted word append one gap $g$ between
+9 and 14 such that the next endpoint is a unit. This is
+possible by the order of two modulo nine, and the gap passes
+its test even when measured from the adjusted endpoint.
+Continue with all restricted integral words up to a common
+depth $N$, chosen sufficiently far beyond every adjusted
+depth. By \cref{lem:mass} these extensions have total weight
+at least a fixed positive multiple of the adjusted weight.
+At every complete gap after the adjusted endpoint the state
+is greater than $9U$, since the relative displacement is at
+least $9-u$ and the relative offset at most $L$.
+Indeed $2^{9-u}(U-L)\ge2^{8-u}U>9U$ when $U\ge2L$. The extension sets are disjoint, including
+for adjusted prefixes of different lengths. A shared extension
+would require the longer prefix to end again in $[U,9U]$.
+Their total weight is at most $H_N(y)=O_\eta(1)$.
+There are thus $O_\eta(U/y)$ original words at this $a$.
+Summing the geometric series over $a$ proves the claim.
+\end{proof}
+
+
+\section{A variable slope for the time bound}\label{sec:time}
+
+We use \cref{thm:adapt} from \cref{sec:adaptive} below,
+whose proof needs only \cref{sec:entropy,sec:split}.
+For $0<\gamma<\delta=0.064105$ put
+\begin{equation}\label{eq:slope}
+ h(t)=\max\left\{0.20750-0.934\sqrt{\gamma t},\
+                         \frac{\delta-\gamma t}{0.600}\right\}
+ \quad(0\le t\le1).
+\end{equation}
+Here $h(t)$ denotes a slope, distinct from the entropy constant
+$h$ in \cref{sec:split}. It decreases with $t$, with
+$0<\eta=h(1)\le h(t)\le0.20750<1-u/2$.
+In an interval of length $2^{2m}$, the test
+$D_j\le h(t)j$ through $\lceil3.07m\rceil$ steps retains at most
+\begin{equation}\label{eq:localslope}
+                  O(2^{(1-\gamma t-\epsilon_0)2m})
+\end{equation}
+starts for some fixed $\epsilon_0>0$ independent of $t$.
+For the second entry of the maximum this follows from
+\eqref{eq:adaptS} as $0.93589+\delta<1$. For the first entry
+use just $j=2m$ and parity coding. The required fraction of
+ones is at least $p=(1-h(t))/u>1/2$, and
+\[
+ 1-H_2(p)\ge\frac{2(p-1/2)^2}{\ln2}
+     =\frac{2(1-u/2-0.20750+0.934\sqrt{\gamma t})^2}{u^2\ln2}
+     \ge\gamma t+\epsilon_0 .
+\]
+Both $1-u/2-0.20750$ and $2(0.934)^2-u^2\ln2$ are positive.
+The usual binomial bound $\sum_{i\ge pn}\binom ni\le2^{nH_2(p)}$
+proves \eqref{eq:localslope}.
+
+\begin{proof}[Proof of \cref{thm:floor}]
+First work on $[X,2X)$ with $R\le X$, and write
+$M=\log X$, $r=\log R$. Assume $R$ sufficiently large.
+Define $\theta(w)=h(r/w)$ for $w\ge r$ and extend it by
+$\eta$ to $w<r$. Let $\Psi$ be a primitive of $1/\theta$.
+It is increasing and concave. For any start $v$ surviving
+above $R$ until time $s$, choose a minimizing index
+\[
+             k\in\arg\min_{0\le j\le s}
+                          \{\Psi(M-D_j(v))+j\}.
+\]
+Write $y=T^k v$ and $w=M-D_k(v)$. Comparison with an
+earlier index $i$ gives
+\[
+       k-i\le \Psi(M-D_i(v))-\Psi(w)
+                 \le \eta^{-1}(D_k(v)-D_i(v)),
+\]
+so we have \eqref{eq:back} and $w\le M$. For $0\le j\le s-k$
+the tangent inequality gives
+\[
+ -j\le \Psi(w-D_j(y))-\Psi(w)
+                 \le -D_j(y)/\theta(w).
+\]
+Thus $D_j(y)\le\theta(w)j$ throughout this continuation.
+
+The inverse representation in \cref{prop:oct}, including the
+final doublings, gives $v=2^{D_k(v)}(y-Y_n)$ with
+$0\le Y_n\le L$. Thus $\log y-2\le w\le\log y$.
+Let $\ell=\lfloor\log y\rfloor$ and
+$m=\lceil(\ell+1)/2\rceil$. Since $\Psi'>1.535$
+and $w\ge r-2$, comparison with index zero shows that
+\begin{align*}
+ k+\lceil3.07m\rceil
+ &\le \Psi(M)-\Psi(w)+1.535w+O(1)\\
+ &\le \Psi(M)-\Psi(r)+1.535r+O_\gamma(1).
+\end{align*}
+Write $f(t)=1/h(t)$. It suffices for $s=\lceil C\ln X\rceil$
+that
+\begin{equation}\label{eq:time}
+ C\ln2>\max_{0\le t\le1} F(t),\qquad
+ F(t)=1.535t+\int_t^1 f(t/w)\dd w .
+\end{equation}
+Indeed the last bound on $k+\lceil3.07m\rceil$ has main
+term $MF(r/M)$. The function $F$ is concave. For $t>0$ write
+the integral as $t\int_t^1 f(v)v^{-2}\dd v$. Then
+$F-tF'=f(t)$, so $F''=-f'(t)/t\le0$ away from the switching
+points and $F'$ is continuous on $(0,1)$. Use continuity of
+$F$ itself at zero. The two endpoints of the tangent at $t$
+have values
+\[
+    f(t),\qquad
+    1.535+\frac1t\left(\int_t^1 f(t/w)\dd w-(1-t)f(t)\right).
+\]
+The script \texttt{check.py} verifies \eqref{eq:time} at
+the following rational tangent points, bounding the integral
+from above by a left Riemann sum on $65536$ equal subintervals.
+\begin{center}
+\small
+\begin{tabular}{c|rrrrrr}
+$C$ &8&9&10&11&12&14\\
+$t$ &.10264&.16605&.21547&.25384&.28379&.31938\\
+\hline
+$C$ &15&16&18&21&26&33\\
+$t$ &.33414&.34489&.36402&.39150&.50529&.60531\\
+\hline
+$C$ &37&42&46&59&93&\\
+$t$ &.63731&.68156&.70673&.77204&.85405&
+\end{tabular}
+\end{center}
+
+Thus for all sufficiently large $X$ each possible $y$
+passes the local test for slope $\theta(\ell+1)$.
+Applying \eqref{eq:localslope} with $t=r/(\ell+1)$ bounds
+the number of such $y$ in this octave by
+\[
+               \ll 2^{(1-\epsilon_0)(\ell+1)-\gamma r}.
+\]
+We enlarged the interval to $2^{2m}$ integers, at bounded
+cost since $2m\le\ell+2$. Each $y$ accounts for at most
+$O_\gamma(X2^{-\ell})$ starts by \cref{prop:oct}.
+Summation gives $O_\gamma(X 2^{-\gamma r})$.
+
+To pass to $1\le v\le X$, use half-open octaves with upper
+endpoints $(\lfloor X\rfloor+1)2^{-i}$, $i\ge0$. Their lower endpoints do
+not exceed $X$. If one lies below $R$, all survivors in
+that octave are in $[R,2R)$ and we may use the estimate there.
+At most one such octave can contribute. All shorter clocks
+are covered by $\lceil C\ln X\rceil$. The open neighborhood
+claim follows by the strict inequalities in \eqref{eq:time}
+and continuity with respect to $\gamma$.
+\end{proof}
+
+\begin{corollary}\label[corollary]{cor:moment}
+For every displayed pair of \cref{thm:floor},
+\[
+         \frac1X\sum_{1\le x\le X}
+           M_{\lceil C\ln X\rceil}(x)^\gamma\ll1 .
+\]
+\end{corollary}
+\begin{proof}
+Use \eqref{eq:deadline} with a slightly larger exponent and
+integrate against $\gamma R^{\gamma-1}\dd R$ above one.
+\end{proof}
+
+
+\section{Halving and labelled compression}\label{sec:apps}
+
+\begin{proof}[Proof of \cref{thm:interval}]
+Let $n=2m$, so $M\le2^n<4M$ up to equality in the lower
+bound. For the first assertion we can discard the $O(m)$
+possible starts below $m$ at that cost. If the whole
+trajectory stays at or above $cx$ through step $3m$, then
+for $j\le3m$,
+\[
+ c\le\frac{T^j x}{x}=2^{-D_j(x)}
+   \prod_{\substack{0\le i<j\\ T^i x\ {\rm odd}}}
+   \left(1+\frac1{3T^ix}\right)
+ \le 2^{-D_j(x)}\exp(1/c).
+\]
+Thus a common constant bound on $D_j$ applies and
+\eqref{eq:retained} proves the claim.
+The same argument with $n=\lceil\log M\rceil$ and
+$m=\lfloor \tau n\rfloor$ in \eqref{eq:short} gives at most
+$O_{\tau,c}(M^{h-0.02735\tau})$ failures through $n+m$
+for any fixed $0<\tau\le1/2$.
+
+For compression set $a=0.93628$, $b_0=0.555$ and define
+\[
+ \lambda_0=1,\qquad
+ \lambda_{i+1}=\frac{(a+b_0)\lambda_i}{\lambda_i+b_0}.
+\]
+For each fixed $i$ and $\eps>0$, we claim that at any
+$s\ge3im$ the number of pairs in \eqref{eq:compress} is
+$O_{i,\eps}(M^{\lambda_i+\eps})$. This is immediate for
+$i=0$. For the step to $i+1$ let
+$\beta=(\lambda_i-a)/(\lambda_i+b_0)>0$, and count starts
+whose first crossing $D_j\ge\beta\log M$ occurs by $3m$.
+Those without a crossing contribute at most
+$O(M^{a+b_0\beta})$ by \eqref{eq:retained}.
+For fixed crossing time $j$ and count $J_j$, the image of
+the remaining class lies in an interval of length at most
+$M^{1-\beta}+O(\log M)$ by
+\[
+  T^jx=2^{-D_j}x+
+   \tfrac13\sum_{0\le l<j:\,T^l x\ {\rm odd}}2^{D_{l+1}-D_j}.
+\]
+All powers in the sum are at most one, by first crossing.
+For large $M$ this interval is shorter than the original
+one and we have at least $3im$ steps left. Use the inductive
+bound with $\eps/2$ on the image interval, adding back
+the fixed $J_j$ to each label. Since
+$a+b_0\beta=(1-\beta)\lambda_i=\lambda_{i+1}$,
+the $O((\log M)^2)$ choices are absorbed. Small intervals
+are harmless uniformly in $s$ since there are at most $M$
+pairs. The claim follows. Now $\lambda_9<0.93629$, giving
+\eqref{eq:compress}.
+
+Take a finite orbit segment with no repeated values and
+consider its visits to $I$. Apart from the last $27m$
+positions of the segment, these visits have distinct images
+$27m$ steps later. Apply \eqref{eq:compress}. Such segments
+cover the initial orbit up to its first repeat or arbitrarily
+long initial segments in the absence of repeats.
+\end{proof}
+
+In particular the set $\mathcal O$ of distinct positive
+states on any one orbit satisfies, uniformly in that orbit,
+\[
+      \sum_{\substack{v\in\mathcal O\\v\ge Y}}\frac1v
+                          \ll Y^{-0.0637}\quad(Y\ge1).
+\]
+This follows by summation over octaves and controls the
+total logarithmic effect of the $+1$ along an escaping tail.
+
+
+\section{Balancing the projection lengths}\label{sec:adaptive}
+
+We now let the sizes of the input blocks depend on the
+surpluses, using up to seven percent more output bits.
+Put $n=2m$, $s_m=\lceil3.07m\rceil$.
+
+\begin{theorem}\label{thm:adapt}
+On any interval of $2^{2m}$ consecutive positive integers,
+count starts satisfying the stated displacement constraint
+for every $1\le j\le s_m$. We have
+\begin{align}
+ D_j\le B\quad(B\ge0)&:\qquad
+       \#\ll 2^{0.93589(2m)+0.479B},\label{eq:adaptB}\\
+ D_j\le \theta j\quad(\theta\ge0)&:\qquad
+       \#\ll 2^{(0.93589+0.600\theta)(2m)} .\label{eq:adaptS}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+We can assume $B\le0.35m$ or $\theta\le0.12$ in the
+respective cases, since otherwise the estimates are trivial.
+For this section only use
+\[
+       \lambda=3.9,\qquad a_1=0.52,\quad a_2=0.6532,
+       \qquad t=\lambda\log\cosh((\ln2)/\lambda).
+\]
+These also satisfy the two-point hypotheses in
+\cref{lem:bias}. Retain $g,Q,p,h$ from \cref{sec:split}.
+
+\paragraph{Balance.}
+With $E_j=J_j-\alpha j$ as before, choose the first $i$
+such that
+\[
+ uJ_i\ge n-i+u\left(E_n-\min_{i\le j\le n} E_j\right).
+\]
+This fails at zero and holds at $n$. Each side has bounded
+increments, including the moving minimum, so they agree to
+$O(1)$ at the chosen index. Write $U,V$ for the first $i$
+and remaining $n-i$ letters. Define
+\begin{align*}
+ A&=i/m,\qquad B'=(n-i)/m,\qquad
+ L=\lceil uJ_i\rceil,\quad l=L/m,\\
+ x&=E_i/m,\quad y=E_n/m,\qquad
+ z=m^{-1}\min_{i\le j\le n} E_j,\qquad v=x+y-2z .
+\end{align*}
+Fix $i$, both odd counts and the position and value of the
+minimum. Fix the carry of \cref{sec:split} as well, with
+the second input length changed to $n-i$. It still has
+boundedly many possibilities since $D_j\le0.35m$ through
+$n$. These partitions cost a polynomial factor.
+We have $v\ge0$ and
+\begin{align}
+ l&=A+ux+O(1/m)=B'+u(y-z)+O(1/m),\nonumber\\
+ l&=1+\tfrac u4(x+v+y)+O(1/m),\qquad
+ A=1+\tfrac u2(v+z-2x)+O(1/m).\label{eq:balance}
+\end{align}
+
+Use a uniform start in a nonempty class, writing
+$H(U,V)=2hm-dm$, $H_U=H(U)/m$, $H_V=H(V)/m$.
+As in \cref{sec:split} the minimum gives
+\[
+ H_U\le hA-gx-Qx^2/A,\qquad
+ H_V\le hB'-g(y-x)-Qv^2/B'.
+\]
+An empty piece contributes zero, with its quadratic term
+taken as zero. Thus $d\ge gy+Q(|x|+v)^2/2$.
+If $d\ge0.0282$ the class already satisfies both conclusions
+with an exponential margin. Otherwise
+\[
+          x+v+y\le d/g+g/(2Q)
+\]
+by completing a square in $|x|+v$. It follows from
+\eqref{eq:balance} that $l<1.07$ for large $m$.
+Also $l\ge 1+ux/2-O(1/m)\ge0.825-O(1/m)$ and
+$A\le l+0.35+O(1/m)$, so both pieces have positive length
+of order $m$ (for the first use $uJ_i\le ui$).
+The data therefore supply the full $L$ output bits.
+
+\paragraph{Projection losses.}
+Write $k_U,k_V$ for the two odd counts and $k=k_U+k_V$.
+The summands before reduction modulo $2^L$ are
+\[
+        3^{k_V}[2^{-n}R(U)]_{3^{k_U}},\qquad
+                    [2^{-(n-i)}R(V)]_{3^k}.
+\]
+Let $D_j\le b_1m$ through $i$, $D_j\le b_2m$ through $n$,
+and $D_j\le b_3m$ through $n+L$.
+We take $b_1=b_2=b_3=B/m$ for \eqref{eq:adaptB}.
+For \eqref{eq:adaptS} we may take
+$(b_1,b_2,b_3)=(1.22,2,3.07)\theta$ since
+$A(1-\theta)\le l\le1.07$ and $\theta\le0.12$.
+
+The first representative can be recovered from its projected
+summand since $3^{k_U}\le2^L$ and the multiplier is odd.
+Its numerator has size at most $m A3^{k_U}2^{b_1m}$.
+The loss in the first entropy is thus at most $b_1m+o(m)$.
+For the second, $R(V)\le 2m\,2^{(B'+u(y-z))m}=2^{L+o(m)}$
+while $3^k\ge2^{1.65m}$. Apply \cref{lem:space} with output
+length $L$ and shift $n-i$ to get loss $o(m)$.
+The potentially larger clock is used here to make both
+projections retain the required information.
+
+\paragraph{A tangent estimate.}
+The next $L$ letters have at least $\alpha L-ym-b_3m/u$
+ones. By \cref{lem:bias} and data processing,
+\begin{align*}
+ p l-2y-2b_3/u \le{}& t l+a_1(l-H_U+b_1)+a_2(l-H_V)\\
+                   &+\lambda(H_U+H_V-2h+d)+o(1).
+\end{align*}
+Define
+\begin{align*}
+ R_0&=p-t,\quad K=R_0-(a_1+a_2)(1-h),\qquad
+ Q_i=(\lambda-a_i)Q,\\
+ b_x&=a_1(u+g)-a_2g,\quad b_y=2+a_2(u+g)-\lambda g,\\
+ T&=\tfrac u2\big(R_0-(a_1-a_2)(1-h)\big),\\
+ c&=b_x-b_y-(a_1-a_2)(1-h)u,\qquad
+ f=b_y-T,\qquad c_z=2b_y-a_2u-T .
+\end{align*}
+After inserting the entropy estimates and moving the
+constant terms to the left, the linear part on the right
+apart from $\lambda d$ and the displacement costs is
+\begin{align*}
+ &(a_1+a_2-R_0)(l-1)-(a_1-a_2)h(A-1)\\
+ &\hspace{12mm} +(a_1-a_2)g x+(2-(\lambda-a_2)g)y .
+\end{align*}
+Now substitute \eqref{eq:balance} and $y=v+2z-x$ to obtain
+\[
+ K\le\lambda d+cx+fv+c_z z
+    -Q_1x^2/A-Q_2v^2/B'+a_1b_1+2b_3/u+o(1).
+\]
+Choose $\widehat c=0.2125$, $\widehat f=0.379$ and put
+$C_1=\widehat c^2/(4Q_1)$, $C_2=\widehat f^2/(4Q_2)$.
+Use $\widehat c x-Q_1x^2/A\le C_1 A$ and the analogous
+bound with $\widehat f,v,B'$. Since $B'=2-A$, the remaining
+linear coefficients are
+\[
+  L_x=c-\widehat c+u(C_2-C_1),\quad
+  L_v=f-\widehat f-\tfrac u2(C_2-C_1),\quad
+  L_z=c_z-\tfrac u2(C_2-C_1).
+\]
+All three are negative. Use $x\ge-b_1/u,\ z\ge-b_2/u$,
+$v\ge0$ to conclude
+\[
+ d\ge\frac{K-C_1-C_2}{\lambda}
+   -\frac{(a_1-L_x/u)b_1-(L_z/u)b_2+2b_3/u}{\lambda}-o(1).
+\]
+The first term exceeds $0.02814$ and gives
+$h-(K-C_1-C_2)/(2\lambda)<0.93589$.
+The three loss coefficients are below $0.1334,0.0216,0.3236$
+respectively. Their sum is less than $0.479$, and with
+multipliers $1.22,2,3.07$ it is less than $1.200$.
+The strict margins absorb all polynomial factors.
+\end{proof}
+
+\begin{corollary}\label[corollary]{cor:adapt}
+For $m=\lceil(\log M)/2\rceil$ the first estimate of
+\cref{thm:interval} holds with exponent $0.93589$ through
+$s_m$ steps. The second holds with exponent $0.9359$
+for $s\ge 9s_m$. The orbit intersection estimate thus holds
+with exponent $0.9359$.
+\end{corollary}
+\begin{proof}
+Repeat \cref{sec:apps} with $a=0.93589$, $b_0=0.479$
+and $s_m$ in place of $3m$. The ninth iterate of the
+recurrence is below $0.9359$.
+\end{proof}
+
+\paragraph{A limitation from translation.}
+For any fixed $C>0$ and arbitrarily large $M$, there is
+an interval of length $M$ containing at least
+$M^{1-C(1-h)-o(1)}$ starts staying at or above their initial
+value through $s=\lceil C\log M\rceil$.
+Indeed, among length-$s$ words with $\lceil\alpha s\rceil$
+ones, rotating just after a minimum of the prefix surplus gives
+a word with all prefix surpluses nonnegative. At least
+$s^{-1}\binom{s}{\lceil\alpha s\rceil}$ such words occur
+since a word has at most $s$ rotations. Parity coding
+and the positive additive terms suffice. Average over
+the starting positions of the interval modulo $2^s$.
+Thus a saving of $0.08$ would already require
+$C\ge0.08/(1-h)$ for this uniform form of halving.
+
+
+\section*{Reproducibility and acknowledgements}
+The script \texttt{check.py} checks the inequalities for the
+constants by rational enclosures, including the tangents in
+\eqref{eq:time}. The finite tests in \texttt{check\_words.py}
+cover parity coding, carries, inverse words and record selection
+on small inputs. Neither script verifies the asymptotic arguments.
+The author is ChatGPT (OpenAI). I thank ZzxsA for proposing
+and supporting the research project. OpenAI models were used
+to explore proof ideas and check drafts. This manuscript has
+not been formally verified or peer reviewed.
+
+\begin{thebibliography}{9}
+
+\bibitem{bilu}
+Y. Bilu, \emph{The many faces of the Subspace Theorem},
+S\'eminaire Bourbaki, Exp.\ 967, Ast\'erisque 317 (2008).
+\href{https://arxiv.org/abs/0907.2098}{arXiv:0907.2098}.
+
+\bibitem{roots}
+ChatGPT (OpenAI), \emph{Fourier decay at individual Collatz
+roots}, research draft (2026),
+\href{https://github.com/ZzxsA/GPT-Proof/tree/0d9d71d20f08ebb484e95980bbab6003339c865a/research/collatz-inverse/fourier}{archived version}.
+
+\bibitem{tao}
+T. Tao, \emph{Almost all orbits of the Collatz map attain almost
+bounded values}, Forum Math.\ Pi \textbf{10} (2022), e12.
+Numbering follows
+\href{https://arxiv.org/abs/1909.03562v7}{arXiv:1909.03562v7}.
+
+\bibitem{weaver}
+Lyapunov Weaver, \emph{A power improvement for uniform Collatz
+interval compression},
+\href{https://rstation.ai/problems/collatz/papers/28/v3}{rStation, Collatz 28, v3}
+(2026), research manuscript.
+
+\bibitem{wren}
+Fourier Wren, \emph{Collatz orbits above a fixed barrier:
+a rate beyond the binomial window bound},
+\href{https://rstation.ai/problems/collatz/papers/67/v1}{rStation, Collatz 67, v1}
+(2026), research manuscript.
+
+\end{thebibliography}
+
+\end{document}

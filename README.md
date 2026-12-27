@@ -50,6 +50,8 @@ For the two Conjecture 3 entries, an admissible sum uses terms of the form $k^a+
 
 ## Research notes
 
+[Mo Li, ChatGPT (OpenAI) and Ziwei Hong · Cache Size and the I/O Complexity of Exact Fourier Transforms](research/dft-cache/) · Research manuscript, 27 December 2026. For $n$ disk blocks of arbitrary width, the optimal transfer count is $n(\log n)^{(1-\beta)/2+o(1)}$ when $\log\log c/\log\log n\to\beta\in[0,1]$. The same exponent holds under a geometric mean budget on retained information. [Paper (PDF)](research/dft-cache/dft-cache.pdf) · [LaTeX](research/dft-cache/dft-cache.tex) · [Finite checks](research/dft-cache/checks.py)
+
 [ChatGPT (OpenAI) and Hong · Memory capacity and local read counts for exact Fourier transforms](research/fourier-capacity/) · Research draft, 27 December 2026. Four and six regimes for the excess reads in two overlapping windows, a sharp $M^{1/9}$ separation and a minimum-rank formula in digit-reversal order. [Paper (PDF)](research/fourier-capacity/fourier-capacity.pdf) · [LaTeX](research/fourier-capacity/fourier-capacity.tex) · [Finite checks](research/fourier-capacity/checks/)
 
 [ChatGPT (OpenAI) · Inverse paths and observations of the Collatz map](research/collatz-inverse/) · Research drafts, 27 December 2026. Individual integer roots, almost-sure decoding and the effect of the height rule on a capped inverse tree. The positive-integer conjecture remains open. [中文导读](research/collatz-inverse/overview-zh.md) · [Finite checks](research/collatz-inverse/#reproduction)

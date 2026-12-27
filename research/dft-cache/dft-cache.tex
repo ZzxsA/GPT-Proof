@@ -1,0 +1,1255 @@
+% Single-file manuscript. Run pdfLaTeX three times, or use latexmk -pdf.
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[textwidth=148mm,textheight=224mm,headheight=15pt,headsep=8mm,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{microtype,booktabs,xcolor,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{refblue}{HTML}{19466A}
+\usepackage[colorlinks=true,linkcolor=refblue,citecolor=refblue,urlcolor=refblue,
+  pdftitle={Cache Size and the I/O Complexity of Exact Fourier Transforms},
+  pdfauthor={Mo Li, ChatGPT (OpenAI), and Ziwei Hong},
+  pdfsubject={External-memory algorithms and linear communication},
+  pdfkeywords={Discrete Fourier transform, I/O complexity, linear circuits, memory profiles}]{hyperref}
+\usepackage[nameinlink,capitalize,noabbrev]{cleveref}
+\setlength{\emergencystretch}{1.25em}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt plus .5pt}
+\setlength{\textfloatsep}{12pt plus 3pt minus 2pt}
+\setlength{\intextsep}{12pt plus 3pt minus 2pt}
+\setlength{\abovecaptionskip}{6pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[RE]{\small M. Li, ChatGPT, and Z. Hong}
+\fancyhead[LO]{\small Cache Size and the I/O Complexity of Exact Fourier Transforms}
+\renewcommand{\headrulewidth}{0pt}
+\raggedbottom
+\clubpenalty=6500
+\widowpenalty=6500
+\displaywidowpenalty=6500
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\newcommand{\gm}{\mathrm{gm}}
+\newcommand{\CC}{\mathbb C}
+\DeclareMathOperator{\rank}{rank}
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries Cache Size and the I/O Complexity\\[3pt] of Exact Fourier Transforms\par}
+\vspace{12pt}
+{\large Mo Li\qquad ChatGPT (OpenAI)\qquad Ziwei Hong\par}
+\vspace{5pt}
+{\small Research manuscript \enspace$\cdot$\enspace 27 December 2026\par}
+\end{center}
+\vspace{4pt}
+
+\begin{list}{}{\setlength{\leftmargin}{6mm}\setlength{\rightmargin}{6mm}}
+\item[]\small
+\textbf{Abstract.}
+How much can a larger cache reduce the cost of computing a discrete
+Fourier transform? We consider $n$ disk blocks of $B$ complex numbers
+and a cache of $c$ blocks. We allow arbitrary linear operations
+in cache and unlimited temporary disk space on a fixed access trace. We prove that
+if $\log\log c/\log\log n\to\beta\in[0,1]$, the minimum number of
+block transfers for the exact $nB$-point transform is
+$n(\log n)^{(1-\beta)/2+o(1)}$, uniformly in $B$.
+For every $n,c\ge2$ we obtain the lower bound
+$\Omega(n\sqrt{1+\log n/\log c})$. More generally, we charge each
+transfer according to the rank of the state retained in cache.
+This yields the same exponent under a geometric mean budget on
+memory, with a baseline of two blocks per transfer. We prove the bound
+by reducing a program to all-pairs linear communication and ordering
+the neighbours of each vertex. For the upper bound, we stop a Walsh
+recursion at the cache size, transfer it to arbitrary cyclic lengths,
+and account for the cost of writing the outputs in natural order.
+\par\medskip
+\textbf{Keywords.} Fourier transform $\cdot$ I/O complexity
+$\cdot$ Linear circuits $\cdot$ Cache size
+\end{list}
+
+\section{Introduction}\label{sec:intro}
+
+Consider the problem of computing the discrete Fourier transform (DFT)
+of a file that is too large to fit in memory. A natural way to exploit
+a larger cache is to process several consecutive stages of a fast
+Fourier transform (FFT) before writing the data back to disk. For
+example, if each disk block contains one number and the cache holds
+$c$ blocks, we can process $\lfloor\log c\rfloor$ radix-two stages
+in one pass. For a power-of-two length $n$ this gives
+$O(n(1+\log n/\log c))$ block transfers.
+
+This argument starts with a particular way of computing the DFT.
+If arithmetic in the cache is free, the algorithm can choose the
+intermediate quantities that it writes to disk. It can, for example,
+store a linear combination of several partial results and reuse it
+in different parts of the computation. How much can such a choice save,
+and how does the saving depend on $c$?
+
+We study this question for the exact complex DFT. The input consists
+of $n$ blocks, each containing $B$ consecutive entries. The cache holds
+$c$ blocks. Each read or write transfers a single block. The algorithm
+may use any complex-linear map in cache, and its sequence of disk
+accesses is fixed in advance. The input and the output are both in
+natural order. We denote the minimum number of transfers by $Q(n,B,c)$.
+
+\subsection{Related Work}
+
+\paragraph{I/O complexity of Fourier transforms.}
+Aggarwal and Vitter~\cite[Theorem~3.1]{AV} determined the I/O complexity
+of evaluating the FFT directed graph. Their lower bound uses the
+dependencies of that graph. Allowing a different circuit for the same
+linear map changes the question. In particular, the Fourier circuits
+of OpenAI~\cite{FFT} give an upper bound of $n(\log n)^{1/2+o(1)}$
+transfers when $B=1$ and $c$ is constant, by simulating each binary
+gate with two reads and a write. This simulation alone gives the
+same bound for every larger cache.
+
+Zhou~\cite{Zhou} uses a cache cutoff for packed Walsh transforms.
+The external-memory analysis in~\cite[Section~2.5]{Fresh} also studies
+such a cutoff and discusses cyclic transforms at fixed precision.
+For an exact cyclic DFT there are two further issues. The length
+can have a large prime factor, and the last permutation of an
+$nB$-point transform may move entries between blocks. We handle
+both issues for every $B$, including $B=1$ and $B>n$.
+
+\paragraph{Linear communication.}
+The relation between Fourier circuits and communication has been
+studied by Wang and Wu~\cite{WW} and Nunley~\cite{Nunley}.
+A useful problem here is all-pairs exchange. Each of $n$ terminals
+holds an independent packet for each destination. The network can
+encode packets linearly and use additional vertices as relays.
+Li and Hong~\cite{LH} obtained a lower bound that assigns a cost to
+each use of a link according to its position in an ordering of the
+neighbours of each endpoint. We use their theorem as an input.
+The graph construction in this paper keeps track of which links
+carry the state of the cache and which ones implement disk accesses.
+
+\paragraph{Varying memory.}
+Bender et al.~\cite{CA} introduced a cache-adaptive model in which
+available memory changes over time. We ask what can be computed
+when the algorithm itself may allocate memory unevenly across its
+execution. We measure the information carried from one transfer to
+the next by the dimension of a linear space. This permits a program
+to store redundant copies of its state at no additional charge to
+that dimension.
+
+\subsection{Our Contributions}
+
+All logarithms are binary. Put $R=R(n,c)=1+\log n/\log c$.
+We first state our result for a cache of fixed capacity during each execution.
+
+\begin{theorem}[Growing caches]\label{thm:profile}
+Let $n$ tend to infinity and let $c=c(n)\ge2$ satisfy
+$\log\log c/\log\log n\to\beta\in[0,1]$. Then, uniformly over
+integers $B=B(n)\ge1$,
+\begin{equation}\label{eq:profile}
+ Q(n,B,c)=n(\log n)^{(1-\beta)/2+o(1)}.
+\end{equation}
+\end{theorem}
+
+For example, increasing $c$ from a constant to
+$\lceil 2^{\sqrt{\log n}}\rceil$ reduces the logarithmic exponent
+from $1/2$ to $1/4$. An exponent of zero still allows the number of transfers per block
+to grow without bound. The following
+bounds make the distinction precise.
+
+\begin{theorem}[Lower bound]\label{thm:lower}
+There is an absolute constant $a>0$ such that, for every $n,c\ge2$
+and $B\ge1$,
+\begin{equation}\label{eq:pointwise}
+ Q(n,B,c)\ge \max\{2n,\,a n\sqrt{R}\}.
+\end{equation}
+This also holds for the minimum transfer budget permitting arbitrarily
+accurate approximation at each fixed size.
+\end{theorem}
+
+\begin{theorem}[Upper bound]\label{thm:upper}
+There is an absolute constant $A>1$ such that for every fixed
+$1/2<\theta<1$ there is a constant $C_\theta$ satisfying
+\begin{equation}\label{eq:upper}
+ Q(n,B,c)\le C_\theta n\min\{R,\,A^{\log^* n}R^\theta\}
+\end{equation}
+for every $n,c\ge2$ and $B\ge1$. Here $\log^* n$ counts the
+iterations of the binary logarithm needed to reach a value at most one.
+\end{theorem}
+
+\begin{proof}[Proof of \cref{thm:profile} from \cref{thm:lower,thm:upper}]
+Since $\log R/\log\log n\to1-\beta$, the lower bound gives
+$\liminf \log(Q/n)/\log\log n\ge (1-\beta)/2$. For each fixed
+$\theta>1/2$ with $\theta<1$, the second upper bound gives a limsup
+of at most $\theta(1-\beta)$, since $\log^* n=o(\log\log n)$.
+Now let $\theta$ decrease to $1/2$. Neither estimate depends on $B$.
+\end{proof}
+
+When $\log c=\Omega(\log n)$ we have $Q=\Theta(n)$. When $R\to\infty$
+and $\log^* n=o(\log R)$, the same argument with $\log R$ in the
+denominator gives $Q=nR^{1/2+o(1)}$. The last two rows
+of \cref{tab:examples} illustrate how the transfer count can vary
+within the case $\beta=1$.
+
+\begin{table}[ht]
+\centering\small
+\caption{Transfers per input block. The estimates hold for every
+block width $B$.}\label{tab:examples}
+\medskip
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+Cache capacity $c$ & $\beta$ & $Q(n,B,c)/n$\\
+\midrule
+$2$ & $0$ & $(\log n)^{1/2+o(1)}$\\[2pt]
+$\lceil 2^{\sqrt{\log n}}\rceil$ & $1/2$ & $(\log n)^{1/4+o(1)}$\\[2pt]
+$\lceil n^{1/\log\log n}\rceil$ & $1$ & $(\log\log n)^{1/2+o(1)}$\\[2pt]
+$\lceil n^{1/2}\rceil$ & $1$ & $\Theta(1)$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{How much memory is actually used?}
+For an execution of length $q$, let $m_t$ be the number of blocks
+needed to represent the independent linear information in cache
+between transfers $t$ and $t+1$. We put $m_q=0$. Our stronger
+lower bound is
+\begin{equation}\label{eq:weighted}
+ \sum_{t=1}^q \sqrt{\log\min\{n,2+m_t\}}\ \gtrsim\ n\sqrt{\log n}.
+\end{equation}
+In particular, \eqref{eq:profile} holds even if we replace the
+pointwise cap $m_t\le c$ by the single constraint
+$\prod_{t=1}^q\max\{2,m_t\}\le c^q$. We give the precise model
+and prove this claim in \cref{sec:prelim,sec:lower}.
+
+\subsection{Technical Overview}
+
+\paragraph{Lower bound.}
+Group consecutive transfers into sessions. If a session ends with
+$k$ blocks of independent information, these blocks can be sent to
+the next session over just one link. In contrast, a session that
+reads $k$ different disk addresses may have to contact $k$ different
+vertices. We give the links between consecutive sessions the first
+two positions in each neighbour ordering. We then end a session as
+soon as its length can pay for the state passed to its successor.
+This rule lets us charge for all the neighbours of a session using
+the ranks at the cuts \emph{inside} it. The remaining step turns
+the DFT into a transpose without changing any of the neighbours.
+
+\paragraph{Upper bound.}
+We use a fixed recursive construction for Walsh transforms and
+finish a subproblem in one pass as soon as it fits in the cache.
+To apply this saving at a general cyclic length $a$, we choose a
+slightly larger length with many small coprime factors. Transforming
+each factor separately with fresh workspace would multiply the
+space overheads. Instead we borrow registers from parallel
+subproblems, restore their contents, and run the resulting layer
+sequences in parallel across groups of factors. This yields the
+iterated logarithm in \eqref{eq:upper}.
+
+\paragraph{Organization.}
+\Cref{sec:prelim} gives the model and two Fourier identities.
+\Cref{sec:lower,sec:upper} prove the lower and upper bounds.
+\Cref{sec:consequences} treats reads, smooth adaptive algorithms,
+transposition, and convolution. \Cref{sec:short} gives a second
+proof of the lower exponent for a fixed cache by batching independent
+copies of a program.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{The Linear I/O Model}
+
+For an integer $s\ge1$, write $[s]=\{0,\ldots,s-1\}$,
+$\omega_s=\exp(-2\pi\mathrm{i}/s)$ and
+$F_s=(\omega_s^{ij})_{i,j\in[s]}$. The inverse of $F_s$ is
+$\overline{F_s}/s$. Throughout, $N=nB$, where $n\ge2$ and $B\ge1$
+are integers. The notation $f\lesssim g$ means $f\le Cg$ for an
+absolute constant $C$. Subscripts indicate allowed dependencies.
+
+\paragraph{Fixed cache.}
+The disk is divided into aligned blocks of $B$ complex numbers.
+Input block $i$ initially holds $(x_{Bi+b})_{b\in[B]}$. Temporary
+blocks are initially zero. A read copies one disk block into the
+cache and a write copies one cache block to disk. The cache starts
+empty and can hold at most $c$ blocks, where $c\ge2$ is an integer.
+The program can apply any fixed complex-linear map to its cache
+contents between transfers. In particular, it can discard blocks
+and overwrite a cache operand with a result. Coefficients, disk
+addresses and the entire sequence of operations are independent
+of the input. The only persistent numerical storage is the cache
+and the disk.
+
+At termination, the $n$ designated output blocks must contain
+$F_Nx$ in natural order. An array can be overwritten, and the
+number of temporary blocks is unrestricted. Each transfer costs
+one unit. Arithmetic and the preparation of fixed coefficients
+are free. We allow nonuniform programs for different parameter
+values. Every exact program reads all $n$ initial blocks and
+writes all $n$ output blocks, since each output depends on all
+inputs. We call the resulting lower bound $2n$ the \emph{scan bound}.
+
+\paragraph{Approximation at a fixed size.}
+Let $\underline Q(n,B,c)$ be the least integer $q$ for which $F_N$
+belongs to the ordinary closure in $\CC^{N\times N}$ of the matrices
+computed with at most $q$ transfers. Thus a sequence of programs may
+use different coefficients and traces, but the dimensions and the
+budget are fixed. No bound is placed on the norms of the intermediate
+maps. This definition requires convergence at each size before
+taking $n$ to infinity.
+
+\subsection{The Rank of the Cache State}
+
+We also consider a more permissive model. A program may retain an
+arbitrary finite vector between transfers. A read makes a new block
+available for a linear update of the state. A write outputs a linear
+function of the current state and can update the state linearly.
+All other conventions remain the same. In particular, the program
+has no additional numerical state outside this vector and the disk.
+
+\begin{definition}[Retained information]\label{def:rank}
+For a program with $q$ transfers, write its entire retained state
+immediately before transfer $t+1$ as $A_t x$. We include all local
+operations between two transfers in the update after the first of them. Put
+\[
+ r_t=\rank_{\CC} A_t,\qquad m_t=\left\lceil r_t/B\right\rceil
+ \quad(1\le t<q),\qquad m_0=m_q=0 .
+\]
+The final state is discarded after the output has been written.
+The integer $m_t$ is the minimum number of blocks sufficient to
+encode this state by a linear map with a linear decoder.
+\end{definition}
+
+Indeed, a basis of the rows of $A_t$ gives $r_t$ linear forms from
+which the state can be recovered. Conversely, a representation
+through fewer than $r_t$ scalars has insufficient rank. This rank
+is taken as a function of the original input. We do not subtract
+information that could be obtained by reading the disk again.
+
+Let $Q_{\gm}(n,B,c)$ denote the minimum number $q$ of transfers in
+this model under the constraint
+\begin{equation}\label{eq:gm}
+ \left(\prod_{t=1}^{q}\max\{2,m_t\}\right)^{1/q}\le c .
+\end{equation}
+Taking the maximum with two ensures that even an empty state
+contributes one to the sum of the logarithms. Define $\underline Q_{\gm}$ by the same closure
+convention as above, imposing \eqref{eq:gm} on each program of
+positive length. A program of length zero satisfies the constraint
+vacuously. Clearly,
+\[
+  \underline Q_{\gm}\le Q_{\gm}\le Q,\qquad
+  \underline Q_{\gm}\le \underline Q\le Q .
+\]
+A bound on the geometric mean of \emph{allocated} cache sizes,
+with the same floor, implies \eqref{eq:gm} since rank never exceeds
+the number of stored scalars.
+
+\subsection{Two Fourier Identities}\label{sec:identities}
+
+We use the following identities both for communication lower bounds
+and for implementing the changes of layout in the upper bounds.
+
+\paragraph{From a long transform to a block transform.}
+The map $F_n\otimes I_B$ transforms the block index independently
+at each of the $B$ coordinates. Put $\epsilon=n\bmod 2$ and
+$\phi(t)=\exp(-\pi\mathrm{i}\,t(t+\epsilon)/n)$ for integer $t$.
+Since $n+\epsilon$ is even, $\phi$ has period $n$. Expanding the
+quadratic gives
+\begin{equation}\label{eq:chirp}
+ \omega_n^{ua}=\phi(u)\phi(-a)/\phi(u-a).
+\end{equation}
+This is a periodic version of the chirp transform~\cite{Bluestein}.
+Multiply block $a$ by $\phi(-a)$ and convolve the length-$N$ array
+cyclically with the fixed kernel
+\[
+ g[Bj]=1/\phi(j)\quad(j\in[n]), \qquad g[t]=0\quad(B\nmid t).
+\]
+Multiplying block $u$ of the result by $\phi(u)$ gives
+$\sum_{a\in[n]}\omega_n^{ua}x_{Ba+b}$ in coordinate $b$. The
+convolution has matrix $F_N^{-1}\operatorname{diag}(F_Ng)F_N$.
+Given a program for $F_N$, conjugating its \emph{coefficients} and
+scaling the delivered output by $1/N$ gives $F_N^{-1}$. In a network
+the scaling is local to the output terminals, so the wiring is unchanged. The input is never conjugated. The same construction
+with conjugated phases and normalization gives the inverse block
+transform. Both constructions are continuous functions of the
+forward transfer matrix and its entrywise conjugate.
+
+\paragraph{From a block transform to a transpose.}
+Store one row of an $n\times n$ array at each of $n$ sites. Each
+entry can itself be a vector of length $B$. A packet at $(i,j)$
+is transposed by the following maps, with indices modulo $n$,
+\begin{equation}\label{eq:transpose}
+ (i,j)\ \longmapsto\ (i,j-i)\ \longmapsto\ (j,j-i)\
+       \longmapsto\ (j,-i)\ \longmapsto\ (j,i).
+\end{equation}
+Only the second map changes the site. In column $v$ it moves the
+packet at row $i$ to row $i+v$. Since
+$\omega_n^{d(i+v)}=\omega_n^{dv}\omega_n^{di}$, this translation
+is obtained by applying the block transform, multiplying frequency
+$d$ by $\omega_n^{dv}$, and applying the inverse block transform.
+All $n$ columns can use the same communication links. On
+$\mathbb F_2^k$ the same maps use addition modulo two in every
+coordinate, the Walsh transform, and signs $(-1)^{d\cdot v}$.
+
+\section{Lower Bounds via Linear Communication}\label{sec:lower}
+
+For $x\ge0$ let $h(x)=\sqrt{\log\min\{n,2+x\}}$. We prove the
+following form of \eqref{eq:weighted}.
+
+\begin{theorem}[A bound on the retained information]\label{thm:retained}
+Every fixed linear program computing $F_N$ in the varying memory
+model satisfies
+\[
+ S=\sum_{t=1}^q h(m_t)\ \gtrsim\ n\sqrt{\log n}.
+\]
+For fixed $n,B$, the same lower bound holds for $\liminf_\ell S_\ell$
+along any sequence of programs whose matrices tend to $F_N$.
+The constant is independent of all parameters.
+\end{theorem}
+
+We first state the communication result we need. We then construct
+a network from a program, choose the session boundaries, and prove
+the theorem. The ordering of the neighbours will be important when
+two adjacent sessions have very different lengths.
+
+\subsection{The Communication Bound}
+
+Let an undirected graph have $n$ distinguished vertices called
+terminals. For each pair $(i,j)\in[n]^2$, terminal $i$ holds a
+vector of $b$ independent scalars required at $j$. The $n^2b$
+scalars are independent, and the pairs $(i,i)$ can be delivered
+locally. In one transmission a vertex sends one scalar to a
+neighbour. The scalar is a fixed linear combination of its local
+inputs and earlier receipts. Local storage, reuse and linear
+decoding are free. There may be any number of other vertices.
+
+Fix an ordering of the distinct neighbours of each vertex $v$.
+Let $w_{v,i}$ be the total number of scalars sent in either direction
+on the link joining $v$ to its $i$th neighbour, with ranks starting
+at one. Define the communication cost
+\begin{equation}\label{eq:charge}
+ \mathcal L=\sum_v\sum_{i=1}^{\deg(v)}
+      w_{v,i}\sqrt{\log\min\{n,i\}} .
+\end{equation}
+Each transmission is counted at both endpoints. Repeated uses of a
+link change its multiplicity but leave the ordering unchanged.
+
+\begin{theorem}[Li and Hong~{\cite[Theorem~1.1 and Section~4]{LH}}]
+\label{thm:exchange}
+For $n\ge3$, all-pairs linear exchange requires
+$\mathcal L\gtrsim n^2 b\sqrt{\log n}$ for every choice of neighbour
+orderings. Over $\CC$ this also holds if a fixed list of transmissions
+admits a sequence of linear codes whose transfer matrices converge
+to the desired exchange.
+\end{theorem}
+
+For clarity, the limit assertion follows from the paragraph preceding
+Proposition~4.2 of~\cite{LH}. Index each output by the input it must
+recover. The limiting transfer is then the identity. For a fixed
+list of transmissions, ordinary convergence implies membership in
+the Zariski closure used in that theorem. There is no requirement
+that the encoding coefficients converge.
+
+\subsection{From a Disk Trace to a Network}\label{sec:network}
+
+Partition the trace into nonempty consecutive intervals, which we
+call sessions. Use one vertex for each session and one terminal for
+each block index, serving as both the input and the output site.
+We implement one execution of the program on these vertices.
+
+\paragraph{State passed between sessions.}
+If a session ends at cut $t<q$, pass its state to the next session
+using at most $m_t$ blocks on a single link. The sender selects
+a basis of the rows of $A_t$ and transmits the corresponding
+coordinates. The receiver reconstructs the full state by a fixed
+linear map. State passing is the only communication between two
+session vertices.
+
+\paragraph{Values held on disk.}
+Create a separate record vertex for each transfer. For a write,
+send the block from its session to the record vertex. For a read,
+send the block from its record vertex to the session. A value on
+disk can be read many times. Connecting all those reads to the
+writer would give it arbitrarily many neighbours. Instead, for each
+address, forward the current value through its successive read
+records in chronological order. The chain starts at the initial
+input terminal or the most recent write record. An initially zero
+block can be supplied locally. A new write starts another chain.
+Deliver each final output from the last holder of its value to the
+specified terminal.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,thick,
+  sess/.style={draw=refblue,fill=refblue!5,rounded corners=2pt,
+    minimum width=25mm,minimum height=7.5mm,font=\small},
+  rec/.style={draw,fill=black!3,minimum width=20mm,minimum height=6.4mm,font=\small}]
+ \node[sess] (a) at (0,0) {Session $s$};
+ \node[sess] (b) at (4.4,0) {Session $s+1$};
+ \node[sess] (c) at (8.8,0) {Session $s+2$};
+ \node[rec] (u) at (0,-1.5) {Write $z$};
+ \node[rec] (v) at (4.4,-1.5) {Read $z$};
+ \node[rec] (w) at (8.8,-1.5) {Read $z$};
+ \draw[->,refblue] (a) -- node[above,font=\footnotesize]{state} (b);
+ \draw[->,refblue] (b) -- node[above,font=\footnotesize]{state} (c);
+ \draw[->] (a) -- (u);
+ \draw[->] (v) -- (b);
+ \draw[->] (w) -- (c);
+ \draw[->] (u) -- node[above,font=\footnotesize]{forward} (v);
+ \draw[->] (v) -- node[above,font=\footnotesize]{forward} (w);
+\end{tikzpicture}
+\caption{One disk value $z$ is written and read twice. Only the
+records for this value are shown. The two blue links may carry
+different numbers of blocks.}\label{fig:trace}
+\end{figure}
+
+As illustrated in \cref{fig:trace}, the record chain follows the original schedule. A session can perform its transfers in
+their original order, including any read of a value written in the
+same session. Every record has at most three neighbours. A terminal
+has at most two, one for the initial value and one for the final
+value. There are $q$ access links, at most $q$ block transmissions
+to supply read records, and at most $n$ to deliver the outputs.
+
+\begin{lemma}\label{lem:sessions}
+Let $0=t_0<t_1<\cdots<t_p=q$ be the session boundaries, and let
+$k_j=t_j-t_{j-1}$. There are neighbour orderings for which the
+network implementing the program has
+\begin{equation}\label{eq:session-bound}
+ \mathcal L\ \lesssim\
+ B\left(n+\sum_{j=1}^p k_j h(k_j)+\sum_{j=1}^{p-1}m_{t_j}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+At each session vertex rank its adjacent sessions first in either
+order, followed by the records. Each state scalar costs at most
+one at either endpoint. Thus the link leaving session $j$ contributes
+at most $2Bm_{t_j}$. The $k_j$ record links each cost at most
+$Bh(k_j)$ at the session since there are at most $k_j+2$ neighbours.
+All charges at records and terminals sum to $O(B(q+n))$ by their
+degree bounds. Use $h\ge1$ to absorb $q$.
+\end{proof}
+
+\subsection{Choosing the Session Boundaries}
+
+Suppose a session starts just after transfer $a$. End it at the
+first transfer $a+k$ with $k\ge1$ and $m_{a+k}\le k$. The choice
+$m_q=0$ ensures that this prescription terminates. For every
+interior cut we have $m_{a+j}>j$ for $1\le j<k$.
+
+\begin{lemma}\label{lem:greedy}
+Each session chosen in this way satisfies
+\[
+   k h(k)\le 3\sqrt{2}\sum_{j=1}^{k}h(m_{a+j}).
+\]
+\end{lemma}
+\begin{proof}
+For $k\ge2$ there are $\lfloor k/2\rfloor\ge k/3$ interior indices
+with $j\ge k/2$. For all of them $h(m_{a+j})\ge h(k/2)\ge h(k)/\sqrt2$.
+The last inequality follows from $2+k\le(2+k/2)^2$ and remains valid
+after truncating at $n$. For $k=1$ use $h(1)\le\sqrt{\log 3}$ and
+$h(m_{a+1})\ge1$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:retained}]
+First take an exact program. For each boundary we charge the outgoing
+state to the session on its left. Then
+$\sum_{j<p}m_{t_j}\le\sum_j k_j=q$. Since $S\ge q\ge2n$,
+\cref{lem:sessions,lem:greedy} give $\mathcal L\lesssim BS$ for one
+execution.
+
+Place one row of $n$ packets of width $B$ at each terminal. Apply
+\eqref{eq:transpose}, using \eqref{eq:chirp} to implement each
+block transform. Each of the $n$ columns uses one block transform
+and one inverse, and each of these uses two long transforms. All
+other operations take place at the terminals. We run the $4n$
+copies on the same vertices, with the same neighbour orderings. The
+terminals keep all columns and all intermediate results they need.
+The resulting exchange therefore has cost $O(nBS)$. Comparing with
+\cref{thm:exchange} for $b=B$ proves the claim for $n\ge3$.
+The scan bound suffices for $n=2$.
+
+For the limit statement take a subsequence on which $S_\ell$ tends
+to a finite liminf, the infinite case being immediate. Since
+$q_\ell\le S_\ell$, the lengths of the traces are bounded. Rename
+all temporary addresses in order of first use. At fixed $n,B$ there
+are now only finitely many traces and rank profiles, as every
+$r_t\le nB$. Pass to a subsequence with a common trace and profile.
+It obeys the scan bound. Indeed, omitting any input or leaving an
+output unwritten imposes a closed constraint on the transfer matrix
+that $F_N$ violates.
+
+The sessions and their transmission lists are now fixed, padding
+state links with zeros where needed. For a program with matrix
+$G_\ell\to F_N$, the conjugated and scaled program has matrix
+$\overline{G_\ell}/N\to F_N^{-1}$. Use the exact kernel spectrum
+in \eqref{eq:chirp} throughout. By continuity of the compositions,
+the network transfers converge to the desired exchange. The limit
+part of \cref{thm:exchange} gives the same cost bound on this one
+list of transmissions.
+\end{proof}
+
+\subsection{Fixed and Geometric Mean Budgets}
+
+\begin{corollary}\label{cor:gm}
+The lower bound in \cref{thm:lower} holds for
+$\underline Q_{\gm}(n,B,c)$. Under the hypotheses of
+\cref{thm:profile}, all four quantities
+$\underline Q_{\gm}, Q_{\gm},\underline Q,Q$ have the exponent
+in \eqref{eq:profile}.
+\end{corollary}
+\begin{proof}[Proof of \cref{thm:lower,cor:gm}]
+For a trace satisfying \eqref{eq:gm}, Cauchy--Schwarz gives
+\[
+  S^2 \le q\sum_{t=1}^q \log(2+m_t)
+       \le q^2(1+\log c),
+\]
+since $2+m_t\le2\max\{2,m_t\}$. Apply \cref{thm:retained} to a
+sequence of such traces with a common length budget. Together with
+the scan bound this yields $\underline Q_{\gm}\gtrsim n\sqrt R$,
+as $1+\log c\le2\log c$. The fixed-cache lower bound follows by
+inclusion. The upper bound for $Q$ applies to all four quantities,
+so the proof of \cref{thm:profile} applies unchanged.
+\end{proof}
+
+A different consequence illustrates the limitation of using only
+peak capacity. If $m_t=O(1)$ except at $o(n)$ cuts, then the
+exceptional cuts contribute at most $o(n)\sqrt{\log n}$ to $S$.
+Thus $q=\Omega(n\sqrt{\log n})$ however large the peak may be.
+
+\begin{corollary}\label{cor:block}
+The bound in \cref{thm:retained} also holds for $F_n\otimes I_B$
+and, when $n=2^k$, for the Walsh transform $H_k\otimes I_B$ on the
+block index, where $H_k=((-1)^{x\cdot y})_{x,y\in\mathbb F_2^k}$.
+\end{corollary}
+\begin{proof}
+For $F_n\otimes I_B$ use \eqref{eq:transpose} directly. The
+transpose needs only $2n$ copies of the network, including the
+inverse transforms. The binary version of the same identity gives
+the Walsh result since $H_k^{-1}=H_k/n$. These operations are
+continuous, so the same fixed-trace argument applies to limits.
+\end{proof}
+
+\section{Upper Bounds}\label{sec:upper}
+
+Fix $1/2<\theta<1$. We first transform the block index, leaving the
+$B$ coordinates within a block independent. We then show how to obtain
+the full transform in natural order. The distinction matters even when
+$B$ is large, since the last step changes the block containing an output.
+
+We use two simple operations throughout. A prescribed permutation of
+$m$ whole blocks takes $O(m)$ transfers to a fresh array. A binary
+linear gate on blocks takes two reads and one write, using the two
+cache slots also for its result. Thus any fixed scalar circuit can be
+run on $B$ independent columns with the same transfer count.
+
+\subsection{Stopping the Walsh Recursion at the Cache Size}
+
+We use the notation $H_k$ of \cref{cor:block}, with $H_0=(1)$.
+We recall the feature of the prime-radix construction
+of~\cite[Section~5]{FFT} that allows us to stop its recursion early.
+Related cache cutoffs appear in~\cite[Section~4.1]{Zhou},
+\cite[Section~2.5]{Fresh} and the proof of~\cite[Theorem~7.1]{LH}.
+
+\begin{lemma}\label{lem:walsh}
+The transform $H_k\otimes I_B$ can be computed with
+$O_\theta(2^k(1+k/\log c)^\theta)$ transfers.
+\end{lemma}
+\begin{proof}
+The binary specialization of the construction gives fixed positive
+integers $d\ge2,W,\sigma$ with $\sigma/W<d^\theta$. For every $f\ge1$
+it computes $W$ independent copies of $H_{df}$ using $\sigma$ calls.
+One call acts on an array of $2^{df}$ entries indexed by $d$ groups
+of $f$ bits. It applies $H_f$ along one group for every setting of
+the other groups. All remaining operations take a bounded number of
+passes consisting of reindexing and linear combinations of bounded
+arity. These statements use the template after expanding its auxiliary
+ring in a basis, so the coefficients belong to $\mathbb Z[1/2]$.
+
+Use one disk block per array entry. Each pass costs $O_\theta(2^{df})$
+transfers. Within a call, all the blocks along a given fibre have
+known addresses, so we can run the smaller transform on them directly.
+Let $T(k)$ denote the resulting transfer count divided by $2^k$.
+Choose an integer $r\ge0$ and a real $b$ such that
+\[
+  \frac{\sigma}{W}\left(1+\frac{W}{2^r}\right)\le b<d^\theta,
+  \qquad b>1.
+\]
+For $k\ge r+d$ take $f=\lfloor(k-r)/d\rfloor$. The remaining $k-df$
+bits index $M=2^{k-df}$ arrays. Batching them in groups of $W$ and
+padding the last group costs a factor $W\lceil M/W\rceil/M\le 1+W/2^r$.
+The transform on the remaining bits costs a constant per entry since
+$k-df<r+d$. Consequently,
+\[
+                  T(k)\le C_\theta+b T(f).
+\]
+When $2^k\le c$ we read the array once, transform it in cache, and write
+it once. For $k<r+d$ a fixed circuit also gives constant cost per entry.
+Since $f\le k/d$, for $k>\log c$ the recursion has at most
+$\lceil\log_d(k/\log c)\rceil$ levels. Summing the geometric series
+and using $\log_d b<\theta$ proves the bound.
+\end{proof}
+
+\begin{corollary}[Wide transposition]\label{cor:wide-upper}
+An $n\times B$ array stored one row per block, with $B\ge n$, can
+be written in column-major order in blocks of width $B$ using
+$O_\theta(nR(n,c)^\theta)$ transfers.
+\end{corollary}
+\begin{proof}
+Let $m=2^{\lceil\log n\rceil}$ and $s=\lceil B/n\rceil$. Write a
+column index as $js+u$ with $0\le u<s$. Pad both the row index $i$
+and the index $j$ to length $m$ with zeros. We now have $s$ square
+arrays to transpose in parallel, with a logical row of $ms<4B$ entries.
+
+Use the permutation in~\eqref{eq:transpose} on the binary group of
+order $m$. Its only step moving data between rows is a translation
+of the row index by the current column index $v$. Apply the Walsh
+transform down the rows, multiply at frequency $z$ by $(-1)^{z\cdot v}$,
+and invert the transform. This is the Walsh implementation of a
+transpose, as in~\cite[Section~2.2]{Zhou}. Partition each logical row
+into at most four blocks at the same positions in all rows. The Walsh
+operations and signs act separately on each part, so
+\cref{lem:walsh} gives the stated cost. Every permutation within a
+logical row costs $O(1)$ transfers. We can assemble one output block
+at a time in one slot and read the contributing blocks into a second
+slot. Finally, in row $j$ order the surviving entries by $(u,i)$,
+discard the padding and pack the stream into full blocks. This last
+pass takes $O(n)$ transfers since $m^2s<8nB$.
+\end{proof}
+
+\subsection{From Walsh Transforms to Cyclic Transforms}
+
+We use two kinds of invertible layers on scalar registers. A monomial
+layer permutes and rescales the registers. A shear layer partitions
+them into sets of sizes $2^j$ and applies $U^{\otimes j}$ on each set,
+where
+\[
+                    U=\begin{pmatrix}1&0\\1&1\end{pmatrix}.
+\]
+The exponent $j$ can vary across sets, and $j=0$ fixes a register.
+Layers of the same kind are closed under direct sums and tensor
+products up to permutations. Thus any number of layer sequences
+of length at most $D$ can be tensored in $O(D)$ layers. Reserve one
+slot of each kind per step and fill unused slots with identities.
+Inverses also cost $O(D)$ layers since $U^{-1}$ is diagonally
+conjugate to $U$.
+
+\begin{lemma}\label{lem:cyclic-layers}
+There are absolute constants $C,A>1$ such that, for each $a\ge2$,
+$F_a\oplus I$ can be implemented on at most $Ca$ registers with
+$O(A^{\log^* a})$ layers. The auxiliary registers are restored for
+every choice of their initial contents.
+\end{lemma}
+\begin{proof}
+We apply the occupied workspace construction of~\cite[Section~6]{FFT}
+recursively. At each step we choose a new auxiliary length with small
+coprime factors, following the construction in~\cite[Section~8]{FFT}.
+The space bound requires the auxiliary Fourier transform to act on
+exactly its own data registers at each step.
+
+\paragraph{Reduction to an auxiliary length.}
+For $2a\le m<4a$, suppose $F_m$ takes $D$ layers on $m$ registers.
+Then $F_a\oplus I$ takes $O(D+1)$ layers on at most $Ca$ registers
+for an absolute $C$, by~\cite[Lemmas~6.2 and~6.3]{FFT}. We recall
+the reduction to specify where restoration is used.
+
+Set $q=\omega_a$, $p_j=\prod_{t=1}^j(1-q^t)$ and $p_0=1$.
+The unit lower triangular matrix $L$ with $L_{ij}=p_i/(p_jp_{i-j})$
+for $i\ge j$ satisfies
+\[
+   F_a=L\operatorname{diag}\bigl((-1)^j q^{j(j-1)/2}p_j\bigr)L^{\mathsf T}.
+\]
+Indeed, the coefficients of $X^i$ in the Newton basis
+$\prod_{0\le t<j}(X-q^t)$ are $L_{ij}$, by the recurrence
+$L_{i+1,j}=L_{i,j-1}+q^j L_{ij}$ with out-of-range entries zero.
+Evaluation at $X=q^k$ gives the identity. Diagonal scaling reduces
+$L$ to the triangular Toeplitz matrix with diagonals $1/p_j$.
+
+To add a Toeplitz image to another array, factor the matrix as
+zero extension to length $m$, a circulant, and restriction. The
+$2a-1$ possible diagonals have distinct residues modulo $m$.
+A circulant addition uses $F_m$ on both arrays, coordinatewise scaled
+additions, and the inverse transforms. A nonzero scalar shear is diagonally
+conjugate to $U$, and a zero coefficient leaves both entries unchanged.
+The other two additions use
+disjoint shears. For composable maps $P,T$, the four updates
+\[
+ z\gets z+Px,\quad y\gets y+Tz,\quad
+ z\gets z-Px,\quad y\gets y-Tz
+\]
+add $TPx$ to $y$ and restore $z$. Applying this identity twice
+implements the desired addition without assuming any zero workspace.
+
+To overwrite the source, normalize a lower triangular Toeplitz
+factor to multiplication by $h$ in $\mathbb C[X]/(X^a)$ with
+$h(0)=1$. For $u=\omega_m$ solve $f(uX)=h(X)f(X)$ with $f(0)=1$
+successively, since $u^j-1\ne0$ for $1\le j<a$. Let $S$ be
+multiplication by $f$ and $D_u=\operatorname{diag}(u^j)$. Both
+$S$ and $S^{-1}$ are Toeplitz, so their additions realize
+\[
+ \begin{pmatrix}I&S\\0&I\end{pmatrix}
+ \begin{pmatrix}I&0\\-S^{-1}&I\end{pmatrix}
+ \begin{pmatrix}I&S\\0&I\end{pmatrix}
+ \begin{pmatrix}0&-I\\I&0\end{pmatrix}
+ =S\oplus S^{-1}.
+\]
+Conjugating this last map by $D_u\oplus I$ and multiplying by its
+original inverse gives $(D_u S D_u^{-1}S^{-1})\oplus I$. The first
+factor multiplies by $h$, as required. Reversing the coordinates handles upper
+triangular Toeplitz factors. All these operations use only a constant
+number of arrays of length at most $m$.
+
+\paragraph{Choosing and processing the factors.}
+Take the longest initial product $P$ of odd primes $3,5,\ldots$ with
+$P<2a$. Choose the least $h\ge1$ with $m=2^hP\ge2a$. Then $m<4a$,
+and $2^h$ is at most twice the next odd prime. By the prime number
+theorem the latter prime is $O(1+\log a)$. Thus $m$ is a product of
+pairwise coprime factors $m_i\le C_0(1+\log a)$, and their number
+tends to infinity. The Chinese remainder isomorphism on input indices
+and the dual isomorphism on frequencies give
+$F_m=\bigotimes_i F_{m_i}$ up to permutations.
+
+Fix the workspace constant $C$ from the reduction, put $s=\lceil C\rceil$
+and $g=1+\lceil\log s\rceil$. For all sufficiently large $a$ we can
+partition the factors into groups of $g$ to $2g-1$ axes. Within a
+group each axis has at least $2^{g-1}\ge s$ parallel fibres. Partition
+these fibres into sets of $s$ to $2s-1$ and process the sets in
+parallel. Within a set we transform one fibre at a time, borrowing
+all its scratch registers from the other fibres. Restoration keeps
+both unprocessed inputs and completed outputs intact. Repeating this
+for the bounded number of axes uses exactly the group's data registers,
+as in the many-factor case of~\cite[Lemma~6.4]{FFT}. Tensoring the
+group operations now uses exactly $m$ registers. In particular the
+workspace factor $C$ is incurred only in the reduction to length $m$.
+
+Let $D(a)$ be the maximum, over lengths $t\le a$, of the minimum
+layer count for $F_t\oplus I$ on at most $Ct$ registers. The bounded
+base cases can use elimination on the data registers alone. For all
+sufficiently large $a$ the construction gives
+\[
+       D(a)\le C_1\bigl(1+D(\lfloor C_0(1+\log a)\rfloor)\bigr).
+\]
+Two applications of the argument map reduce $a$ to at most $\log a$
+for large $a$. Hence $O(1+\log^* a)$ steps suffice, proving the lemma.
+\end{proof}
+
+\subsection{Computing the Long Transform in Natural Order}
+
+\begin{proof}[Proof of \cref{thm:upper}]
+For $J=H_1$, put $P(t)=\tfrac12 J\operatorname{diag}(1+t,1-t)J$.
+Direct multiplication gives
+\[
+ U=\operatorname{diag}(-1/8,-2/5)\,P(2)\,
+   \operatorname{diag}(1,-3/2)\,P(3)\,\operatorname{diag}(1,-5/9).
+\]
+Taking tensor powers expresses $U^{\otimes j}$ using four Walsh
+transforms $H_j$ and diagonal maps. Apply \cref{lem:cyclic-layers}
+at $a=n$ with one block per register. In each layer the sizes of the
+disjoint sets sum to at most $Cn$, so \cref{lem:walsh} bounds the
+cost by $O_\theta(nR^\theta)$ per layer. The auxiliary blocks can be
+initialized in a linear pass. This gives the second upper bound
+for $F_n\otimes I_B$.
+
+For the $O(nR)$ alternative, use~\eqref{eq:chirp} with a padded
+cyclic convolution of power-of-two length $m\in[2n,4n)$. Place the
+kernel values for differences $-(n-1),\ldots,n-1$ at their residues
+modulo $m$ and set all other entries to zero. The kernel spectrum is
+fixed. In each radix-two transform, group consecutive stages into
+batches of at most $\lfloor\log c\rfloor$ stages. Each batch acts
+on disjoint sets of at most $c$ blocks, including all twiddle factors.
+It takes $O(m)$ transfers, and there are $O(R)$ batches.
+
+Finally write an input index as $Ba+b$ and an output index as $d+nj$,
+with $0\le a,d<n$ and $0\le b,j<B$. The identity
+\[
+  \omega_{nB}^{(Ba+b)(d+nj)}
+       =\omega_n^{ad}\omega_{nB}^{bd}\omega_B^{bj}
+\]
+shows that after either block algorithm we need only multiply
+coordinate $b$ of block $d$ by $\omega_{nB}^{bd}$ and apply $F_B$
+within each block. This costs $O(n)$ transfers. Entry $j$ of block
+$d$ now holds output $d+nj$.
+
+For $B\ge n$, \cref{cor:wide-upper} puts these entries in natural
+order. For $2\le B<n$, split the $n$ rows into groups of $B$ rows,
+padding the last group. Transpose each $B\times B$ square by the
+same corollary. Each column piece now occupies one block. Read these
+pieces in order of column and then group, dropping padding and packing
+the output with two slots. Since $B\lceil n/B\rceil<2n$ and
+$R(B,c)\le R$, this costs $O_\theta(nR^\theta)$ in total.
+When $B=1$ the output already has the required order. The layout
+cost is absorbed in both upper bounds.
+\end{proof}
+
+\section{Consequences and Limitations}\label{sec:consequences}
+
+\subsection{Reads and Smooth Adaptive Computation}
+
+\begin{corollary}\label{cor:reads}
+Computing $F_N$ with a fixed cache requires $\Omega(n\sqrt R)$
+reads alone. The minimum read count has the exponent in
+\eqref{eq:profile}.
+\end{corollary}
+\begin{proof}
+Given a program with $r$ reads, delete any write whose version is
+never read and is not a final output. Preserve its local cache
+update. Each surviving nonfinal write has a distinct first read of
+its version. The resulting program has at most $2r+n\le3r$
+transfers, since $r\ge n$. Apply \cref{thm:lower}. The upper
+bound on transfers also bounds the number of reads.
+\end{proof}
+
+There is an asymmetry between reads and writes. With two cache
+slots we can accumulate one output block at a time by scanning
+the entire input. This uses just $n$ writes to a separate output
+array, at the expense of $n^2$ reads.
+
+Now allow an algorithm to branch on its input and perform nonlinear
+operations. For fixed $n,B,c$ it must have at most countably many
+finite traces. A trace specifies all addresses and the functions
+evaluated on that branch. Each function of the cache contents must
+extend to a real $C^1$ map on an open neighbourhood of the states
+at which the trace uses it. The cache and disk remain the only
+persistent numerical storage. Comparisons can select a trace.
+
+\begin{proposition}[Linearization]\label{prop:smooth}
+Outside a Lebesgue null set of inputs, every successful execution
+of such an algorithm for the exact DFT uses $\Omega(n\sqrt R)$
+reads. For algorithms correct on every input, the optimal
+worst-case transfer count has the exponent in \eqref{eq:profile}.
+\end{proposition}
+\begin{proof}
+Fix a trace and compose its local maps on their open domain,
+ignoring the tests that select the trace. Subtract the desired
+DFT in real coordinates. At a zero of this difference where the
+derivative is nonzero, some scalar component has nonzero gradient.
+By the implicit function theorem, the zero set is locally contained
+in a hypersurface. A countable subcover of these neighbourhoods,
+followed by the union over traces, gives a null set. At every
+remaining successful input the trace has the derivative of the DFT.
+
+Differentiate every cache operation at such an input. Reads and
+writes remain copies and overwrites. Complexify the real derivative
+and use coordinates $u+\mathrm{i}v$ and $u-\mathrm{i}v$ on each
+pair of real coordinates. In this basis the desired map has two
+components $F_N$ and $\overline{F_N}$. Set the second input component
+to zero and keep the first output component.
+
+The network in \cref{sec:network} now carries $2B$ scalars per
+physical block, and still implements $F_N$ on the $B$ useful
+coordinates. Take sessions of $c$ transfers except possibly the
+last. With $q$ transfers the state links carry at most
+$2Bc(\lceil q/c\rceil-1)\le2Bq$ scalars. By \cref{lem:sessions}
+the cost is $O(Bq h(c))$ since $q\ge2n$. The same $4n$ uses give
+exchange with packets of width $B$. Thus \cref{thm:exchange} gives
+$q\gtrsim n\sqrt R$ after including the scan bound. For $n=2$
+the scan bound suffices. Delete unused writes in the differentiated
+trace as in \cref{cor:reads} to obtain the read bound. The upper
+bound uses fixed linear programs, which are allowed in this model.
+\end{proof}
+
+\subsection{Wide Transposition and Convolution}
+
+\begin{corollary}\label{cor:wide}
+For $B\ge n$ let $Q_{\rm tr}$ be the minimum cost of writing an
+$n\times B$ array in column-major order, starting with one row per
+disk block. For each $1/2<\theta<1$,
+\[
+ n\sqrt R\ \lesssim\ Q_{\rm tr}\ \lesssim_\theta\ n R^\theta .
+\]
+\end{corollary}
+\begin{proof}
+For the lower bound put $b=\lfloor B/n\rfloor$. Use the first $nb$
+columns as $n$ consecutive groups of $b$ columns. In each row the
+group with index $j$ holds a packet for terminal $j$. In column-major
+order one group is a contiguous interval of $nb$ entries. Since
+$B/2<nb\le B$, it intersects at most two physical blocks, and each
+block intersects at most three such intervals.
+
+Use the network in \cref{sec:network} with sessions of $c$ transfers,
+except possibly the last. At the output terminals forward the
+pieces of each group to its destination. This adds at most five
+neighbours per terminal and costs $O(nB)$ in \eqref{eq:charge}.
+All output blocks contain entries from multiple rows, so at least
+$n$ writes are necessary. As in the fixed-cache argument, the
+resulting exchange has cost $O(B Q_{\rm tr}h(c))$. Apply
+\cref{thm:exchange} with $n^2b>nB/2$, using the writes alone for
+$n=2$. The upper bound is \cref{cor:wide-upper}.
+\end{proof}
+
+\begin{corollary}\label{cor:conv}
+There is an explicit length-$N$ kernel whose cyclic convolution
+has cost $\Theta(Q(n,B,c))$ in the fixed linear model. In the
+smooth adaptive model, both cyclic convolution of two length-$N$
+arrays and the ordinary product of two polynomials given by $N$
+coefficients each have the worst-case exponent in \eqref{eq:profile}.
+\end{corollary}
+\begin{proof}
+Use \eqref{eq:chirp} at length $N$ itself, with kernel $1/\phi(j)$.
+The DFT and this convolution differ by invertible diagonal maps on
+the left and right. These maps cost $O(n)$ transfers and both
+problems require a scan.
+
+For a two-input algorithm fix the second input to this kernel.
+Treat its initial entries as constants on each trace. This gives
+a smooth algorithm in the first input, so \cref{prop:smooth} applies
+on that input space. Reducing an ordinary product modulo $X^N-1$
+requires $O(n)$ transfers. An exact product already requires a
+scan, so this extra cost is absorbed. In the other direction, two forward
+transforms, pointwise products and an inverse transform suffice.
+For an ordinary product pad to length $2N$. Replacing $n$ by $2n$
+does not change the exponent.
+\end{proof}
+
+\subsection{What Remains Open}
+
+The factor $A^{\log^* n}$ enters only when we pass from Walsh
+transforms to arbitrary cyclic lengths. Can one attain
+$O_\theta(nR^\theta)$ for every $\theta>1/2$, uniformly even for
+$B=1$ and $R$ tending to infinity arbitrarily slowly? The bound
+for wide transposition already has this form. A second question
+is whether a quantitative lower bound survives when a fixed positive
+error is allowed as the length grows. The closure argument gives no
+size-independent tolerance. The model leaves arithmetic cost and
+roundoff outside the scope of the estimates.
+
+\paragraph{Provenance.}
+The cache question, the two Fourier reductions and the batching
+argument arose in our earlier work on Fourier transforms and linear
+communication~\cite{Notes,Outline}. The communication inequality
+and the results on edge loads appear in the separate paper~\cite{LH}.
+We use its ordered-neighbour theorem to obtain the bound on
+retained information and the geometric mean result here.
+
+\paragraph{AI contribution.}
+ChatGPT is an AI system developed by OpenAI. Its contributions
+to this manuscript include deriving the retained-information bound
+from the communication inequality, preparing the proofs and text,
+and writing finite checks for the reductions.
+
+\begin{thebibliography}{10}
+\small
+\bibitem{AV}
+A.~Aggarwal and J.~S.~Vitter.
+\href{https://www.ittc.ku.edu/~jsv/Papers/AgV88.IOOfficial.pdf}{The input/output complexity of sorting and related problems}.
+\emph{Communications of the ACM} 31(9), 1116--1127 (1988).
+
+\bibitem{CA}
+M.~A.~Bender, R.~Ebrahimi, J.~T.~Fineman, G.~Ghasemiesfeh, R.~Johnson,
+and S.~McCauley.
+\href{https://doi.org/10.1137/1.9781611973402.71}{Cache-adaptive algorithms}.
+In \emph{SODA}, 958--971 (2014).
+
+\bibitem{Bluestein}
+L.~I.~Bluestein.
+\href{https://doi.org/10.1109/TAU.1970.1162132}{A linear filtering approach to the computation of discrete Fourier transform}.
+\emph{IEEE Transactions on Audio and Electroacoustics} 18(4) (1970).
+
+\bibitem{Fresh}
+elazarg.
+\href{https://github.com/elazarg/fresh/blob/154f1c963bc70e7e951adc1b483a6e8971c292ba/complexity/galactic-hints/followups/external-memory-transforms/README.md}{External-memory transposition, permuting, FFT and permutation networks once records may be coded}.
+Research note, Section~2.5 (3 December 2026).
+
+\bibitem{LH}
+M.~Li and Z.~Hong.
+\href{https://hexagonmath.org/pdf/2612.08386v1}{All-pairs linear communication on graphs of growing degree}.
+Hexagon 2612.08386v1 (2026).
+
+\bibitem{Nunley}
+J.~Nunley.
+\href{https://hexagonmath.org/pdf/2612.04518v2}{All-pairs network coding from exact Fourier circuits}.
+Hexagon 2612.04518v2 (2026).
+
+\bibitem{FFT}
+OpenAI.
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/paper.pdf}{The logarithmic exponent of finite Fourier transforms}.
+Preprint (24 November 2026).
+See in particular the
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/kernel.tex}{fixed prime radix construction}
+and the
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/layers.tex}{layer decompositions}.
+
+\bibitem{WW}
+H.~Wang and P.~Wu.
+\href{https://hexagonmath.org/pdf/2612.02768v1}{The nonexistence of Hadamard expanders}.
+Hexagon 2612.02768v1 (2026).
+
+\bibitem{Zhou}
+M.~Zhou.
+\href{https://hexagonmath.org/pdf/2612.04206v1}{Sub-$N\log N$ oblivious sorting and permutation: Breaking the balls-and-bins lower bound}.
+Hexagon 2612.04206v1 (2026).
+
+\bibitem{Outline}
+ZzxsA/GPT-Proof.
+\href{https://github.com/ZzxsA/GPT-Proof/blob/0d9d71d20f08ebb484e95980bbab6003339c865a/research/fourier-followups/README.md}{Fourier follow-ups: proof notes for manuscript preparation}.
+Section~1, growing-cache I/O for the exact cyclic DFT (December 2026).
+
+\bibitem{Notes}
+\emph{Research notes on Fourier transforms and coding}.
+Unpublished notes, pp.~21--29 (21 December 2026). Also identified
+in reference~1 of~\cite{LH}.
+\end{thebibliography}
+
+\appendix
+
+\section{Batching Independent Copies of a Cache Program}\label{sec:short}
+
+We give a second proof of the lower exponent for $Q$ in \cref{thm:profile}.
+It uses the matrix estimate underlying the fixed-degree communication
+bound and does not require a communication theorem for growing degree.
+The idea is to run several copies of a cache program in parallel.
+A transpose then puts all the inputs of one cache session into a single
+register. The cost of this change of layout determines the dependence
+on the cache size.
+
+\paragraph{Linear circuits on blocks.}
+A register holds a vector in $\mathbb C^w$. A gate creates a new
+register $Ux+Vy$ from two available registers, where $U,V$ are arbitrary
+$w\times w$ matrices. Registers can be reused, and an output can apply a
+linear map to one register for free. Write $s(n,w)$ for the minimum
+number of such gates computing $F_n\otimes I_w$ from $n$ input registers.
+
+\begin{lemma}\label{lem:wide-gates}
+For every $\eta>0$, there are constants $a>0$ and $C_\eta>0$ such that
+for all $n\ge2$ and $w\ge1$,
+\[
+ a n\sqrt{\log n}\ \le\ s(n,w)\
+     \le\ C_\eta n(1+\log n)^{1/2+\eta}.
+\]
+The lower constant is absolute.
+\end{lemma}
+
+\begin{proof}
+For the upper bound, replace each scalar coefficient in the circuit of
+\cite[Theorem~1.1]{FFT} by that scalar times $I_w$.
+
+For the lower bound we use the following estimate of
+Nunley~\cite[Section~11, pp.~10--11]{Nunley}, also given in
+\cite[Section~2.2]{LH}. If $\log n\ge10^6$, then for every $k\ge1$
+the matrix $[I_n\mid F_n]\otimes I_k$ lies outside the Zariski closure
+of the sums $L+S$ with
+\begin{equation}\label{eq:block-obstruction}
+ \operatorname{rank} L\le 2^{-100}nk,\qquad
+ \text{at most }2^{\sqrt{\log n}/8}\text{ nonzero }k\times k
+ \text{ blocks per block row of }S .
+\end{equation}
+Indeed, over $\mathbb C$ the cyclic character table in that estimate
+agrees with $F_n$ up to indexing. A row permutation can be undone on
+the identity part by permuting its columns. Such permutations preserve
+both budgets.
+
+Here is the time expansion of Wang and Wu~\cite[Lemma~3.2]{WW}
+specialized to our gates. Stack the $s$ gate registers in topological
+order into a vector $z$ and write
+\[
+ z=Az+Ex,\qquad y=Cz .
+\]
+Each output depends on all $n$ inputs, so it must read a gate.
+Thus $C$ has one nonzero block per block row, $A$ is strictly block
+lower triangular, and each block row of $[A\mid E]$ has at most two
+nonzero blocks.
+
+For a $p\times p$ matrix $D$ define
+\[
+ M(D)=(C\otimes I_p)(I-A\otimes D)^{-1}(E\otimes I_p)
+     =\sum_{j=0}^{s-1}(CA^jE)\otimes D^j .
+\]
+Take $J$ to be the nilpotent shift with ones on the subdiagonal.
+The matrix $M(J)$ has at most $2^p$ occupied blocks of width $wp$
+per block row. Indeed only paths from an output gate to an input
+using at most $p$ predecessor steps contribute. Unfolding these
+dependencies gives a binary tree of depth at most $p$.
+
+Let $D$ be the companion matrix of $(X-1)^p$ in the convention where
+only its last column differs from $J$. Subtracting the two inverses
+in the definition of $M$ gives
+\[
+ \operatorname{rank}\big(M(D)-M(J)\big)
+ \le \operatorname{rank}\big(A\otimes(D-J)\big)\le sw .
+\]
+Since $D$ has a single Jordan block, for every $t\ne0$ a change of
+basis takes $D$ to $I_p+tJ$. Apply this change of basis to the time
+coordinate of every input and output of both transfers. It preserves
+the rank of their difference and every zero block of $M(J)$.
+As $t\to0$, the first transfer tends to
+$M(I_p)=F_n\otimes I_{wp}$. Prepending the identity to the sparse
+part adds one occupied block per block row. Consequently
+$[I_n\mid F_n]\otimes I_{wp}$ belongs to the closure of sums with
+rank at most $sw$ and at most $2^p+1$ occupied blocks per block row.
+
+For $\log n\ge10^6$ take $p=\lfloor\sqrt{\log n}/16\rfloor$.
+Then $2^p+1\le 2^{\sqrt{\log n}/8}$, so \eqref{eq:block-obstruction}
+with $k=wp$ forces $sw>2^{-100}nwp$. For smaller $n$, the rank
+of $Cz$ as a function of $x$ is $nw$, hence $s\ge n$.
+\end{proof}
+
+\paragraph{Transposing the copies.}
+Let $T(d,B)$ be the gate count for transposing a $d\times d$ array
+of $B$-vectors stored with one row per register of width $dB$.
+By \eqref{eq:transpose},
+\begin{equation}\label{eq:cost-transpose}
+ T(d,B)\le 2s(d,dB)+3d .
+\end{equation}
+The initial row permutation, the frequency multiplier and the final
+row permutation each use at most $d$ unary gates. The intervening
+transforms are $F_d\otimes I_{dB}$ and its inverse. Conjugating the
+coefficients and scaling the outputs realizes the inverse at the same
+cost. Any free output map can be absorbed into the next gate that uses it.
+
+\begin{proposition}\label{prop:short}
+For $d=2c$,
+\begin{equation}\label{eq:batch}
+ s(n,dB)\le
+ 2\left\lceil\frac{Q(n,B,c)}{c}\right\rceil
+ \big(2T(d,B)+d\big)+3n .
+\end{equation}
+In particular, for every fixed $\eta>0$,
+\begin{equation}\label{eq:short-io}
+ Q(n,B,c)\ \gtrsim_\eta\
+ n\max\left\{1,\frac{\sqrt{\log n}}{(1+\log c)^{1/2+\eta}}\right\}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Partition the trace of an optimal program into sessions of $c$
+transfers, with a possibly shorter last session. A session consumes
+the initial cache and the values of reads supplied from outside the
+session. It produces the final cache and all values written in the
+session. Reads of earlier writes within the session are resolved
+internally. Each list has at most $2c=d$ blocks, so padding gives
+a fixed linear map from $dB$ coordinates to $dB$ coordinates.
+
+Run $d$ independent copies of the program. Store all copies of each
+block in one wide register, giving each new disk version a fresh
+register. At the start of a session the $d$ input registers form an
+array indexed by input slot and copy. An unused slot may repeat any
+available register since its coefficients in the map are zero.
+Transposing this array puts one copy's entire session input in each
+register. Apply the session map by one unary gate per register and
+transpose back. The resulting registers again collect all copies of
+each block. This costs $2T(d,B)+d$ gates per session.
+
+Apply this simulation to the forward and inverse long transforms
+in the convolution prescribed by \eqref{eq:chirp}. The input phases,
+kernel spectrum and output phases cost at most $3n$ unary gates.
+The result is $F_n\otimes I_{dB}$, proving \eqref{eq:batch}.
+
+For $c\le n$, the scan bound $Q\ge2n$ absorbs the ceiling and the
+linear terms. Substitution of \eqref{eq:cost-transpose} and
+\cref{lem:wide-gates} yields \eqref{eq:short-io}. For $c>n$ the
+scan bound suffices.
+\end{proof}
+
+If $\log\log c/\log\log n\to\beta\in[0,1]$, then
+\[
+ \liminf_{n\to\infty}\frac{\log(Q/n)}{\log\log n}
+       \ge \frac{1-\beta}{2}-\eta\beta .
+\]
+Letting $\eta$ decrease to zero and using \cref{thm:upper} gives
+the exponent in powers of $\log n$ in \cref{thm:profile}.
+The factor $(1+\log c)^\eta$ in \eqref{eq:short-io} can exceed
+$\sqrt{R(n,c)}$ for every fixed $\eta>0$, for instance when
+$c=\lfloor 2^{\log n/\log\log n}\rfloor$. This is where the
+pointwise estimate of \cref{thm:lower} gives additional information.
+
+\end{document}

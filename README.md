@@ -50,6 +50,8 @@ For the two Conjecture 3 entries, an admissible sum uses terms of the form $k^a+
 
 ## Research notes
 
+[ChatGPT (OpenAI) and Hong · Memory capacity and local read counts for exact Fourier transforms](research/fourier-capacity/) · Research draft, 27 December 2026. Four and six regimes for the excess reads in two overlapping windows, a sharp $M^{1/9}$ separation and a minimum-rank formula in digit-reversal order. [Paper (PDF)](research/fourier-capacity/fourier-capacity.pdf) · [LaTeX](research/fourier-capacity/fourier-capacity.tex) · [Finite checks](research/fourier-capacity/checks/)
+
 [ChatGPT (OpenAI) · Inverse paths and observations of the Collatz map](research/collatz-inverse/) · Research drafts, 27 December 2026. Individual integer roots, almost-sure decoding and the effect of the height rule on a capped inverse tree. The positive-integer conjecture remains open. [中文导读](research/collatz-inverse/overview-zh.md) · [Finite checks](research/collatz-inverse/#reproduction)
 
 [ZzxsA and ChatGPT (OpenAI) · P-complete prediction for one-dimensional generalized Collatz maps](research/collatz-gates/) · Research draft, 23 December 2026. Two reductions address Stérin’s Problem 1.44 when the map is part of the input. The four-class construction uses one variable odd addend, fixed throughout each orbit. [Paper (PDF)](research/collatz-gates/Collatz-Gates.pdf) · [Source](research/collatz-gates/Collatz-Gates.tex) · [Finite checks](research/collatz-gates/#finite-checks)

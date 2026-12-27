@@ -1,0 +1,2478 @@
+% Single-file paper. Compile twice with pdfLaTeX or use latexmk -pdf.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=25mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage{microtype}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{1B2E49}
+\definecolor{sea}{HTML}{006C62}
+\definecolor{plum}{HTML}{614587}
+\usepackage[colorlinks=true,citecolor=sea,urlcolor=sea,linkcolor=sea,
+  pdftitle={Memory capacity and local read counts for exact Fourier transforms},
+  pdfauthor={ChatGPT (OpenAI) and Hong},
+  pdfsubject={Time-space tradeoffs and ranks of Fourier submatrices},
+  pdfkeywords={Discrete Fourier transform, time-space tradeoffs, Fourier minors, memory capacity}]{hyperref}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.3pt plus .3pt minus .3pt}
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Memory capacity and local Fourier read counts}
+\fancyhead[R]{\small\color{sea}ChatGPT (OpenAI) and Hong}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheoremstyle{paper}{7pt plus 1pt}{6pt plus 1pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Opt}{Opt}
+\newcommand{\paperdoi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+\newcommand{\paperarxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT\quad / \quad 27 DECEMBER 2026\par}
+\vspace{9pt}
+{\fontsize{21}{24}\selectfont\color{ink}\bfseries
+ Memory capacity and local read counts\\for exact Fourier transforms\par}
+\vspace{8pt}
+{\large ChatGPT (OpenAI)\quad and\quad Hong\par}
+\end{center}
+
+\begin{abstract}
+An exact linear program with $c$ registers must read at least $n/2$ inputs in
+every window of $L=2c$ consecutive output deliveries of the $n$-point discrete
+Fourier transform. For two windows starting $s=o(L)$ deliveries apart, we
+determine the least possible excess of the larger count above $n/2$, up to
+constant factors. At every prescribed dyadic $n\ge 2M$, choosing $L$ in
+$[M,(1+\delta)M]$ for fixed $\delta>0$ gives four regimes, with a lower bound
+valid for all prime-power lengths. Fixing $L=M$ at a power of two gives six
+regimes. The largest ratio of the optimal excesses has order $M^{1/9}$, attained
+at both $s\asymp M^{1/3}$ and $s\asymp M^{2/3}$.
+
+The six regimes persist when $|L-M|\le\rho s$ for fixed $0\le\rho<1$.
+At radius $s$ the four-regime optimum is already attainable, and allowing only
+$M\le L\le M+M/\log_2 M$ suffices for a separation of $M^{1/9-o(1)}$
+at both peaks. The proofs combine delivery order with a
+simultaneous minimum-rank formula for Fourier submatrices. Our constructions
+attain the prescribed displacement without rereading any input in the union.
+For dyadic $n,L$ with $n\ge 2L$, only an $O_C(L^{-3/4})$ fraction of all windows
+can use at most $n/2+Cn/L$ reads.
+\end{abstract}
+\noindent\textbf{Keywords.} Discrete Fourier transform, time--space tradeoffs, Fourier minors, sampling.
+
+\section{Introduction}\label{sec:1}
+A register can carry one linear form from one stage of a computation to the next.
+For the discrete Fourier transform (DFT), $c$ such forms can save at most half a scan of
+the inputs during $2c$ deliveries. Suppose one interval comes close to this limit.
+Moving its start by $s$ deliveries removes the first $s$ outputs and adds $s$ new ones.
+Every read in the overlap counts in both intervals. Can both intervals still approach
+half a scan?
+
+The answer depends on the arithmetic of the register count. For example, let $2c=M$
+be a power of two, take $s\asymp M^{1/3}$ and fix a dyadic $n\ge2M$.
+The optimal excess over half a scan has order $(n/M)M^{1/9}$. Allowing any fixed
+positive relative increase in capacity brings the optimum down to order $n/M$
+at the same $n$ and $s$. Even a change of order $s$ in window length can matter.
+The union contains $L+s$ outputs. If this number exceeds $M$ by a fixed fraction
+of $s$ and $L$ lies within $s$ of $M$, the extra rows impose a rank constraint
+at a second scale. At $L=M-2\lfloor s/2\rfloor$ the union has only $M$ or $M+1$
+rows, and the smaller order is attainable. The change in capacity also changes
+the number of deliveries being measured.
+
+\subsection{Model and objective}
+Let $G=\mathbb Z/n\mathbb Z$, and identify its character group $\widehat G$
+with $\mathbb Z/n\mathbb Z$. Write
+\[
+ U_{y,x}=n^{-1/2}x(y)=n^{-1/2}\exp(2\pi ixy/n),\qquad
+ y\in G,\quad x\in\widehat G.
+\]
+An exact linear program over $\mathbb C$ starts with $c$ zero registers and
+read-only access to the original inputs. A read permits a linear update of all
+registers using their old values and the input read. A delivery emits one
+output from the current state and may use it in the simultaneous linear update.
+Each output of $U$ is delivered exactly once, in an arbitrary order. The schedule
+and coefficients are independent of the data. There is no external working
+storage, and delivered outputs cannot be retrieved. We charge one unit for every
+read, including repeated reads.
+
+A record consists of one delivery and all reads since the preceding delivery,
+or since initialization for the first record. A window consists of $L=2c$
+consecutive records. Take two windows whose starts differ by $1\le s<L$, with
+$L+s\le n$. For their read counts $R_0,R_1$, set
+\begin{equation}\label{eq:1.1}
+ h=s/L,\quad e_i=R_i/n-1/2,\quad e=\max(e_0,e_1),\qquad
+ Le=\frac{\max(R_0,R_1)-n/2}{n/L}.
+\end{equation}
+We denote the minimum of $Le$ over complete programs and placements of the two
+windows by $\Opt(n,L,s)$. Work outside the union is unrestricted. The minimum
+exists because read counts are integers and individual outputs can always be
+computed by full scans. The single-window bound $e_i\ge0$ follows from
+Lemma~\ref{lem:3.1}.
+
+\subsection{Two choices of capacity}
+A dyadic integer is a power of two. For a target $M>0$, a fixed $\delta>0$
+and a prescribed $n$, define, whenever the feasible set is nonempty,
+\begin{equation}\label{eq:1.2}
+ \Opt_\delta(n,M,s)=
+ \min_{\substack{M\le L\le(1+\delta)M,\ L\ \mathrm{even}\\s<L,\ L+s\le n}}
+ \Opt(n,L,s).
+\end{equation}
+Each window uses its actual length $L$ in \eqref{eq:1.1}. We write $\ll,\gg,\asymp$
+for bounds up to absolute constants, with a subscript for parameter dependence.
+Define the two comparison functions
+\begin{align}
+ \mathcal A(M,s)&=\max\left\{1,\frac{s^2}{M},
+       \min\left(\sqrt{s},\frac{s^{3/2}}{\sqrt M}\right)\right\},\label{eq:1.3}\\
+ \mathcal B(L,s)&=\max\left\{1,\frac{s^2}{L},
+       \min\left(\sqrt{s},\frac{s^{4/3}}{L^{1/3}}\right),
+       \min\left(s^{2/3},\frac{s^{3/2}}{\sqrt L}\right)\right\}.\label{eq:1.4}
+\end{align}
+
+\begin{theorem}[Choosing the capacity]\label{thm:1.1}
+For every prime power $n$ and even $L$ with $L+s\le n$,
+$\Opt(n,L,s)\gg \mathcal A(L,s)$ uniformly as $s/L\to0$. Fix $\delta>0$. As
+$M\to\infty$ with $1\le s=o(M)$, every prescribed dyadic $n\ge2M$ satisfies
+\[
+ \Opt_\delta(n,M,s)\asymp_\delta \mathcal A(M,s).
+\]
+Taking the infimum over all admissible prime powers $n$ gives the same order.
+\end{theorem}
+
+\begin{theorem}[Fixed dyadic capacity]\label{thm:1.2}
+Let $L,n$ be dyadic, $n\ge2L$. Uniformly for $1\le s=o(L)$,
+\[
+ \Opt(n,L,s)\asymp \mathcal B(L,s).
+\]
+For every $1\le s\le L/1024$ the upper bound holds with factor $2^{19}$.
+\end{theorem}
+\begin{table}[!b]
+\centering
+\caption{Minimum normalized excess $Le$. Each entry in a row of displacements is
+the left endpoint of a regime. The estimates agree at shared endpoints. In the
+last range $s=o(M)$ or $s=o(L)$, respectively.}\label{tab:regimes}
+\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+Interval capacity & $1$ & $M^{1/3}$ & $M^{1/2}$ & $M^{2/3}$ & &\\
+Order & $1$ & $s^{3/2}/\sqrt M$ & $\sqrt s$ & $s^2/M$ & &\\
+\midrule
+Fixed capacity & $1$ & $L^{1/4}$ & $L^{2/5}$ & $L^{1/2}$ & $L^{3/5}$ & $L^{3/4}$\\
+Order & $1$ & $s^{4/3}/L^{1/3}$ & $\sqrt s$ & $s^{3/2}/\sqrt L$ & $s^{2/3}$ & $s^2/L$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+Both upper bounds use complete programs with the prescribed displacement $s$.
+Each input is read at most once in the union of the windows. Both lower bounds
+continue to hold with $c$ registers and $t$ additional fixed linear forms
+available throughout, on setting $L=2(c+t)$ and retaining the respective
+arithmetic hypotheses. The lower-bound constants are uniform in the prime.
+
+The choice of $n$ in the upper bound matters. If $n$ is prime, every square Fourier
+minor is nonsingular by Lemma~\ref{lem:2.1}. For a window with output set $F$
+and input set $V$, Lemma~\ref{lem:3.1} gives
+$\min(L,n-|V|)=\operatorname{rank}U[F,V^c]\le L/2$. Thus $|V|\ge n-L/2$.
+In particular, if $n\ge2(1+\delta)M$ is prime then $\Opt_\delta(n,M,s)\ge M/4$.
+
+\subsection{The price of fixing the capacity}
+Table~\ref{tab:regimes} gives a comparison with identical transform length and displacement.
+\begin{corollary}[Sharp polynomial separation]\label{cor:1.3}
+Let $M,n$ be dyadic with $n\ge2M$ and $\delta>0$ fixed. Uniformly for
+$1\le s=o(M)$,
+\[
+ 1\le\frac{\Opt(n,M,s)}{\Opt_\delta(n,M,s)}\ll_\delta M^{1/9}.
+\]
+The upper order is attained at both of the following scales.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Displacement & Interval optimum & Fixed optimum & Ratio\\
+\midrule
+$s\asymp M^{1/3}$ & $1$ & $M^{1/9}$ & $M^{1/9}$\\
+$s\asymp M^{2/3}$ & $M^{1/3}$ & $M^{4/9}$ & $M^{1/9}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{corollary}
+\begin{proof}
+The choice $L=M$ is feasible. For $a=\log_M s$, the base-$M$ logarithm of
+$\mathcal B(M,s)/\mathcal A(M,s)$ is piecewise affine in $a$. At the successive breakpoints
+\[
+ 0,\quad \tfrac14,\quad\tfrac13,\quad\tfrac25,\quad\tfrac12,\quad
+ \tfrac35,\quad\tfrac23,\quad\tfrac34,\quad1
+\]
+its values are $0,0,1/9,1/10,0,1/10,1/9,0,0$, respectively. This gives the
+uniform upper bound. Substitution in \eqref{eq:1.3} and \eqref{eq:1.4} gives both
+rows of the table.
+\end{proof}
+The ratio concerns the excess above $n/2$. For raw excess reads the factor $n/L$
+changes the comparison by at most $1+\delta$. In both problems the minimum of the
+larger total count has leading term $n/2$. Figure~\ref{fig:exponents} shows why
+a comparison only at $M^{2/5}$ or $M^{3/5}$ gives the smaller exponent $1/10$.
+
+\begin{figure}[!b]
+\centering
+\begin{tikzpicture}[x=.87\linewidth,y=3cm,font=\small]
+\foreach \x in {.25,.333333,.4,.5,.6,.666667,.75,1}{
+ \draw[black!15] (\x,-.55)--(\x,1);
+}
+\foreach \y/\lab in {0/0,.25/{1/4},.5/{1/2},.75/{3/4},1/1}{
+ \draw[black!12] (0,\y)--(1,\y);
+ \node[left] at (0,\y) {$\lab$};
+}
+\draw[ink] (0,1)--(0,0)--(1,0);
+\draw[plum,line width=1.25pt] (0,0)--(.25,0)--(.4,.2)--(.5,.25)--(.6,.4)--(.75,.5)--(1,1);
+\draw[sea,densely dashed,line width=1.2pt] (0,0)--(.333333,0)--(.5,.25)--(.666667,.333333)--(1,1);
+\node[anchor=west,font=\small\bfseries,text=ink] at (.02,.90) {Excess exponent};
+\draw[plum,thick] (.03,.72)--(.10,.72) node[right,text=ink] {Fixed $L=M$};
+\draw[sea,densely dashed,thick] (.03,.56)--(.10,.56) node[right,text=ink] {Choice of $L$ in the interval};
+\draw[ink] (0,-.24)--(0,-.55)--(1,-.55);
+\draw[black!25] (0,-.25)--(1,-.25);
+\node[left] at (0,-.25) {$1/9$};
+\node[left] at (0,-.55) {$0$};
+\node[anchor=west,font=\small\bfseries,text=ink] at (.02,-.38) {Exponent gap};
+\draw[ink,line width=1.1pt] (0,-.55)--(.25,-.55)--(.333333,-.25)--(.4,-.28)--(.5,-.55)--(.6,-.28)--(.666667,-.25)--(.75,-.55)--(1,-.55);
+\foreach \x in {.333333,.666667}{\fill[plum] (\x,-.25) circle (2pt);}
+\foreach \x/\lab in {0/0,.25/{1/4},.333333/{1/3},.4/{2/5},.5/{1/2},.6/{3/5},.666667/{2/3},.75/{3/4},1/1}{
+ \node[below] at (\x,-.55) {$\lab$};
+}
+\node[right] at (1,-.55) {$a$};
+\end{tikzpicture}
+\caption{The upper panel plots $\log_M \mathcal B(M,s)$ and $\log_M \mathcal A(M,s)$ against
+$a=\log_M s$. The lower panel gives their difference on a separate vertical
+scale. The point $a=1$ marks the limiting endpoint.}\label{fig:exponents}
+\end{figure}
+
+\subsection{How often can a window approach half a scan?}
+Call a start good if its window uses at most $n/2+Cn/L$ reads, for a fixed $C>0$.
+The two-window lower bound constrains the entire sequence of deliveries in any one program.
+
+\begin{corollary}[Frequency of good windows]\label{cor:1.4}
+There is an absolute $\eta>0$ such that, under the hypotheses of
+Theorem~\ref{thm:1.2}, any two good starts in a block of $\lfloor\eta L\rfloor$
+consecutive starts differ by $O_C(L^{1/4})$. Among all $n-L+1$ starts
+the proportion of good ones is $O_C(L^{-3/4})$.
+\end{corollary}
+\begin{proof}
+The uniform lower bound yields absolute $b,\eta>0$ such that $Le\ge b \mathcal B(L,s)$
+whenever $1\le s\le\eta L$, for all large $L$. Otherwise a sequence with
+$s/L\to0$ and $Le/\mathcal B(L,s)\to0$ would contradict Theorem~\ref{thm:1.2}.
+For two good starts, $\min(\sqrt{s},s^{4/3}/L^{1/3})\le C/b$.
+Hence either $s\le(C/b)^2$ or $s\le(C/b)^{3/4}L^{1/4}$.
+Apply this to the first and last good starts in each block. Partitioning all
+starts into such blocks, with a possibly shorter last block, gives
+$O_C((1+(n-L+1)/L)L^{1/4})$ good starts. Since $n\ge2L$, division by $n-L+1$
+proves the claim.
+\end{proof}
+The constructions below realize a chosen pair. They do not determine the optimal
+density of good windows or the minimum total read count.
+
+\subsection{How far from a power of two?}\label{sec:1.5}
+The six regimes persist even when the new length is no longer a power of two. To quantify this, let $M$ be dyadic and put
+\[
+ \Opt^{\mathrm{sym}}_\rho(n,M,s)
+   =\min_{\substack{|L-M|\le\rho s,\ L\ \mathrm{even}\\s<L,\ L+s\le n}}\Opt(n,L,s).
+\]
+Here the radius is measured in deliveries. Changing $L$ by two changes the
+register count by one.
+
+\begin{theorem}[Capacity near a power of two]\label{thm:1.5}
+Let $M,n$ be dyadic, $n\ge2M$, and $1\le s=o(M)$. For each fixed
+$0<\varepsilon<1$, uniformly over even $L$ with
+$M-(1-\varepsilon)s\le L\le M+s$,
+\begin{equation}\label{eq:1.5}
+ \Opt(n,L,s)\asymp_\varepsilon \mathcal B(M,s).
+\end{equation}
+At $L_*=M-2\lfloor s/2\rfloor$ we have $\Opt(n,L_*,s)\asymp \mathcal A(M,s)$.
+Consequently
+\begin{equation}\label{eq:1.6}
+ \Opt^{\mathrm{sym}}_\rho(n,M,s)
+ \begin{cases}
+  \asymp_\rho \mathcal B(M,s) & \text{for every fixed }0\le\rho<1,\\
+  \asymp \mathcal A(M,s) & \text{for }\rho=1.
+ \end{cases}
+\end{equation}
+\end{theorem}
+For example, at either peak of Corollary~\ref{cor:1.3} a radius of $s/2$ leaves
+the order unchanged. A radius of $s$ attains the smaller order by shortening
+the window. The transition for $\rho=\rho(M)\to1$ from below remains open. A separate construction allows increases alone.
+
+\begin{corollary}[A vanishing relative increase]\label{cor:1.6}
+For dyadic $M,n$ with $n\ge2M$, set $\delta_M=1/\log_2 M$. At each of
+$s\asymp M^{1/3}$ and $s\asymp M^{2/3}$,
+\[
+ \frac{\Opt(n,M,s)}{\Opt_{\delta_M}(n,M,s)}= M^{1/9-o(1)}.
+\]
+\end{corollary}
+
+\subsection{Related work and proof outline}
+Yesha~\cite{yesha} studied global time--space tradeoffs for the DFT on sequential
+random-access machines. Beame, Kornerup and Whitmeyer~\cite{bkw} used matrix
+rigidity in quantum time--space lower bounds. Here the resource is the number
+of original input reads during a prescribed number of deliveries in an exact
+linear computation. A bound on total running time alone does not locate two
+nearly optimal intervals.
+
+For prime-power Fourier matrices, the universal sampling criterion of Osgood,
+Siripuram and Wu~\cite{osw} and Alexeev, Cahill and Mixon~\cite{acm} characterizes
+the balanced index sets giving nonsingular minors against every set of the
+same size. Delvaux and Van Barel~\cite{dvb} studied rank-deficient Fourier
+submatrices. Osgood, Siripuram and Wu used digit reversal to study universal sets
+and their extremal sizes. Theorem~\ref{thm:2.2} gives a single nested row order
+that minimizes the rank simultaneously for every column set and every row count.
+Appendix~\ref{sec:A} relates the full sequence to the two extremal sampling
+problems and to generalized Hamming weights. We include a proof without
+claiming priority for the formula.
+
+An earlier unpublished version obtained the four ranges of Theorem~\ref{thm:1.1}.
+Here the two choices of capacity share a common argument.
+Sections~\ref{sec:3} and~\ref{sec:4} convert chronological constraints into
+rank requirements. Many early outputs must be independent on columns omitted
+by the rounded union, while late outputs must increase rank on columns outside
+the coarser input approximation. In the dyadic case Lemma~\ref{lem:2.3} forces
+the independent early outputs to be spread over many cosets.
+Sections~\ref{sec:5} and~\ref{sec:6} use this information in two second-moment
+bounds. The common estimate in Section~\ref{sec:6} also gives the interval
+lower bound without this step.
+
+For the upper bounds we count registers at every cut of a prescribed list,
+then construct rows and columns in Sections~\ref{sec:7}--\ref{sec:10}.
+With a choice of capacity, the complete list for each copy fills one output
+block. The actual union may end slightly earlier. At fixed dyadic capacity
+extra rows from a second block restore the prescribed window length, and their
+rank must be controlled. Section~\ref{sec:11} varies the number of these rows
+and tracks the remainder of the rounded union to prove Theorem~\ref{thm:1.5}.
+It also gives an explicit choice of block size for Corollary~\ref{cor:1.6}.
+
+\section{Support spaces and minimum Fourier ranks}\label{sec:2}
+
+For rows $F\subseteq G$ and columns $V\subseteq\widehat G$, put
+$\mu(V)=|V|/n$, $r(F,V)=\operatorname{rank}U[F,V]$, and
+\[
+  \mathcal W(F,V)=\{a\in\mathbb C^G:
+    \operatorname{supp}a\subseteq F,\ \operatorname{supp}U^*a\subseteq V\},
+  \qquad \nu(F,V)=\dim\mathcal W(F,V).
+\]
+Thus $a$ represents the row combination $a^*U$, which uses only inputs in $V$.
+Unitarity gives
+\begin{equation}\label{eq:2.1}
+  \nu(F,V)=|F|-r(F,V^c)=|V|-r(F^c,V).
+\end{equation}
+Define the normalized deficit and the unnormalized rank excess by
+\[
+  \mathsf D(F,V)=\frac{|F|\mu(V)-\nu(F,V)}{L},
+  \qquad R(F,V)=r(F,V)-|F|\mu(V).
+\]
+All singular values of the submatrix lie in $[0,1]$. Their squared sum is
+$|F|\mu(V)$, and the multiplicity of one is $\nu(F,V)$, since a vector
+supported on $V$ retains its norm under restriction of its transform to
+$F$ exactly when that transform is supported on $F$.
+Consequently $R,\mathsf D\ge 0$ and
+$R(F^c,V)=R(F,V^c)=L\mathsf D(F,V)$.
+Both functions are translation invariant and submodular in either set
+when the other is fixed. For $R$ use rank submodularity.
+For $\mathsf D$ use the intersection of the support spaces and the inclusion
+of their sum in the space for the union. Translations multiply rows or
+columns by phases.
+
+For $J\le G$ let $J^\perp$ be its annihilator. If $j=|J|$, the
+$J^\perp$-cosets are precisely the classes modulo $j$. If $V$ is a union
+of such classes, rank, support dimension and rank excess split as sums
+over the output cosets of $J$. Indeed, writing $y=a+(n/j)u$, $x=b+jv$,
+we have
+\begin{equation}\label{eq:2.2}
+  \frac{xy}{n}\equiv\frac{bu}{j}+\frac{ba}{n}+\frac{va}{n/j}\pmod{1}.
+\end{equation}
+For fixed $b$ the full range of $v$ separates the cosets indexed by $a$
+by Fourier inversion. Each summand uses the Fourier matrix of order $j$,
+with uniform input measure on its $j$ labels. We retain $L$ in the
+denominator of $\mathsf D$. The transpose gives the corresponding splitting
+over columns when $F$ is a union of $J$-cosets. A single input class
+restricted to a single output coset has rank at most one.
+
+\subsection{A simultaneous minimum for all row counts}\label{sec:2.1}
+
+A set $I\subseteq\mathbb Z/n\mathbb Z$ is \emph{balanced} if, modulo
+every divisor of $n$, the numbers of its elements in any two residue
+classes differ by at most one. Let $\mathcal B_k(n)$ be the family of
+balanced sets of size $k$.
+
+\begin{lemma}[Balanced sampling {\cite[Theorem~4]{osw}, \cite[Theorem~9]{acm}}]\label{lem:2.1}
+Let $n=\ell^a$, where $\ell$ is prime and $a\ge 1$. If $I\in\mathcal B_k(n)$,
+then $U[F,I]$ is nonsingular for every $F\subseteq G$ of size $k$.
+\end{lemma}
+
+\begin{proof}
+Take increasing representatives $i_1<\cdots<i_k$ in $[0,n)$. The alternating
+determinant $\det(x_b^{i_j})_{b,j=1}^k$ divided by $\prod_{b<c}(x_c-x_b)$
+is an integer polynomial. At $(1,\ldots,1)$ it has value
+\[
+  \prod_{j<j'}\frac{i_{j'}-i_j}{j'-j}.
+\]
+This follows by substituting $x_b=t^{b-1}$, evaluating the two Vandermonde
+products and letting $t\to 1$. The $\ell$-adic valuation of each product of
+differences is the sum, over $v\ge 1$, of the number of pairs congruent
+modulo $\ell^v$. Balance gives the same count as for consecutive indices
+at every level. The displayed integer is therefore prime to $\ell$.
+For a primitive $n$-th root $\zeta$, substitute $x_b=\zeta^{y_b}$ for
+the distinct $y_b\in F$. Reduction modulo $1-\zeta$ sends the quotient
+to this nonzero residue in $\mathbb F_\ell$, since $\Phi_n(1)=\ell$.
+The Vandermonde product is also nonzero.
+\end{proof}
+
+The prime-power hypothesis is essential. At $n=10$ the set $I=\{0,1,3,4\}$
+is balanced, but with $F=\{0,1,2,6\}$ the minor has rank three. The example
+on p.~16 of the preprint of \cite{acm} uses the transposed index sets and
+the opposite Fourier sign.
+
+For the remainder of the section take $n=\ell^a$ with $\ell$ prime.
+For $0\le i<n$, let $\operatorname{rev}_a(i)$ reverse the $a$ base-$\ell$
+digits of $i$, including leading zeros. Define
+\[
+  D_k^{(n)}=\{\operatorname{rev}_a(i):0\le i<k\},
+  \qquad M_n(k,V)=\max_{I\in\mathcal B_k(n)} |I\cap V|.
+\]
+The order-one case uses the identity permutation.
+
+\begin{theorem}[Minimum rank in digit-reversal order]\label{thm:2.2}
+Let $n=\ell^a$ with $\ell$ prime. For every column set $V$ and every
+$0\le k\le n$,
+\begin{equation}\label{eq:2.3}
+  \min_{|F|=k}r(F,V)=r(D_k^{(n)},V)=M_n(k,V).
+\end{equation}
+In particular the same nested sequence of row sets minimizes the rank for
+all $V$. If $n=\ell N$, $k=tN+u$, $0\le u<N$, and $c_b$ counts the members
+of $V$ congruent to $b$ modulo $N$, then
+\begin{equation}\label{eq:2.4}
+  M_n(k,V)=\sum_{b=0}^{N-1}\min(t,c_b)+M_N(u,\{b:c_b>t\}).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:2.1}, the columns of $I\cap V$ are independent
+on every $F$ of size $k$ for each $I\in\mathcal B_k(n)$. This proves
+the lower bound. A balanced set of size $k$ takes $t$ points from
+each class modulo $N$, and one additional point in each of a balanced
+set of $u$ classes modulo $N$. Conversely, these choices give all balanced
+sets, because every proper divisor of $n$ divides $N$. The best number
+of hits from the first $t$ choices in each class is $\min(t,c_b)$,
+with one further hit possible exactly when $c_b>t$. This proves
+\eqref{eq:2.4}.
+
+We prove equality for $D_k^{(n)}$ by induction on $a$, starting at $n=1$.
+The case $k=n$ is immediate. Write the row and column labels as
+$y=\ell v+j$, $x=b+Nq$, and use $\zeta_d=\exp(2\pi i/d)$.
+Up to normalization the entry is
+\[
+  \zeta_N^{bv}\zeta_n^{bj}\zeta_\ell^{qj}.
+\]
+The first $t$ blocks of reversed rows have $0\le j<t$ and all $0\le v<N$.
+The remaining rows have $j=t$ and $v\in D_u^{(N)}$. Fourier inversion
+in $v$ in each full block separates the classes $b$. In class $b$ the
+first $t$ powers of the distinct nodes $\zeta_\ell^q$ have rank
+$\min(t,c_b)$. Modulo the span of these rows the power $t$ contributes
+a nonzero direction precisely when $c_b>t$. These directions lie in
+disjoint column classes. The extra rows have coefficients
+$\zeta_N^{bv}\zeta_n^{bt}$ on those directions. Their rank gain is
+therefore the order-$N$ rank on $D_u^{(N)}$ and $\{b:c_b>t\}$.
+Induction gives exactly the second term of \eqref{eq:2.4}.
+\end{proof}
+
+For example, at $n=8$ and $V=\{0,1,4,5\}$, the first four reversed rows
+are $0,4,2,6$. Their rank is two because the columns occupy two classes
+modulo four. The fifth reversed row is $1$, and the rank increases to
+three. The example illustrates why the additional rows after a complete
+subgroup matter. Further consequences of Theorem~\ref{thm:2.2} are
+recorded in Appendix~\ref{sec:A}.
+
+\subsection{Consequences for residue classes}\label{sec:2.2}
+
+Let $K\le G$ have order $\kappa\ge |F|$. A cyclic interval of $|F|$
+residues modulo $\kappa$, with any one lift of each, is balanced modulo
+every divisor of $n$. Divisors at most $\kappa$ divide $\kappa$, and
+larger divisors separate the lifts. Choose the starting residue uniformly
+and lift into $V$ whenever possible. Counting expected hits in
+\eqref{eq:2.3} gives
+\begin{equation}\label{eq:2.5}
+  r(F,V)\ge |F|\mu(V+K^\perp).
+\end{equation}
+By transposition, if $p=\mu(V)$ and $p|J|\le 1$, then
+\begin{equation}\label{eq:2.6}
+  R(F,V)\ge p\, |(F+J)\setminus F|.
+\end{equation}
+Indeed the corresponding dual subgroup has order $n/|J|\ge |V|$.
+
+\begin{lemma}[Rows beyond full cosets]\label{lem:2.3}
+Let $n=\ell^a$, with $\ell$ prime, and let $D\mid n$. Suppose $A$ is the
+union of the classes $A_D$ modulo $D$. Write $|F|=bD+u$, $0\le u<D$.
+Then
+\begin{equation}\label{eq:2.7}
+  \min_{|F|=bD+u}R(F,A)=M_D(u,A_D)-u\mu(A).
+\end{equation}
+In particular, if $K\le G$ has order $\kappa$ with $u\le\kappa\le D$,
+\begin{equation}\label{eq:2.8}
+  R(F,A)\ge u\bigl(\mu(A+K^\perp)-\mu(A)\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The digit-reversal prefix consists of $b$ full cosets of the subgroup of
+order $D$, followed, if $u>0$, by a copy of $D_u^{(D)}$ in the next coset.
+This follows by separating the low $\log_\ell D$ digits of the index
+before reversal. Split the rank by \eqref{eq:2.2}. Each full coset contributes
+$D\mu(A)$, exactly its trace. Apply Theorem~\ref{thm:2.2} at order $n$
+to minimize the total rank and at order $D$ to evaluate the remaining
+coset. This gives \eqref{eq:2.7}. For \eqref{eq:2.8}, apply \eqref{eq:2.5}
+at order $D$ and use $\kappa\mid D$.
+\end{proof}
+
+We will also need a bound that is uniform when the prime is large and
+consecutive subgroup orders may be far apart.
+
+\begin{lemma}[Sampling between two subgroup orders]\label{lem:2.4}
+Let $J^-<J$ be consecutive subgroups, $j=|J|$, $p=\mu(V)$, and
+$p|J^-|\le 1$. For a coset $B$ of $J$, set $d_B=|B\cap F|$ and let
+$t_B$ be the number of $J^-$-cosets in $B$ meeting $F$. Then
+\begin{equation}\label{eq:2.9}
+  R(F,V)\ge\sum_{B\in G/J}\bigl(\min(pj,t_B)-pd_B\bigr).
+\end{equation}
+Every summand is nonnegative.
+\end{lemma}
+
+\begin{proof}
+In the transposed form of \eqref{eq:2.3}, sample $|V|$ rows. Start with a
+uniformly translated interval of that length. Each class $B$ modulo $n/j$
+receives either $\lfloor pj\rfloor$ or $\lceil pj\rceil$ rows, with mean
+$pj$. Within $B$ move them to distinct $J^-$-cosets, hitting as many
+members of $F$ as possible. There is room because $pj\le\ell$.
+Counts at coarser levels stay unchanged, and at all finer levels they are
+zero or one. The resulting set is balanced. The expected number of hits
+in $B$ is $\min(pj,t_B)$, since $t_B$ is integral. Subtract the trace and
+use $pd_B\le\min(pj,p|J^-|t_B)\le\min(pj,t_B)$.
+\end{proof}
+
+\section{Chronological constraints on the two windows}\label{sec:3}
+
+The following observation applies to an arbitrary interval of operations.
+Its first cut may lie between two reads, or immediately before a delivery.
+A prefix always means a prefix in the order of the operations.
+
+\begin{lemma}[Entering state]\label{lem:3.1}
+In an interval delivering $F$ with distinct read set $V$ there is a space
+$\mathcal M\subseteq\mathcal W(F,V)$ of dimension at least $|F|-L/2$.
+Vectors of $\mathcal M$ supported on a prefix use only inputs read
+during that prefix. Consequently
+\[
+  \mu(V)\ge 1-\frac{L}{2|F|}\quad(F\ne\varnothing),\qquad
+  \mathsf D(F,V)\le \frac12-\frac{|F|}{L}(1-\mu(V)).
+\]
+\end{lemma}
+
+\begin{proof}
+Express each delivery as a formal linear combination of the entering
+state, any additional fixed forms and the reads up to that delivery.
+Choose the combinations annihilating the coefficients on the first two
+sources. This imposes at most $L/2$ equations and proves the prefix
+assertion. Apply the trace estimate $\nu(F,V)\le |F|\mu(V)$.
+\end{proof}
+
+Write $T_i,S_i$ for the outputs and the \emph{distinct} inputs read in
+window $i$ ($i=0,1$). Use a superscript $+$ for the corresponding unions.
+Let $Y=T_0\setminus T_1$, let $X$ consist of the inputs read in the first
+$s$ records of the union, and let $E=S_1\setminus S_0$. Thus $Y$ contains
+the $s$ early outputs, whereas every input in $E$ must be read among the
+last $s$ records. In particular $X$ need not equal $S_0\setminus S_1$.
+Put $d=e+h^2$. We may assume $e=o(h)$ in a contradiction argument for
+either lower bound, since $\mathcal A(L,s),\mathcal B(L,s)\le s$.
+
+The overlap and the union require distinct input measures at least
+$1-1/(2(1-h))$ and $1-1/(2(1+h))$, respectively. Subtract the overlap
+bound from the read count of each window to bound the first and last
+$s$ records from above. Subtract the first window's count from the union
+bound to bound $E$ from below. This gives
+\begin{equation}\label{eq:3.1}
+  \mu(X)\le h/2+O(d),\qquad \mu(E)=h/2+O(d),\qquad
+  \mu(S_0\triangle S_1)=O(h).
+\end{equation}
+These upper bounds count repeated reads before passing to distinct input
+sets. In particular $\mu(S^+)\le 1/2+h/2+O(d)$, so Lemma~\ref{lem:3.1}
+gives
+\[
+  \mathsf D(T_i,S_i)\le e_i,\qquad
+  \mathsf D(T^+,S^+)\le d^+:=\tfrac12-(1+h)(1-\mu(S^+))=O(d).
+\]
+
+\begin{lemma}[Two tests]\label{lem:3.2}
+For every set $Q$ of input labels,
+\begin{align}
+  h\mu(Q\setminus X)
+    &\le \mathsf D(Y,Q)+d^++(1+h)\mu(Q\setminus S^+),\label{eq:3.2}\\
+  (1+h)\mu(E\cap Q)
+    &\le h\bigl(\mu(Q\setminus S_0)+\mu(S_0\triangle S_1)\bigr)
+      +e_0+e_1+\mathsf D(T_0,Q).\label{eq:3.3}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Add $\mathcal W(Y,Q)$ to the chronological space in Lemma~\ref{lem:3.1}
+for the union. Their sum lies in $\mathcal W(T^+,S^+\cup Q)$ and their
+intersection lies in $\mathcal W(Y,Q\cap X)$. Bounding the dimensions of
+the sum and intersection by their traces and dividing by $L$ gives
+\[
+  (1+h)-1/2+h\mu(Q)-\mathsf D(Y,Q)
+    \le (1+h)\mu(S^+\cup Q)+h\mu(Q\cap X).
+\]
+Rearrangement yields \eqref{eq:3.2}.
+
+For \eqref{eq:3.3} set $V=S_0\cup Q$ and add $\mathcal W(T_0,V)$ to the
+chronological space for the later window. The sum lies in
+$\mathcal W(T^+,V\cup S_1)$. The intersection uses $T_0\cap T_1$ and
+$(V\cap S_1)\setminus E$ since the overlap is a prefix of the later
+window. Before rearrangement the two trace bounds give
+\[
+  \mu(V)-\mathsf D(T_0,V)+1/2
+    \le (1+h)\mu(V\cup S_1)+(1-h)\bigl(\mu(V\cap S_1)-\mu(E\cap Q)\bigr).
+\]
+Using $\mu(S_1)\le 1/2+e_1$, we obtain
+\[
+  (1-h)\mu(E\cap Q)\le h\mu(V\triangle S_1)+e_1+\mathsf D(T_0,V).
+\]
+By submodularity $\mathsf D(T_0,V)\le e_0+\mathsf D(T_0,Q)$.
+Substitute $\mu(V\triangle S_1)=\mu(S_0\triangle S_1)
++\mu(Q\setminus S_0)-2\mu(E\cap Q)$.
+\end{proof}
+
+\subsection{Coset averages and the Fourier estimate}\label{sec:3.1}
+
+Throughout the lower-bound argument $n=\ell^a$ for a prime $\ell$.
+
+For $J\le G$ let $p_J(V)(x)$ denote the density of $V$ in $x+J^\perp$.
+Define
+\[
+  A_V(J)=\int p_J(V)(1-p_J(V))\,\mathrm d\mu,\qquad
+  B_F(J)=\frac1L\sum_{O\in G/J}|O|d_O(1-d_O),\qquad
+  d_O=\frac{|O\cap F|}{|O|}.
+\]
+As $J$ grows, conditional averaging makes $A_V(J)$ nonincreasing
+and $B_F(J)$ nondecreasing. In particular, changing an input set by
+measure $q$ changes $A_V$ by at most $q$, since $t(1-t)$ is
+$1$-Lipschitz on $[0,1]$. The analogous bound holds for $B_F$ with
+cardinalities divided by $L$. Also $LB_F(J)$ is the number of members of
+$F$ leaving it on average under translation by $J$.
+
+\paragraph{Sorting and splitting.}
+For $Q_z=\{p_J(V)\ge z\}$, we have
+\begin{equation}\label{eq:3.4}
+  \int_0^1\mathsf D(F,Q_z)\,\mathrm dz\le\mathsf D(F,V),\qquad
+  \int_0^1\mu(Q_z\triangle V)\,\mathrm dz=2A_V(J).
+\end{equation}
+Apply a fixed sorting network to the $J^\perp$-translates of $V$, using
+the same comparisons on the membership bits at every input. The sorted
+sets are the threshold sets at levels $i/|J^\perp|$ for
+$1\le i\le |J^\perp|$. Each comparison replaces two sets by union and
+intersection, weakly decreasing the sum of deficits. Translation invariance
+gives the first estimate and counting inside each coset gives the second.
+The output version uses all $J$-translates, with $B_F(J)$ and the number of
+changed positions divided by $L$. This sorting argument also applies to
+rank minus trace with either side fixed, by rank submodularity.
+
+For a union $Q$ of $J^\perp$-cosets, splitting by \eqref{eq:2.2} implies
+\begin{equation}\label{eq:3.5}
+  \mathsf D(F,Q)\le B_F(J).
+\end{equation}
+Indeed, in a coset of size $m$ with $t$ members of $F$, put $q=\mu(Q)$.
+The support dimension is at least $\max(0,mq-(m-t))$, by imposing the
+$m-t$ vanishing conditions on $mq$ dimensions. The contribution to
+$L\mathsf D$ is at most $\min(tq,(m-t)(1-q))\le t(1-t/m)$.
+
+\begin{lemma}[Two consecutive subgroups]\label{lem:3.3}
+Let $G$ have order $n=\ell^a$ for a prime $\ell$. Suppose $J<J'$ are
+consecutive subgroups in the chain. Then
+\begin{equation}\label{eq:3.6}
+  \mathsf D(F,V)\ge A_V(J)B_F(J').
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $U_v$ have entries $n^{-1/2}x(y)^v$ for a unit $v$ modulo $n$, and
+put $C_v=U_v[F,V]U_v[F,V]^*$. All ranks are invariant under this change,
+by the cyclotomic automorphism on unnormalized entries. The multiplicity
+of one in the positive contraction $C_v$ is $\dim\mathcal W(F,V)$ by
+\eqref{eq:2.1}, also invariant. Thus
+\[
+  \operatorname{tr}C_v=|F|\mu(V),\qquad
+  \operatorname{tr}(C_v-C_v^2)\le L\mathsf D(F,V).
+\]
+With $q_V(z)=|n^{-1}\sum_{x\in V}x(z)|^2$, the sums over $G$ and
+$G\setminus J$ are $\mu(V)$ and $A_V(J)$, by Parseval and coset averaging.
+In fact $\sum_{z\in J}q_V(z)=\int p_J(V)^2\,\mathrm d\mu$.
+Expanding the trace and replacing $v$ by its inverse in the average gives
+\begin{equation}\label{eq:3.7}
+  \mathbb E_v\operatorname{tr}C_v^2
+    =\sum_{z\in G}q_V(z)\mathbb E_v|F\cap(F+vz)|.
+\end{equation}
+Here and below $v$ is uniform over the units modulo $n$. For $z\notin J$,
+the subgroup $K$ generated by $z$ contains $J'$. The shift $vz$ is
+uniform on the generators of $K$, which form $K\setminus K^-$ for the
+predecessor $K^-$ of $K$. The mean number of exits divided by $L$ is
+\[
+  \frac{\ell B_F(K)-B_F(K^-)}{\ell-1}\ge B_F(K)\ge B_F(J').
+\]
+Subtracting \eqref{eq:3.7} from the trace and keeping the terms for
+$z\notin J$ gives \eqref{eq:3.6}.
+\end{proof}
+
+\begin{proposition}[Two preliminary bounds]\label{prop:3.4}
+Uniformly as $h\to 0$, $Le\gg\max(1,s^2/L)$.
+\end{proposition}
+
+\begin{proof}
+The later window has a preceding delivery. Cut immediately before this
+delivery, after the reads in its record. The $L+1$ answers from that
+delivery through the later window depend only on the entering state,
+any fixed forms, and the reads in the later window. Applying
+Lemma~\ref{lem:3.1} gives $e\ge 1/(2(L+1))$.
+
+Suppose now that $e=o(h^2)$ along a sequence. Let $J$ be the largest
+subgroup with $B_{T_0}(J)+B_{T_1}(J)\le h/10$. At its successor some
+boundary exceeds $h/20$, so \eqref{eq:3.6} gives $A_{S_i}(J)=o(h)$
+for some $i$. If $J=G$, both input variances vanish. The level set
+$Q=\{p_J(S_i)\ge 1/2\}$ has
+$\mu(Q\triangle S_i)\le 2A_{S_i}(J)=o(h)$.
+By the translation interpretation, $B_Y(J)\le B_{T_0}(J)+B_{T_1}(J)$.
+For $i=0$, use \eqref{eq:3.2} with $\mu(Q\setminus X)\ge 1/2-O(h)$
+and $\mu(Q\setminus S^+)=o(h)$. For $i=1$, use \eqref{eq:3.3} with
+$\mu(E\cap Q)\ge h/2-o(h)$ and $\mu(Q\setminus S_0)=O(h)$.
+In either case \eqref{eq:3.5} would imply $h/2\le h/10+o(h)$, a
+contradiction.
+\end{proof}
+
+\section{Two scales of rounding and a conditional rank}\label{sec:4}
+
+By Proposition~\ref{prop:3.4}, $d=e+h^2\asymp e$. Put $z=d/h$, so $Le\asymp sz$.
+After the two preliminary bounds it suffices to exclude the following three types of sequences as $h\to0$
+\begin{align}
+  sz^2+z^2/h &\longrightarrow 0 & &\text{for prime-power } n, \label{eq:4.1}\\
+  sz^2+z^3/h &\longrightarrow 0 & &\text{for dyadic } n,L, \label{eq:4.2}\\
+  sz^3+z^2/h &\longrightarrow 0 & &\text{for dyadic } n,L. \label{eq:4.3}
+\end{align}
+To see the connection with the stated orders, observe that
+\[
+ \left(\frac{sz}{\sqrt s}\right)^2=sz^2,\quad
+ \left(\frac{sz}{s^{2/3}}\right)^3=sz^3,\quad
+ \left(\frac{sz}{s^{4/3}/L^{1/3}}\right)^3=\frac{z^3}{h},\quad
+ \left(\frac{sz}{s^{3/2}/\sqrt L}\right)^2=\frac{z^2}{h}.
+\]
+A failure of any one minimum in Equations~\eqref{eq:1.3} and~\eqref{eq:1.4}
+by an unbounded factor would force the corresponding sum to tend to zero along a subsequence.
+In each case $h\le z=o(1)$, $e=o(h)$ and $s\to\infty$ since $Le\gg 1$.
+Choose $w\to\infty$ so slowly that the sum in question still tends to zero after multiplication
+by $w^{100}$. In particular $wz=o(1)$.
+
+\subsection{Rounding to unions of cosets}\label{sec:4.1}
+
+We round the outputs at one level where the error is $o(s)$ rows, and the inputs at another
+where the error is $o(h)$ in measure. The coarser input approximation will separate columns
+according to their role in the first and last $s$ records. Put
+\[
+ B(J)=B_{T_0}(J)+B_{T_1}(J),\qquad
+ H_{\mathrm a}=\max\{J:B(J)\le h/w\},\qquad
+ H_{\mathrm b}=\max\{J:B(J)\le wz\}.
+\]
+These maxima exist in the subgroup chain, and $H_{\mathrm a}\le H_{\mathrm b}$.
+For $V=S_0,S_1,S^+$ one has
+\begin{equation}\label{eq:4.4}
+ A_V(H_{\mathrm a})=O(wz),\qquad A_V(H_{\mathrm b})=O(h/w).
+\end{equation}
+Indeed at the successor of $H_{\mathrm a}$ one of the two boundaries exceeds $h/(2w)$.
+Apply~\eqref{eq:3.6}, then $|A_V-A_{V'}|\le\mu(V\triangle V')$ and~\eqref{eq:3.1}.
+At the successor of $H_{\mathrm b}$ the three boundaries for $T_0,T_1,T^+$ are all
+$\gg wz$ because the output sets differ on at most $2hL$ positions.
+Use~\eqref{eq:3.6} on each pair and $d=hz$.
+When a successor does not exist the corresponding input variance is zero.
+
+\paragraph{Input levels.}
+Take $Q$ at a level in $[1/4,3/4]$ of $p_{H_{\mathrm a}}(S_0)$
+with $\mathsf D(T_0,Q)\le 2e$. At $H_{\mathrm b}$ take levels in the same interval of
+$S_0,S_1,S^+$, denoted by $\Sigma_0,\Sigma_1,\Sigma_+$, respectively, so that for $i=0,1,+$,
+\begin{equation}\label{eq:4.5}
+ \mathsf D(T_i,\Sigma_i)=O(d),\quad
+ \mu(\Sigma_i\triangle S_i)=O(h/w),\quad
+ \mu(Q\triangle S_i)=O(wz).
+\end{equation}
+Here $T_+=T^+$ and $S_+=S^+$. Use Equations~\eqref{eq:3.4} and~\eqref{eq:4.4}
+and the fact that any such middle level changes measure at most four times the variance.
+We do not require $\Sigma_+$ to be a union of the other two levels.
+By~\eqref{eq:3.5}, $\mathsf D(Y,Q)\le B_Y(H_{\mathrm a})\le h/w$.
+Apply both chronological tests to $Q$ to get
+\begin{equation}\label{eq:4.6}
+ \mu(Q\setminus S^+)\ge h/2-o(h),\qquad \mu(E\cap Q)=o(h).
+\end{equation}
+Define
+\[
+ P_i=\Sigma_i\setminus Q\quad(i=0,1),\qquad A=Q\setminus\Sigma_+.
+\]
+These are unions of $H_{\mathrm b}^{\perp}$-cosets of measure $O(wz)$.
+
+\paragraph{Output levels.}
+For each $i=0,1,+$ independently, take a middle level $T_i'$ at $H_{\mathrm a}$ of $T_i$ such that
+\[
+ \mathsf D(T_i',\Sigma_i)=O(d),\qquad |T_i'\triangle T_i|=O(s/w).
+\]
+Use the output version of~\eqref{eq:3.4} and $B_{T^+}(H_{\mathrm a})\le B(H_{\mathrm a})$.
+Select the $H_{\mathrm b}$-cosets containing at least half their positions in $T_1$.
+Denote their union by $Z$. Since rounding $T_1$ to $Z$ changes at most
+$2B_{T_1}(H_{\mathrm b})L$ positions, we have
+\[
+ |T_i'\triangle Z|=O(wzL),\qquad i=0,1,+.
+\]
+Put $D_i=Z\setminus T_i'$ for $i=0,1$. Then
+\begin{equation}\label{eq:4.7}
+ R(D_i,P_i)=O(dL),\qquad R(T_+'\setminus Z,A)=O(dL).
+\end{equation}
+Indeed $R((T_i')^c,\Sigma_i)=L\mathsf D(T_i',\Sigma_i)$ for $i=0,1$.
+Retain the output cosets in $Z$ by additivity at $H_{\mathrm b}$, then the input classes
+outside $Q$ by additivity at $H_{\mathrm a}$. For the last estimate start with
+$R(T_+',\Sigma_+^c)$, keep output cosets outside $Z$ and input classes in $Q$.
+Each discarded contribution is nonnegative. Both restrictions discard only complete classes.
+
+Omitting the restriction to output cosets gives the stronger estimates
+\begin{equation}\label{eq:4.8}
+ R((T_i')^c,P_i)\ll sz\quad(i=0,1),\qquad R(T_+',A)\ll sz.
+\end{equation}
+Write $k=|D_1|\ll wzL$. We also have
+\begin{equation}\label{eq:4.9}
+ E'=P_1\setminus P_0,\qquad \mu(E'\triangle E)=o(h),\qquad \mu(E')=h/2+o(h).
+\end{equation}
+This follows from Equations~\eqref{eq:4.5} and~\eqref{eq:4.6}.
+Since $E'$ is a nonempty union of $H_{\mathrm b}^{\perp}$-classes,
+$|H_{\mathrm b}|\ge 1/\mu(E')=(2+o(1))/h$.
+
+\subsection{The early rows}\label{sec:4.2}
+
+Since $\mu(\Sigma_+\setminus S^+)=o(h)$ and $\mu(\Sigma_+\setminus X)\ge 1/2-o(1)$,
+the head test~\eqref{eq:3.2} on $\Sigma_+$ gives $\mathsf D(Y,\Sigma_+)\ge h/2-o(h)$.
+As $\mathsf D(Y,Q)=o(h)$, restriction to the input coordinates in $A$ gives
+\begin{equation}\label{eq:4.10}
+ r(Y,A)\ge \dim\mathcal W(Y,Q)-\dim\mathcal W(Y,\Sigma_+)\ge s/2-o(s).
+\end{equation}
+Indeed the kernel of this restriction of the Fourier coefficients of vectors in $\mathcal W(Y,Q)$
+is contained in $\mathcal W(Y,\Sigma_+)$.
+
+For dyadic $n,L$ we obtain an additional restriction. Since $B_{T_1}(J)\ge 1-L/|J|$
+and $B_{T_1}(H_{\mathrm b})\le wz=o(1)$, we have $|H_{\mathrm b}|\le L$.
+Thus $A$ is a union of classes modulo $L$. Write $u=|T_+'|-L=s+O(s/w)$, and let
+$H_{\mathrm s}$ have order $\sigma$ equal to the least power of two at least $u$.
+Apply Lemma~\ref{lem:2.3} with $D=L$ to~\eqref{eq:4.8} to obtain
+\begin{equation}\label{eq:4.11}
+ \sigma\asymp s,\qquad \mu(A+H_{\mathrm s}^{\perp})\ll wz.
+\end{equation}
+If $Y_0\subseteq Y$ is independent on $A$, every $H_{\mathrm s}$-coset contains at most
+$O(wsz)$ members of $Y_0$. Indeed each occupied class modulo $\sigma$ contributes rank at
+most one there. It is this estimate on the distribution of independent rows that distinguishes
+the fixed-capacity lower bound.
+
+\subsection{The late rows}\label{sec:4.3}
+
+For sets $C,D$ of rows and a set $P$ of columns put
+\[
+ \mathsf g(C\mid D\,;P)=r(D\cup C,P)-r(D,P).
+\]
+This is the dimension contributed by $C$ modulo the rows already in $D$, on the indicated
+columns. It is nondecreasing under enlargement of $P$ by projection of nested spans.
+Put $C=D_0\setminus D_1$. We have $|C|\le s+O(s/w)$.
+
+\begin{lemma}[Late rank]\label{lem:4.1}
+Under any of Equations~\eqref{eq:4.1} to~\eqref{eq:4.3},
+\begin{equation}\label{eq:4.12}
+ \mathsf g(C\mid D_1\,;P_1)\ge s/2-o(s).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $O=T_0\cap T_1$. The chronological space for window $1$ has dimension at least $L/2$.
+Its part supported on $O$ uses only the inputs of the common records, a subset of $S_0\cap S_1$.
+Thus the dimension of its projection to the last $s$ output coordinates is at least
+\[
+ L/2-|O|\mu(S_0\cap S_1)=s-O(sz),
+\]
+where $\mu(S_0\cap S_1)=1/2-h/2+O(d)$ by~\eqref{eq:3.1}.
+The same bound holds for the larger space $\mathcal W(T_1,S_1)$.
+
+Intersecting the latter space with $\mathcal W(T_1,\Sigma_1)$ costs $o(s)$ dimensions.
+Indeed the loss is at most
+\[
+ \nu(T_1,S_1\cup\Sigma_1)-\nu(T_1,\Sigma_1)
+ \le L\bigl(\mu(S_1\setminus\Sigma_1)+\mathsf D(T_1,\Sigma_1)\bigr).
+\]
+It follows that $\nu(T_1,\Sigma_1)-\nu(O,\Sigma_1)\ge s-o(s)$.
+Changing $T_1,O$ to $T_1',O'=T_0'\cap T_1'$ costs $O(s/w)$ in this difference.
+Each changed row costs at most one dimension.
+
+Now split the difference over input classes at $H_{\mathrm a}$ using the output invariance.
+The contribution on $\Sigma_1\cap Q$ is at most $(s+O(s/w))\mu(Q)$ since the projected
+vectors on $T_1'\setminus O'$ have input support in $Q$. Here restriction to a union of
+$H_{\mathrm a}$-cosets preserves support in a union of $H_{\mathrm a}^{\perp}$-cosets.
+This leaves a contribution at least $s/2-o(s)$ on $P_1$.
+
+Split next over output cosets at $H_{\mathrm b}$. Write $F_i=T_i'\setminus Z$.
+The contribution outside $Z$ is bounded by
+\begin{align*}
+ \nu(F_1,P_1)-\nu(F_1\cap F_0,P_1)
+ &\le \nu(F_1\cup F_0,P_1\cup P_0)-\nu(F_0,P_0)\\
+ &\le |F_1\setminus F_0|\mu(P_1\cup P_0)+|F_0|\mu(P_1\setminus P_0)+O(sz)\\
+ &\ll wsz=o(s).
+\end{align*}
+For the first inequality add the two support spaces and bound their intersection using
+$F_1\cap F_0,P_1$. For the second use $L\mathsf D(F_0,P_0)\le R((T_0')^c,P_0)$ by
+splitting at $H_{\mathrm b}$, and $|F_0|\ll wzL$.
+Finally $Z\cap T_1'=Z\setminus D_1$ and $Z\cap O'=Z\setminus(D_0\cup D_1)$.
+By~\eqref{eq:2.1}, the difference of the corresponding support dimensions on $P_1$ is
+\[
+ r(Z^c\cup D_0\cup D_1,P_1)-r(Z^c\cup D_1,P_1).
+\]
+The terms on $Z^c$ cancel by additivity across $H_{\mathrm b}$-cosets, leaving exactly
+$\mathsf g(C\mid D_1\,;P_1)$.
+\end{proof}
+
+Put $p_i=\mu(P_i)$ and $p=p_0$. We know $p_1\ge h/2-o(h)$,
+$|p-p_1|=O(h)$ and $p,p_1\ll wz$.
+
+\begin{lemma}[Localizing the late rank]\label{lem:4.2}
+Assume $p\ge h/4$. Let $J$ be the smallest subgroup whose order $j$ satisfies
+$j\max(p,p_1)\ge 1/2$. There is a subset $C_*\subseteq C$ meeting $a$ cosets of $J$, with
+\begin{equation}\label{eq:4.13}
+ J\le H_{\mathrm b},\quad j\gg 1/p,\quad a\ll wsz,\quad
+ \mathsf g(C_*\mid D_1\,;P_1)\ge s/2-o(s).
+\end{equation}
+In addition,
+\begin{equation}\label{eq:4.14}
+ p_1|D_1\cap(C_*+J)|\ll sz.
+\end{equation}
+For dyadic $n$ one also has $j\asymp 1/p$.
+\end{lemma}
+\begin{proof}
+Here $p_1\asymp p$ by~\eqref{eq:4.9} and $|p-p_1|=O(h)$.
+Since $P_1$ is a nonempty union of $H_{\mathrm b}^{\perp}$-classes, $J\le H_{\mathrm b}$.
+For $i=0,1$ we have $jp_i\gg 1$ and $p_i|J^-|<1/2$, where $J^-$ is the predecessor of $J$.
+If $n$ is dyadic then $j=2|J^-|$, giving the upper estimate on $j$.
+
+Apply Lemma~\ref{lem:2.4} to $D_i,P_i$, and write $d_B=|B\cap D_i|$ on a $J$-coset $B$.
+Its nonnegative summand is at least
+\[
+ p_i\min(d_B,j-d_B).
+\]
+Indeed, if the minimum in~\eqref{eq:2.9} equals $t_B$, then $p_i d_B\le t_B/2$.
+Otherwise the summand is $p_i(j-d_B)$.
+In particular, by~\eqref{eq:4.7}, every $v\in J$ satisfies
+\begin{equation}\label{eq:4.15}
+ p_i|(D_i+v)\setminus D_i|\le\sum_B p_i\min(d_B,j-d_B)\le R(D_i,P_i)\ll sz.
+\end{equation}
+Take $C_*$ to be the members of $C$ on cosets with $D_1$-density less than $1/2$.
+This proves~\eqref{eq:4.14}. The rank gain of $D_1+v$ modulo $D_1$ on $P_1$ is at most
+\[
+ r(D_1+v,P_1)-r((D_1+v)\cap D_1,P_1)
+ \le R(D_1,P_1)+p_1|(D_1+v)\setminus D_1|\ll sz.
+\]
+For a maximal family in $C\setminus C_*$ independent modulo $D_1$, a uniform translate
+$D_1+v$ contains at least half this family in expectation. Thus the discarded gain is
+$O(sz)=o(s)$. Apply Lemma~\ref{lem:4.1}.
+
+Finally each coset meeting $C_*$ meets $D_0$. If its $D_0$-density is at most $3/4$,
+its summand in~\eqref{eq:2.9} for $D_0,P_0$ is at least $\min(1/2,pj/4)\gg 1$.
+Otherwise it contains at least $j/4$ members of $D_0\setminus D_1=C$.
+Hence $a\ll sz+|C|/j\ll wsz$.
+\end{proof}
+
+\section{The first dyadic lower bound}\label{sec:5}
+
+Suppose that~\eqref{eq:4.2} holds with $n,L$ dyadic.
+We first show that the number of missing rows $k=|D_1|$ cannot be small unless the larger
+rounding subgroup is itself small. More precisely,
+\begin{equation}\label{eq:5.1}
+ k\ge s/4\qquad\text{or}\qquad |H_{\mathrm b}|\ll wzL.
+\end{equation}
+If $|Z|\ne L$, its distance from $L$ is at least $|H_{\mathrm b}|$ since both are multiples
+of $|H_{\mathrm b}|$, so the second estimate follows by rounding.
+If $|Z|=L$, then $|T_1'\setminus Z|=k+O(s/w)$ and
+$|T_+'\setminus Z|\le k+s+O(s/w)$.
+The part of $Y$ in $Z$ is contained in $D_1$ apart from $O(s/w)$ positions.
+By~\eqref{eq:4.7} the part outside has rank on $A$ at most
+\[
+ r(T_+'\setminus Z,A)+O(s/w)\ll(k+s)wz+sz+s/w.
+\]
+Thus $k<s/4$ would contradict~\eqref{eq:4.10}.
+
+\subsection{A scale for the input residues}\label{sec:5.1}
+
+If $|Z|=L$ and $k\ge s/4$, let $K$ have order the smaller of $|H_{\mathrm b}|$ and the least
+power of two at least $k$. Otherwise put $K=H_{\mathrm b}$. Write $\kappa=|K|$.
+By~\eqref{eq:5.1} and its proof,
+\[
+ H_{\mathrm a}\le K\le H_{\mathrm b},\qquad
+ \kappa\ll wzL,\qquad K<H_{\mathrm b}\implies k\le\kappa<2k.
+\]
+Here $k$, if positive, is a multiple of $|H_{\mathrm a}|$.
+There are $O(sz)$ classes of $K^\perp$ with density of $P_1$ positive and at most $1/2$.
+If $K=H_{\mathrm b}$ there are none. Otherwise, by~\eqref{eq:2.5}, the number is at most
+$2(\kappa/k)R(D_1,P_1)$.
+
+To use Lemma~\ref{lem:4.2} we need $p\ge h/4$. Take $Q_K$ at a level in $[1/8,1/4]$
+of $p_K(S_0)$ with $\mathsf D(T_0,Q_K)\le 8e$. By~\eqref{eq:4.4},
+$\mu(Q_K\triangle S_0)\ll wz$, so the tail test gives $\mu(E\cap Q_K)=o(h)$.
+The set $V=E'\setminus Q_K$ now satisfies $\mu(V\triangle E)=o(h)$.
+It meets $O(wsz)$ classes of $K^\perp$. Indeed the sparse classes have just been counted.
+Each denser class it meets has density of $S_0$ below $1/4$, so their number is
+$O(\kappa\mu(P_1\setminus S_0))=O(\kappa h)=O(wsz)$.
+
+Apply the tail test to $V+H_{\mathrm a}^{\perp}$. Its deficit on $T_0$ is at most
+$h/w$ by~\eqref{eq:3.5}, so its measure is at least $1/2-o(1)$.
+As every $K^\perp$-class belongs to a single $H_{\mathrm a}^{\perp}$-class,
+\[
+ |H_{\mathrm a}|\ll wsz,\qquad
+ |H_{\mathrm a}|\cdot|\mu(Q)-1/2|\ll w^2sz^2=o(1).
+\]
+Since $\mu(Q)|H_{\mathrm a}|$ is an integer and $|H_{\mathrm a}|/2$ is a half-integer or
+an integer, we must have $\mu(Q)=1/2$.
+Then Equations~\eqref{eq:4.5} and~\eqref{eq:4.6} and $\mu(S_0)\ge 1/2$ imply
+\begin{equation}\label{eq:5.2}
+ p\ge h/2-o(h),\qquad \mu(A)\le p+o(h).
+\end{equation}
+For the latter, $\mu(Q\setminus S^+)\le\mu(Q\setminus S_0)\le\mu(S_0\setminus Q)$.
+
+\subsection{The gain on shared and new columns}\label{sec:5.2}
+
+Use $J,j,C_*,a$ from Lemma~\ref{lem:4.2}.
+By sorting at $K$ take a level $V_0$ in $[1/8,1/4]$ of $p_K(P_0)$ with
+$R(D_0,V_0)\le 8R(D_0,P_0)$. We have $\mu(V_0)\le 8p$.
+As before, $P_1\setminus V_0$ meets $b\ll wsz$ classes of $K^\perp$,
+now using $\mu(P_1\setminus P_0)=O(h)$ for the denser ones.
+
+Enlarge $P_1$ to
+\[
+ V_+=V_0\cup\bigl((P_1\setminus V_0)+K^\perp\bigr).
+\]
+First,
+\begin{align*}
+ \mathsf g(C_*\mid D_1\,;V_0)
+ &\le r(D_0,V_0)-r(D_0\cap D_1,V_0)\\
+ &\le R(D_0,V_0)+|C|\mu(V_0)\ll wsz.
+\end{align*}
+Both $V_0$ and $V_+$ are unions of $K^\perp$-classes, so each of their gains splits over output
+cosets of $K$. Only cosets meeting $C_*$ can contribute a gain.
+There are at most $a\max(1,j/\kappa)$ such cosets. In each, adding the $b$ classes increases
+the gain by at most $b$, since each adds a column of rank at most one on the entire coset and
+the rank on the conditioning rows cannot decrease. Therefore
+\begin{equation}\label{eq:5.3}
+ s\ll\mathsf g(C_*\mid D_1\,;P_1)
+ \le\mathsf g(C_*\mid D_1\,;V_+)
+ \ll wsz+w^2s^2z^2\max(1,j/\kappa).
+\end{equation}
+The enlargement of the input set before splitting is essential here. For a general set of new
+columns a bound on their rank on $C_*$ alone does not control a conditional gain.
+
+As $w^2sz^2=o(1)$, we must have $j>\kappa$. In particular $K<H_{\mathrm b}$
+by~\eqref{eq:4.13}, so $|Z|=L$ and $\kappa\ge k\ge s/4$.
+Divide~\eqref{eq:5.3} by $s$ and use $j\asymp 1/p$ to get $\kappa p\ll w^2sz^2$.
+Since $p_1\asymp p$, $sz\gg 1$ and $r(D_1,P_1)=kp_1+R(D_1,P_1)$, we obtain
+\begin{equation}\label{eq:5.4}
+ kp\ll w^2sz^2=o(1),\qquad r(D_1,P_1)\ll sz.
+\end{equation}
+
+\subsection{Independent rows and distinct residues}\label{sec:5.3}
+
+Since $|Z|=L$, the part of $Y$ outside $Z$ has rank on $A$ at most
+\[
+ O(s/w)+R(T_+'\setminus Z,A)+|T_+'\setminus Z|\mu(A)
+ \ll s/w+sz+(k+s)p=o(s)
+\]
+by Equations~\eqref{eq:5.2} and~\eqref{eq:5.4}.
+Inside $Z$ all but $O(s/w)$ of the early rows lie in $D_1$.
+Thus~\eqref{eq:4.10} supplies $Y_0\subseteq Y\cap D_1$ of size $y\ge s/3$ independent
+on $A$. Every coset of $H_{\mathrm s}$ contains $O(wsz)$ of these rows.
+
+Choose $I\subseteq P_1$ with one label in each occupied class modulo $j$ and put $b_0=|I|$.
+By the rank-one bound on each of the $a$ cosets of $J$ in~\eqref{eq:4.13},
+\begin{equation}\label{eq:5.5}
+ s\ll r(C_*,P_1)\le ab_0,\qquad b_0\gg 1/(wz).
+\end{equation}
+
+\begin{lemma}[A second moment with distinct residues]\label{lem:5.1}
+Suppose a row set $Y_0$ of size $y$ has at most $M$ members in each coset of a subgroup $H$
+of order $\sigma$. Suppose an input set $I$ of size $b_0$ is distinct modulo a divisor $j$ of $n$.
+For nonempty sets in a dyadic transform,
+\begin{equation}\label{eq:5.6}
+ r(Y_0,I)\ge\frac{yb_0}{y+2b_0M+2jM/\sigma}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $q_{Y_0}(\xi)=|n^{-1}\sum_{u\in Y_0}\xi(u)|^2$.
+For every subgroup $D$ of order $m$, Parseval gives
+\begin{equation}\label{eq:5.7}
+ \sum_{\xi\in D^\perp}q_{Y_0}(\xi)=\frac1{nm}\sum_{O\in G/D}|O\cap Y_0|^2.
+\end{equation}
+Consider the column Gram matrix of $U_v[Y_0,I]$ for uniform odd $v$.
+In its squared Frobenius norm the diagonal contributes $b_0y^2/n^2$.
+For an ordered pair $x\ne x'$ in $I$ let $D$ be the annihilator of $x-x'$ in $G$.
+With $D^+$ the next subgroup, $v(x-x')$ is uniform on $D^\perp\setminus(D^+)^\perp$,
+a shell of size $n/(2m)$. If $D<H$, \eqref{eq:5.7} bounds the average entry squared
+by $2yM/n^2$.
+
+For $D\ge H$ fix $x$. In the shell of $D^\perp$ at most $j/m$ values of $x'$ occur,
+since $m<j$ by distinctness and $x'\equiv x\bmod m$.
+Thus the sum of expected squares over these shells is at most
+\[
+ \frac{2j}{n}\sum_{\xi\in H^\perp}q_{Y_0}(\xi)\le\frac{2jyM}{n^2\sigma}.
+\]
+Sum over $x$. The square of the trace $(yb_0/n)^2$ is at most the invariant rank times
+the averaged squared norm. This proves~\eqref{eq:5.6}.
+\end{proof}
+
+Apply Lemma~\ref{lem:5.1} with $H=H_{\mathrm s}$, $M\ll wsz$.
+Since $r(Y_0,I)\le r(D_1,P_1)\ll sz$, Equations~\eqref{eq:5.5} and~\eqref{eq:5.6} give
+\[
+ 1\ll\frac{sz}{b_0}+wsz^2+\frac{wz^2j}{b_0}\ll wsz^2+w^2z^3/h,
+\]
+where $j\ll 1/h$ by~\eqref{eq:5.2}.
+This contradicts~\eqref{eq:4.2} with our choice of $w$.
+We have proved $Le\gg\min(\sqrt s,s^{4/3}/L^{1/3})$ at fixed dyadic capacity.
+
+\section{A common lower bound and its dyadic refinement}\label{sec:6}
+
+We now exclude~\eqref{eq:4.1} and~\eqref{eq:4.3}. In both cases $w^{100}z^2/h\to0$.
+This time~\eqref{eq:4.7} and the sizes of the rounded sets immediately give
+\begin{equation}\label{eq:6.1}
+ r(D_1,P_1),\ r(D_0,P_0),\ r(T_+'\setminus Z,A)\ll sz+w^2z^2 L=o(s).
+\end{equation}
+By~\eqref{eq:4.10} there is a set $Y_0\subseteq Y\cap D_1$ of $y\ge s/3$ rows independent on $A$.
+Indeed the rows outside $Z$ have rank $o(s)$ on $A$, and within $Z$ at most $O(s/w)$ rows
+of $Y$ are outside $D_1$. We use the sharper bound $R(D_1,P_1)\ll sz$ even when
+$r(D_1,P_1)$ is much larger than $sz$.
+
+\subsection{Densities on the late input labels}\label{sec:6.1}
+
+Set $B=P_1\setminus S_0$, so that $\mu(B)=O(h)$.
+Let $H_0$ be the smallest subgroup with order $m_0\ge 3/(2h)$.
+It lies in $H_{\mathrm b}$ by~\eqref{eq:4.9}. Write $m_-=|H_0^-|$.
+We use different cutoffs at these two consecutive orders to keep the constants
+independent of $\ell$. Define
+\[
+ V_-=\{\max_{D<H_0}p_D(B)>w^4z\},\qquad
+ V_+=\{p_{H_0}(B)>w^4zm_0 h\},\qquad V=V_-\cup V_+.
+\]
+We claim
+\begin{equation}\label{eq:6.2}
+ \mu(E\cap V)=o(h).
+\end{equation}
+
+\paragraph{Case $p\ge h/4$.}
+Take $J,C_*$ from Lemma~\ref{lem:4.2}. Since $C_*\subseteq D_0$ and
+$P_1\subseteq P_0\cup E'$, Equations~\eqref{eq:4.13} and~\eqref{eq:6.1} imply
+\[
+ r(C_*,E')\ge s/2-o(s).
+\]
+Also $J\le H_0$, since $p_1\ge h/2-o(h)$. The set $V_+$ consists of at most
+$O(1/(w^4z))$ classes modulo $m_0$, by the bound on $\mu(B)$.
+Each class has rank at most one per $H_0$-coset, and $C_*$ meets $O(wsz)$ such cosets.
+Thus $r(C_*,V_+)\ll s/w^3$.
+
+For $V_-$, the maximal classes in the defining union are disjoint by nesting, and each has
+$B$-density greater than $w^4z$. Thus $V_-$ is a union of $O(m_-h/(w^4z))$
+classes modulo $m_-$. If $J\le H_0^-$, we have the same rank estimate as for $V_+$
+because $m_-h<3/2$. If $J=H_0$, let $a_-$ be the number of $H_0^-$-cosets meeting $C_*$.
+Since $C_*\subseteq D_0$, we have
+\[
+ a_-m_-\le |(D_0+H_0^-)\setminus D_0|+|C|+|D_1\cap(C_*+J)|\ll sz/p+s.
+\]
+Here $D_0\subseteq C\cup D_1$, and we used~\eqref{eq:2.6} with $pm_-<1/2$,
+followed by~\eqref{eq:4.7} and~\eqref{eq:4.14}.
+Multiplying $a_-$ by the number of classes gives
+\[
+ r(C_*,V_-)\ll(sz/p+s)h/(w^4z)\ll s/w^4
+\]
+since $p\ge h/4$ and $z\ge h$.
+
+Consequently $r(C_*,E'\setminus V)\ge s/2-o(s)$. On the other hand,
+\[
+ r(C_*,E'\setminus V)\le r(Z,E'\setminus V)=|Z|\mu(E'\setminus V).
+\]
+For the equality use the full $H_{\mathrm b}$-cosets in $Z$ and the
+$H_{\mathrm b}^{\perp}$-classes in $E'\setminus V$.
+Since $|Z|=(1+o(1))L$, \eqref{eq:4.9} now gives~\eqref{eq:6.2}.
+
+\paragraph{Case $p<h/4$.}
+We must have $\mu(Q)\ne 1/2$. Otherwise
+\[
+ p\ge\mu(S_0\setminus Q)-O(h/w)\ge\mu(Q\setminus S^+)-O(h/w)\ge h/2-o(h)
+\]
+by Equations~\eqref{eq:4.5} and~\eqref{eq:4.6} and $\mu(S_0)\ge 1/2$.
+Since $\mu(Q)=1/2+O(wz)$ is an integer multiple of $1/|H_{\mathrm a}|$,
+we obtain $|H_{\mathrm a}|\gg 1/(wz)$.
+Let $D_0'$ be the smaller of $H_{\mathrm a},H_0$. By the disjoint maximal-class argument,
+$V'=\{\max_{D\le D_0'}p_D(B)>wh\}$ has measure $O(1/w)$.
+It is a union of $H_{\mathrm a}^{\perp}$-classes, so~\eqref{eq:3.5} yields
+$\mathsf D(T_0,V')\le h/w$. The tail test~\eqref{eq:3.3} gives $\mu(E\cap V')=o(h)$.
+Outside $V'$ the densities up to $D_0'$ are at most $wh$.
+If $D_0'<D\le H_0$, then $D_0'=H_{\mathrm a}$ and
+\[
+ p_D(B)\le (|D|/|H_{\mathrm a}|)wh\ll |D|hw^2z.
+\]
+This is below the defining cutoff of $V_-$ for $D<H_0$, since $|D|h<3/2$, and below
+the cutoff of $V_+$ for $D=H_0$. This proves~\eqref{eq:6.2} also in this case.
+
+\paragraph{Controlling the older input labels.}
+Remove from $E\cap E'$ the set $V$ of~\eqref{eq:6.2} and the set
+\[
+ V''=\bigcup_{J\le H_{\mathrm a}}\{p_J(P_1)>w^3z\}.
+\]
+The latter set has measure $O(1/w^2)$. Indeed take the maximal classes in this union.
+They are disjoint by nesting and each has average greater than $w^3z$ for the indicator
+of $P_1$, of integral $O(wz)$. The set $V''$ is a union of $H_{\mathrm a}^{\perp}$-classes
+so the tail test with $\mathsf D(T_0,V'')\le h/w$ shows $\mu(E\cap V'')=o(h)$.
+Write $F$ for what remains. We have
+\begin{equation}\label{eq:6.3}
+ F\subseteq B,\qquad f=\mu(F)=h/2+o(h).
+\end{equation}
+For $J\le H_{\mathrm a}$, $p_J(P_1)\le w^3z$ on $F$.
+For $J\ge H_{\mathrm a}$ the mean of $p_J(S_0)$ over $F$ is $O(wz)$.
+In fact integrate~\eqref{eq:3.3} over the levels of $p_J(S_0)$ and apply~\eqref{eq:3.4}
+to get
+\[
+ (1+h)\int_E p_J(S_0)\,\mathrm d\mu
+ \le h\bigl(A_{S_0}(J)+O(h)\bigr)+O(e)\ll hwz
+\]
+by~\eqref{eq:4.4}. The estimates are uniform in $J$.
+
+\subsection{Testing a submatrix inside a larger one}\label{sec:6.2}
+
+The next estimate avoids charging the entire rank of the larger matrix when we test only
+a subset of its columns. We write $\|\cdot\|_F$ for the Frobenius norm.
+
+\begin{lemma}[A restricted test]\label{lem:6.1}
+Let $A_0$ be any complex matrix of operator norm at most one.
+Write $\Pi,\Theta$ for orthogonal projections on the row and column coordinate spaces
+respectively, set $M=\Pi A_0\Theta$ and $R_0=\operatorname{rank}A_0-\|A_0\|_F^2$.
+Then
+\begin{equation}\label{eq:6.4}
+ \|M\|_F^2\le
+ \bigl(\sqrt{2R_0}+\sqrt 2\,\|A_0\Theta\|_F\bigr)\|A_0^*M\|_F.
+\end{equation}
+\end{lemma}
+\begin{proof}
+At most $2R_0$ nonzero squared singular values are below $1/2$.
+Let $H$ project orthogonally onto the subspace of $\operatorname{im}\Theta$ orthogonal
+to their right singular vectors. Then $\Theta-H$ has rank at most $2R_0$.
+Since $M^*M=\Theta A_0^*M$,
+\[
+ \|M(\Theta-H)\|_F^2
+ =\operatorname{tr}((\Theta-H)M^*M)\le\sqrt{2R_0}\,\|A_0^*M\|_F.
+\]
+Let $P$ project onto the left singular space with squared singular values at least $1/2$.
+Then $PA_0H=A_0H$ and $\|PM\|_F\le\sqrt 2\,\|A_0^*M\|_F$. Thus
+\[
+ \|MH\|_F^2=\langle PMH,A_0H\rangle_F\le\sqrt 2\,\|A_0^*M\|_F\|A_0\Theta\|_F.
+\]
+The squared norms on the left add to $\|M\|_F^2$.
+\end{proof}
+
+Apply Lemma~\ref{lem:6.1} to $A_v=U_v[D_1,P_1]$, projecting onto the rows $Y_0$
+and the columns $F$. Write $M_v$ for the restricted matrix with zeros in the remaining
+positions. Recall that $y=|Y_0|\asymp s$, $k=|D_1|\ll wzL$ and $f=\mu(F)\asymp h$.
+Then $\tau=\|M_v\|_F^2=yf$, $R_0=R(D_1,P_1)\ll sz$, and
+$\|A_v\Theta\|_F^2=kf\ll wsz$. Squaring~\eqref{eq:6.4} gives
+\begin{equation}\label{eq:6.5}
+ \rho:=\frac1{\tau}\mathbb E_v\|A_v^* M_v\|_F^2
+ \gg\frac{\tau}{sz+kf}\gg\frac{h}{wz}.
+\end{equation}
+The factor $kf$ involves only the tested columns.
+
+\subsection{The second moment on the two sides of the matrix}\label{sec:6.3}
+
+For a row set $Y_0$ put $q_{Y_0}(\xi)=|n^{-1}\sum_{u\in Y_0}\xi(u)|^2$, as in
+Lemma~\ref{lem:5.1}. Expanding the inner products yields
+\begin{equation}\label{eq:6.6}
+ \tau\rho=\sum_{x\in F}\sum_{x'\in P_1}\mathbb E_v q_{Y_0}\bigl(v(x-x')\bigr).
+\end{equation}
+For fixed $x$ and $x'\ne x$, let $J$ be the annihilator of $x-x'$.
+The unit orbit is the shell $J^\perp\setminus(J^+)^\perp$, where $J^+$ is the successor
+of $J$. The shell contains a fraction $1-1/\ell\ge 1/2$ of $J^\perp$.
+Hence terms with $x'$ in a set $S$ contribute on that shell at most its $q_{Y_0}$-mass
+times $2p_J(S)(x)$. The total mass is $y/n$.
+
+For $x'\in S_0\cap P_1$, use the pointwise $p_J(P_1)$ bound on $F$ for $J\le H_{\mathrm a}$
+and the mean $p_J(S_0)$ bound for $J>H_{\mathrm a}$. The shell masses are independent
+of $x$, so the total contribution is $O(w^3z\tau)$.
+There is no diagonal term because $F\cap S_0$ is empty.
+For $x'\in B$ and $x-x'\notin H_0^\perp$, we have $J<H_0$, so the definition of $V_-$
+bounds this contribution by $O(w^4z\tau)$.
+
+It remains to consider $x'\in B$ and $x-x'\in H_0^\perp$.
+Both $x$ and $x'$ lie in $B_g=B\setminus V$, since $V$ is a union of $H_0^\perp$-classes.
+Enlarge the two sets of labels to $B_g$ and include all differences.
+This bounds the remaining nonnegative terms, including the diagonal, by the expected squared
+Frobenius norm of the column Gram matrix on $Y_0,B_g$.
+The row Gram matrix has the same squared norm, so this upper bound equals
+\[
+ \sum_{u,u'\in Y_0}\mathbb E_v q_{B_g}\bigl(v(u-u')\bigr).
+\]
+Write $\beta=\mu(B_g)\ll h$. For each fixed $u$ the differences in $H_0^-$ contribute at most
+\[
+ \sum_{b\in H_0^-}q_{B_g}(b)
+ =\int p_{H_0^-}(B_g)^2\,\mathrm d\mu\le w^4z\beta,
+\]
+since multiplication by $v$ permutes $H_0^-$.
+If $b=u-u'$ generates $D\ge H_0$, each class density of $B_g$ at $D$ is at most
+$(|D|/m_0)w^4zm_0 h$. Consequently
+\begin{equation}\label{eq:6.7}
+ \mathbb E_v q_{B_g}(vb)\le\frac{2}{|D|}\int p_D(B_g)^2\,\mathrm d\mu
+ \le 2w^4zh\beta.
+\end{equation}
+
+\paragraph{The prime-power bound.}
+There are at most $s$ differences per row in~\eqref{eq:6.7}.
+Summing over $y$ rows, dividing by $\tau=yf\asymp yh$, and adding the input-side
+contributions gives
+\[
+ \rho\ll w^4z+w^4shz,\qquad 1\ll w^5(z^2/h+sz^2)
+\]
+by~\eqref{eq:6.5}. This contradicts~\eqref{eq:4.1} and proves the lower bound of
+Theorem~\ref{thm:1.1} for each admissible $L$.
+For $M\le L\le(1+\delta)M$, $\mathcal A(L,s)\asymp_\delta\mathcal A(M,s)$, which yields
+the interval lower bound.
+
+\paragraph{The dyadic refinement.}
+Under~\eqref{eq:4.3}, \eqref{eq:4.11} bounds the number of differences per row in
+$H_{\mathrm s}$ by $O(wsz)$. Use~\eqref{eq:6.7} for these differences outside $H_0^-$.
+For the remaining differences, outside both $H_0^-$ and $H_{\mathrm s}$, the generated
+subgroup $D$ contains $H_{\mathrm s}$. On its generator shell the fraction of differences
+giving $u'\in Y_0$ is $O(wz)$, since a generator shell contains half of $D$, and $Y_0$ has
+density $O(wz)$ on every $H_{\mathrm s}$-coset.
+All such shells contribute $O(wz\beta)$ per row, by $\sum_b q_{B_g}(b)=\beta$.
+This also covers $H_{\mathrm s}\le H_0^-$, when the middle range is empty. We obtain
+\[
+ \rho\ll w^4z+w^5shz^2,\qquad 1\ll w^5z^2/h+w^6sz^3.
+\]
+This contradicts~\eqref{eq:4.3}. Together with Section~\ref{sec:5} and
+Proposition~\ref{prop:3.4}, this proves the lower bound of Theorem~\ref{thm:1.2}.
+
+\section{Realizing an ordered list in bounded space}\label{sec:7}
+
+We next prove the upper bounds. We first build a list of reads and deliveries with
+a prepared entering state. A preliminary scan will prepare that state and a separate
+output, so that the list starts at a record boundary. The notation for sets in the
+construction is local to the upper-bound argument.
+
+\subsection{Counting the necessary accumulators}\label{sec:7.1}
+
+Regard each read as a coordinate form and each delivery as its prescribed output
+form. At any cut, scan the subsequent forms in order, starting with an empty span.
+Add every form to the span and count one for each \emph{delivery} that increases
+its dimension. Denote this count by $K_{\mathrm{cut}}$.
+
+\begin{lemma}[State at every cut]\label{lem:7.1}
+The list can be realized by direct updates with exactly $K_{\mathrm{cut}}$ live
+accumulators at each cut, and any realization needs at least that many independent
+state coordinates there. It suffices to check the initial cut and the cuts immediately
+after the read batches. For a fixed cut, suppose that $F$ has since been delivered
+and $V$ is the set of all inputs not read since the cut. A further delivery group
+$F'$ without intervening reads adds
+\begin{equation}\label{eq:7.1}
+  r(F\cup F',V)-r(F,V)
+\end{equation}
+to the count.
+\end{lemma}
+
+\begin{proof}
+For necessity, write $d$ for the rank of the span of all forms after the cut and
+$b$ for the sum of the read gains, so $K_{\mathrm{cut}}=d-b$. Start the same
+scan with the span of the register contents at the cut, of dimension $q$. Every
+subsequent delivery now has zero gain, and the gains from reads can only decrease.
+The final span still contains all the forms in the suffix. Hence $d\le q+b$.
+
+For sufficiency, prepend a basis of the data space to the list. For each delivery
+choose the shortest suffix of the preceding forms that spans it, and fix one such
+linear expression. A target using that basis has one prepared accumulator,
+initialized with the contribution of its basis terms. Otherwise start its
+accumulator with the first term of the chosen expression. Update all current
+or starting accumulators from each read or delivery and release the slot of a
+delivered value. A target has a live accumulator at a cut exactly when the
+intervening forms do not span it. This is the counted rank gain. Zero targets
+need no slot.
+
+Removing a leading read from a suffix cannot decrease the later delivery gains.
+Removing a leading delivery cannot increase their sum, since the total dimension
+cannot increase and the rank gains from reads cannot decrease. This gives the
+peak assertion. Quotienting by the coordinate forms already read proves
+\eqref{eq:7.1}.
+\end{proof}
+
+In particular \eqref{eq:7.1} cannot increase if columns are removed, by projection
+of nested spans. Inserting one more delivery into a suffix raises the count by
+at most one since the later gains can only decrease. For the related triangular
+completion formula see Woerdeman~\cite{woerdeman1} and
+\cite[Theorem~2.2]{woerdeman2}.
+
+\subsection{Common input labels for several output blocks}\label{sec:7.2}
+
+Let $D\mid n$. We call a coset of the subgroup of order $D$ a \emph{block},
+and use the coordinates $u$ in \eqref{eq:2.2} with $j=D$. A label $b$ modulo $D$
+represents the batch of all $n/D$ inputs in that class. Reading such a label
+therefore costs a fraction $1/D$ of a scan. By \eqref{eq:2.2} ranks and support
+dimensions for sets of labels split over the blocks, with a Fourier matrix of
+order $D$ on each. From now on $r$ and $\nu$ with label sets as their second
+argument include all lifts to the transform length $n$. In a single block we may
+equivalently work at order $D$.
+
+\subsection{A finite minor for postponing reads}\label{sec:7.3}
+
+We need to delay part of the shared reads until enough outputs have been
+delivered to release space. The following order-$16$ minor makes this possible.
+
+\begin{lemma}[A minor of order seven]\label{lem:7.2}
+In the cyclic Fourier matrix of order sixteen there are sets $D_*,P_*$ of size
+seven with $r(D_*,P_*)=7$, $r(D_*^c,P_*^c)=9$ and $\nu(D_*,P_*)\ge 1$.
+\end{lemma}
+
+\begin{proof}
+Take $D_*=P_*$ to be the complement of the nine labels having both base-four
+digits in $\{0,1,2\}$. Write $x=x_0+4x_1$ and $y=y_1+4y_0$. Modulo one,
+\[
+  \frac{xy}{16}\equiv \frac{x_1 y_1}{4}+\frac{x_0 y_1}{16}+\frac{x_0 y_0}{4}.
+\]
+On the nine retained labels the transform factors into leading Fourier minors
+of order three in two successive directions, with a diagonal phase between them.
+Both minors are Vandermonde, so the product is invertible. Its complementary
+minor is invertible by unitarity.
+
+Start with nine unknowns on $P_*^c$. Enforce zero in the omitted digit $y_1=3$
+at the first stage, giving three equations. In the remaining three slices enforce
+zero at $y_0=3$ in the second stage, giving three more. This proves
+$\nu(D_*^c,P_*^c)\ge 3$. Equation~\eqref{eq:2.1} gives
+$\nu(D_*,P_*)=\nu(D_*^c,P_*^c)-2\ge 1$.
+\end{proof}
+
+In the cyclic transform of order $32$ put
+$W_{32}=\{v:v\bmod 16\in D_*^c\}$. The table partitions the frequencies using
+representatives $\epsilon+2j$.
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+$\epsilon$ & $j$ in $\mathcal L$ & $j$ in $\mathcal P_1$ & $j$ in $\mathcal P_2$\\
+\midrule
+$0$ & $0,\ldots,6$ & $7,\ldots,15$ & none\\
+$1$ & $P_*^c$ & none & $P_*$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Denote the two parts of $\mathcal L$ by $\mathcal L_{\mathrm I}$ and
+$\mathcal L_{\mathrm{II}}$ in order. For any dyadic size $D\ge 32$ use the same
+frequency symbols for the lifts modulo $32$ and let
+\[
+  W_D=\{u+(D/32)v:0\le u<D/32,\ v\in W_{32}\}.
+\]
+The six sets $\mathcal L,\mathcal L_{\mathrm I},\mathcal L_{\mathrm{II}},
+\mathcal P_1,\mathcal P_2,W_D$ have cardinalities $16,7,9,9,7,18$,
+respectively, in units of $D/32$.
+
+\begin{lemma}[Delayed columns]\label{lem:7.3}
+In a single dyadic block of order $D\ge 32$ one has
+\begin{align}
+ r(W_D,\mathcal L)&=D/2,\qquad
+ r(W_D,\mathcal L_{\mathrm{II}}\cup\mathcal P_2)
+     =r(W_D,\mathcal L_{\mathrm{II}}),\label{eq:7.2}\\
+ \nu(W_D^c,\mathcal P_2)&\ge D/32.\label{eq:7.3}
+\end{align}
+The column representation in \eqref{eq:7.2} can be prescribed separately for
+each $u$, with zero on the other cosets of the order-$32$ subgroup.
+\end{lemma}
+
+\begin{proof}
+At order $32$ separate the two parities by the full output pairs $v,v+16$.
+This gives the Fourier matrix of order sixteen in each parity up to row factors.
+In the first parity the seven consecutive columns are independent on $D_*^c$
+by a Vandermonde minor. In the second, $P_*^c$ spans all nine rows there and
+the supported space on $D_*,P_*$ has dimension at least one by
+Lemma~\ref{lem:7.2}. Lifting to $D$ separates the $D/32$ output cosets by the
+preceding calculation.
+\end{proof}
+
+\subsection{One schedule for both choices of capacity}\label{sec:7.4}
+
+Write $\lambda$ for the window length in one copy and $c_*=\lambda/2$. Let
+$Y,O,C$ be three disjoint output groups of sizes $s_0,\lambda-s_0,s_0$,
+respectively. Here $s_0\ge 1$ can be larger than the desired displacement.
+Use three disjoint sets of frequency labels modulo $D$,
+\[
+ X\ \text{(early)},\qquad P\ \text{(shared)},\qquad E\ \text{(late)}.
+\]
+All complements of label sets in this section are taken modulo $D$. Put
+\[
+ V=(X\cup P)^c,\qquad U_0=P^c,\qquad
+ T_0=Y\cup O,\quad T_1=O\cup C,\quad T_+=Y\cup O\cup C.
+\]
+Define
+\begin{align}
+ K_0&=s_0+r(T_0,V)-r(Y,V)+r(T_+,V\setminus E)-r(T_0,V\setminus E),\label{eq:7.4}\\
+ K_1&=r(O,U_0)+r(T_1,U_0\setminus E)-r(O,U_0\setminus E).\label{eq:7.5}
+\end{align}
+These quantities bound the counts at the initial cut and the cut after $Y$ in
+an idealized schedule that reads $P$ immediately before delivering $O$. That
+schedule alone might exceed capacity immediately after reading $P$.
+
+\paragraph{The actual list.}
+For the remainder of the construction $D\ge 32$ is dyadic. Let $B$ be the
+part of $O$ belonging to $W_D$ in the main block. Let $P_2=P\cap\mathcal P_2$
+and $P_1=P\setminus P_2$. Choose a maximal set $O_1\subseteq B$ of rows
+independent modulo the span of $Y$ on $V$. Put $O_2=B\setminus O_1$ and
+$O_3=O\setminus B$. Deliver $Y$ in two groups, with $a$ of its deliveries
+after the early batch. The full order is
+\begin{center}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Read & none & $X$ & none & $P_1$ & $P_2$ & $E$\\
+Deliver & first $s_0-a$ of $Y$ & last $a$ of $Y$ & $O_1$ & $O_2$ & $O_3$ & $C$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $a=s_0$ the first group is empty. Empty read batches are omitted. The
+next lemma controls the count after each batch, including the cut at which the
+idealized schedule might fail.
+
+\begin{lemma}[All cuts]\label{lem:7.4}
+Suppose $1\le a\le s_0$, $K_0\le c_*-1$, $K_1+a\le c_*$, and
+\begin{align}
+ \max(|\lambda-D|,s_0)&\le D/1024,\qquad
+      |O\cap\text{main block}|\ge D-2D/1024,\label{eq:7.6}\\
+ |\mathcal L\setminus V|,\,|\mathcal P_2\setminus P|&\le D/128,\label{eq:7.7}\\
+ r(Y\cup B,V\cup P_2)&=r(Y\cup B,V).\label{eq:7.8}
+\end{align}
+Then $O_1,O_2,O_3$ are nonempty and the actual list has initial count at most
+$c_*-1$ and every count at most $c_*$.
+
+The conclusion also holds for $k$ copies run together in disjoint output blocks
+with the same input labels, with capacity $kc_*$, initial count at most
+$k(c_*-1)$, and any $1\le a'\le ka$ deliveries after $X$ in the combined early
+group. Each read batch is performed once.
+\end{lemma}
+
+\begin{proof}
+By Equations~\eqref{eq:7.2}, \eqref{eq:7.6} and \eqref{eq:7.7},
+$r(B,V)\ge D/2-10D/1024$. Hence
+\[
+ D/2-11D/1024\le |O_1|\le r(T_0,V)\le K_0\le c_*.
+\]
+Also $|B|\ge (18/32-2/1024)D>c_*$ and $|B|\le 18D/32<|O|$, proving
+nonemptiness.
+
+\smallskip\noindent\textbf{Initial cut.}
+Charge $s_0$ for $Y$. On the missing columns $V$, the next $|O_1|$ rows
+are independent modulo $Y$. At $O_2$ the missing columns are $V\cup P_2$.
+By \eqref{eq:7.8} their extra columns do not increase the rank on $Y\cup B$,
+so $O_2$ has zero gain. At $O_3$ the missing columns are $V$. Thus the count
+through $O_3$ is at most $s_0+r(T_0,V)-r(Y,V)$. The last batch and $C$ add
+exactly the final difference in \eqref{eq:7.4}.
+
+\smallskip\noindent\textbf{After the early batch.}
+Start just after $Y$ and then reinsert the last $a$ deliveries. On $U_0$ the
+rows $O_1$ are independent, since $V\subseteq U_0$. On $B$ the extra columns
+$P_2$ already lie in the span of the columns $V$ by \eqref{eq:7.8}. Thus the
+gains on $O_1,O_2,O_3$ total $r(O,U_0)$ by telescoping, giving $K_1$ through
+$C$. Reinsertion costs at most $a$ by Lemma~\ref{lem:7.1}.
+
+\smallskip\noindent\textbf{After the first shared batch.}
+The gain on $O_3$ is at most its cardinality less $\nu(O_3,P_2)$ by
+Equations~\eqref{eq:2.1} and \eqref{eq:7.1}. From \eqref{eq:7.3} and
+deletion of at most $2D/1024$ output and $D/128$ input labels in the main
+block,
+\[
+ \nu(O_3,P_2)\ge (32-2-8)D/1024.
+\]
+Indeed each deletion imposes at most one equation in that block. We may set
+all other output cosets to zero. There are $\lambda-|O_1|$ remaining
+deliveries including $C$. Subtracting the saving gives at most $c_*$.
+
+\smallskip\noindent\textbf{After the other batches.}
+At most $\lambda-|B|<c_*$ deliveries remain after $P_2$. Only $s_0$
+deliveries remain after $E$. This completes the checks by Lemma~\ref{lem:7.1}.
+For several copies take unions of the corresponding output groups. All ranks
+and savings at batch boundaries add over cosets, and the reinsertion costs at
+most $a'$. Inside a batch use the peak assertion in Lemma~\ref{lem:7.1}.
+\end{proof}
+
+\section{Choosing the block size and the displacement}\label{sec:8}
+
+We construct a single copy for a dyadic block size $D$ and a target displacement
+$1\le s_*\le D/1024$. Later we will use $s_*=s$ in the fixed case and
+$s_*=\lceil s/k\rceil$ for $k$ copies in the interval case. The single-copy
+excess in input labels is
+\begin{equation}\label{eq:8.1}
+ \Delta=|P|+\max(|X|,|E|)-D/2.
+\end{equation}
+Each label represents $n/D$ original inputs, irrespective of the number of
+output blocks.
+
+\subsection{One block or two}\label{sec:8.1}
+
+Choose an early group $Y$ and a late group $C$ of $s_0$ rows each in the main
+block, with $Y\cap C=\varnothing$. In the interval case let $T=\varnothing$.
+In the fixed case choose $s_0$ rows $T$ in a second block. Set
+\[
+ O=(\text{main block}\setminus(Y\cup C))\cup T,\qquad
+ \lambda=D-s_0+|T|,\qquad a=s_0-s_*+1.
+\]
+In the interval case the single-copy output list $Y\cup O\cup C$ fills the
+main block exactly. In the fixed case the $s_0$ rows of $T$ restore the
+window length to $D$. In both cases $O$ has $\lambda-s_0$ rows.
+When we combine $k$ copies in Section~\ref{sec:10}, the union of the actual
+windows omits the last $ks_0-s$ rows of the combined late group, a number
+that may be positive because of rounding.
+
+Using \eqref{eq:2.1} on the main block and adding the rows of the second
+block separately gives
+\begin{align}
+ r(T_0,V)&=|V|-s_0+r(C,P\cup X)+r(T,V),\label{eq:8.2}\\
+ r(O,U_0)&=|U_0|-2s_0+r(Y\cup C,P)+r(T,U_0).\label{eq:8.3}
+\end{align}
+For example, the missing rows of $T_0$ in the main block are precisely $C$,
+so $r(C^c,V)=|V|-\nu(C,V)=|V|-s_0+r(C,P\cup X)$, where the complement
+is inside the main block. If
+\begin{equation}\label{eq:8.4}
+ r(Y\cup C,P\cup E)-r(Y,P\cup E)=s_0,
+\end{equation}
+then the final differences of ranks in Equations~\eqref{eq:7.4} and
+\eqref{eq:7.5} both vanish. For \eqref{eq:7.5} the difference on the main
+block is $s_0$ minus the left side of \eqref{eq:8.4}. For \eqref{eq:7.4} it
+is $s_0-r(C,P\cup X\cup E)=0$. In either difference the rows of the second
+block cancel. If also $r(Y,V)=s_0$, the two right sides of
+Equations~\eqref{eq:8.2} and \eqref{eq:8.3} are exactly $K_0,K_1$.
+
+\subsection{A construction for small parameters}\label{sec:8.2}
+
+Assume $D\ge 2048$ in the interval case. For fixed capacity use $s_0=s_*$,
+and for the interval use $s_0=2\lceil s_*/2\rceil$, so $\lambda$ is even.
+In both cases $s_0\le D/1024$. Take $Y\subseteq W_D$ in the main block and
+any disjoint $C$. Use $X=E=\varnothing$ and $P=\mathcal L^c\cup F$, where
+$F$ is any $4s_0$ labels in $\mathcal L_{\mathrm I}$. Then
+\[
+ r(T_+,V)\le |V|+|T|\le D/2-3s_0,\quad
+ K_0\le D/2-2s_0,\quad K_1\le D/2-3s_0.
+\]
+These bounds give $K_0\le c_*-1$, $K_1+a\le c_*$ since $1\le a\le 2$ and
+$a\le s_0$. The delay condition \eqref{eq:7.8} follows from \eqref{eq:7.2},
+as $Y\cup B\subseteq W_D$ and $\mathcal L_{\mathrm{II}}\subseteq V$.
+The other hypotheses of Lemma~\ref{lem:7.4} follow from $s_0\le D/1024$,
+$4s_0\le D/256$. This gives $\Delta=4s_0$.
+
+\subsection{Parameters for the main construction}\label{sec:8.3}
+
+Let $K$ be the least power of two at least $2s_*$, and put $H=D/K$. Choose
+a row of Table~\ref{tab:params}. If its upper limit $\omega$ is below $256$,
+use Section~\ref{sec:8.2}. Otherwise take $m$ to be the largest power of two
+at most $\omega$. Set
+\begin{equation}\label{eq:8.5}
+ W=K/m,\qquad R=W/d,\qquad r_0=\lceil s_*/d\rceil,\qquad
+ s_0=dr_0,\qquad a=s_0-s_*+1.
+\end{equation}
+The number $W$ measures the label budget. The notation $W_D$ still denotes
+the row set of Lemma~\ref{lem:7.3}. The digit size $d$ in this construction
+is independent of the lower-bound notation.
+
+For the main construction in all five cases, $m\ge 256$, $32\mid d$, and
+$d\mid W$. Indeed $K\ge 2s_*$, and either $s_*\ge 32m$ for $d=32$ or
+$s_*\ge m^2$ for $d=m$. Thus $1\le a\le d\le W$, $d\mid K/2$, and
+\[
+ s_0\le \min(K/2,D/1024),\qquad r_0\le mR,\qquad H\ge 128m.
+\]
+The last assertion uses $H\ge 256m^2$ in A, $H\ge 256m^3$ in I,
+$H\ge 64m^2$ in II, and the definition of $\omega$ in B and III.
+
+\begin{table}[htbp]
+\centering
+\caption{Parameter choices for a single copy. Rows A and B allow
+$\lambda=D-s_0$. Rows I--III keep $\lambda=D$. The last column gives the
+order of $W$ when $m\ge 256$.}\label{tab:params}
+\small
+\renewcommand{\arraystretch}{1.3}
+\vspace{4pt}
+\setlength{\tabcolsep}{10pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llccl@{}}
+\toprule
+Case & Displacement & $\omega$ & $d$ & Order of $W$\\
+\midrule
+A & $s_*\le D^{1/2}$ & $\min(s_*/32,\sqrt{H/256})$ & $32$
+  & $\max(1,s_*^{3/2}/\sqrt D)$\\
+B & $s_*>D^{1/2}$ & $\min(\sqrt{s_*},H/128)$ & $m$
+  & $\max(\sqrt{s_*},s_*^2/D)$\\
+\midrule
+I & $s_*\le D^{2/5}$ & $\min(s_*/32,(H/256)^{1/3})$ & $32$
+  & $\max(1,s_*^{4/3}/D^{1/3})$\\
+II & $D^{2/5}<s_*\le D^{3/5}$ & $\min(\sqrt{s_*},\sqrt{H/64})$ & $m$
+  & $\max(\sqrt{s_*},s_*^{3/2}/\sqrt D)$\\
+III & $s_*>D^{3/5}$ & $\min(s_*^{1/3},H/128)$ & $m$
+  & $\max(s_*^{2/3},s_*^2/D)$\\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Since $2s_*\le K<4s_*$ and $\omega/2<m\le\omega$, the last column of
+Table~\ref{tab:params} follows by substituting $H=D/K$. It agrees with
+$\mathcal A(D,s_*)$ for A and B, and with $\mathcal B(D,s_*)$ for I--III.
+We will show $\Delta\le 11W$. For clarity, putting $\mathcal G=\mathcal A$
+in A and B and $\mathcal G=\mathcal B$ in I--III, direct substitution gives
+\begin{equation}\label{eq:8.6}
+ \frac{s_*}{\omega}\le c\,\mathcal G(D,s_*),\qquad
+ c=\begin{cases}
+ 32 & \text{in A and I},\\
+ 16 & \text{in II},\\
+ 512 & \text{in B and III}.
+ \end{cases}
+\end{equation}
+In particular $W<8s_*/\omega$. For fixed capacity, if $\omega<256$ then
+$4s_*<2^{19}\mathcal B(D,s_*)$, and otherwise
+$11W<2^{19}\mathcal B(D,s_*)$. The fallback in the interval case also
+costs $O(\mathcal A(D,s_*))$ since $s_0\le 2s_*$.
+
+\subsection{Digits and interpolation}\label{sec:8.4}
+
+For $d\mid M'\mid D$ put $g=D/M'$. Use row and column digits
+\[
+ \begin{aligned}
+ y&=i+gj+(D/d)v, & 0&\le i<g, & 0&\le j<M'/d, & 0&\le v<d,\\
+ x&=z+dl+M'\xi, & 0&\le z<d, & 0&\le l<M'/d, & 0&\le \xi<g.
+ \end{aligned}
+\]
+A \emph{$d$-fibre} is a complete set of $v$'s at a fixed pair $(i,j)$. It is
+a coset of the subgroup of order $d$. The phases obey
+\begin{equation}\label{eq:8.7}
+ \frac{xy}{D}\equiv\frac{zv}{d}+\frac{lj}{M'/d}+\frac{\xi i}{g}
+ +\frac{dli}{D}+\frac{z(i+gj)}{D}\pmod{1}.
+\end{equation}
+Complete fibres separate the residues $z$ by Fourier inversion in $v$.
+For fixed $z$, cancel the last term by row scaling. For each $l$, a consecutive
+range of $\xi$ of length at least the number of distinct indices $i$ in use
+permits independent coefficients at those indices by a Vandermonde minor.
+The term $dli/D$ merely rescales the coefficients. At each such $i$,
+consecutive $l$'s then have rank equal to the smaller of their number and the
+number of selected $j$'s. We will use this two-step interpolation without any
+genericity assumption on the nodes.
+
+\section{Constructing the output rows and input batches}\label{sec:9}
+
+Assume $m\ge 256$ throughout this section. In A and I set $Q=\mathcal L^c$
+as a set of residues modulo $d=32$. In B, II and III start with the lifts
+of $\mathcal L^c$ modulo $d=m$, then add one residue from
+$\mathcal L_{\mathrm I}$. Use $Q$ for its lifts as well, and put
+\begin{equation}\label{eq:9.1}
+ \gamma=\frac{|Q\bmod d|}{d},\qquad q=(1-\gamma)s_0.
+\end{equation}
+Thus $\gamma=1/2$ in A and I, and $\gamma=1/2+1/m$ otherwise. We reserve
+the low half of the labels over $Q$ for the shared batch. A label is
+\emph{low} if, in the digits \eqref{eq:8.7} with $M'=K$, it has $l<K/(2d)$.
+All other labels are \emph{high}.
+
+\subsection{Early and late rows}\label{sec:9.1}
+
+The early rows $Y$ and late rows $C$ in the main block consist of $r_0$
+complete $d$-fibres each. In the fixed case take $T$ to be any $r_0$ complete
+$d$-fibres in the order-$K$ subgroup of the second block. On $T$, columns
+depend up to scalar factors only on their residues modulo $K$.
+
+\paragraph{Early rows.}
+In A and B take $Y$ in the subgroup of order $K$. In I--III put $t=mK$,
+$u=\lceil r_0/R\rceil\le m$. Inside the order-$t$ subgroup take $u$ cosets of
+order $W$, in different cosets of order $K$. For example, in \eqref{eq:8.7}
+with $M'=W$ choose the indices $i=(H/m)i'$, $0\le i'<u$. They are distinct
+modulo $H$. Use all $R$ fibres in each of the first $u-1$ cosets and the
+required number in the last one. Thus the early rows in each occupied
+$K$-coset lie in a single $W$-coset.
+
+\paragraph{Late rows in A, B, I and II.}
+Use $M'=K$ in A and B and $M'=t$ in I and II. In these coordinates $Y$ has
+just the index $i=0$. Put
+\[
+ d_0=m,\qquad u_0=1,\qquad b=\lceil r_0/m\rceil\le R.
+\]
+In B and II use the $m$ indices $i=1,\ldots,m$. In A and I put $t'=2mM'$.
+Set $i=(D/t')i'$ for $1\le i'\le m$, so that $Y\cup C$ lies in the order-$t'$
+subgroup. Here $D/t'\ge 128m$ by Table~\ref{tab:params}. In each case use
+any $r_0$ different pairs $(i,j)$ at the indicated indices with $0\le j<b$,
+taking all $v$'s. There is room since $g>m$ and $mb\ge r_0$. The indices are
+disjoint from those of $Y$.
+
+\paragraph{Late rows in III.}
+Use $M'=W$, $g=mH$ and set
+\[
+ d_0=\min(r_0,g/2),\qquad u_0=u,\qquad b=\lceil r_0/d_0\rceil.
+\]
+Choose $d_0$ indices $i$ disjoint from those of $Y$ and any $r_0$ pairs
+$(i,j)$ there with $0\le j<b$, taking all $v$'s. Here $u\le m<g/2$ and
+$b\le R$, since $r_0\le mR$ and $g/2\ge m$. We also have
+\begin{equation}\label{eq:9.2}
+ b\le 1+\frac{2r_0}{mH}\le 1+\frac{2W}{mH},\qquad
+ m^2 b\le m^2+\frac{2mW}{H}\le W,
+\end{equation}
+using $W\ge 2m^2$ and $H\ge 128m$.
+
+\paragraph{A common bound on occupied fibres.}
+Each $K$-coset contains at most $K/(2d)$ fibres of $Y\cup C$. In A and B
+this follows from $s_0\le K/2$ and the choice of distinct cosets for $C$ and
+$Y$. In I and II the bound is $R=K/(md)$ since the $t$-cosets containing $C$
+are disjoint from that containing $Y$ and have at most $b\le R$ fibres each.
+In III a $K$-coset contains at most $R+mb$ fibres, as it consists of $m$ cosets
+of order $W$. By \eqref{eq:9.2} this is at most $2R\le K/(2d)$. Consequently,
+at each $z$ all the low labels with that residue span the whole $z$-component
+on $Y\cup C$. The same holds for all high labels. This follows by splitting
+at $K$ and interpolating in $l$.
+
+\subsection{Late reads and the delay condition}\label{sec:9.2}
+
+For each $z\notin Q$ consider the columns
+\[
+ 0\le l<b,\qquad 0\le \xi<d_0+u_0
+\]
+in the coordinates used for $C$. The $\xi$-range separates all the indices
+of $Y$ and $C$, and lies within $0\le \xi<g$. At each index of $C$,
+interpolation in $l$ gives full rank on its at most $b$ fibres. Thus the gain
+of $C$ modulo $Y$ at this $z$ is $r_0$ and the rank on $Y$ is at most
+$u_0 b$. Choose a column basis on $Y\cup C$ for each such family and let
+$E$ be the union of the bases. Then
+\begin{equation}\label{eq:9.3}
+ q\le |E|\le q+du_0 b\le q+W.
+\end{equation}
+Indeed $db\le dR=W$ except in III, where $du_0 b\le m^2 b\le W$.
+
+We arrange the following two properties for the other batches.
+\begin{enumerate}
+\item[(i)] $P$ contains every low label with residue $z\in Q$.
+\item[(ii)] $V=(X\cup P)^c$ contains $\mathcal L_{\mathrm{II}}$ and spans
+the full $z$-component on $Y$ for every $z$ separately.
+\end{enumerate}
+Property (i) together with $E$ gives \eqref{eq:8.4}, by summing the full
+conditional gains over $z$. Additional columns cannot decrease this gain.
+Property (ii) gives $r(Y,V)=s_0$ and the delay condition \eqref{eq:7.8}.
+To see the latter, take a column in $P_2=P\cap\mathcal P_2$. Subtract a
+combination of columns in $V$ with the same residue $z$ to make it vanish on
+$Y$. The difference uses only labels in $\mathcal P_2$, because $32\mid d$.
+Its restriction to $B=O\cap W_D$ in the main block is reproducible with
+the $\mathcal L_{\mathrm{II}}$ labels by Lemma~\ref{lem:7.3}, assigning zero
+on every order-$32$ coset belonging to $Y$. Such assignments are possible
+since $Y$ is a union of complete order-$32$ cosets. This proves
+\eqref{eq:7.8}.
+
+\paragraph{Designated high residues.}
+In I--III, for each residue modulo $W$ over $Q$, choose one high residue
+modulo $K$ above it. There are $m/2$ choices per residue. The full lifts of
+these $\gamma W$ designated residues span the $Q$-components on $Y$. Indeed
+they separate $K$-cosets, and within each occupied one the early rows lie
+in a single $W$-coset, where the residues modulo $W$ suffice. In A and B we
+may simply use all high labels above $Q$ to obtain the same spanning property.
+
+\subsection{The batches in A and I}\label{sec:9.3}
+
+Here $d=32$, $q=s_0/2$. Among the high labels just specified choose a basis
+on $Y$ separately for each $z\in Q$. Let $A$ be the union of these bases.
+Thus $|A|=s_0/2$, and in I it meets at most $W/2$ residues modulo $K$.
+
+Recall $t'=2mM'$ and $D/t'\ge 128m$. Choose a single
+$z_0\in\mathcal L_{\mathrm I}$ and $W$ distinct residues modulo $t'$ above
+$z_0$. Require their restrictions modulo $M'$ to be distinct and to have
+$l\ge b$ in the coordinates used for $C$. This is possible since
+$M'/d-b\ge(m-1)R\ge W$ for $d=32$, $m\ge 256$. Take disjoint sets $X,F$
+of lifts of these residues to $D$, with
+\[
+ |X|=q,\qquad |F|=10W,\qquad P=(Q\setminus A)\cup F.
+\]
+There are $WD/t'\ge 128mW$ available labels and $q\le mW/2$. The
+$l$-condition ensures disjointness from $E$. All low labels over $Q$ are
+in $P$. The missing columns $V$ include $A$, and over $Q^c$ they still
+meet every residue modulo $M'$, because at most one of its $2m$ lifts
+modulo $t'$ was used. Since $Y$ is in the order-$M'$ subgroup, these columns
+span all remaining components on $Y$. Also $\mathcal L_{\mathrm{II}}\subseteq V$.
+Thus (i) and (ii) hold.
+
+As $Y\cup C$ lies in the subgroup of order $t'$, $r(Y\cup C,F\cup X)\le W$.
+Hence
+\[
+ r(C,P\cup X)\le s_0/2+W,\qquad r(Y\cup C,P)\le s_0+W.
+\]
+In I the labels in $U_0=P^c$ lie in $Q^c\cup A$. Their rank on $T$ is at
+most $s_0/2+W/2$, by the complete fibres of $T$ and the number of residues
+of $A$ modulo $K$. Thus in both A and I,
+\[
+ r(T,V)\le r(T,U_0)\le |T|/2+W/2.
+\]
+Substitute $|V|=D/2-10W$, $|U_0|=D/2+q-10W$ into
+Equations~\eqref{eq:8.2} and \eqref{eq:8.3}. We obtain
+\begin{equation}\label{eq:9.4}
+ K_0,K_1\le \lambda/2-10W+3W/2.
+\end{equation}
+
+\subsection{The batches in B, II and III}\label{sec:9.4}
+
+We now have $d=m$, $\gamma=1/2+1/m$ and $q=s_0/2-r_0$. Choose high labels
+$A$ over $Q$ of size $D/m$, a subset $F$ of $A$ of size $10W$, and $q$ high
+labels $X$ over $Q$ outside $A$, as follows.
+
+\paragraph{Case B.}
+First reserve in $A$ a basis on $Y$ for each $z\in Q$, of total size
+$\gamma s_0$, and complete $A$ arbitrarily among the high labels over $Q$.
+Choose $F$ avoiding these bases, then choose $X$. Indeed there are
+$\gamma D/2$ high labels over $Q$, $D/m=WH\ge 128mW$, and $s_0\le mW/2$.
+These inequalities give $D/m-\gamma s_0\ge 10W$ and $\gamma D/2-D/m\ge q$.
+
+\paragraph{Cases II and III.}
+Take $W$ high residues modulo $K$ over $Q$, including the $\gamma W$
+designated ones. Let $A$ contain all their lifts, so $|A|=WH=D/m$. Choose
+$F$ among the $(1-\gamma)WH$ lifts of the nondesignated residues. Pack $X$
+into $\lceil q/H\rceil$ further high residues above $Q$. There are
+$\gamma K/2-W$ available residues, more than enough since $q\le mW/2$,
+$H\ge 128m$ and $m\ge 256$. In particular $\lceil q/H\rceil\le W$.
+
+\paragraph{Rank and cost.}
+In all three cases put
+\[
+ P=(Q\setminus(A\cup X))\cup F,\qquad |P|=D/2-q+10W,\qquad
+ V=Q^c\cup(A\setminus F).
+\]
+The sets $X,P,E$ are disjoint because $E$ lies outside $Q$. All low labels
+over $Q$ remain in $P$. The reserved bases or the lifts of the designated
+residues are in $V$, as is all of $Q^c$. In particular $V$ contains
+$\mathcal L_{\mathrm{II}}$, since the extra residue of $Q$ was taken in
+$\mathcal L_{\mathrm I}$. Both (i) and (ii) hold.
+
+Only $Q$-components occur in $X\cup P$, giving
+\[
+ r(C,P\cup X)\le s_0-q,\qquad r(Y\cup C,P)\le 2(s_0-q).
+\]
+For the second block the residue counts give
+\[
+ r(T,V)\le(1-\gamma)|T|+W,\qquad
+ r(T,U_0)\le(1-\gamma)|T|+W+\lceil q/H\rceil.
+\]
+For $T=\varnothing$ both ranks are zero. With $|V|=D/2-10W$,
+$|U_0|=D/2+q-10W$, substitution in Equations~\eqref{eq:8.2} and
+\eqref{eq:8.3} yields
+\begin{align}
+ K_0&\le\lambda/2-9W+(s_0-|T|)/m,\notag\\
+ K_1&\le\lambda/2-9W+(s_0-|T|)/m+\lceil q/H\rceil.\label{eq:9.5}
+\end{align}
+Here $s_0/m\le W$. Thus Equations~\eqref{eq:9.4} and \eqref{eq:9.5} imply
+$K_0\le c_*-1$ and $K_1+a\le c_*$, since $1\le a\le W$.
+
+\subsection{Verification at every cut}\label{sec:9.5}
+
+For all five cases the main part of $O$ has $D-2s_0$ rows and
+$\max(|\lambda-D|,s_0)\le D/1024$. In A and I,
+\[
+ |\mathcal L\setminus V|\le q+10W,\qquad
+ |\mathcal P_2\setminus P|\le s_0/2.
+\]
+These bounds are at most $D/128$ because $W<4s_*/256$ and $s_0\le D/1024$.
+In B, II and III the extra residue of $Q$ costs at most $D/m$ members of
+$\mathcal L$, and $|\mathcal P_2\setminus P|\le D/m+q\le D/128$. The delay
+condition was verified in Section~\ref{sec:9.2}. All hypotheses of
+Lemma~\ref{lem:7.4} are therefore satisfied. In each case \eqref{eq:9.3} gives
+\begin{equation}\label{eq:9.6}
+ |P|+|X|-D/2=10W,\qquad |P|+|E|-D/2=10W+|E|-q\le 11W.
+\end{equation}
+This proves the asserted label bounds at every required displacement.
+
+\section{Embedding the lists in complete programs}\label{sec:10}
+For $k$ copies put $s_*=\lceil s/k\rceil$. Run the copies with the same batches
+of labels on disjoint output blocks. The combined window length is $L=k\lambda$.
+In the combined early group leave
+\begin{equation}\label{eq:10.1}
+ a'=ks_0-s+1
+\end{equation}
+deliveries after $X$. Since $0\le ks_*-s\le k-1$, we have
+$1\le a'\le k(s_0-s_*+1)=ka$. Lemma~\ref{lem:7.4} gives at most $L/2-k$
+registers at the initial cut and at most $L/2$ throughout. We read each
+batch once, regardless of $k$.
+
+Suppose there is at least one unused output. In a preliminary scan, compute
+the prepared accumulators and this output in at most $L/2$ registers. Deliver
+the output to close its record. Run the combined list, then compute all
+remaining outputs individually by full scans. This is a complete linear
+program with no external workspace.
+
+Number the records of the list starting at one, as in Figure~\ref{fig:placement}.
+The first window begins at record one and ends with the last member of $O$
+across the copies. The batch $X$, when present, immediately precedes delivery
+$s$ by \eqref{eq:10.1}. The second window starts at record $s+1$ and ends
+after the first $s$ deliveries of the combined group $C$. Thus both windows
+contain the two shared batches. Only the first includes $X$, and only the
+second includes $E$. The remaining $ks_0-s$ deliveries of $C$ fall outside
+the union. Disjointness of the label sets precludes repeated reads in the union.
+In terms of \eqref{eq:8.1},
+\begin{equation}\label{eq:10.2}
+ R_0=(|P|+|X|)\frac{n}{D},\qquad R_1=(|P|+|E|)\frac{n}{D},
+ \qquad Le=\frac{L}{D}\Delta .
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.073\linewidth,y=1cm,>=Stealth,font=\small]
+\fill[plum!9] (0,0) rectangle (2.6,.62);
+\fill[sea!9] (2.6,0) rectangle (10.2,.62);
+\fill[plum!9] (10.2,0) rectangle (12.8,.62);
+\draw[ink] (0,0) rectangle (12.8,.62);
+\foreach \x in {2.6,5.1,7.3,10.2}{\draw[ink] (\x,0)--(\x,.62);}
+\foreach \x/\t in {1.3/Y,3.85/O_1,6.2/O_2,8.75/O_3,11.5/C}
+ \node at (\x,.31) {$\t$};
+\foreach \x/\t in {1.5/X,5.1/P_1,7.3/P_2,10.2/E}
+ \draw[->,thick,ink] (\x,1.08) node[above] {$\t$}--(\x,.64);
+\draw[dashed,black!40] (1.75,0)--(1.75,-1.1);
+\draw[dashed,black!40] (11.95,0)--(11.95,-1.1);
+\draw[very thick,plum] (0,-.18)--(0,-.38)--(10.2,-.38)--(10.2,-.18);
+\node[fill=white,inner sep=2pt,text=plum] at (5.1,-.38)
+ {Window 0\quad records $1,\ldots,L$};
+\draw[very thick,sea] (1.75,-.76)--(1.75,-.96)--(11.95,-.96)--(11.95,-.76);
+\node[fill=white,inner sep=2pt,text=sea] at (6.85,-.96)
+ {Window 1\quad records $s+1,\ldots,L+s$};
+\draw[<->,ink] (0,-.96)--(1.75,-.96) node[midway,fill=white,inner sep=1pt] {$s$};
+\end{tikzpicture}
+\caption{Placement for $s<ks_0$. Arrows mark read batches. The second window
+can include a suffix of $Y$ but starts after the read of $X$. It includes the
+first $s$ deliveries of $C$.}\label{fig:placement}
+\end{figure}
+\begin{proof}[Upper bound of Theorem~\ref{thm:1.2}]
+Take $D=L$ and $k=1$. The two blocks exist since $n\ge2L$. Even when $n=2L$,
+the full list of output groups has only $L+s_0<2L$ rows, leaving an unused
+output. Now \eqref{eq:8.6}, \eqref{eq:9.6}, \eqref{eq:10.2} and the
+small-parameter construction yield the factor $2^{19}$ for $1\le s\le L/1024$.
+This range contains every sequence with $s=o(L)$ eventually.
+\end{proof}
+
+\begin{proof}[Upper bound of Theorem~\ref{thm:1.1}]
+Let $\delta_0=\min(\delta,1)$, choose a dyadic $D$ and set $k$ as follows.
+\[
+  \delta_0 M/16\le D<\delta_0 M/8,\qquad
+  k=\left\lceil(1+\delta_0/2)M/D\right\rceil.
+\]
+Then $k=O_\delta(1)$ and
+\[
+ (1+\delta_0/2)M\le kD<(1+5\delta_0/8)M<2M .
+\]
+Every prescribed dyadic $n\ge2M$ is divisible by $D$, with at least $k$ blocks
+and an unused output. Since $s=o(M)$, we have $D\to\infty$ and $s_*=o(D)$.
+Apply case A or B, including the small-parameter construction where necessary.
+In either case $s_0\le2s_*$, so $ks_0=o(M)$. Thus $L=k(D-s_0)$ is even and
+lies in $[M,(1+\delta)M]$ for all sufficiently large $M$.
+Finally $D\asymp_\delta M$ and $s_*\asymp_\delta s$. Equation~\eqref{eq:10.2}
+and Table~\ref{tab:params} yield
+\[
+ Le\le k\Delta\ll_\delta\mathcal A(D,s_*)\asymp_\delta\mathcal A(M,s).
+\]
+This constructs the two windows at the specified input length and displacement.
+\end{proof}
+
+\section{Capacity near a power of two}\label{sec:11}
+Write $L=M+b$, with $M$ dyadic, $n$ dyadic and $n\ge2M$.
+The signed offset $b$ is measured in deliveries, so the offset in registers
+is $b/2$. Assume $1\le s=o(M)$. In the proof of Theorem~\ref{thm:1.5}, $L$ is even and $|b|\le s$.
+The central quantity in the lower bound is the excess $s+b$ of the union size
+over $M$. In the upper bound the same offset controls the number of rows
+taken from the second block.
+
+\subsection{The lower bound when the union extends past the block}
+\begin{proof}[Lower bounds of Theorem~\ref{thm:1.5}]
+Fix $0<\varepsilon<1$ and suppose $s+b\ge\varepsilon s$.
+Use the actual $L$ in Sections~\ref{sec:3}--\ref{sec:6}, including in $h=s/L$
+and the normalization of $\mathsf D$. Since $L\sim M$, the preliminary estimates
+of Proposition~\ref{prop:3.4} still apply. We give the changes needed to exclude
+\eqref{eq:4.2} and \eqref{eq:4.3} when only $M$ and $n$ are known to be dyadic.
+
+\paragraph{The additional rows.}
+In Section~\ref{sec:4.2} we have $|H_{\mathrm b}|\le M$. Indeed, the next
+possible subgroup order is $2M$, and an order at least $2M$ would give
+$B_{T_1}(H_{\mathrm b})\ge1-L/(2M)=1/2-o(1)$, contradicting
+$B_{T_1}(H_{\mathrm b})\le wz=o(1)$. Thus $|H_{\mathrm b}|$ divides $M$.
+The column set $A=Q\setminus\Sigma_+$ is a union of classes modulo $M$.
+In Lemma~\ref{lem:2.3} take $D=M$. The remainder of the rounded union is
+\[
+ u=|T_+'|-M=s+b+O(s/w)\asymp_\varepsilon s .
+\]
+In particular $0<u<M$ eventually. Take $H_{\mathrm s}$ of order $\sigma$
+equal to the least power of two at least $u$. By \eqref{eq:2.8} and \eqref{eq:4.8},
+\[
+ \sigma\asymp_\varepsilon s,\qquad
+ \mu(A+H_{\mathrm s}^\perp)
+ \le\mu(A)+R(T_+',A)/u
+ \ll_\varepsilon wz .
+\]
+This recovers \eqref{eq:4.11}, including the bound on the number of independent
+early rows in each $H_{\mathrm s}$-coset. The argument of
+Section~\ref{sec:6} uses this bound for the dyadic refinement and therefore
+still excludes \eqref{eq:4.3}.
+
+\paragraph{The size of the rounded set.}
+In Section~\ref{sec:5} compare $|Z|$ to $M$ throughout, including in the
+choice of $K$. If $|Z|\ne M$, the two numbers are multiples of
+$|H_{\mathrm b}|$, so
+\[
+ |H_{\mathrm b}|\le\bigl|\,|Z|-M\,\bigr|
+ \le\bigl|\,|Z|-L\,\bigr|+|b|\ll wzL
+\]
+by rounding and $|b|\le s\le wzL$. Otherwise $|Z|=M$ and $k=|Z\setminus T_1'|$
+gives
+\[
+ |T_1'\setminus Z|=k+b+O(s/w),\qquad
+ |T_+'\setminus Z|\le k+2s+O(s/w).
+\]
+These are the $O(k+s)$ estimates used in \eqref{eq:5.1} and
+Section~\ref{sec:5.3}. In particular, if $k<s/4$ the rank of the early
+rows outside $Z$ on $A$ is $O((k+s)wz+sz+s/w)=o(s)$ by \eqref{eq:4.7}.
+Inside $Z$ at most $k+O(s/w)$ early rows are available. This contradicts
+\eqref{eq:4.10}. Hence the alternative \eqref{eq:5.1} holds.
+With this choice of $K$, \eqref{eq:5.3} still forces $K<H_{\mathrm b}$,
+and therefore $|Z|=M$ and $k\ge s/4$. The argument from \eqref{eq:5.4}
+to Lemma~\ref{lem:5.1} now excludes \eqref{eq:4.2} with constants
+depending only on $\varepsilon$. This proves the lower bound in
+\eqref{eq:1.5}. For all $|b|\le s$, including $L=L_*$, Theorem~\ref{thm:1.1}
+gives the common lower bound $\gg\mathcal A(L,s)\asymp\mathcal A(M,s)$.
+\end{proof}
+
+\subsection{Varying the second block}
+\begin{proof}[Upper bounds of Theorem~\ref{thm:1.5}]
+Take one copy with $D=M$ and $s_*=s$. Keep the main block and the input
+batches unchanged. The second block must contribute
+$\tau=s_0+b$ rows to $T$, giving $\lambda=M-s_0+\tau=L$.
+The last rank differences in \eqref{eq:7.4} and \eqref{eq:7.5} still
+vanish in the main constructions by \eqref{eq:8.4}, since the second-block
+terms cancel.
+
+\paragraph{An upper bound of order $\mathcal B(M,s)$ for $|b|\le s$.}
+In cases I--III, $0\le\tau\le2s_0\le K$. Take as many complete $d$-fibres
+as possible in the order-$K$ subgroup of the second block and, if needed,
+a subset of one more fibre. For the rank estimates on $T$, first use the
+bounds in Sections~\ref{sec:9.3} and~\ref{sec:9.4} on the complete fibres.
+The partial fibre adds at most $d$ to each rank. The complete-fibre bounds
+depend only on the number of rows, through the proportion of residues
+outside $Q$, and on the same exceptional residues modulo $K$.
+Thus \eqref{eq:8.2}--\eqref{eq:8.3} give, as in
+\eqref{eq:9.4}--\eqref{eq:9.5}, for $i=0,1$,
+\[
+ K_i\le
+ \begin{cases}
+ L/2-17W/2+d & \text{in I},\\
+ L/2-9W-b/m+d+\lceil q/H\rceil & \text{in II and III}.
+ \end{cases}
+\]
+Here $a,d,\lceil q/H\rceil\le W$ and $s/m\le W$. Hence $K_0\le L/2-1$
+and $K_1+a\le L/2$. The other hypotheses of Lemma~\ref{lem:7.4} hold
+because $|\lambda-D|\le s\le D/1024$ eventually and $Y$ and the main
+part of $O$ are unchanged.
+
+\paragraph{An upper bound of order $\mathcal A(M,s)$ at $L_*$.}
+In cases A and B take $\tau=s_0-2\lfloor s/2\rfloor$ arbitrary rows
+of the second block. Since $0\le s_0-s<d$, we have $0\le\tau\le d$.
+Relative to $T=\varnothing$, each $K_i$ increases by at most $\tau$
+by \eqref{eq:8.2}--\eqref{eq:8.4}, while the capacity increases by
+$\tau/2$. The slack in \eqref{eq:9.4}--\eqref{eq:9.5} covers the difference
+since $a,d,s_0/m\le W$.
+
+\paragraph{Small parameters and placement.}
+For either fallback set $s_0=s$, $\tau=s+b$ and take the batches
+of Section~\ref{sec:8.2}. Then $a=1$ and $X=E=\varnothing$.
+Since $r(T_+,V)\le M/2-4s+\tau$, we have
+$K_0\le M/2-2s+b$ and $K_1\le M/2-3s+b$.
+These imply both register bounds for $|b|\le s$.
+The cost is $4s$, controlled by \eqref{eq:8.6} in the corresponding fallback.
+
+In every case $M+\tau<2M$ leaves an unused output. Section~\ref{sec:10}
+therefore realizes the exact displacement, and \eqref{eq:10.2} gives the
+claimed order since $L/M\sim1$. For the symmetric interval with fixed
+$\rho<1$ all its lengths satisfy \eqref{eq:1.5} for, say,
+$\varepsilon=(1-\rho)/2$, and $M$ is feasible. At $\rho=1$ apply the
+common lower bound throughout and use $L=L_*$ for the upper bound.
+\end{proof}
+
+\subsection{Allowing increases alone}
+\begin{proof}[Proof of Corollary~\ref{cor:1.6}]
+Let $J$ be the least power of two at least $\log_2 M$, put $D=M/J$
+and use $k=J+1$ copies in Section~\ref{sec:10}. For large $M$, $D$ is
+dyadic and divides $n$, and $kD<2M\le n$. At either peak
+$s_*=\lceil s/k\rceil\asymp s/J$, so $s_*=o(D)$ and
+$ks_0\le2ks_*=O(s+k)=o(M/J)$. The chosen length satisfies
+\[
+ M<L=k(D-s_0)\le M+M/J\le(1+\delta_M)M.
+\]
+By \eqref{eq:10.2} and the absolute single-copy bounds in cases A and B,
+\[
+ \Opt_{\delta_M}(n,M,s)\ll k\mathcal A(D,s_*)\ll
+ \begin{cases}
+ J & s\asymp M^{1/3},\\
+ M^{1/3}\sqrt J & s\asymp M^{2/3}.
+ \end{cases}
+\]
+In the first case $s_*^{3/2}/\sqrt D=O(1/J)$.
+In the second, $\sqrt{s_*}\asymp M^{1/3}/\sqrt J$ and
+$s_*^2/D\asymp M^{1/3}/J$.
+Dividing the fixed optima of Corollary~\ref{cor:1.3} by these upper
+bounds gives ratios $\gg M^{1/9}/J$ and $\gg M^{1/9}/\sqrt J$,
+respectively. The corresponding upper bound $O(M^{1/9})$ follows by
+enlarging the choice interval to $[M,2M]$ in the denominator.
+\end{proof}
+
+\subsection{Scope and open questions}
+The two read counts may differ. Our estimates determine the order of their
+larger excess and leave the leading constants open. Theorem~\ref{thm:1.5}
+treats a range of prescribed lengths near a dyadic length, but does not
+determine the full transition when $L+s-M$ is positive and $o(s)$.
+Corollary~\ref{cor:1.6} gives a sufficient increase and leaves its smallest
+possible order open. At general even lengths the remainder in
+Lemma~\ref{lem:2.3} can change at several subgroup orders.
+Another question is whether a single program can realize many clusters of
+good windows of the size allowed by Corollary~\ref{cor:1.4}.
+The preliminary scan and the unrestricted work outside the chosen pair
+prevent the local construction from answering that question.
+
+\appendix
+\section{Two consequences of the minimum-rank formula}\label{sec:A}
+We record two consequences of Theorem~\ref{thm:2.2} that do not use the
+computational model. Throughout this appendix $n=\ell^a$ for a prime $\ell$.
+
+\begin{corollary}[Both cardinalities prescribed]\label{cor:A.1}
+For $0\le k,m\le n$,
+\[
+ \min_{\substack{|F|=k\\|V|=m}} r(F,V)=r(D_k^{(n)},D_m^{(n)})
+   =|\{0\le i<k:\operatorname{rev}_a(i)<m\}|.
+\]
+\end{corollary}
+\begin{proof}
+For the first equality apply Theorem~\ref{thm:2.2} first to rows and then,
+by symmetry, to columns. For the second, it is enough to show that the balanced
+interval $[0,k)$ maximizes the number of hits on $D_m^{(n)}$.
+We induct on $a$, the case $n=1$ being immediate. Write $n=\ell N$, $k=tN+u$
+as in \eqref{eq:2.4}. In class $b$ modulo $N$, the labels $b+Nq$ in
+$D_m^{(n)}$ are exactly those for which $\ell\operatorname{rev}_{a-1}(b)+q<m$,
+$0\le q<\ell$. Thus the first $t$ lifts have exactly $\min(t,c_b)$ hits.
+The classes with $c_b>t$ form a digit-reversal prefix at order $N$ if $t<\ell$.
+By induction the additional classes $[0,u)$ maximize the remaining hits.
+The case $t=\ell$ is immediate. This proves equality by \eqref{eq:2.4}
+and the fact that digit reversal is an involution.
+\end{proof}
+
+The space spanned by any set of Fourier columns is a complex cyclic code, since
+a cyclic shift multiplies each column by a scalar. We use the support definition
+of generalized Hamming weights from Wei~\cite{wei}, here over $\mathbb C$.
+
+\begin{corollary}[Generalized Hamming weights]\label{cor:A.2}
+Let $C_V=\{Ua:\operatorname{supp}a\subseteq V\}\subseteq\mathbb C^n$.
+For $1\le j\le |V|$ let $d_j$ be the least number of coordinate positions
+supporting a $j$-dimensional subspace of $C_V$. Then
+\[
+ d_j=n-\max\{0\le k\le n:M_n(k,V)\le |V|-j\}.
+\]
+The maximizing zero sets may be taken from the same nested sequence
+$D_k^{(n)}$ for all $j$. The suffixes of the same order also work.
+\end{corollary}
+\begin{proof}
+The subspace vanishing on $F$ has dimension $|V|-r(F,V)$. Maximizing the
+number of common zeros subject to this dimension being at least $j$ gives
+the assertion by \eqref{eq:2.3}. The last $k$ rows in digit-reversal order
+form $n-1-D_k^{(n)}$, since complementing every base-$\ell$ digit commutes
+with reversal. Reflection conjugates the Fourier entries and a translation
+scales the columns by phases. Both operations preserve rank.
+\end{proof}
+
+\paragraph{Computing the full sequence.}
+For fixed $V$, the largest $k$ with $M_n(k,V)=k$ is the size of a largest
+balanced subset of $V$, and the first $k$ with $M_n(k,V)=|V|$ is the size
+of a smallest balanced superset. These are the two extremal sampling
+problems of \cite[Definitions 5 and 7]{osw}. The intervening values can
+be read from \eqref{eq:2.4}. For each $t=0,\ldots,\ell-1$, the first
+differences of $M_n(k,V)$ from $k=tN$ to $k=(t+1)N$ are those of
+$M_N(u,\{b:c_b>t\})$ from $u=0$ to $u=N$. Indeed the sum in \eqref{eq:2.4}
+increases by $|\{b:c_b>t\}|$ at the block boundary. Forming all $\ell$
+indicator arrays costs $O(n)$ operations per recursion level across all
+subproblems. Concatenating the differences gives the complete sequence
+in $O(n\log_\ell n)$ operations on integers of $O(\log n)$ bits.
+For $V=\{0,1,4,5\}$ at order eight, the successive ranks are
+$0,1,2,2,2,3,4,4,4$, giving weights $3,4,7,8$.
+
+\section{Finite checks and reproducibility}\label{sec:B}
+The three accompanying Python scripts use only the standard library. They check
+finite instances of the arguments independently of the proofs. All ranks below
+use unnormalized Fourier entries. Run the scripts with assertions enabled.
+
+\paragraph{Exact ranks.}
+\texttt{check\_ranks.py} represents multiplication by a power of a primitive
+$n$-th root in the power basis of $\mathbb Q[X]/(\Phi_n)$. Integer elimination
+on the resulting rational matrix gives the complex rank after division by
+$\deg\Phi_n$. Affine changes of the two index sets reduce the number of matrices
+that must be eliminated. The checks retain every pair with its multiplicity.
+
+For $n=2,3,4,5,7,8,9$, the script covers $343\,519$ nonempty rectangles.
+It checks \eqref{eq:2.3} and \eqref{eq:2.4} for all $8\,764$ pairs $(k,V)$,
+including empty sets, against direct rank minimization and enumeration of
+balanced sets. It verifies Lemmas~\ref{lem:2.3} and~\ref{lem:2.4} and
+Corollaries~\ref{cor:A.1} and~\ref{cor:A.2} on these orders.
+There are $460\,078$ tests of \eqref{eq:2.9} and $734\,915$ tests of
+\eqref{eq:3.6}. At orders 16 and 32, the supported dimensions in
+Lemmas~\ref{lem:7.2} and~\ref{lem:7.3} are both one.
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & Nonempty rectangles & \eqref{eq:2.8} with $b=1$ & Positive right side & \eqref{eq:5.6}\\
+\midrule
+4 & 225 & 12 & 8 & $1\,215$\\
+8 & $65\,025$ & $1\,548$ & $1\,232$ & $374\,340$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The third column uses all $D$ and $1\le u<D$ with $\kappa$ the least dyadic
+integer at least $u$. The last column counts all admissible pairs of subgroup
+orders $j,\sigma$. The conditional gain bound used in \eqref{eq:5.3} is checked
+for every disjoint pair of row sets and every addition of one full class to
+a union of classes. This gives $2\,997$ tests at order four and $6\,961\,221$
+at order eight. Iteration covers arbitrary nested unions.
+
+For \eqref{eq:6.4} the script checks the square of the inequality averaged
+over units, using all $4\,225$ nested nonempty rectangles at order four and a
+fixed sample of $8\,000$ at order eight. For these dyadic orders the exact
+average of $\exp(2\pi ivt/n)$ over odd $v$ is $1$ at $t=0\bmod n$, $-1$ at
+$t=n/2\bmod n$, and zero otherwise.
+
+\paragraph{Interpolation.}
+\texttt{check\_interpolation.py} evaluates the characters on the $v=0$
+representatives of the fibres in \eqref{eq:8.7} at a primitive $D$-th root in
+$\mathbb F_{998244353}$. Since $\Phi_D$ vanishes at this root, a nonzero
+minor certifies the same lower bound over $\mathbb C$. Upper bounds follow
+from the factorization in \eqref{eq:8.7}. The three column families are
+tested separately at $z=0,d-1$, independently of the batch assignment.
+The reduced examples below test interpolation without imposing the numerical
+margins of Lemma~\ref{lem:7.4}.
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+&&&&&&\multicolumn{4}{c}{Ranks at a single residue $z$}\\
+\cmidrule(lr){7-10}
+Case & $K$ & $H$ & $m$ & $r_0$ & $b$ & High on $Y$ & Low on $Y,C$ & Late on $Y$ & Late on $Y,C$\\
+\midrule
+A & 1024 & 256 & 8 & 13 & 2 & 13 & 26 & 2 & 15\\
+A & 2048 & 512 & 16 & 29 & 2 & 29 & 58 & 2 & 31\\
+B & 1024 & 128 & 8 & 47 & 6 & 47 & 94 & 6 & 53\\
+B & 2048 & 64 & 16 & 39 & 3 & 39 & 78 & 3 & 42\\
+I & 1024 & 2048 & 32 & 15 & 1 & 15 & 30 & 1 & 16\\
+I & 2048 & 2048 & 32 & 32 & 1 & 32 & 64 & 1 & 33\\
+I & 4096 & 2048 & 32 & 57 & 2 & 57 & 114 & 2 & 59\\
+II & 1024 & 256 & 8 & 46 & 6 & 46 & 92 & 6 & 52\\
+II & 1024 & 512 & 16 & 31 & 2 & 31 & 62 & 2 & 33\\
+II & 4096 & 2048 & 32 & 61 & 2 & 61 & 122 & 2 & 63\\
+III & 512 & 64 & 8 & 31 & 1 & 31 & 62 & 4 & 35\\
+III & 1024 & 16 & 8 & 73 & 2 & 73 & 146 & 10 & 83\\
+III & 2048 & 32 & 16 & 55 & 1 & 55 & 110 & 7 & 62\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\paragraph{Register margins and placement.}
+\texttt{check\_parameters.py} computes the exponent gap in
+Corollary~\ref{cor:1.3} in rational arithmetic. The single-copy grids contain
+$60\,999$ fixed-capacity and $60\,998$ interval-capacity cases. They are
+exhaustive in $1\le s_*\le D/1024$ at dyadic sizes from $2^{10}$ (fixed)
+or $2^{11}$ (interval) through $2^{20}$ and sample transitions and rounding
+thresholds through $2^{200}$. There are $64\,428$ tests of the combined
+interval lists, half at $n=2M$.
+
+For Theorem~\ref{thm:1.5}, the script checks $76\,997$ cases of the
+construction for $|L-M|\le s$ and $7\,215$ of the construction at $L_*$.
+For Corollary~\ref{cor:1.6} it checks $954$ placements at and around the
+two peak scales. Large cases use integer or rational arithmetic on the
+parameter and register inequalities. They do not instantiate the full transforms.
+
+\section*{Provenance and acknowledgments}
+\phantomsection\addcontentsline{toc}{section}{Provenance and acknowledgments}
+The unpublished manuscript \emph{Four regimes for local read counts in a
+prime-power Fourier transform} is an earlier version of the interval result
+in Theorem~\ref{thm:1.1} and the source of the scheduling method in
+Section~\ref{sec:7.4}. Two other preliminary manuscripts, \emph{Two read
+windows in an exact Fourier transform of prime-power length} and
+\emph{Isometric directions in invertible minors of finite Fourier matrices},
+concern, respectively, the chronological method in Section~\ref{sec:3} and
+the finite minor in Lemma~\ref{lem:7.2}. All arguments used from the
+preliminary manuscripts are included here.
+
+This paper gives a common lower bound uniform in the prime, treats the
+additional dyadic constraints in Lemma~\ref{lem:2.3} and
+Sections~\ref{sec:5} and~\ref{sec:6}, and gives both constructions at
+a prescribed dyadic transform length. Review of earlier drafts suggested
+the formulation of Theorem~\ref{thm:2.2}, the consequences in
+Corollaries~\ref{cor:1.3} and~\ref{cor:1.4}, and the local capacity questions
+addressed in Theorem~\ref{thm:1.5} and Corollary~\ref{cor:1.6}.
+
+\paragraph{AI contribution.}
+The byline credits ChatGPT (OpenAI) as an AI system. Its contributions to
+this research draft include mathematical derivations, review, organization
+and editing, typesetting, and the preparation and execution of the verification
+scripts. The editable source and accompanying scripts were reconstructed
+for this revision from the preceding manuscript and its descriptions of the
+finite checks.
+
+\clearpage
+\begingroup
+\small
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{8}
+\bibitem{acm} B. Alexeev, J. Cahill and D. G. Mixon.
+Full spark frames. \emph{Journal of Fourier Analysis and Applications}
+\textbf{18}(6) (2012), 1167--1194.
+\paperdoi{10.1007/s00041-012-9235-4}. \paperarxiv{1110.3548v2}.
+
+\bibitem{bkw} P. Beame, N. Kornerup and M. Whitmeyer.
+Quantum time-space tradeoffs for matrix problems.
+\emph{SIAM Journal on Computing} \textbf{55}(3) (2026), 469--519.
+\paperdoi{10.1137/24M1710164}. \paperarxiv{2401.05321v3}.
+
+\bibitem{dvb} S. Delvaux and M. Van Barel.
+Rank-deficient submatrices of Fourier matrices.
+\emph{Linear Algebra and its Applications} \textbf{429}(7) (2008), 1587--1605.
+\paperdoi{10.1016/j.laa.2008.04.043}.
+
+\bibitem{osw} B. Osgood, A. Siripuram and W. Wu.
+Discrete sampling and interpolation: universal sampling sets for discrete bandlimited spaces.
+\emph{IEEE Transactions on Information Theory} \textbf{58}(7) (2012), 4176--4200.
+\paperdoi{10.1109/TIT.2012.2193871}. \paperarxiv{1204.0992v1}.
+
+\bibitem{wei} V. K. Wei. Generalized Hamming weights for linear codes.
+\emph{IEEE Transactions on Information Theory} \textbf{37}(5) (1991), 1412--1418.
+\paperdoi{10.1109/18.133259}.
+
+\bibitem{woerdeman1} H. J. Woerdeman.
+The lower order of lower triangular operators and minimal rank extensions.
+\emph{Integral Equations and Operator Theory} \textbf{10}(6) (1987), 859--879.
+\paperdoi{10.1007/BF01196124}.
+
+\bibitem{woerdeman2} H. J. Woerdeman.
+A matrix and its inverse: revisiting minimal rank completions.
+In J. A. Ball, Y. Eidelman, J. W. Helton, V. Olshevsky and J. Rovnyak (eds.),
+\emph{Recent Advances in Matrix and Operator Theory}, Birkh\"auser, Basel, 2008, 329--338.
+\href{https://doi.org/10.1007/978-3-7643-8539-2_19}{\texttt{10.1007/978-3-7643-8539-2\_19}}.
+\paperarxiv{math/0608130v1}.
+
+\bibitem{yesha} Y. Yesha.
+Time-space tradeoffs for matrix multiplication and the discrete Fourier transform
+on any general sequential random-access computer.
+\emph{Journal of Computer and System Sciences} \textbf{29}(2) (1984), 183--197.
+\paperdoi{10.1016/0022-0000(84)90029-1}.
+\end{thebibliography}
+\endgroup
+
+\end{document}

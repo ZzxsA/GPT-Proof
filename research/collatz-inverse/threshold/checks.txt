@@ -1,0 +1,30 @@
+$ python3 control_check.py
+At 1/13 the cap-five legal gap is uniquely 4 and loops.
+240 control words checked, two cap-six return words at every k>=2 test
+k=1, a=1, N=4, n=5, cylinders=243, visible histories=908, E[controls]=2.361142, entropy surplus=1.03250292
+k=1, a=1, N=5, n=5, cylinders=243, visible histories=1638, E[controls]=0.634376, entropy surplus=0.07388486
+k=1, a=1, N=3, n=4, cylinders=81, visible histories=81, E[controls]=0.000000, entropy surplus=0.00000000
+k=2, a=1, N=10, n=3, cylinders=729, visible histories=1955, E[controls]=1.315043, entropy surplus=0.54176570
+k=1, a=2, N=4, n=5, cylinders=243, visible histories=965, E[controls]=2.409423, entropy surplus=1.03606137
+k=1, a=2, N=5, n=5, cylinders=243, visible histories=1562, E[controls]=0.610138, entropy surplus=0.07453611
+k=1, a=2, N=3, n=4, cylinders=81, visible histories=81, E[controls]=0.000000, entropy surplus=0.00000000
+k=2, a=2, N=10, n=3, cylinders=729, visible histories=2067, E[controls]=1.309785, entropy surplus=0.52929992
+All exact compatibility and uniformity checks passed.
+
+$ python3 leen_check.py
+a* 1.641794120772480369439729...
+theta* 0.60908976792381867651...
+shortcut 41.67764765565440278107...
+unshortened 67.06307639384762850111...
+visitor 1.09715429618353444321...
+count exponent at 40 0.05643177764...
+count exponent at 41.6 0.00261498453...
+mixed-modulus constructions checked 648
+fixed depth 1 worst cost 4 states 6
+fixed depth 2 worst cost 7 states 18
+fixed depth 3 worst cost 10 states 54
+fixed depth 4 worst cost 12 states 162
+fixed depth 5 worst cost 14 states 486
+fixed depth 6 worst cost 17 states 1458
+fixed depth 7 worst cost 19 states 4374
+window certificates checked on states 6558

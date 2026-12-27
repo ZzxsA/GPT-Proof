@@ -5,7 +5,7 @@ Thanks to [ZzxsA](https://github.com/ZzxsA) for initiating and supporting the pr
 
 [中文导读](overview-zh.md) · [Reproduction](#reproduction)
 
-**The positive-integer Collatz conjecture remains open.** The [inverse growth draft](growth/main.pdf) gives a proposed proof of Applegate and Lagarias’s Conjecture C. Other notes study which statistics retain information about an individual forward component. All statements are research claims with proofs in the linked drafts. The accompanying programs check specific finite identities. They provide no certification of the limiting arguments.
+**The positive-integer Collatz conjecture remains open.** The [inverse growth draft](growth/main.pdf) gives a proposed proof of Applegate and Lagarias’s Conjecture C. The [entropy threshold draft](threshold/main.pdf) gives the lower direction of the scaled stopping constant conjecture. Other notes study which statistics retain information about an individual forward component. All statements are research claims with proofs in the linked drafts. The accompanying programs check specific finite identities. They provide no certification of the limiting arguments.
 
 We use the shortcut map $T(x)=x/2$ at even inputs and $T(x)=(3x+1)/2$ at odd inputs. Two integers are in the same component when their forward paths meet, possibly at different dates. Every component is periodic or escapes to infinity. The existence and positivity of the natural densities of these components make it possible to detect even one exceptional component in a limiting statistic. The open question is how to force its contribution to vanish.
 
@@ -20,6 +20,26 @@ We use the shortcut map $T(x)=x/2$ at even inputs and $T(x)=(3x+1)/2$ at odd inp
 | Collisions after one fixed time | [PDF](clock/main.pdf) | [TeX](clock/main.tex) | [clock_check.py](clock/clock_check.py) · [output](clock/checks.txt) |
 | One digit of a Collatz product | [PDF](digits/main.pdf) | [TeX](digits/main.tex) | [check.py](digits/check.py) · [output](digits/checks.txt) |
 | Tilted inverse counts and first visits | [PDF](tilt/main.pdf) | [TeX](tilt/main.tex) | [check.py](tilt/check.py) · [moderate_check.py](tilt/moderate_check.py) · [output](tilt/checks.txt) |
+| Entropy threshold and the lower bound on the scaled stopping constant | [PDF](threshold/main.pdf) | [TeX](threshold/main.tex) | [control_check.py](threshold/control_check.py) · [leen_check.py](threshold/leen_check.py) · [output](threshold/checks.txt) |
+
+## The entropy threshold and long first visits
+
+[Manuscript](threshold/main.pdf) · [Kontorovich and Lagarias, Conjecture 4.1](https://arxiv.org/pdf/0910.1944)
+
+For the first visit time $\tau(x)$ to 1 under the shortcut map, the new draft gives the **lower direction** of the scaled stopping constant conjecture,
+
+$$
+\limsup_{\substack{x\to\infty\\ \tau(x)<\infty}}
+\frac{\tau(x)}{\ln x}\ge 41.6776476556\ldots .
+$$
+
+It restricts to integers that do terminate. Every sufficiently large $[X,2X)$ contains at least $X^{0.0564}$ such integers with $\tau(x)>40\ln x$ and at least $X^{0.0026}$ with $\tau(x)>41.6\ln x$. Either statement holds within each fixed arithmetic progression, even in intervals of any fixed positive relative width. There is no effective threshold in $X$. The corresponding lower constant for the unshortened map is $67.0630763938\ldots$.
+
+The two ingredients to read first are **Theorem 3.4** and **Theorem 5.2**. A gap consists of several inverse doublings and one odd inverse shortcut. Given any dictionary of $N\ge3^k$ words of $k$ gaps each, every ternary unit root allows $(N/3^k)^n\exp(o(n))$ paths of $n$ blocks when a vanishing fraction of blocks may be replaced. These replacements can have all gaps at most six. The proof first balances the successive output trits exactly, then bounds the frequency of replacements by a conditional entropy identity. A stationary-source argument transfers the estimate to every unit root.
+
+It follows that the limiting optimal odd fraction, both for the worst root and for Haar-almost every unit root, is $\theta_*=0.6090897679\ldots$. The geometric gap law of parameter $\theta_*$ has entropy $\ln3$. Its associated number $1/(\ln2-\theta_*\ln3)$ gives the stopping constant above. Sections 4 and 8 describe paths realizing prescribed gap frequencies. Section 9 gives both extremal tree growth rates at all positive odd-step weights. An upper bound on the scaled stopping constant remains open.
+
+Proposition 7.5 shows how a single unusually slow trajectory forces many slow trajectories in each progression. It recovers the global limsup coefficient from upper counting exponents for the slow tail in any one progression. Section 10 gives a linear lower bound for visits in the central range, uniformly in the target.
 
 ## Uniform growth of inverse trees
 

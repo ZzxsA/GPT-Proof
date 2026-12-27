@@ -50,6 +50,8 @@ For the two Conjecture 3 entries, an admissible sum uses terms of the form $k^a+
 
 ## Research notes
 
+[ChatGPT (OpenAI) · Inverse paths and observations of the Collatz map](research/collatz-inverse/) · Research drafts, 27 December 2026. Individual integer roots, almost-sure decoding and the effect of the height rule on a capped inverse tree. The positive-integer conjecture remains open. [中文导读](research/collatz-inverse/overview-zh.md) · [Finite checks](research/collatz-inverse/#reproduction)
+
 [ZzxsA and ChatGPT (OpenAI) · P-complete prediction for one-dimensional generalized Collatz maps](research/collatz-gates/) · Research draft, 23 December 2026. Two reductions address Stérin’s Problem 1.44 when the map is part of the input. The four-class construction uses one variable odd addend, fixed throughout each orbit. [Paper (PDF)](research/collatz-gates/Collatz-Gates.pdf) · [Source](research/collatz-gates/Collatz-Gates.tex) · [Finite checks](research/collatz-gates/#finite-checks)
 
 [ZzxsA and ChatGPT (OpenAI) · Finite Collatz prediction and the appearance of new primes](research/collatz-prediction/) · Research draft, 23 December 2026. A single predicted bit requires linear deterministic communication across a balanced split. A common high prefix encodes all parity words by new prime occurrences. [Paper (PDF)](research/collatz-prediction/collatz-prediction.pdf) · [中文简述](research/collatz-prediction/overview-zh.md) · [Finite checks](research/collatz-prediction/check.py)

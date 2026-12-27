@@ -1,0 +1,5 @@
+$ python3 check.py
+binary words, lifted identity tests, cuts: 16382 16382 212992
+pairs in common cells, different (label, integer): 15202 12589
+truncations, equal clocks in strip, fused among them, order tests: 81920 39552 22605 49788
+preimages, (b,d,k) with multiple preimages: 2786 567

@@ -1,0 +1,23 @@
+$ python3 check.py
+All finite checks passed.
+Abel pairing identities                    8191
+bit codes at fixed odd count              32766
+circle interval coverings                    11
+circle projection identities              16383
+covering shifts                             374
+downward crossings                          599
+fixed-total integer encodings              6475
+independent forward scan hits              1675
+inverse words and earliest minima          5368
+low-bit pair tests                        81910
+order-of-nine valuations                   2048
+paired carry identities                   47616
+parity bijection levels                      13
+post-run observations                      3624
+real post-run observations                 2560
+signed telescopes                         13552
+strict words                               3388
+terminal trit counts                      77700
+ternary trace recurrence values             363
+translation shifts                          100
+translations preserving trits                26

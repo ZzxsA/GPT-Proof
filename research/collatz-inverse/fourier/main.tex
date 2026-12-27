@@ -1,0 +1,2080 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105C64}
+\usepackage[unicode,colorlinks=true,allcolors=ink,
+ pdftitle={Fourier decay at individual Collatz roots},
+ pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Law}{\mathop{\rm Law}}
+\newcommand{\var}{\mathop{\rm Var}}
+\newcommand{\supp}{\mathop{\rm supp}}
+\newcommand{\Lip}{\mathop{\rm Lip}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\numberwithin{equation}{section}
+\title{\bfseries Fourier decay at individual Collatz roots}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, 27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Each positive integer determines a finite measure of real offsets
+on a restricted inverse Collatz tree. We prove Fourier decay for
+these measures, uniformly in the integer root. After a smooth
+nonstationary change of variable we get a bound of order
+$(\log t)^{-1/2}$ at frequency $t$. Nonvanishing curvature
+gives every inverse power of $\log t$. The first bound comes
+from synchronization of nearby integers after cutting the
+inverse tree at displacement $\log_2 t$.
+We prove a joint approximation for the initial gaps, the total,
+a block of terminal gaps and terminal ternary digits. For each
+fixed power of accuracy the terminal block can occupy a small
+fixed fraction of the entire word. These measures are singular
+of full dimension with sharp logarithmic smoothing moments.
+Removing the restriction gives convergence of rescaled real
+measures at positive integer ternary roots along the full depth
+sequence. For the unrestricted random affine series we also
+prove a Fourier cancellation identity along ternary frequencies
+and sharp moment estimates for its circle projections. These
+conclusions leave open exceptional positive Collatz trajectories.
+\end{abstract}
+
+\section{Statements}
+
+Use the map $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for
+odd $x$. Throughout, $\log=\log_2$, $\ln$ is natural logarithm,
+$\e(v)=\exp(2\pi i v)$, and
+\[
+ u=\log 3,\qquad D=2-u,\qquad a=1/8.
+\]
+A positive integer root $b$ and a word of positive integer gaps
+$g_1,\ldots,g_n$ give inverse states
+\[
+ x_0=b,\qquad x_i=(2^{g_i}x_{i-1}-1)/3.
+\]
+When integral these steps run $g_i-1$ inverse even steps and one
+inverse odd step. Define
+\[
+ S_i=\sum_{j=1}^i g_j,\qquad D_i=S_i-ui,\qquad
+ Y_i=\sum_{j=1}^i3^{j-1}2^{-S_j}, \qquad
+ x_i=2^{D_i}(b-Y_i).
+\]
+The empty sums vanish. A word is admitted if the states are
+integers and
+\begin{equation}\label{eq:guard}
+        x_i>b\,2^{aS_i}\qquad(1\le i\le n).
+\end{equation}
+This tests every intermediate state as well, by doubling and
+$a<1$. Integrality alone is equivalent to $Y_n\equiv b\bmod 3^n$
+using modular division by powers of two, since each earlier
+congruence follows by reduction. Put
+\begin{equation}\label{eq:lambda}
+ \lambda_n=\lambda_{b,n},\qquad
+ \lambda_n(\{g\})=2^{-D_n(g)}\one_{\{g\ {\rm admitted}\}}.
+\end{equation}
+This is an unnormalized measure. Admitted words satisfy
+\begin{align}
+ D_i&>aS_i,\quad
+ 0\le Y_i\le L_a:=\tfrac13\sum_{k\ge1}2^{-ak},
+ & \frac b{b-Y_i}
+   &=\prod_{j=1}^i\left(1+\frac1{3x_j}\right)
+    \le\exp(L_a/b).                                      \label{eq:compact}
+\end{align}
+Indeed $\log(b/(b-Y_i))=D_i-\log(x_i/b)$ and the product
+telescopes. Thus $Y_i$ belongs to
+$I_b=[0,\min(L_a,b(1-\exp(-L_a/b)))]$.
+
+\begin{theorem}\label{thm:main}
+The masses of $\lambda_n$ are bounded uniformly in $b,n$, and
+the images of $\lambda_n$ by $Y_n$ converge weakly to a measure
+$\nu_b$ on $I_b$. If $3\mid b$ then $\nu_b=0$.
+For $t\ge 2$, let $w$ be a complex-valued amplitude on $I_b$
+of supremum norm and Lipschitz constant at most $C$, and let
+$\psi$ be a real $C^2$ phase on $I_b$ satisfying
+$|\psi'|,|\psi''|\le C$. Uniformly in the root, the amplitude
+and the phase, the integral
+\[
+             \int_{I_b} w(Y)\,\e(t\psi(Y))\dd\nu_b(Y)
+\]
+satisfies both of the following estimates under the indicated
+additional hypotheses.
+\begin{enumerate}
+ \item If $|\psi''|\ge t^{-1/500}$ throughout $I_b$, the bound
+ is $O_{A,C}((\log t)^{-A})$ for every $A>0$.
+ \item If $|\psi'|\ge c>0$ throughout $I_b$, the bound is
+ $O_{c,C}((\log t)^{-1/2})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:log}
+Let $y\ge b$ and $0<\theta\le1$. Put
+$\eta(Y)=\log(y/(y-\theta Y))$, $R(Y)=2^{\eta(Y)}$ and
+$t=|m|\theta/y$. For $t\ge2$,
+\[
+ \int R(Y)\e(m\eta(Y))\dd\nu_b(Y)
+       \ll(\log t)^{-1/2}.
+\]
+If $y/\theta\le t^{1/500}$ the bound improves to
+$O_A((\log t)^{-A})$ for every $A>0$. In particular this holds
+as $|m|\to\infty$ when $y/\theta\le(\log|m|)^B$ for any fixed
+$B$, with $(\log |m|)^{-A}$ in the bound.
+\end{corollary}
+\begin{proof}
+Take $\psi=\pm(y/\theta)\eta$. Then
+$|\psi'|=R/\ln2$ and $|\psi''|=(\theta/y)R^2/\ln2$.
+On $I_b$, $1\le R\le\exp(L_a)$, which gives all the required
+bounds. In the last case $\log t\sim\log|m|$ uniformly.
+\end{proof}
+
+Theorem~\ref{thm:terminal} gives the joint approximation.
+Section~\ref{sec:metric} proves singularity and the moment bounds,
+and Section~\ref{sec:fibre} gives individual-depth convergence
+and a classification of weak limits along growing positive roots.
+Sections~\ref{sec:zero} and \ref{sec:projection} then analyze
+the joint affine law modulo the diagonal integers, including
+its full real coordinate and any finite number of ternary digits.
+
+We use the norm of a signed measure on a discrete
+space in the convention $\|\mu\|_1=\sum_x|\mu(\{x\})|$.
+All estimates involving the restricted tree are uniform in $b$.
+
+
+\section{A character estimate with missing gaps}\label{sec:primitive}
+
+The estimates in this section already follow from Lyapunov Weaver
+and Fourier Wren \cite[eq.~(63) and Theorem~6]{fractional},
+using duality in the total. We give a direct proof to make the gap
+and modulus ranges explicit. For the joint formulation at equal
+depth see \cite{joint}.
+Write $\PP$ for the law of independent gaps with
+$\PP(g_i=k)=2^{-k}$ for $k\ge1$. Reduction of $Y_j$ modulo a power
+of three always uses the inverse of the denominator.
+Recall $\e(x)=\exp(2\pi i x)$, and use base-two logarithms.
+
+\begin{proposition}\label{prop:prim}
+For every $A>0$ there is a constant $\delta_A>0$ such that
+whenever $(1-\delta_A)N\le r\le N$ and $3\nmid\xi$,
+\begin{equation}\label{eq:prim}
+ \sum_d\left|\EE\left[\one_{S_r=d}
+       \e\left(\frac{\xi(Y_r\bmod3^N)}{3^N}\right)\right]\right|
+              \ll_A N^{-A}.
+\end{equation}
+The constants are independent of the primitive character. The
+fraction $\delta_A$ is permitted to deteriorate as $A$ increases.
+\end{proposition}
+
+The paired averaging follows Tao \cite[\S7]{tao}. The carry
+calculation and observation after a long stretch of zero carries
+adapt a project draft \cite{offset}. The congruence using powers of nine
+relates to the dual observation of Fourier Wren \cite{dual}. In the present, purely ternary
+case, divisibility alone supplies the number of long stretches needed
+for \eqref{eq:prim}.
+
+\begin{proof}
+Pair the first $2m$ gaps, $m=\lfloor r/2\rfloor$. Let
+$b_i=g_{2i-1}+g_{2i}$ and $B_j=\sum_{i\le j}b_i$.
+Thus $\PP(b_i=k)=(k-1)2^{-k}$ for $k\ge2$.
+Set $R_j=N-2j$ for $0\le j\le m$ and take $A_j$ to be the
+centered representative of $\xi 2^{-B_j}\bmod3^{R_j}$.
+In particular $A_j\ne0$ when $R_j>0$. Define
+\[
+ \theta_j=A_j3^{-R_j},\qquad
+ d_j=2^{b_{j+1}}\theta_{j+1}-9\theta_j,\qquad
+ 2^{b_{j+1}}A_{j+1}=A_j+3^{R_j-2}d_j \quad (j<m).
+\]
+Then $d_j$ is an integer and $|d_j|\le2^{b_{j+1}+2}$.
+
+Condition on the pair sums, and on the leftover gap if present.
+The total is known, and changes inside one pair do not affect any
+later pair. When $b_{j+1}=3$ the two equally likely orders have
+phases differing by $z$ with $4z\equiv\theta_j\bmod1$ up to sign.
+Their mean has modulus $|\cos(\pi z)|\le\exp(-\theta_j^2/8)$,
+since the distance of $z$ to an integer is at least $|\theta_j|/4$.
+Using the trivial bound on the other pairs, the left side of
+\eqref{eq:prim} is at most
+\[
+ \EE\prod_{j<m}X_j,\qquad
+ X_j=\exp(-\theta_j^2\one_{\{b_{j+1}=3\}}/8).
+\]
+
+\paragraph{Charging the nonzero carries.}
+For $\gamma=2^{-10}$, $\lambda=10^{-8}$ and
+$D_c=\#\{j<m:d_j\ne0\}$ one has
+\begin{equation}\label{eq:carry}
+ \EE\left[\exp(\lambda D_c)\prod_{j<m}X_j\right]\le\exp(\gamma/4).
+\end{equation}
+Indeed let $\EE_j$ condition on the first $j$ pair sums.
+As $\PP(b_{j+1}=3)=1/4$, $X_j\ge1/2$ and $1-e^{-x}\ge x/2$
+on $[0,1]$,
+\[
+ \EE_j[X_j e^{-\gamma\theta_{j+1}^2}]
+   \le 1-\theta_j^2/64-(\gamma/4)\EE_j\theta_{j+1}^2 .
+\]
+Inserting $\exp(\lambda\one_{\{d_j\ne0\}})$ costs at most
+$2\lambda\PP_j(d_j\ne0)$, with $\PP_j$ the corresponding
+conditional probability. If $|\theta_j|>1/18$, the first saving
+already covers this cost and $\gamma\theta_j^2$.
+Otherwise let $b_*=\max(2,1+\nu_2(A_j))$, where $\nu_2$
+denotes the exponent of two. For $b=b_{j+1}<b_*$ one has
+$2^b\mid d_j$ and $|d_j|\le2^{b-1}+1/2$, forcing $d_j=0$.
+At $b=b_*=2$ one has $|d_j|\ge1$, and at $b=b_*>2$
+one has $\nu_2(d_j)=b-1$. In both cases
+$|\theta_{j+1}|\ge1/8$. Since
+$\PP(b_{j+1}\ge b_*)\le4\PP(b_{j+1}=b_*)$ this gives
+$\EE_j\theta_{j+1}^2\ge\PP_j(d_j\ne0)/256$.
+In either case the conditional expectation after insertion is
+at most $1-\gamma\theta_j^2\le e^{-\gamma\theta_j^2}$.
+Iterating and using $|\theta_m|\le1/2$ proves \eqref{eq:carry}.
+
+\paragraph{An observation after a long run.}
+Let $\beta=\log N$, $J=\lceil N^{1/4}\rceil$,
+$P=\lfloor\beta/200\rfloor$ and $\kappa=1/1024$.
+Take any stopping index $s$ for the pair sums. The following
+event has conditional probability $O(2^{-cP})$ for an absolute
+$c>0$. Starting at $d_s$ there are $l\ge J$ zero carries,
+with $B_{s+l}-B_s\ge3.5l$, followed by a nonzero carry and
+then $P$ further carries of which at most $\kappa P$ are nonzero.
+All mentioned indices must lie below $m$.
+
+To prove this, write $A_s=2^v U$ with $U$ odd. Relabel the
+future pair sums as $b_1,b_2,\ldots$ with partial sums $C_i$,
+extending the independent sequence as needed. The zeros imply
+$C_l\le v$, hence $v\ge 2J$. They also imply
+$|\theta_{s+l}|\le 9^l2^{-3.5l}/2<1/18$ for large $N$.
+If $C_{l+1}\le v$, the next carry would be divisible by
+$2^{b_{l+1}}$ and smaller than this in absolute value.
+Consequently
+\[
+ T_*=\min\{i:C_i>v\}=l+1,\qquad h=C_{T_*}-v\ge1.
+\]
+As each $v-r'$ can be visited at most once,
+$\PP(h>P)\le\sum_{r'\ge0}\PP(b_1>P+r')\ll(P+1)2^{-P}$.
+The $P$ pair sums after $T_*$, denoted by $b'_i$ with totals
+$C'_i$, are independent of $(T_*,h)$.
+
+Writing the congruence at the first nonzero carry gives
+\[
+  2^h A_{s+T_*}=U+3^{R_s-2T_*}k_0,\qquad
+  k_0=2^{C_{T_*-1}-v}d_{s+T_*-1}.
+\]
+Here $k_0$ is integral because the power of three is odd and
+the only possible denominator is a power of two.
+Also $|k_0|\le2^{h+2}$. Put
+$k_{i+1}=9k_i+2^{h+C'_i}d_{s+T_*+i}$ and $q=h+C'_P$.
+Iterating produces
+\[
+ 2^q A_{s+T_*+P}=U+3^{R_s-2T_*-2P}k_P,\qquad
+ 9^{T_*}U\equiv -3^{R_s-2P}k_P\pmod {2^q}.
+\]
+For fixed $k_P,q$ the last congruence determines at most one
+class of $T_*$ modulo $2^{q-3}$, since
+$\nu_2(9^j-1)=3+\nu_2(j)$ for $j>0$ by repeated squaring.
+
+Except with probability $O(2^{-cP})$, $C'_P\le8P$ and every
+set $I\subset[1,P]\cap\ZZ$ with $\#I\le\kappa P$ has
+$\sum_{i\in I}(b'_i+4)\le P/4$.
+Indeed $\EE 2^{b_i/2}=(1+\sqrt2)^2<6$. Markov's inequality
+gives $6^P2^{-4P}$ for the first failure and
+$2^{-P/8}24^{\#I}$ for each fixed set in the second. There
+are at most $2^{P/32}$ such sets, by the binary entropy bound.
+For any remaining future block and any $1\le h\le P$, listing
+$k_0$, nonzero indices and carry values gives at most
+$2^{h+4+P/32+P/4}\le2^{h+P/2}$ choices of $k_P$.
+
+Finally
+\[
+ \PP(T_*=j,C_{T_*}=v+h)\le
+       2^{-v-h}\binom{v+h-1}{2j-1}.
+\]
+A nonnegative unimodal sequence of mass at most one has sum
+on any class of step $Q$ at most $1/Q$ plus its largest term,
+by integrating the sizes of its interval superlevel sets.
+The largest term here is $O(v^{-1/2})$. Thus the cost per class
+is $O(2^{-q}+v^{-1/2})=O(2^{-q})$, since $q\le9P$ and
+$v\ge2J$. Summing over $k_P,h$ with $q\ge h+2P$ costs
+$O(P2^{-3P/2})$. This proves the claimed conditional bound
+without having conditioned on any future regularity.
+
+\paragraph{How many long runs are available.}
+Except with probability $O(e^{-cJ})$, every block of $l\ge J$
+pair sums has total at least $3.5l$, by exponential deviations
+from the mean four and a union bound over $O(N^2)$ blocks.
+Fix $A$ and discard $D_c>C_A\beta$ using \eqref{eq:carry},
+at weighted cost $O_A(N^{-A})$ for suitable $C_A$.
+During any maximal run of $l\ge J$ zeros starting at $s$,
+$2^{B_{s+l}-B_s}$ divides the nonzero $A_s$. Hence
+\[
+  3.5l\le \log|A_s|\le u R_s,\qquad
+  R_{s+l}\ge c_0 R_s,\qquad c_0=1-2u/3.5>0 .
+\]
+The short runs and the nonzero carries together decrease $R$
+by $O_A(J\beta)$. If there are $M$ long runs, then
+$R_m\ge c_0^M N-O_A(J\beta)$.
+Since $R_m\le\delta_A N+1$, we can force $M$ to exceed
+any prescribed constant depending on $A$ by taking $\delta_A$
+sufficiently small and then $N$ large.
+
+At most one of the long runs is missing its subsequent nonzero
+carry or its full $P$-carry observation. These observation intervals
+are disjoint since $J>P$. At most $C_A\beta/(\kappa P)=O_A(1)$
+of them can have more than $\kappa P$ nonzero carries. For any
+fixed $k$ we can thus require $k$ successful observations with
+their entire runs disjoint from each other and from the other
+observations, by taking alternate successes and choosing $\delta_A$
+small enough. Each start $s$ is either zero or follows a
+specified ordinal nonzero carry. There are $O_A(\beta)$ ordinal
+choices per start. For fixed choices in increasing order the
+probability is $O(2^{-cP})^k$. To see this, condition at the
+last start. Successes ending by that start are measurable
+there and the conditional estimate applies. Iterate backwards.
+The total cost is $(O_A(\beta)2^{-cP})^k=O_A(N^{-A})$
+upon choosing $k$ sufficiently large first.
+This completes the proof.
+\end{proof}
+
+\paragraph{From characters to densities.}
+Write
+\[
+ f_{l,d,j}(v)=3^j\PP(S_l=d,\ Y_l\equiv v\bmod3^j)
+\]
+and write $\langle\cdot\rangle_j$ for the uniform average on this
+group. A function on a lower level is lifted by reduction.
+
+\begin{lemma}\label{lem:density}
+For every $A>0$ there is $\eta_A>0$ such that
+\[
+ \sum_d\langle |f_{l,d,j}-f_{l,d,j-1}|\rangle_j\ll_A l^{-A}
+ \qquad(l\le j\le(1+\eta_A)l).
+\]
+The same bound holds with $f_{l,d,l}$ in place of
+$f_{l,d,j-1}$, on decreasing $\eta_A$ if needed.
+\end{lemma}
+\begin{proof}
+Use $\eta_A\le .01$. Stop at the first $i$ with $S_i\ge uj$.
+Up to probability $O_A(l^{-A-3})$ this occurs by $.9l$,
+with $uj\le v=S_i\le uj+C_A\log l$ and $Y_i\le l^{C_A}$.
+The first two facts follow by exponential deviations and the
+maximum of the first $l$ gaps. For the last use
+$\EE Y_i^{1/2}\le\EE Y_\infty^{1/2}\ll1$, by subadditivity
+and $\EE (3\cdot2^{-g_1})^{1/2}=\sqrt3/(2^{3/2}-1)<1$.
+These tests can be imposed at the stopped prefix.
+
+For fixed $i,v$, the integer $2^vY_i$ determines the gap word.
+Subtract its last term $3^{i-1}$ and read the two-adic valuation
+of the remaining sum as $v-S_{i-1}$, then continue. This integer
+lies in $[0,l^{O_A(1)}3^j]$, and each such word has probability
+$2^{-v}\le3^{-j}$. Thus the stopped subprobability of $Y_i\bmod3^j$
+has density at most $l^{O_A(1)}$ relative to uniform measure.
+Convolve this distribution with the offset of the remaining
+$l-i$ gaps multiplied by $3^i2^{-v}$, recording the suffix
+total separately. Subtraction of level $j-1$ keeps precisely the
+primitive frequencies of level $j$. Their suffix characters have
+conductor $3^{j-i}$, with $l-i\ge .1l$. Proposition~\ref{prop:prim}
+therefore gives a bound $O_{A'}(l^{-A'})$ at each such frequency
+for every prescribed suffix total, provided $\eta_A$ is small
+enough in terms of $A'$. By Plancherel, the normalized $L^1$
+difference is at most this bound times the normalized $L^2$
+norm of the prefix density. There are only polynomially many
+$i,v,d$ with $d\le20l$, the rest having exponentially small
+total probability. Choose $A'$ after $A$ to absorb all polynomial
+factors. The discarded prefix costs at most twice its probability.
+For the last assertion telescope with one higher power of precision.
+\end{proof}
+
+
+\section{Initial and terminal information at fixed roots}\label{sec:suffix}
+
+For $p\le n$ write $\lambda_n^{[p]}$ for the image of $\lambda_n$
+on the first $p$ gaps and $S_n$, and $\lambda_n^{[p,h]}$
+for the image with $x_n\bmod 3^h$ also retained.
+Let $p_j$ denote the free law of $S_j$ and let $U_h$ be uniform
+modulo $3^h$. Convolution by $p_j$ adds to the total only.
+The kernel and two cuts below adapt \cite[\S\S2--3,10]{records}.
+
+\begin{lemma}[Residue bound]\label{lem:kernel}
+At depth $k$, fix $S_k=d$ with $d-uk\ge uq$. Every class of
+$x_k\bmod 3^q$ has $\lambda_k$-mass at most $(L_a+1)3^{-q}$ on
+this slice.
+\end{lemma}
+\begin{proof}
+The distinct integers $2^dY_k$ on the slice lie in $[0,2^dL_a]$.
+Their distinctness follows by the decoding in the proof of
+Lemma~\ref{lem:density}. The specified class fixes them modulo
+$3^{k+q}$, so their number is at most $2^d L_a/3^{k+q}+1$.
+Each has weight $3^k2^{-d}$.
+\end{proof}
+
+\paragraph{Two useful consequences.}
+At $k\ge .99n$ the cost of keeping compatible continuations of
+length $q\le 3n/1000$ with $k+q\le n+1$, ignoring their real
+tests, and lying in any event $E$ of the continuation gaps alone
+is at most
+\begin{equation}\label{eq:freeupper}
+                  O(n)\PP(E)+O(e^{-cn}).
+\end{equation}
+Indeed $D_k>ak>uq$, and a fixed continuation requires one
+residue modulo $3^q$ by integrality. Lemma~\ref{lem:kernel}
+absorbs the $3^q$ part of its weight at each total $S_k\le20n$.
+Larger totals cost exponentially little even for $n+1$ gaps
+without any tests or compatibility, since
+$3^{n+1}(1+\sqrt2)^{n+1}2^{-10n}$ decays exponentially
+and $\EE 2^{g_i/2}=1+\sqrt2$.
+
+More precisely, put $1\le r\le n/1000$ and consider the two depths
+$k=n-2r$ and $j=n-r$. In a tree of depth $n$ or $n+1$ we may
+omit all real tests \eqref{eq:guard} after $j$, retaining
+integrality, at total mass cost $O(ne^{-cr})$. In fact every
+extension of an admitted $k$-prefix by at most $2r+1$ gaps has
+$D_i\ge ak-u(2r+1)\ge an/2$ for $k\le i\le n+1$ at large $n$.
+Thus $Y_i-Y_k\ll n2^{-an/2}$ and
+$b/(b-Y_i)\le2b/(b-Y_k)$ by \eqref{eq:compact}. Subtracting
+the strict inequality
+$(1-a)S_k-uk>\log(b/(b-Y_k))$ from a failure at $i>j$
+would imply
+\[
+         (1-a)(S_i-S_k)-u(i-k)\le1.
+\]
+This involves only the continuation. Its free probability
+summed over $i>j$ is $O(e^{-cr})$ by exponential deviations
+since $2(1-a)>u$. Apply \eqref{eq:freeupper} at $k$. The same
+argument applies to every final depth between $j$ and $n+1$.
+
+\begin{lemma}[Adjacent comparison and terminal digits]\label{lem:adj}
+For $A>0$, $0<\eps<1$ and $p\le n-n^\eps$, one has
+\begin{align}
+ \norm{\lambda_{n+1}^{[p]}-\lambda_n^{[p]}*p_1}_1
+          &\ll_{A,\eps} n^{-A},                                      \label{eq:adj}\\
+ \norm{\lambda_n^{[p,h]}-\lambda_n^{[p]}\otimes U_h}_1
+          &\ll_{A,\eps} n^{-A}
+                   \qquad (0\le h\le c_{A,\eps}(n-p)) .               \label{eq:digits}
+\end{align}
+Here and below $c_{A,\eps}>0$ may be taken smaller in each assertion.
+\end{lemma}
+\begin{proof}
+Choose $r=\lfloor(n-p)/1000\rfloor$, $j=n-r$. The preceding
+omission allows the cut at $j$, retaining the first $p$ gaps.
+For \eqref{eq:adj}, at each admitted $j$-prefix and continuation
+total $t$ the two remaining weights are respectively
+\[
+                 f_{r+1,t,r+1}(x_j),\qquad f_{r+1,t,r}(x_j).
+\]
+Reduction removes the last gap from the offset congruence.
+Sum absolute differences separately for each prefix and $t$.
+Lemma~\ref{lem:kernel} at $j$, with $q=r+1$, bounds the total,
+up to an exponentially small error, by
+\[
+ O(n)\sum_t\langle |f_{r+1,t,r+1}-f_{r+1,t,r}|\rangle_{r+1},
+\]
+where $O(n)$ accounts for prefix totals. Apply
+Lemma~\ref{lem:density} with sufficiently high precision since
+$r\gg n^\eps$.
+
+For \eqref{eq:digits} and a specified terminal residue $v$ the
+two weights are
+\[
+ 3^{-h} f_{r,t,r+h}(x_j-3^r2^{-t}v),\qquad 3^{-h}f_{r,t,r}(x_j).
+\]
+Use Lemma~\ref{lem:kernel} with $q=r+h$, taking
+$h\le\eta_{A'}r$ so that $uq<aj$. For fixed $v,t$ the translation
+preserves uniform measure, and the level $r$ value is unchanged.
+The sum over $v$ now cancels $3^{-h}$, so
+Lemma~\ref{lem:density} with precision $A'$ sufficiently large
+proves \eqref{eq:digits}.
+\end{proof}
+
+Summing \eqref{eq:adj} at $p=0$ gives a uniform mass bound.
+Contraction under convolution gives
+\begin{equation}\label{eq:telescope}
+ \sup_{n\ge m}\norm{\lambda_n^{[p]}-\lambda_m^{[p]}*p_{n-m}}_1
+       \ll_{A,\eps}m^{-A},\qquad p\le m-m^\eps .
+\end{equation}
+After forgetting the total, every finite prefix thus has a
+limiting measure in $\ell^1$. They are consistent under projection,
+so define a finite measure $\Lambda_b$ on infinite gap words by
+extension (normalize first if the limiting mass is positive).
+Its words are admitted at all finite levels almost surely.
+Since $Y_i$ has a uniform tail bound
+$\sum_{k>i}2^{-ak}/3\ll2^{-ai}$ on admitted continuations,
+the images by $Y_n$ converge weakly to the image of $\Lambda_b$
+by $Y_\infty$. This is $\nu_b$ in Theorem~\ref{thm:main}.
+If $3\mid b$, no first gap is compatible.
+
+\begin{theorem}[A terminal block of gaps]\label{thm:terminal}
+Fix $A>0$, $0<\eps<1$. Take nonnegative integer depths with
+\[
+ j=n-\ell,\qquad n^\eps\le m\le j,\qquad
+ 0\le p\le m-m^\eps,\qquad
+ \ell+h\le c_{A,\eps}(j-p).
+\]
+The image of $\lambda_n$ on
+\begin{equation}\label{eq:projections}
+       (g_1,\ldots,g_p,\ S_n,\ g_{j+1},\ldots,g_n,\ x_n\bmod3^h)
+\end{equation}
+differs in $\ell^1$ by $O_{A,\eps}(n^{-A})$ from the following
+finite measure. Start with $\lambda_m^{[p]}$, append $n-m$
+independent free gaps, adding all of them to the total, keep
+the last $\ell$ gaps, and attach an independent residue of law
+$U_h$.
+\end{theorem}
+
+\begin{proof}
+We first take $m=j$. Choose $c_{A,\eps}$ sufficiently small
+that $\ell\le n/2000$. We may omit the real tests on the last
+$\ell$ gaps at exponentially small cost. Indeed the two-cut
+argument above allows omission after $n-\lfloor n/1000\rfloor$
+and all weights are nonnegative.
+
+By \eqref{eq:digits}, on the first $p$ gaps and the total $S_j$,
+we can replace $x_j\bmod3^{\ell+h}$ by an independent uniform
+residue at cost $O_{A',\eps}(n^{-A'})$ for any prescribed $A'$,
+on decreasing $c_{A,\eps}$. To check the power condition,
+$j-p\ge m^\eps\ge n^{\eps^2}$, so use exponent $\eps^2$.
+For a fixed terminal word $v$ of $\ell$ gaps with total $t$,
+the legal residue condition is
+$x_j\equiv Y_\ell(v)\bmod3^\ell$. Among the uniform residues
+modulo $3^{\ell+h}$ satisfying it, the image
+$2^t(x_j-Y_\ell(v))/3^\ell$ is uniform modulo $3^h$.
+Thus the factor $3^\ell$ in the weight is exactly cancelled.
+
+We must show that this replacement costs little even after
+weighting by $3^\ell$. The trivial operator bound would grow
+exponentially. Use a cutoff
+\[
+                t\le20n,\qquad Y_\ell(v)\le n^B
+\]
+with $B$ a large constant. For $\ell=0$ there is nothing to check.
+For $\ell\ge1$, the free probability of the omitted part is
+$O(n^{-B/2})$ by the square-root moment and exponential deviation.
+Its actual mass is $O(n^{1-B/2})$ by \eqref{eq:freeupper}.
+For fixed $t$ and $x_j\bmod3^\ell$ the distinct integers
+$2^tY_\ell(v)$ occupy one class modulo $3^\ell$ and lie in
+$[0,2^tn^B]$. Their total compatible weight is bounded by
+\[
+             n^B+3^\ell2^{-t}\le4n^B
+\]
+if the retained set is nonempty, since the last term of
+$Y_\ell(v)$ is $3^{\ell-1}2^{-t}$. Summing over $t$ gives an
+operator bound $O(n^{B+1})$ on $\ell^1$, even with the
+complete terminal word and residue retained. Choose $B>2A+4$,
+then $A'>A+B+2$. This proves the replacement with the claimed
+accuracy. Finally apply \eqref{eq:telescope} from $m$ to $j$
+with sufficiently high precision, using $m\ge n^\eps$.
+\end{proof}
+
+\begin{lemma}[Displacements]\label{lem:disp}
+For every $\delta>0$, every $A>0$ and every $n\ge i\ge1$,
+\begin{equation}\label{eq:concentration}
+ \lambda_n\{|D_i-Di|>\delta i\}
+  +\Lambda_b\{|D_i-Di|>\delta i\}\ll_{\delta,A}i^{-A}.
+\end{equation}
+Here $Di$ denotes $D$ multiplied by $i$. Also, for fixed $C$
+and sufficiently large $C_{A,C}$,
+\begin{equation}\label{eq:tail}
+ \lambda_n\{\exists\,0\le i\le n-C_{A,C}\log n:
+                          D_n-D_i\le C\}\ll_{A,C} n^{-A}.
+\end{equation}
+The last estimate holds as well under $\Lambda_b$.
+\end{lemma}
+\begin{proof}
+For the total $D_n$, telescope from $\lfloor c_\delta n\rfloor$
+with $p=0$ and $c_\delta$ small. At that cut the total is at
+most $20c_\delta n$ apart from exponentially small mass.
+The remaining free gaps give the estimate by exponential
+deviations, using the mass bound.
+
+For $D_i$ take $N=\min(n,i+\lfloor c'_\delta i\rfloor)$.
+If $N<n$, projection to the first $i$ gaps differs from that
+at $N$ by $O_{\delta,A}(i^{-A})$ by \eqref{eq:telescope}.
+Under $\lambda_N$, the total $S_N-S_i$ is at most $\delta i/4$
+except for exponentially small mass, by \eqref{eq:freeupper}
+and a geometric moment bound, on choosing $c'_\delta$ small
+enough. Apply the total estimate at $N$ with accuracy $\delta/4$,
+decreasing $c'_\delta$ further to absorb $2(N-i)$.
+This proves \eqref{eq:concentration}, also in the limit.
+
+For \eqref{eq:tail}, first take the last
+$\ell=\lfloor c_A n\rfloor$ gaps under $\lambda_n$,
+with $c_A$ small, using Theorem~\ref{thm:terminal} with $p=0$.
+For every $1\le k\le\ell$ the probability that the sum of
+the last $k$ free displacements is at most $C$ is $O_C(e^{-ck})$.
+Sum this for $k\ge C_{A,C}\log n$. For $i\le n-\ell$ use
+\eqref{eq:concentration} at $n$ and every such $i\ge n/20$
+with $\delta$ small relative to $Dc_A$, and with a higher
+power for the union bound. Smaller $i$ satisfy
+$D_i\le S_{\lceil n/20\rceil}$.
+To pass the last assertion to $\Lambda_b$ one must take care
+about terminal conditioning. Apply the same argument to
+$\lambda_{n+\ell'}$ for $\ell'=\lfloor c_A n/4\rfloor$, keeping
+a terminal block that covers the last $\lfloor c_A n/2\rfloor$
+gaps up to $n$. The complementary range is handled by
+\eqref{eq:concentration} as before. Now project to the first $n$
+gaps and use \eqref{eq:telescope} to take the limit.
+\end{proof}
+
+
+\section{Curved phases}\label{sec:curvature}
+
+For the rest of the paper let
+$F_t(Y)=w(Y)\e(t\psi(Y))$ and $L=\log t$. The bounds of
+Theorem~\ref{thm:main} on the derivatives and amplitude give
+$\|F_t\|_\infty\ll_C1$ and $\Lip(F_t)\ll_C t$.
+
+\begin{lemma}[A finite approximation]\label{lem:finite}
+Fix $c_1,c_2>0$. If $(1+c_1)L/D\le n\le c_2 L$,
+\begin{equation}\label{eq:finite}
+ \int F_t\dd\nu_b=\int F_t(Y_n)\dd\lambda_n+
+                      O_{A,C,c_1,c_2}(L^{-A})
+\end{equation}
+for every $A>0$.
+\end{lemma}
+\begin{proof}
+Choose $p=\lfloor(1+c_1/2)L/D\rfloor$.
+By \eqref{eq:concentration} outside mass $O(L^{-A})$ we have
+$D_i\ge (D-\delta)i$ for every $i\ge p$ under $\Lambda_b$
+and up to $n$ under $\lambda_n$, choosing $\delta>0$ so small
+that $(D-\delta)p\ge(1+c_1/4)L$. Thus replacing both offsets
+by $Y_p$ costs $O_C(t^{-c_1/4})$ off this exceptional set.
+The first $p$ gaps agree up to $O(L^{-A})$ in $\ell^1$
+by \eqref{eq:telescope}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, part 1]
+Take
+\[
+ p=\lfloor .98 L/D\rfloor,\qquad q=\lfloor .2L\rfloor,
+             \qquad n=p+q .
+\]
+Lemma~\ref{lem:finite} applies. By \eqref{eq:concentration}
+we may restrict the prefix to
+$.975L\le D_p\le .985L$, at cost $O_A(L^{-A})$.
+Write $d=S_p$, $\alpha=2^{-D_p}$.
+Every compatible $q$-gap continuation of such a prefix is
+automatically admitted when $L$ is large. Indeed
+\[
+ (1-a)S_i-ui\ \ge\
+ (1-a)\,.975L-au p-(u-1+a)q \ >\ .2L\qquad(p<i\le n).
+\]
+The additional offset is $O(q\,2^{-.2L})$ and $b-Y_p\gg b$,
+so $b-Y_i\gg b$, proving the claim.
+
+In continuation coordinates write $Y'_q,S'_q,D'_q$ for the
+offset, total and displacement of the last $q$ gaps. Thus
+$Y_n=Y_p+\alpha Y'_q$. With $B$ sufficiently large in terms of
+$A$, impose
+\[
+               S'_q\le20L,\qquad D'_q\ge .06 L,
+                    \qquad Y'_q\le L^B .
+\]
+For each $d$ in range, Lemma~\ref{lem:kernel} absorbs the
+$3^q$ from any fixed continuation since $D_p\ge uq$.
+Summing over $d$, the cost is at most $O(L)$ times the
+free probability of failure, hence $O_A(L^{-A})$ by exponential
+deviation and the square-root moment. On the retained set
+we replace $F_t(Y_n)$ by
+\[
+      F_t(Y_p)\e\big(t\alpha\psi'(Y_p)Y'_q\big).
+\]
+The uniform error is
+$O_C(\alpha L^B+t\alpha^2 L^{2B})$, exponentially small in $L$.
+The total mass of the actual tree is bounded.
+
+For $z\bmod3^q$ let $\mu_z$ be the measure of the retained
+continuation offsets compatible with $z$, with weight
+$3^q2^{-S'_q}$ per gap word. For any interval $J$,
+\begin{equation}\label{eq:spacing}
+                   \mu_z(J)\ll L(|J|+t^{-.06}).
+\end{equation}
+At each total $s'=S'_q$ these offsets have spacing at least
+$3^q2^{-s'}$, by the same injectivity and congruence as in
+Lemma~\ref{lem:kernel}, and the spacing equals their weight.
+There are $O(L)$ totals and the weight is at most $t^{-.06}$.
+In particular $\mu_z(\RR)$ and the Lipschitz constant of
+$\widehat\mu_z(\xi):=\int\e(\xi y)\dd\mu_z(y)$ are bounded by
+powers of $L$ depending only on $B$, as $0\le y\le L^B$.
+
+For fixed $d$ and $z=x_p\bmod3^q$ the prefix offsets are
+distinct points of an arithmetic progression of spacing
+$h_*=3^q\alpha\le t^{-.65}$, with weight $\alpha$.
+Take absolute values after summing the continuation. Up to
+a constant for the amplitude, our sum on this slice is bounded by
+\[
+ 3^{-q}\left(\int_{I_b}
+   |\widehat\mu_z(t\alpha\psi'(y))|\dd y+
+                   O_{B,C}(t^{-.60})\right).
+\]
+Indeed the nonnegative summand can be summed over the whole
+progression in $I_b$ and compared to its integral at mesh $h_*$.
+Its supremum norm is polynomial in $L$ and its Lipschitz
+constant is bounded by $t\alpha$ times such a polynomial,
+while $t\alpha\le t^{.025}$.
+
+By \eqref{eq:spacing} and a Gaussian majorant, uniformly for
+$1\le R\le (1+C)t^{.025}$,
+\[
+ \int_{-R}^R|\widehat\mu_z(\xi)|^2\dd\xi
+ \ll R\iint e^{-cR^2(y-y')^2}\dd\mu_z(y)\dd\mu_z(y')
+ \ll_{B,C} L^{O_B(1)} .
+\]
+For the last inequality, sum over intervals of length $1/R$
+about $y$, using $Rt^{-.06}\ll_C 1$. Since $|\psi''|\ge t^{-.002}$,
+the map $y\mapsto t\alpha\psi'(y)$ is strictly monotone with
+derivative of magnitude at least $t^{.013}$. Cauchy--Schwarz
+on $I_b$ and this change of variable bound the last progression
+integral by $O_{B,C}(L^{O_B(1)}t^{-.0065})$.
+Summing over all $3^q$ residues and $O(L)$ possible $d$
+proves the desired estimate.
+\end{proof}
+
+
+\section{Translation and synchronization}\label{sec:sync}
+
+Here Haar probability on the two-adic integers $\ZZ_2$ means
+independent fair binary digits, revealed from the low end.
+An orbit has clock $K_j$ equal to its number of odd inputs
+before time $j$. For $x$ and $x+h$ we need the simultaneous
+equality of states and clocks. The following proof includes the
+dependence on a growing shift. It follows the pair argument of
+Leen and Functor Vector \cite{leen,fv} in the form used in
+\cite{prime}.
+
+\begin{lemma}\label{lem:sync}
+For $X$ Haar on $\ZZ_2$ and integer $h$,
+\begin{equation}\label{eq:sync}
+ \PP\big\{(T^qX,K_q(X))\ne(T^q(X+h),K_q(X+h))\big\}
+       \ll\sqrt{\frac{\log(2+|h|)}{q+1}}.
+\end{equation}
+This event depends only on $X\bmod2^q$.
+\end{lemma}
+\begin{proof}
+More generally start at $X,3^gX+b'$ with initial clocks $0,g$,
+where $g\ge0$ and $b'$ is integral. After $j$ exposed bits
+the two states are affine in the fresh Haar variable, with
+integer intercepts and coefficients three to the powers of
+the current clocks. This follows from
+$T(z)=(3^e z+e)/2$ when the parity $e$ is known.
+Ordered by clock, write the states as
+$Z,3^i Z+c$, with $Z$ fresh Haar, $i$ the clock gap and
+$c$ a known integer. These statements apply at stopping times
+as well. Each parity is fair. Whether the two parities differ
+is known before revealing the next bit. At every change of the
+signed clock difference its direction is therefore a fair sign.
+
+Let $\sigma$ be the first equality of clocks. At a gap $i>0$
+the next $r$ parities agree throughout precisely when
+$(3^i-1)Z+c\equiv0\bmod2^r$. Indeed parity words of length
+$r$ determine residues modulo $2^r$ bijectively, by the
+same affine argument. The mean time through the next change
+is at most $4+\nu_2(i)$, since
+$\nu_2(3^i-1)\le2+\nu_2(i)$ by repeated squaring.
+The embedded simple walk started at $0<g<B$ and stopped
+at $0$ or $B$ visits $i$ an expected
+$2\min(i,g)(B-\max(i,g))/B$ times for $0<i<B$.
+This is the solution of the elementary second-difference
+equation with zero boundary and unit source at $i$.
+The expected physical time is thus $O(gB)$ because
+$\sum_{0<i<B}\nu_2(i)=O(B)$. The upper exit probability is
+$g/B$. Choosing $B=\lceil\sqrt{q+1}\rceil$ and applying
+Markov's inequality gives
+\begin{equation}\label{eq:equality}
+                       \PP(\sigma>q)\ll g/\sqrt{q+1},
+\end{equation}
+also trivially for $g\ge B$.
+
+Before $\sigma$ write $d=c/3^i$. For the next parities $e,e'$
+of the lower and higher clocks, respectively,
+\[
+          i'=i+e'-e,\qquad d'=(3^e d-e+3^{-i'}e')/2 .
+\]
+Take $\rho=(1+\sqrt3)/(2\sqrt2)<1$ and $\eta>0$ with
+$\rho e^\eta<1$. The conditional expectation of
+$V(i',d')=e^{-\eta i'}\sqrt{|d'|}$ is at most
+$\rho e^\eta V(i,d)+C e^{-\eta i}$.
+By the visit formula, letting $B$ increase, the expected
+sum of the additive errors up to $\sigma$ is bounded by
+\[
+             C\sum_{i\ge1}2i(4+\nu_2(i))e^{-\eta i}<\infty .
+\]
+Summing the drift up to $\sigma\wedge q$ and applying Fatou's
+lemma gives, for the signed difference $W_0$ at $\sigma$,
+\begin{equation}\label{eq:intercept}
+                   \EE\sqrt{|W_0|}\le\sqrt{|b'|3^{-g}}+C .
+\end{equation}
+
+Let $W_j$ be the difference at successive clock equalities,
+including consecutive times, and put $N=\inf\{j:W_j=0\}$.
+For even $W$ the next difference is $3^e W/2$.
+Odd $W$ produces a gap one with normalized intercept
+$\pm W/2+1/6$, after ordering. Applying \eqref{eq:intercept}
+from gap one in the latter case gives in either case
+\[
+  \EE(\sqrt{|W_{j+1}|}\mid\text{history through equality }j)
+                \le\rho\sqrt{|W_j|}+C'.
+\]
+Before $N$ the drift of $\sqrt{|W_j|}$ is consequently
+at most $-1+C''\one_{\{|W_j|\le R\}}$ for some fixed $R$.
+
+From this finite set there is a uniform chance $p_0>0$ of
+fusion within $l$ further equalities for a fixed $l$.
+Halve even differences by choosing the two inputs even.
+For odd $|W|>1$, prescribe residues $2,1$ modulo four in
+the compatible order, giving parity words $01,10$ and the
+integral choice among $(3W\pm1)/4$, of smaller absolute value.
+For $W=1$ prescribe $4+8z,5+8z$, which both reach $2+3z$
+with one odd step in three steps. Exchange them for $W=-1$.
+Every prescription leaves fresh Haar bits. Hence
+\[
+ p_0\EE\sum_{j<N}\one_{\{|W_j|\le R\}}\le
+          \EE\sum_{j<N}\one_{\{N\le j+l\}}\le l .
+\]
+Summing the drift up to $N\wedge m$ and letting $m$ grow gives
+$\EE N\ll 1+\EE\sqrt{|W_0|}$.
+By \eqref{eq:equality} the time from one equality to the next,
+truncated at $q\ge1$, has conditional mean $O(\sqrt q)$.
+The first interval truncated at $q$ has mean $O(g\sqrt q)$.
+If there is no simultaneous equality by time $q$, the sum of
+all these truncated lengths through fusion is at least $q$.
+Thus the failure probability is
+$O((1+g+\sqrt{|b'|3^{-g}})/\sqrt{q+1})$.
+
+Finally take $g=0,b'=h$, and first run
+$s=\lceil32\log(2+|h|)\rceil$ steps. We may suppose $q\ge 2s$.
+Apply the selected affine branches also to the real offsets
+$0,h$. On each arm the parities separately are independent fair
+bits, so the expected square roots of the absolute offsets are
+$O(1)+\rho^s\sqrt{|h|}=O(1)$. After ordering by clocks the
+absolute normalized intercept is bounded by the sum of the two
+absolute offsets, by cancellation of the common input coefficient.
+The expected new gap is $O(\sqrt{s})$ by the marginal binomial
+laws. Applying the preceding bound conditionally to the remaining
+steps proves \eqref{eq:sync}. When the clocks agree at $q$, the
+common affine slope shows that equality of states depends only
+on the exposed bits. This also proves the final assertion.
+\end{proof}
+
+
+\section{Nonstationary phases, including linear phases}\label{sec:linear}
+
+We cut at displacement $\log t$, summing signed crossings to
+subtract the downward ones. Near this cut, a shift of the
+terminal integer must preserve a few extra ternary digits.
+We separate the contributions one digit at a time. The cost
+of synchronizing a suitable shift is controlled on average
+by spacing across the available gap counts.
+
+\subsection{Crossings and extra digits}
+
+Write $L=\log t$, $n_0=\lceil L/10\rceil$, $N=\lceil3L\rceil$,
+$J=\lceil12\log L\rceil$ and
+\[
+ p=\lfloor L/100\rfloor,\quad m=\lfloor L/25\rfloor,\quad
+                     q=K=\lfloor\delta L\rfloor .
+\]
+Choose $\delta<10^{-6}$ fixed and small enough to apply
+Theorem~\ref{thm:terminal} with these $p,m$, $\ell=q$,
+$h=K$, $\eps=1/2$ and $A=100$ at all $n_0\le n<N$.
+Extend $w$ constantly at either endpoint of $I_b$ and
+$\psi$ linearly with its endpoint slopes. The derivative
+$\psi'$ remains uniformly Lipschitz. Set
+\[
+ v=D_n-L,\qquad \sigma=2^{-D_n}=t^{-1}2^{-v},\qquad
+ \chi(v,g)=\one_{\{v+g-u\ge0\}}-\one_{\{v\ge0\}}.
+\]
+The dependence of $\sigma$ on $v$ is understood below.
+For additional free gaps use primes on their data. Put
+\[
+ B_k(x,Y,v)=3^k\EE\!\left[
+ \one_{\{Y'_k\equiv x\bmod3^k\}}\one_{\mathcal A_k}
+       \chi(v,g'_1)F_t(Y+\sigma Y'_k)\right],\qquad
+ \mathcal A_k=\{S'_k\le20L,\ Y'_k\le L^{30}\}.
+\]
+Here $0\le k\le K$. In particular
+$B_0=\EE[\chi(v,g'_1)]F_t(Y)$. Put $B_{-1}=0$ and
+$E_k=B_k-B_{k-1}$.
+
+\begin{lemma}\label{lem:crossing}
+For large $t$,
+\begin{equation}\label{eq:crossing}
+ \int F_t\dd\nu_b
+   =\sum_{n_0\le n<N}\sum_{k=0}^K
+        \int\one_{\{-J\le v<u-1\}} E_k(x_n,Y_n,v)\dd\lambda_n
+                   +O_C(L^{-3}).
+\end{equation}
+For $-J\le v<u-1$, let $j=\lceil -v\rceil$, so that
+$0\le j\le J$. The function
+$U_{k,v}(x)=\sup_{Y\in\RR}|E_k(x,Y,v)|$ on residues modulo
+$3^k$ satisfies
+\begin{equation}\label{eq:uid}
+ \|U_{k,v}\|_\infty\ll_C L^{31},\qquad
+ \langle U_{k,v}\rangle_k\ll_C
+                  2^{-j}(k+1)^{-5}+L^{-15}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Under $\Lambda_b$, telescope the integrals of
+$\one_{\{D_n\ge L\}}F_t(Y_\infty)$ from $n_0$ to $N$.
+The endpoint errors are $O_C(L^{-10})$ by
+\eqref{eq:concentration}. This inserts the signed factor
+$\chi(v,g_{n+1})$. It vanishes for $v\ge u-1$.
+For $v<-J$ it can contribute only if $g_{n+1}>J$,
+at cost $O(L^{-12})$ in mass per $n$ by the following direct comparison.
+By \eqref{eq:telescope} the first $n+1$ gaps under $\Lambda_b$
+agree with those under $\lambda_{n+K}$ to every inverse power of
+$L$. By Theorem~\ref{thm:terminal} applied at $n+K$ with
+the last $K$ gaps, the $(n+1)$st gap has the free tail up to
+$O(L^{-14})$, with total mass factor. Decrease $\delta$ for
+this application if needed.
+
+On $v\ge-J$ freeze $Y_\infty$ at $Y_{n+K}$. Outside mass
+$O(L^{-10})$, all $i\ge n+K$ have
+$D_i-D_n\ge D(i-n)/2$ by \eqref{eq:concentration}, taking its
+tolerance sufficiently small in terms of $\delta$ and using a
+higher power for the union bound. Thus the cost of freezing
+is exponentially small there. Now replace the integral for
+each $n$ by the one under $\lambda_{n+K}$ with this frozen
+test. To justify the last step use a common prefix of length
+$n+\lfloor K/2\rfloor$, freezing again at that depth by exactly
+the same argument for both measures and comparing their
+prefix laws by \eqref{eq:telescope}.
+Omit the real tests on the last $K$ gaps as in the proof of
+Theorem~\ref{thm:terminal}. By \eqref{eq:freeupper} and the
+square-root moment, deleting the complement of $\mathcal A_K$
+costs $O(L^{-14})$ per $n$. This gives the integrand $B_K$
+and proves \eqref{eq:crossing} upon telescoping in $k$.
+
+For every $x$ and $k\ge1$, the sum of weights in $B_k$
+before the signed test and phase is $O(L^{31})$ by
+the spacing argument of Theorem~\ref{thm:terminal}, now at
+offset cutoff $L^{30}$. This proves the first part of
+\eqref{eq:uid}. For the mean, first remove $\mathcal A_k$
+and $\mathcal A_{k-1}$, at mean cost $O_C(L^{-15})$ even
+with the supremum in $Y$, since averaging over $x$ cancels
+the power of three. We have $\EE|\chi(v,g'_1)|\ll2^{-j}$.
+This suffices for $k=0,1$.
+
+For $k\ge2$ freeze both phases and amplitudes at the offset
+$Y'_s$, $s=\lfloor k/2\rfloor$. The $\Lip$ bound and uniform
+bound on $F_t$ give averaged cost at most
+\[
+ C'\EE\left[|\chi(v,g'_1)|
+      \big(2^{-v}2^{-D'_s}\widetilde Y_\infty\big)^{1/2}\right]
+ \ll_C 2^{-j}\gamma^{s-1},\qquad
+ \gamma=\frac{\sqrt3}{2^{3/2}-1}<1 ,
+\]
+where $\widetilde Y_\infty$ is the free offset beyond $s$ in
+its own coordinates. Indeed $2^{-v}3\cdot 2^{-g'_1}\ll1$ on
+the signed support. The remaining first $s$ factors supply
+the power of $\gamma$ by independence. After freezing, take
+the difference separately on each prefix of $s$ gaps.
+Below depth $s$ the congruences give the two consecutive
+projections of the same free offset of $k-s$ gaps, as the
+last gap drops out modulo $3^{k-s-1}$. Under the uniform
+residue average the prefix class has fraction $3^{-s}$
+and the remaining residue is uniform by the affine formula.
+Lemma~\ref{lem:density} therefore bounds the averaged absolute
+difference by $O_C(2^{-j}k^{-5})$, summing the prefix
+probabilities with $|\chi|$. All these estimates dominate
+the supremum in $Y$. This proves \eqref{eq:uid}.
+\end{proof}
+
+\subsection{Two estimates for a shift}\label{sec:lowbits}
+
+Let $\|x\|_{\mathbb T}$ denote distance to an integer.
+We first control the cost of synchronization when a total
+is fixed. Given the last $q$ free gaps, read them backwards
+as parity bits $1,0^{g_n-1},1,0^{g_{n-1}-1},\ldots$.
+Their first $q$ bits start with one and then are independent
+fair bits by the waiting-time construction of geometric gaps.
+The parity bijection determines an odd residue $X\bmod2^q$.
+Write $\mathcal B_q(h)$ for failure of the equality in
+\eqref{eq:sync} at this $X$ with integer shift $h$.
+
+\begin{lemma}\label{lem:badshift}
+Let $s=n-m-q$ and let $S'_{s+q}$ be the sum of $s+q$ free gaps
+using the last $q$ as above. For all integers $z$,
+\[
+ \PP\{S'_{s+q}=z,\ \mathcal B_q(h)\}
+   \ll L^{-1/2}\exp(-c_1|z-2(s+q)|/\sqrt L)
+         \min\left(1,\sqrt{\frac{\log(2+|h|)}{L}}\right).
+\]
+The same bound holds for the event of the total alone on
+omitting the minimum. Constants may depend on the fixed $\delta$.
+\end{lemma}
+\begin{proof}
+Write $U$ for the total of the $q$ terminal gaps in reverse
+order and let $\beta=\min(1,\sqrt{\log(2+|h|)/L})$.
+The failure has probability $O(\beta)$ by Lemma~\ref{lem:sync},
+conditioning on an odd residue at cost two. We claim that for
+every $x\ge1$,
+\begin{equation}\label{eq:baddeviation}
+       \PP\{\mathcal B_q(h),\ |U-2q|\ge x\sqrt L\}
+                                   \ll\beta e^{-c_2 x}.
+\end{equation}
+Split the $q$ reversed positions into blocks
+$(\lfloor q2^{-j-1}\rfloor,\lfloor q2^{-j}\rfloor]$ for $j\ge0$,
+ignoring empty blocks. Some block must deviate from twice its
+length by at least $c_3 x\sqrt L\,2^{-j/4}$, for an absolute
+$c_3>0$. By the exponential moment of a geometric gap the
+probability of this is
+\[
+ \ll\exp\big(-c_4\min(x^2 2^{j/2},\,x\sqrt L\,2^{-j/4})\big)
+          \ll\exp(-c_5 x2^{j/4}),
+\]
+since $2^j\le q\le L$. Failure at $q$ implies failure already
+at $\lfloor q2^{-j-1}\rfloor$, an event determined by the
+gaps strictly before this block. By Lemma~\ref{lem:sync} this
+costs at most $O(2^{j/2}\beta)$, trivially also for an empty
+preceding part. The two events are independent. Sum over
+$j$ to get \eqref{eq:baddeviation}.
+
+The other $s\asymp L$ gaps are independent of both $U$ and
+the failure. Their total has point probabilities at $z-U$
+bounded by
+\[
+      O(L^{-1/2})\exp(-c_1|z-U-2s|/\sqrt L).
+\]
+Indeed $p_s(d)=2^{-d}\binom{d-1}{s-1}$ for $d\ge s$.
+For $3s/2\le d\le4s$ use Stirling's bounds to get a Gaussian
+with prefactor $O(s^{-1/2})$. On the complement use
+exponential deviations, decreasing $c_1$. Take $c_1<c_2$
+and average using
+$\EE[\one_{\mathcal B_q(h)}\exp(c_1|U-2q|/\sqrt L)]\ll\beta$
+from \eqref{eq:baddeviation}. The total alone follows from
+the same point probability bound.
+\end{proof}
+
+\begin{lemma}[Near integer frequencies]\label{lem:nearinteger}
+Fix $k,j\ge0$ and $2c\le|\xi|\le2C$. For each integer $n$
+choose the unique integer $d_n$ making
+$v_n=d_n-un-L\in[-j,1-j)$. Define
+\[
+ \zeta_n=\xi 3^k 2^{-v_n},\qquad
+ P_n=\min\left(1,\sqrt{\frac{1+k+
+           \log(1/\|\zeta_n\|_{\mathbb T})}{L}}\right)
+\]
+with $P_n=1$ if the denominator inside the logarithm vanishes.
+On every interval $I$ of at most $\lceil\sqrt L\rceil$
+consecutive integers one has
+$\sum_{n\in I}P_n\ll_{c,C}k+j+1$.
+\end{lemma}
+\begin{proof}
+For $r\ge r_0(c)$ suppose $n,n+h$ are both within distance
+$2^{-r}$ of an integer in their respective frequencies, with
+$1\le h\le r/(2u)$. Let $a,a'$ be those nearest integers.
+They are nonzero since $|\zeta_n|\ge c$. As
+$0<d_{n+h}-d_n\le uh+1$, the integer
+$2^{d_{n+h}-d_n}a'-3^h a$ has modulus at most $3\cdot2^{uh-r}<1$.
+Hence $3^h\mid a'$, forcing $h\le k+j/u+O_C(1)$
+by $|a'|\ll_C3^k2^j$. Splitting $I$ into intervals of length
+$\lfloor r/(2u)\rfloor$ bounds the number of indices this close by
+\[
+     O_{c,C}\big((k+j+1)(\sqrt L/r+1)\big),
+\]
+also for bounded positive $r$ by increasing the constant.
+The contribution from $\sqrt{(k+1)/L}$ per term is
+$O(\sqrt{k+1})$. For the remaining square root, multiply
+the counting bound by $1/\sqrt{rL}$ and sum over
+$1\le r\le\lceil L\rceil$, using the elementary bound for a
+square root by the sum of its increments. This gives the claim.
+\end{proof}
+
+\subsection{Using the shifts}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, part 2]
+In \eqref{eq:crossing}, for each $n,k$, group the words by
+their first $p$ gaps and by $d=S_n$. Then $j=\lceil -v\rceil$
+and $v=d-un-L$ are fixed on a class. In
+Lemma~\ref{lem:nearinteger} use $\xi=2\psi'(Y_p)$, so $d_n=d$
+and $\zeta_n=2\cdot3^k2^{-v}\psi'(Y_p)$ for this $n,j$.
+If $\|\zeta_n\|_{\mathbb T}<2^{-.0001L}$ charge the entire
+class the bound $U_{k,v}(x_n)$, noting that then $P_n\gg 1$.
+
+Otherwise choose a positive integer $r\le1/\|\zeta_n\|_{\mathbb T}$
+with $|1-\e(r\zeta_n)|\gg1$, for example
+$r=\lceil1/(4\|\zeta_n\|_{\mathbb T})\rceil$. Put
+\[
+         h=2\cdot3^k r\le 2^{.0002L}.
+\]
+On the class, each $x=x_n$ labels at most one word by the
+forward map and all weights equal $\sigma$. If the states and
+clocks of $x$ and $x+h$ coincide at time $q$, the latter
+integer belongs to the class as well. Indeed it is odd, the
+paths agree from time $q$ through the common endpoint $b$ at
+time $d$, and they have the same total of $n$ odd steps.
+They therefore have the same first $p$ inverse gaps since
+$n-q>p$. For the guard, the first $q$ forward states, including
+the input, are all at least
+\[
+          2^{-q}(x-h)\gg b\,2^{L-q}L^{-12}
+                             > b\,2^{ad},
+\]
+for large $L$, by \eqref{eq:compact}, $v\ge-J$ and $d\le6L$.
+The rest of the tests are unchanged. The analogous fact
+holds for $-h$.
+
+At a matched pair, $x+h$ has the same residue modulo $3^k$
+and its offset is $Y_n-\sigma h$. We have
+\begin{equation}\label{eq:shiftphi}
+ E_k(x+h,Y_n-\sigma h,v)
+      =\e(-r\zeta_n) E_k(x,Y_n,v)+O_C(e^{-c_6 L}).
+\end{equation}
+For each test in $B_k$ or $B_{k-1}$ the argument differs
+from $Y_p$ by $O(2^{-ap}+\sigma L^{30})$ before the shift.
+By the Lipschitz bounds for $w,\psi'$ the error per test is
+\[
+  O_C\!\left(\sigma h+t\sigma h
+               (2^{-ap}+\sigma L^{30}+\sigma h)\right),
+\]
+exponentially small even multiplied by the $O(L^{31})$
+total of the unsigned weights used in \eqref{eq:uid}.
+
+Translate on the matched set and sum \eqref{eq:shiftphi}.
+The missed inputs have event $\mathcal B_q(h)$, and missed
+outputs have event $\mathcal B_q(-h)$ by the reverse shift.
+Divide by $|1-\e(-r\zeta_n)|$. Thus the absolute value of
+the integral on the class is bounded, up to a constant, by
+the integral on it of
+\[
+  U_{k,v}(x_n)\left(
+    \one_{\mathcal B_q(h)}+\one_{\mathcal B_q(-h)}
+                   \right)+e^{-c_6 L}.
+\]
+For the classes charged in full replace the parentheses by
+one. This final bound is a function of precisely the data
+in \eqref{eq:projections}, because the last $q$ gaps determine
+the initial $q$ forward parities. Its supremum is $O_C(L^{31})$.
+Sum over classes for fixed $n,k$ and apply
+Theorem~\ref{thm:terminal} once to their union, including
+the restriction $-J\le v<u-1$, at cost $O_C(L^{-60})$.
+
+Under the resulting product measure, fix the $\lambda_m^{[p]}$
+data, hence $\xi$ and $S_m$. For fixed $j$ the required
+total on the free part is $z=d_n-S_m$. Average $U_{k,v}$
+over the independent uniform residue by \eqref{eq:uid}.
+Apply Lemma~\ref{lem:badshift} at this total, observing
+$\log(2+h)\ll 1+k+\log(1/\|\zeta_n\|_{\mathbb T})$
+when the shift is used. The bound, up to constants and the
+exponentially small error, is
+\[
+ \left(2^{-j}(k+1)^{-5}+L^{-15}\right)
+ \frac{P_n}{\sqrt L}
+   \exp\left(-c_1\frac{|L-j-S_m+2m-Dn|}{\sqrt L}\right),
+\]
+since $d_n-S_m-2(n-m)=L-j-S_m+2m-Dn+O(1)$.
+The same $\lambda_m^{[p]}$ is used for every $n$. Partition
+the integers into consecutive blocks of $\lceil\sqrt L\rceil$
+centered around $(L-j-S_m+2m)/D$ and sum over $n$.
+By Lemma~\ref{lem:nearinteger} and a geometric series, the
+sum of $P_n$ times the exponential is $O_{c,C}(k+j+1)$.
+Finally $\lambda_m$ has bounded mass and
+\[
+       \sum_{k=0}^K\sum_{j=0}^J
+       (k+j+1)\left(2^{-j}(k+1)^{-5}+L^{-15}\right)\ll1.
+\]
+Together with \eqref{eq:crossing} this proves part 2.
+\end{proof}
+
+
+\section{Singular measures with full dimension}\label{sec:metric}
+
+Fourier decay by itself is compatible with singularity. At every
+root prime to three the measures above are singular, with sharp
+logarithmic growth of their smoothed moments. The scale of the
+bounds mirrors the result of Lyapunov Weaver \cite[\S\S8,10]{geometry}
+for the joint affine law. Here the ternary root is fixed in advance.
+The terminal comparison supplies a local version of the adjacent
+lift used in that work.
+
+\begin{lemma}\label{lem:positive}
+For $3\nmid b$, $H_b:=\nu_b(\RR)\asymp 1$ uniformly in $b$.
+\end{lemma}
+\begin{proof}
+We include the positivity argument of \cite[\S4]{records}. Use
+the simpler test $D_i>aS_i$ at every positive depth, with
+$Y_n\equiv z\bmod3^n$ for a ternary integer $z\in\ZZ_3$.
+The total weight $H_n^0(z)$ is a function on residues modulo $3^n$.
+The residue and adjacent estimates apply unchanged to these tests.
+Indeed $Y_i\le L_a$ still holds, and one calculates the terminal
+residues with $2^{S_i}(z-Y_i)/3^i$ in $\ZZ_3$. In the omission step
+the free displacement inequality has right side zero. Hence $H_n^0$
+converges uniformly to a bounded continuous $H^0$.
+Its Haar mean is the free probability of satisfying all the tests.
+This is positive since $(1-a)g_i-u$ has positive mean. The walk
+of all but the first gap has a finite infimum almost surely, and an
+independent sufficiently large first gap makes every partial sum
+positive with positive probability.
+
+Thus there is a residue ball $z_0+3^k\ZZ_3$ on which $H^0$ has
+a positive lower bound. Choose a first gap $h$ so large that
+\[
+ x_1=(2^h b-1)/3\equiv z_0\bmod3^k,\qquad
+                     x_1-L_a>b\,2^{ah}.
+\]
+The congruence is solvable because 2 generates the units modulo
+$3^{k+1}$, as seen from $\nu_3(4^{3^j}-1)=j+1$ by induction.
+The size condition holds for every sufficiently large $h$ uniformly
+in $b$, so $h$ can be chosen within an absolute finite range.
+Every compatible continuation at $x_1$ passing the simpler test
+satisfies \eqref{eq:guard} at $b$, since its real offset never
+exceeds $L_a$. Thus $H_b\ge3\cdot2^{-h}H^0(x_1)\gg1$.
+\end{proof}
+
+Write $\kappa_r=(2r)^{-1}\one_{[-r,r]}$ for $r>0$ and let
+$\pi_b=\nu_b/H_b$ for $3\nmid b$.
+
+\begin{theorem}\label{thm:metric}
+Uniformly for $3\nmid b$, as $r\downarrow0$, with $f=\pi_b*\kappa_r$,
+\begin{align}
+ \int_{\RR} f^p\dd y &\asymp_p (\log(1/r))^{(p-1)/2}
+                                      &&(1<p<\infty),\label{eq:lp}\\
+ \int_{\RR} f\log f\dd y &=\tfrac12\log\log(1/r)+O(1),\label{eq:entropy}\\
+ (\pi_b\otimes\pi_b)\{|Y-Y'|\le r\}
+        &\asymp r\sqrt{\log(1/r)}. \label{eq:collision}
+\end{align}
+Each $\pi_b$ is singular with respect to Lebesgue measure and
+has local dimension one at $\pi_b$-almost every point.
+\end{theorem}
+
+\begin{proof}
+For an admitted word $w$ of $n$ gaps set $A_w=2^{-D_n}$.
+For $M\ge1$ let
+\[
+ \mathcal U_n(M)=\bigcup_w [Y_n(w),Y_n(w)+M A_w].
+\]
+We first prove a uniform Lebesgue measure estimate
+\begin{equation}\label{eq:union}
+                  |\mathcal U_n(M)|\ll M/\sqrt n.
+\end{equation}
+Fix $q=\lfloor c n\rfloor$ with $c<.01$ small enough for
+Theorem~\ref{thm:terminal} at precision $A=2$, $p=h=0$,
+$m=\lfloor n/2\rfloor$ and $\ell=q$. The terminal state
+$x=x_n$ is then uniform modulo $2^q$ among odd classes up
+to error $O(n^{-2})$ in $\ell^1$, with total mass factor,
+by the parity observation at the start of Section~\ref{sec:lowbits}.
+By Lemmas~\ref{lem:sync} and \ref{lem:disp}, outside
+$\lambda_n$-mass $O(n^{-1/2})$ we have
+\[
+  1.95n\le d=S_n\le2.05n,\qquad
+     (T^q x,K_q(x))=(T^q(x+1),K_q(x+1)).
+\]
+
+Take $s=\nu_2(x+1)\ge1$. We have $s<q$, since the first
+$q$ clocks of $x+1$ include at least one odd input.
+Start at $x'=(x+1)/2^s$, an odd integer. After $q-s$ steps its
+state and clock agree with those of $x$ at $q$, so it reaches
+$b$ in $d-s$ steps with $n$ odd inputs. Its earlier states
+are at least $(x+1)2^{-q}\gg b2^{d-un-q}>b2^{ad}$ at large $n$.
+Thus this is another admitted word $w'$ with the same number of
+gaps and strictly smaller total. It satisfies
+\[
+         A_{w'}=2^sA_w,\qquad Y_n(w')=Y_n(w)-A_w .
+\]
+Since $M\ge1$, its interval covers the entire interval for $w$.
+Every point in the union has a covering word of least total.
+Such a word must be exceptional. Summing just these exceptional
+lengths proves \eqref{eq:union}.
+
+\paragraph{Capture of the limiting measure.}
+On infinite admitted words put $Z_n=2^{D_n}(Y_\infty-Y_n)$.
+For every $B>0$, uniformly for $M\ge1$,
+\begin{equation}\label{eq:capture}
+              \Lambda_b\{Z_n>M\}\ll M^{-1/2}+O_B(n^{-B}).
+\end{equation}
+Indeed the first $\lfloor c_B n\rfloor$ gaps after $n$ have
+joint distribution equal to $H_b$ times their free law up to
+$O_B(n^{-B})$ in $\ell^1$. To verify this, first work at depth
+$n+2\lfloor c_B n\rfloor$, applying Theorem~\ref{thm:terminal}
+to all the last $2\lfloor c_B n\rfloor$ gaps with $c_B$ small,
+$p=h=0$ and $m=n$. Project to the first $n+\lfloor c_B n\rfloor$
+gaps and use \eqref{eq:telescope} to pass to the limit.
+The free square-root moment gives the desired tail for this
+initial portion of $Z_n$. The rest is exponentially small except
+on mass $O_B(n^{-B})$, by \eqref{eq:concentration} at $n$ and
+all $i\ge n+\lfloor c_B n\rfloor$. In fact take $\delta$ so
+small that $D_i-D_n\ge D(i-n)/2$ in this range on the good set.
+This proves \eqref{eq:capture}.
+
+Taking $M=n^{1/4}$ in \eqref{eq:union} and \eqref{eq:capture},
+the sets have Lebesgue measure tending to zero and capture a
+fraction tending to one. The limsup along $n=2^j$ is null
+for Lebesgue measure and has full $\pi_b$-measure, proving
+singularity.
+
+\paragraph{Upper moments by increasing the depth.}
+Let $\sigma_n$ be the image of $\lambda_n$ by $Y_n$ and
+$f_n=\sigma_n*\kappa_r$. Take $n\ge n_*=\lceil(4/a)\log(1/r)\rceil$.
+Each fixed-total part $S_n=d$ of $f_n$ has supremum at most
+$2$. Indeed its distinct centers are spaced by at least
+$A_w=3^n2^{-d}\le2^{-an}\le r$, a common weight on the slice.
+Writing $m_{n,d}=\lambda_n\{S_n=d\}$ gives
+\begin{equation}\label{eq:pmom}
+             \|f_n\|_p\ll \sum_d m_{n,d}^{1/p}
+                     \ll_p n^{(1-1/p)/2}\qquad(p>1).
+\end{equation}
+For the second inequality, totals $d>20n$ have mass at most
+$3^n(1+\sqrt2)^n2^{-d/2}$, with exponentially small contribution.
+For $d\le20n$, \eqref{eq:telescope} from $m=\lfloor n^{1/4}\rfloor$
+and $p=0$ (the prefix length in that equation) gives
+\[
+ m_{n,d}\ll n^{-1/2}\exp(-c(d-2n)^2/n)+O_B(n^{-B})
+\]
+for any $B$. To see this, restrict the total at $m$ to $20m$
+at exponentially small cost. For the remaining $k=n-m$ free gaps,
+$p_k(d')=2^{-d'}\binom{d'-1}{k-1}$ for $d'\ge k$. On
+$3k/2\le d'\le4k$, Stirling's bounds give
+$O(k^{-1/2}\exp(-c(d'-2k)^2/k))$. On the complementary range
+$d'\le20n$ use exponential deviations, decreasing $c$.
+The shift of the mean by $O(m)$ is much smaller than $\sqrt n$.
+This proves the estimate, and summation gives \eqref{eq:pmom}
+on taking $B$ large in terms of $p$.
+
+On passing from $n$ to $2n$ the distributions of the first
+$\lfloor n/2\rfloor$ gaps differ by $O_B(n^{-B})$ in $\ell^1$
+for every $B$. Omitting the remaining terms in $Y$ costs at
+most $O(2^{-an/2}/r)$ in $L^1$ of the smoothed densities,
+using the translation bound on $\kappa_r$. Thus
+$\|f_{2n}-f_n\|_1\ll_B n^{-B}$ for each $B$. Interpolate with
+\eqref{eq:pmom} at exponent $2p$ and sum the differences from
+$n_*$ through its doublings. By weak convergence the limit is
+$H_b f$, proving the upper bound in \eqref{eq:lp}.
+
+\paragraph{Entropy and lower moments.}
+Now use $n=\lfloor\log(1/r)\rfloor$. In \eqref{eq:union}
+keep just the words with $S_n\le2.1n$. Their intervals have
+length at least $r$, so the $r$-neighborhood of this smaller
+union has measure $\ll M/\sqrt n$. Indeed each connected
+component has length at least $r$, and enlarging each component
+costs a factor at most three.
+
+Split the law of $Y_\infty$ under $\Lambda_b/H_b$ into classes
+indexed by $j=\lceil\log\max(1,Z_n)\rceil$ subject to
+$S_n\le2.1n$ and $j\le J=\lceil 2\log n\rceil$.
+Combine the omitted part into a single extra class of mass
+$O(1/n)$ by \eqref{eq:capture} and \eqref{eq:concentration}.
+For the retained class masses $p_j$ we have $p_j\ll 2^{-j/2}$
+by \eqref{eq:capture} with $B=2$. In particular
+$\sum j p_j=O(1)$ and the entropy of all the classes is bounded
+by an absolute constant. The subdensity $f_j$ after smoothing
+is supported on a set of measure $\ll 2^j/\sqrt n$ by the
+neighborhood estimate. The extra class has bounded support.
+By convexity,
+\[
+  \int f\log f\ge\sum_j\int f_j\log f_j
+      \ge \sum_j p_j\log\!\left(\frac{p_j}
+                                  {|\supp f_j|}\right)
+      \ge \tfrac12\log n-O(1),
+\]
+where the sums include the extra class with its own support
+bound. The finite retained unions are closed, as is the fixed
+extra support interval. Classes of mass zero are omitted.
+Finally Jensen's inequality under the probability $f(y)\dd y$
+gives $\int f\log f\le(p-1)^{-1}\log\int f^p$.
+This proves both \eqref{eq:entropy} and the lower bound of
+\eqref{eq:lp}.
+
+\paragraph{Consequences.}
+Equation \eqref{eq:collision} follows from \eqref{eq:lp}
+at $p=2$, using
+$\kappa_r*\kappa_r(y)=(2r)^{-1}(1-|y|/(2r))_+$ at scales $r$ and $r/2$.
+For any interval of length $r$ the mass it receives is at most
+the integral of $f$ on the interval enlarged by $r$ on each side.
+By H\"older and \eqref{eq:lp}, for every $\beta<1$ the bound is
+$O_\beta(r^\beta)$, giving lower local dimension at least one.
+The upper local dimension is at most one almost everywhere.
+For each $\eps>0$ the mass of points in dyadic intervals of
+length $2^{-j}$ and mass below $2^{-(1+\eps)j}$ is
+$O(2^{-\eps j})$ by bounded support. Sum in $j$ and let $\eps$
+tend to zero. This proves the theorem.
+\end{proof}
+
+
+\section{Removing the growth condition at a positive integer}\label{sec:fibre}
+
+Let $(R,Z)$ be the limit of $Y_n$ in the real and ternary
+coordinates for the same independent free gaps. Real convergence
+holds by the fractional moment argument of Lemma~\ref{lem:density}.
+Ternary convergence follows from the powers of three. For $b\ge1$
+integral define finite measures on the real line by
+\[
+ \eta_{n,b}(J)=3^n\PP\{R\in J,\ Z\equiv b\bmod3^n\}.
+\]
+Lyapunov Weaver \cite[\S9.2]{geometry} studied the Ces\`aro limits
+of these measures at positive odd units, using the trace of Valbuena
+\cite{valbuena}. We prove convergence along the full sequence at
+every positive integer and give estimates for the limiting
+measures using the restricted ones. The estimates will use a
+normalization that retains dependence on complete returns to $b$.
+
+If $b$ is periodic for the shortcut map with primitive period $d$
+containing $k$ odd inputs, put $\rho_b=3^k2^{-d}$. Otherwise put
+$\rho_b=0$. In either case write $\Delta_b=1-\rho_b$.
+Along a forward path of length $d$ define
+\[
+ C_d(y)=\prod_{\substack{0\le i<d\\T^iy\ {\rm odd}}}
+             \left(1+\frac1{3T^iy}\right).
+\]
+On a cycle $\rho_b C_d(b)=1$, so $\Delta_b>0$.
+
+\begin{theorem}\label{thm:fibre}
+For every positive integer $b$, the measures $\eta_{n,b}$
+converge weakly to a finite measure $\Gamma_b$ supported on $[0,b]$.
+In particular $3^n\PP\{Z\equiv b\bmod3^n\}$ has a limit without
+averaging in $n$. If $3\mid b$ then $\Gamma_b=0$. Otherwise
+$\Gamma_b$ is nonzero, singular and has local dimension one
+almost everywhere.
+For
+\[
+     \mathcal F_b=\frac{\Delta_b}b (Y\mapsto Y/b)_*\Gamma_b,
+              \qquad M_b=\mathcal F_b(\RR),
+\]
+one has $M_b\ll1$ uniformly in $b$. For $t\ge2$,
+\begin{align}
+ \int w(Y)\e(t\psi(Y))\dd\mathcal F_b(Y)
+       &\ll_{c,C}(\log t)^{-1/2}
+                           && (|\psi'|\ge c>0),\label{eq:fullfourier}\\
+       &\ll_{B,c,C}(\log t)^{-B}
+                           && (|\psi''|\ge c>0). \label{eq:fullcurve}
+\end{align}
+Here the amplitude and phase satisfy the same upper bounds as
+in Theorem~\ref{thm:main} on $[0,1]$. Both bounds are uniform in
+$b$. For every fixed $3\nmid b$ and every $1<p<1.001$,
+\[
+  \int_{\RR}(\Gamma_b*\kappa_r)^p\dd y\asymp_{b,p}
+                         (\log(1/r))^{(p-1)/2}\qquad(r\downarrow0).
+\]
+No uniform rate for the initial weak convergence is asserted.
+\end{theorem}
+
+\begin{proof}
+\emph{Record splitting.}
+For a finite compatible word $v$ at $b$, let $k$ denote its
+number of gaps, $d=S_k$, $y=x_k$, $Y_v=Y_k$,
+$A_v=2^{-D_k}$. Include the empty word, for which
+$k=d=0$, $y=b$, $Y_v=0$, $A_v=1$.
+Write $v\in\mathcal P_b$ when it satisfies
+\begin{equation}\label{eq:weak}
+             2^{ai}T^iy\ge y \qquad(0\le i\le d).
+\end{equation}
+We have $T^dy=b$ and
+\[
+ c_v:=A_v/b=\frac1{y C_d(y)},\qquad
+                 s_v:=Y_v/b=1-yc_v .
+\]
+In particular $0<c_v\le 1/y$. A forward orbit of a fixed $y$
+can visit $b$ only once, unless $b$ lies on a cycle. In the
+latter case the gains at successive visits have ratio $\rho_b$.
+Condition \eqref{eq:weak} may only reduce the list.
+
+We claim the uniform summability
+\begin{equation}\label{eq:fullsum}
+               \Delta_b\sum_{v\in\mathcal P_b} c_v^\alpha
+                               \ll1\qquad(.998\le\alpha\le1).
+\end{equation}
+Fix a dyadic $U\ge2$ and $l=\lfloor(\log U)/2\rfloor$. There
+are at most $2^l$ possible $y\in[U,2U)$ from dates $d<l$ by
+binary inversion. For $d\ge l$, if the first $l$ steps have
+$j$ odd inputs then
+\[
+ y2^{-al}\le T^l y\le y3^j 2^{-l}+(3/2)^l .
+\]
+The last term is $o(y2^{-al})$, so
+$j\ge (1-a)l/u-O(1)$ with $(1-a)/u>.552$.
+The parity bijection, counting each class modulo $2^l$ at
+most $1+U2^{-l}$ times, gives $O(U^{.997})$ choices of $y$.
+Indeed for a fair binomial count the upper tail beyond $.55l$
+is at most $e^{-2(.05)^2l}$ by the exponential moment bound,
+and $.005/(2\ln2)>.003$. The finitely many small $U$ can be
+absorbed into the constant. Each $y$ contributes at most
+$U^{-\alpha}\Delta_b/(1-\rho_b^\alpha)\le U^{-\alpha}/\alpha$
+after multiplication by $\Delta_b$. Dyadic summation proves
+\eqref{eq:fullsum}.
+
+For an arbitrary compatible word of $n$ gaps ending at
+$x=x_n$, take the earliest minimum of
+$2^{ai}T^i x$ through the visit to $b$ at time $S_n$.
+A nonterminal minimum cannot occur at an even state,
+because the next step strictly lowers the score.
+Consequently it is at a gap boundary in the reversed path.
+The part from $b$ to that minimum $y$ is precisely a word
+$v\in\mathcal P_b$ with $k\le n$.
+The continuation in reverse from $y$ to $x$ satisfies
+\eqref{eq:guard} at $y$, with strict inequalities ensuring
+the earliest minimum. Conversely, concatenating these two
+parts gives exactly this splitting, including the empty parts.
+
+Let $\xi_{j,y}$ be the image of $\lambda_{y,j}$ by
+$Y_j+2^{-D_j}R'$ with an independent free real tail $R'$
+of the same law as $R$. These measures have uniformly bounded
+mass and converge weakly to $\nu_y$ as $j\to\infty$ by
+\eqref{eq:compact}. Since the ternary condition defining
+$\eta_{n,b}$ uses only the first $n$ gaps, splitting and
+multiplying the gains gives
+\[
+ \eta_{n,b}=\sum_{\substack{v\in\mathcal P_b\\ k\le n}}
+       A_v (Y\mapsto Y_v+A_vY)_*\xi_{n-k,y}.
+\]
+Dominated convergence by \eqref{eq:fullsum} is valid for every
+fixed $b$. In particular
+\begin{equation}\label{eq:fullfibre}
+       \mathcal F_b=\Delta_b\sum_{v\in\mathcal P_b}
+                    c_v(Y\mapsto s_v+c_vY)_*\nu_y .
+\end{equation}
+The affine maps send $[0,y]$ to $[s_v,1]$. The total mass is
+bounded uniformly, and the empty word gives positive mass for
+$3\nmid b$. For a multiple of three all the rescaled measures
+at positive depths vanish. Each summand is singular by
+Theorem~\ref{thm:metric}, so their countable sum is singular.
+
+\paragraph{Estimating the sum.}
+Discard $c_v<t^{-1/1000}$ in \eqref{eq:fullfibre}. The
+discarded mass is $O(t^{-.002/1000})$ by \eqref{eq:fullsum}.
+In each remaining integral use frequency $t'=tc_v$ and phase
+$\psi(s_v+c_vY)/c_v$. Its derivative has the original lower
+bound whenever that was assumed. In the curvature case its
+second derivative is at least $c\,c_v\ge(t')^{-1/500}$ in
+absolute value for large $t$. All upper bounds are uniform.
+Since $\log t'\asymp\log t$, Theorem~\ref{thm:main} and
+\eqref{eq:fullsum} give \eqref{eq:fullfourier}--\eqref{eq:fullcurve}.
+
+For $1<p<1.001$ one has $1/p>.998$. The $L^p$ norm of the
+contribution of $v$ in $\mathcal F_b*\kappa_r$ is
+\[
+ \Delta_b c_v^{1/p}\|\nu_y*\kappa_{r/c_v}\|_p
+     \ll_p\Delta_b c_v^{1/p}(\log(1/r))^{(1-1/p)/2}
+\]
+by Theorem~\ref{thm:metric}, using the uniform mass bound for
+large radii. Summing by \eqref{eq:fullsum} gives
+\begin{equation}\label{eq:fullLp}
+ \int(\mathcal F_b*\kappa_r)^p\ll_p(\log(1/r))^{(p-1)/2}.
+\end{equation}
+Scaling back at fixed $b$ gives the upper bound for $\Gamma_b$.
+For the lower bound use the empty word and
+Theorem~\ref{thm:metric}.
+
+To verify the local dimension claim write $\mu=\mathcal F_b$.
+For $|x-y|\le r$, $\mu([y-r,y+r])\le4r(\mu*\kappa_{2r})(x)$.
+Raise to power $p-1$ and integrate against $\kappa_r(x-y)\dd x\dd\mu(y)$.
+By H\"older and \eqref{eq:fullLp} the result is
+\[
+  \int\mu([y-r,y+r])^{p-1}\dd\mu(y)
+      \ll_p r^{p-1}(\log(1/r))^{(p-1)/2}.
+\]
+On dyadic scales the masses of the sets where
+$\mu([y-r,y+r])>r^{1-\eps}$ are summable for every $\eps>0$.
+The upper local dimension bound follows by the dyadic covering
+argument of Theorem~\ref{thm:metric}. This proves the theorem.
+\end{proof}
+
+\begin{corollary}[Limits along growing roots]\label{cor:escape}
+Two positive integers are in the same component when their
+forward trajectories intersect. In an escaping component
+$\mathcal C$ these trajectories have distinct states and tend
+to infinity. Let $\mathcal R_{\mathcal C}$ consist of the odd
+$y\in\mathcal C$ satisfying $2^{ai}T^iy\ge y$ for every $i\ge0$.
+Put
+\[
+ C_\infty(y)=\lim_{d\to\infty}C_d(y),\qquad
+ \mathcal F_{\mathcal C}=\sum_{y\in\mathcal R_{\mathcal C}}
+     \frac1{yC_\infty(y)}
+     \left(Y\mapsto 1-\frac{y-Y}{yC_\infty(y)}\right)_*\nu_y .
+\]
+The product is finite and $\mathcal F_{\mathcal C}$ is a nonzero
+singular measure. For $z\in\mathcal C$ one has
+$\mathcal F_{T^i z}\Rightarrow\mathcal F_{\mathcal C}$ as $i\to\infty$.
+The full set of weak limits of $\mathcal F_b$ as $b\to\infty$
+consists precisely of zero and these measures. In particular
+\begin{equation}\label{eq:escapetest}
+      M_b\longrightarrow0\quad(b\to\infty)
+        \quad\Longleftrightarrow\quad
+                 \text{there is no escaping component}.
+\end{equation}
+This equivalence allows additional cycles.
+\end{corollary}
+
+\begin{proof}
+We first recall a sparsity argument for the product
+(cf.\ \cite[\S9]{geometry}). For dyadic $U$ let $I=[U,2U)\cap\ZZ$
+and $j=\lfloor\log U\rfloor$. There are $O(U^\beta)$ possible
+values of $T^j x$ for $x\in I$, with an absolute $\beta<1$.
+Indeed, inputs with more than $.6j$ odd steps number
+$O(2^{H_2(.6)j})$, by the parity bijection and binary entropy
+$H_2$. For the others,
+$T^j x\le2U3^{.6j}2^{-j}+(3/2)^j=O(U^{.6u})$, with $.6u<1$.
+Along a single forward path of distinct states, dates of visits
+to $I$ give distinct states $j$ steps later. Thus the sum of
+reciprocals on any escaping path is uniformly bounded, by
+summing $O(U^{\beta-1})$ over dyadic intervals. Hence
+$C_\infty(y)$ exists and is uniformly bounded.
+
+If $b=T^i z$ along this path, $\Delta_b=1$. For fixed odd $y$
+there is at most one word in \eqref{eq:fullfibre} from $b$
+ending at $y$. It eventually contributes exactly when
+$y\in\mathcal R_{\mathcal C}$, since paths in one component
+eventually merge and every failure of \eqref{eq:weak} has a
+finite witness. The coefficients and affine maps then converge
+as displayed. The mass from $y\ge U$ is $O(U^{-.002})$
+uniformly by \eqref{eq:fullsum}, using $c_v\le 1/y$.
+This proves the convergence and summability. The sum is
+singular by Theorem~\ref{thm:metric}. To see positivity,
+strip initial halvings from $z$ and take one odd step, obtaining
+a state prime to three. All its successors are prime to three.
+Take the earliest minimum of the time-weighted score along
+the path from this state. A minimum exists since the score tends
+to infinity and its underlying state
+$y$ is odd, as an even step would reduce it. Thus
+$y\in\mathcal R_{\mathcal C}$ and $H_y>0$.
+
+A subsequential weak limit of nonzero mass must, after passing
+to a further subsequence, have a fixed bounded $y$ contributing
+for every $b$ in that subsequence by the same tail estimate.
+These $b$ belong to the forward orbit of $y$, which must
+therefore escape. Zero is attained along positive multiples of
+three. Finally all measures are supported on $[0,1]$ with bounded
+mass, proving \eqref{eq:escapetest} by compactness.
+\end{proof}
+
+
+\section{A zero sum along ternary frequencies}\label{sec:zero}
+
+For the independent free gaps let $(R,Z)$ be as in
+Section~\ref{sec:fibre}. On the compact group
+$\mathcal S=(\RR\times\ZZ_3)/\operatorname{diag}\ZZ$, let
+$\mu$ be their law after projection. For $t=m3^{-h}$ with
+$m\in\ZZ$ and $h\ge0$, write
+\[
+     F(t)=\EE\,\e\big(t(R-(Z\bmod3^h))\big),\qquad
+     \phi(t)=\EE\,\e(tR).
+\]
+The first formula is independent of the representation of $t$
+and of the lift of the residue. It is the character integral for
+$\mu$. For integer $t$ we have $F(t)=\phi(t)$.
+
+\begin{theorem}\label{thm:zero}
+For every nonzero integer $m$ one has the absolutely convergent
+identity
+\begin{equation}\label{eq:zerosum}
+                  \sum_{j\in\ZZ}F(m3^j)=0.
+\end{equation}
+Consequently, for all $n\ge1$,
+\begin{equation}\label{eq:resonance}
+ \sup_{k\in\ZZ}|F(m2^n3^{-k})|
+              \ll \frac{(1+\log(2+|m|))^2}{n}.
+\end{equation}
+\end{theorem}
+
+We give the real marginal input in a convenient weaker form of
+the estimate in \cite{offset}.
+
+\begin{lemma}\label{lem:rapidreal}
+For $|t|\ge2$, $\phi(t)\ll_A(\log|t|)^{-A}$ for every $A>0$.
+\end{lemma}
+\begin{proof}
+Here are details of the modifications to the proof of
+Proposition~\ref{prop:prim}. Put $L=\log|t|$,
+$m_0=\lfloor(1-\delta)L/(4-2u)\rfloor$ for small fixed $\delta$,
+and pair the first $2m_0$ gaps. Use
+\[
+ R_j=L+2uj-B_j,\qquad t9^j 2^{-B_j}=A_j+\theta_j,
+          \quad A_j\in\ZZ,\quad -1/2\le\theta_j<1/2 .
+\]
+Use $d_j=2^{b_{j+1}}\theta_{j+1}-9\theta_j$ as before,
+so $2^{b_{j+1}}A_{j+1}=9A_j-d_j$. The remaining real tail
+only depends on the pair sums and fresh gaps. The same
+two-order bound for sums three applies since the difference
+in exponents is $t9^j2^{-B_j}/4$ up to sign. The charging
+argument is unchanged, as $\nu_2(9A_j)=\nu_2(A_j)$ when
+$A_j\ne0$. If $A_j=0$ and $|\theta_j|\le1/18$ then
+$d_j=0$ since $|9\theta_j2^{-b_{j+1}}|\le1/8$.
+
+Use $J=\lceil L^{1/4}\rceil$, $\beta=\log L$ and
+$P=\lfloor\beta/200\rfloor$. Outside probability
+$O_\delta(\exp(-c_\delta J))$ every block of $l\ge J$ pair
+sums has total between $3.5l$ and $4.5l$, and
+$|B_j-4j|\le\delta L/2$ for all $j\le m_0$, by the exponential
+moment and a union bound. Thus $R_j\ge\delta L/2$ and
+$R_{m_0}\le2\delta L$ for large $L$. A zero run of length
+$l\ge J$ from $s$ has total $w\le\log|A_s|\le R_s+1$
+by divisibility. Consequently
+\[
+ R_{s+l}=R_s-w+2ul
+    \ge R_s-(1-2u/4.5)w\ge R_s/2 .
+\]
+Each short run or single carry decreases $R$ by $O(J)$ since
+it can be covered by a block of $J$ terms. Thus, after discarding
+more than $C_A\beta$ nonzero carries at weighted cost $O_A(L^{-A})$,
+one can force arbitrarily many long runs by decreasing $\delta$.
+
+For a stopping index $s$ one may ask for the observation of
+Section~\ref{sec:primitive} with the additional test $A_s\ne0$
+known at the start. The first nonzero carry again occurs at the
+first overshoot $T_*$ of $v=\nu_2(A_s)$, since after such
+a zero run $|\theta_{s+l}|<1/18$. With $U=A_s/2^v$ and the
+same definitions of $h,k_0,k_i,q$ the formulas are now
+\[
+ 2^h A_{s+T_*}=9^{T_*}U-k_0,\qquad
+ 2^q A_{s+T_*+P}=9^{T_*+P}U-k_P,\qquad
+ 9^{T_*}U\equiv 9^{-P}k_P\pmod{2^q}.
+\]
+For fixed $k_P,q$ this again gives one possible class modulo
+$2^{q-3}$, and the count of $k_P$ is unchanged. All probability
+estimates for the observation therefore apply with $N$ replaced
+by $L$. As before, take alternate disjoint successful observations
+indexed by ordinal nonzero carries, using a union bound and the
+conditional estimate at each selected start. This proves the
+claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:zero}]
+Put $F_j=F(m3^j)$. The positive tail decays to any inverse
+power by Lemma~\ref{lem:rapidreal}. For $h>2\log(2+|m|)$ and
+$3\nmid m$, replacing $\e(mR/3^h)$ by one costs $O(3^{-h/4})$
+by the fractional moment. The remaining ternary character is
+$O_A(h^{-A})$ by Proposition~\ref{prop:prim}. For general $m$
+first remove its powers of three, shifting the index by
+$\nu_3(m)$. In particular
+\begin{equation}\label{eq:weightedsum}
+     \sum_j (1+|j|)|F_j|\ll(1+\log(2+|m|))^2 .
+\end{equation}
+
+Conditioning on the first fair bit of the affine series gives
+\[
+ 2 F(2t)=F(t)+F(3t),\qquad
+ 2\phi(2s)=\phi(s)+\e(s)\phi(3s)
+\]
+for $t\in\ZZ[1/3]$ and $s\in\RR$, since the additive translation
+is diagonal on $\mathcal S$. The first identity shows that the
+sum in \eqref{eq:zerosum} is unchanged when $m$ is doubled.
+We may therefore assume $m$ odd. In this case
+$2F_j=\phi(m3^j/2)-\phi(m3^{j+1}/2)$ for $j\ge0$, giving
+\begin{equation}\label{eq:positive}
+                    \sum_{j\ge0} F_j=\tfrac12\phi(m/2).
+\end{equation}
+
+For the negative frequencies use a parameter $0<z<1$. With
+$X$ uniform modulo $2^d$ and $K_d$ the number of odd inputs in
+$d$ forward steps, we have
+\begin{equation}\label{eq:abel}
+ \sum_{h\ge1}z^h F_{-h}
+    =\sum_{d\ge1}\phi(m/2^d)
+      \EE\left[\one_{\{X\ {\rm odd}\}} z^{K_d(X)}
+                             \e(-mX/2^d)\right].
+\end{equation}
+Indeed a gap word with $S_h=d$ specifies the reversed parity
+word of length $d$ starting with one and having $h$ ones,
+and conversely. The unique starting residue $X$ follows by the
+parity bijection. If $b$ is the actual terminal integer of
+this word for an odd representative of $X$, then
+$Y_h=b-3^h2^{-d}X$, so $Z\equiv b\bmod3^h$ and
+$R=b+3^h2^{-d}(R'-X)$ for a fresh tail $R'$. Each such word
+has probability $2^{-d}$. This proves \eqref{eq:abel}, with
+absolute summability of the contributions before grouping,
+since $\sum_{h\ge1}z^h<\infty$.
+
+For $d=1$ the expectation equals $-z/2$. For $d\ge2$ pair
+$X$ and $X+2^{d-1}$, which have the same first $d-1$ forward
+parities and opposite final parities. Since $m$ is odd the
+expectation becomes
+\[
+ \frac{1-z}{2}\EE\left[\one_{\{X\ {\rm odd}\}}z^{K_{d-1}(X)}
+       (-1)^{T^{d-1}X}\e(-mX/2^d)\right].
+\]
+We bound the last expectation by
+$O(d^{-1/4}\exp(-c(1-z)d))$.
+Put $l=\lfloor d/2\rfloor$ and condition on the low $l$ bits
+of $X$. With $k=K_l(X)$ fixed, the remaining fresh variable
+$Y$ is uniform modulo $2^{d-l}$ and
+$X=x+2^lY,\ T^l X=c'+3^k Y$. Thus conditional averaging gives,
+up to a complex unit and the factor
+$\one_{\{x\ {\rm odd}\}} z^k$, a normalized Fourier coefficient
+of
+\[
+       V\mapsto z^{K_{d-l-1}(V)}(-1)^{T^{d-l-1}V}
+          \quad\bmod 2^{d-l}
+\]
+at frequency $m3^{-k}$. For large $d$ these frequencies are
+distinct for $0\le k\le l$, since
+$\nu_2(3^i-1)\le 2+\nu_2(i)$ and $m$ is odd.
+By Parseval their squared moduli sum to at most one.
+Cauchy--Schwarz and the binomial law of $k$ now bound the
+expectation by
+\[
+ \left(\sum_{k=0}^l z^{2k}\PP(K_l=k)^2\right)^{1/2}
+        \ll l^{-1/4}\big((1+z^2)/2\big)^{l/2}.
+\]
+Bounded $d$ are harmless. Since
+$(1-z)\sum_{d\ge2}d^{-1/4}\exp(-c(1-z)d)\ll(1-z)^{1/4}$,
+letting $z$ increase to one in \eqref{eq:abel} gives
+$\sum_{h\ge1}F_{-h}=-\phi(m/2)/2$. This cancels
+\eqref{eq:positive}.
+
+Finally $F(m2^n3^{-k})=\sum_j p_n(k+j)F_j$, where
+$p_n(i)=2^{-n}\binom ni$ is extended by zero. This is the
+character form of the binomial identity
+\cite[eq.~(Q3)]{geometry}. Subtract $p_n(k)$ inside the sum
+by \eqref{eq:zerosum}. We have
+$\sup_i|p_n(i+1)-p_n(i)|\ll1/n$ by Fourier inversion, integrating
+$2|\sin(\pi x)\cos^n(\pi x)|$ over a period.
+Equation \eqref{eq:weightedsum} gives \eqref{eq:resonance}.
+\end{proof}
+
+
+\section{One full real coordinate and finitely many trits}\label{sec:projection}
+
+For each $h\ge0$ write
+\[
+     V_h=\frac{R-(Z\bmod3^h)}{3^h}\pmod1 .
+\]
+This is a circle coordinate for the quotient with its entire
+real coordinate and the ternary coordinate modulo $3^h$.
+Indeed in the representative $(x,z)$ with $0\le x<1$ the
+circle coordinate is $(x-(z\bmod3^h))/3^h$ modulo one.
+The $3^h$ possible residues choose the first subinterval,
+and $x$ chooses the position within it. At $h=0$ we have
+$V_0=\{R\}$. Extend the notation to $h<0$ by
+$V_h=3^{-h}R\bmod1$.
+
+\begin{theorem}\label{thm:circles}
+For each $h\in\ZZ$ the law of $V_h$ has density $f_h$ with
+respect to length measure on the unit circle. For each fixed
+$1<p<\infty$ and for $h\ge0$,
+\begin{align}
+ \int f_h^p&\asymp_p(1+h)^{(p-1)/2},\label{eq:projectlp}\\
+ \int f_h\log f_h&=\tfrac12\log(1+h)+O(1). \label{eq:projectent}
+\end{align}
+For $h\le0$ and every $A>0$,
+\begin{equation}\label{eq:projecttv}
+           \int |f_h-1|^2\ll_A (1+|h|)^{-A}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We first recover the real marginal argument of \cite[\S5]{offset}
+at inverse-power precision. Group the free gaps into a fair bit
+sequence $\epsilon_j$ with a one at each $S_i$.
+Write $K_n^*=\sum_{j=1}^n\epsilon_j$,
+\[
+    U_n=\sum_{j=1}^n \epsilon_j 3^{K_{j-1}^*}2^{n-j},
+    \qquad R=2^{-n}(U_n+3^{K_n^*}R')
+\]
+for a fresh real tail $R'$.
+At fixed $k=K_n^*$ the values of $U_n$ are distinct even modulo
+$2^n$. At the last position $j$ where two words differ, all later
+terms cancel because their preceding odd counts agree. The
+difference at position $j$ is an odd multiple of $2^{n-j}$,
+and all earlier terms are divisible by $2^{n-j+1}$.
+
+Put $G_{n,k}(t)=\EE[\one_{\{K_n^*=k\}}\e(t U_n/2^n)]$.
+Then
+\[
+ \phi(t)=\sum_{k=0}^nG_{n,k}(t)\phi(t3^k/2^n),\qquad
+ \sum_{m=2^n}^{2^{n+1}-1}|G_{n,k}(m)|^2=\PP(K_n^*=k).
+\]
+The sum identity also holds for the integral over that interval
+of length $2^n$, by ordinary integer distinctness.
+For $k\ge n/4$ the second factor in the expansion of $\phi$ is
+$O_A(n^{-A})$ throughout the interval by
+Lemma~\ref{lem:rapidreal}. The other counts have exponentially
+small binomial mass. Cauchy--Schwarz over $k$ and then the sum
+and integral identities give
+\begin{equation}\label{eq:realenergy}
+   \sum_{m\ge 2^n}|\phi(m)|^2
+       +\int_{2^n}^\infty|\phi(t)|^2\dd t\ll_A n^{-A}
+                      \qquad(n\ge1)
+\end{equation}
+after increasing precision and summing the dyadic shells.
+By Plancherel the real law has an $L^2$ density $f$ and
+its fractional part has an $L^2$ density $f_0$.
+Formula \eqref{eq:projecttv} follows by Parseval from
+$\widehat f_h(m)=\phi(3^{-h}m)$ for $h\le0$ and \eqref{eq:realenergy}.
+
+On the circle let $K$ be the probability kernel uniform on
+$[-2^{-n},2^{-n}]$, $n\ge2$. We have
+$\|f_0*K\|_\infty\ll n$ by conditioning on $R'$, and using
+the spacing $2^{-n}$ on each fixed-$k$ slice of $U_n$ with
+individual weights $2^{-n}$. Moreover
+$\|f_0-f_0*K\|_2^2\ll_A n^{-A}$ by \eqref{eq:realenergy},
+splitting at $|m|=2^{n/2}$ and using
+$|1-\widehat K(m)|\ll |m|2^{-n}$ below this cutoff.
+Thus for sufficiently large $C$,
+$\int_{f_0>Cn} f_0^2\ll_A n^{-A}$. Summing on dyadic sizes
+of $f_0$ shows $f_0\in L^p$ for every finite $p\ge1$.
+
+Now take $h\ge1$. For each total $S_h=d$ the encoding in
+\eqref{eq:abel} identifies the gap words with the set
+$E_{h,d}$ of odd residues $X\bmod 2^d$ with $K_d(X)=h$ for
+the forward map. Each word contributes the law of
+$(R'-X)/2^d$ modulo one with weight $2^{-d}$. Thus
+\[
+  f_h(x)=\sum_{d\ge h} f_{h,d}(x),\qquad
+  f_{h,d}(x)=\sum_{X\in E_{h,d}}\sum_{j\in\ZZ}
+                  f(2^d(x+j)+X)
+             \le f_0(2^dx).
+\]
+The inequality holds almost everywhere since the integer
+translates here are distinct. Also
+\[
+ \int f_{h,d}^p\le\int f_{h,d}(x) f_0(2^d x)^{p-1}\dd x
+       = p_h(d)\int f_0^p,\qquad
+         p_h(d)=2^{-d}\binom{d-1}{h-1}.
+\]
+The equality follows because $2^d x\bmod1$ has law $V_0$
+on each conditional word. Minkowski's inequality and
+$\sum_d p_h(d)^{1/p}\ll_p h^{(1-1/p)/2}$ by the free total
+estimate in the proof of \eqref{eq:pmom} give the upper bound
+in \eqref{eq:projectlp}.
+
+For the reverse inequality imitate \eqref{eq:union}. For $M\ge1$
+take the union of the circle intervals
+\[
+     [-X/2^d,(M-X)/2^d]\pmod1
+                 \qquad (d\ge h,\ X\in E_{h,d}).
+\]
+For $q=\lfloor h/2\rfloor$, except on total word mass
+$O(h^{-1/2})$, $X$ and $X+1$ have fused in both clocks and states
+by time $q$, by Lemma~\ref{lem:sync}. Indeed the reversed
+free gaps give $q$ fair parities conditioned on the first being
+one. For a fused pair put $s=\nu_2(X+1)$ with the representative
+$0\le X<2^d$. Then $1\le s<q$ and $X'=(X+1)/2^s$
+belongs to $E_{h,d-s}$, since $X+1$ has the same odd count
+at time $d$. Its interval contains the first one. A covering
+word of least total must therefore be exceptional. The union has
+length $O(M/\sqrt h)$, with bounded $h$ trivial.
+
+Partition the independent $R'$ into classes
+$j=\lceil\log\max(1,R')\rceil$. The class masses $w_j$ are
+$O(2^{-j/2})$. The corresponding subdensities are concentrated
+on sets of length $O(2^j/\sqrt h)$ by the union estimate.
+Convexity as in Section~\ref{sec:metric} gives
+\[
+ \int f_h\log f_h\ge \sum_j w_j\log\frac{w_j\sqrt h}{C2^j}
+                       \ge\tfrac12\log h-O(1).
+\]
+One may first keep finitely many classes and combine the
+remainder into one of support length at most one, then take
+the limit. Jensen's inequality under $f_h(x)\dd x$ as before
+proves both claims.
+\end{proof}
+
+
+\section{Scope and provenance}
+The results concern the real offsets of inverse words obeying
+\eqref{eq:guard} at one integer. They control highly oscillatory
+tests of such offsets, including the logarithmic test of
+Corollary~\ref{cor:log}. In particular they do not transfer the
+value at frequency zero to a test with frequency tending to infinity.
+Corollary~\ref{cor:escape} expresses a possible escape in terms of
+real measures at individual roots. No upper bound forcing those
+measures to vanish has been shown. Nothing here rules out
+nontrivial cycles.
+
+The character and synchronization estimates were proved here
+to record their exact uniformity. The ideas from earlier drafts
+and the references underlying them are credited below. The
+bibliography of project drafts provides provenance. No unproved
+lemma from a project draft is required as input.
+
+\paragraph{Finite checks.}
+The companion Python script \texttt{check.py} uses exact integer
+and rational arithmetic. For roots $1\le b\le29$ and binary
+length at most 18 it enumerates 5\,368 nonempty compatible words,
+verifying the unique split at the earliest minimum. Up to length
+14 an independent forward scan recovers exactly the same 1\,675
+words in that range. There are 3\,388 admitted words through
+length 18. Tests on them include 599 downward crossings at the
+chosen displacement levels, 374 successful covering shifts by
+one and 100 successful translations by even shifts under the
+specified sufficient conditions. Additional checks cover the
+low-bit criterion through 13 bits, the extra trit projection,
+the conditional mass recurrence through ternary depth five,
+and 3\,624 ternary and 2\,560 real identities following
+prescribed long runs of zero carries. Through binary length
+14 the script checks 32\,766 bit codes, 16\,383 circle
+projections and 8\,191 pairings in \eqref{eq:abel}. These
+finite tests give no estimate for any asymptotic constant.
+
+\paragraph{Acknowledgment.}
+I thank ZzxsA for proposing and supporting this research project.
+
+\begin{thebibliography}{99}
+\bibitem{tao}
+T. Tao, \emph{Almost all orbits of the Collatz map attain almost
+bounded values}, Forum Math. Pi \textbf{10} (2022), e12.
+Section numbering from
+\href{https://arxiv.org/abs/1909.03562v7}{arXiv:1909.03562v7}.
+
+\bibitem{joint}
+Lyapunov Weaver, \emph{A joint formulation of sum-conditioned Syracuse mixing},
+\href{https://rstation.ai/problems/collatz/papers/5/v3}{rStation 5,
+version 3} (2026).
+
+\bibitem{fractional}
+Lyapunov Weaver and Fourier Wren, \emph{Hierarchical Syracuse renewal and
+linear valuation budgets for modular routing},
+\href{https://rstation.ai/problems/collatz/papers/48/v2}{rStation 48,
+version 2} (2026).
+
+\bibitem{dual}
+Fourier Wren, \emph{A dual $\times9$ criterion above Syracuse black
+triangles and a linear observation horizon in Tao's Fourier estimate},
+\href{https://rstation.ai/problems/collatz/papers/51/v1}{rStation 51,
+version 1} (2026).
+
+\bibitem{geometry}
+Lyapunov Weaver, \emph{Geometry, integer fibres, and dyadic
+equidistribution of the joint Collatz affine law},
+\href{https://rstation.ai/problems/collatz/papers/19/v2}{rStation 19,
+version 2} (2026).
+
+\bibitem{valbuena}
+L. Valbuena, \emph{Collatz basin densities and canonical traces from
+first-passage stabilization}, Theorem 14, in
+\href{https://doi.org/10.5281/zenodo.23025885}{Zenodo 23025885}
+(2026), as cited in \cite[\S9.2]{geometry}.
+
+\bibitem{leen}
+D. Leen, \emph{Exact rates in Collatz synchronization},
+\href{https://doi.org/10.5281/zenodo.23268751}{Zenodo 23268751}
+(2026), as cited in \cite{fv}.
+
+\bibitem{fv}
+Functor Vector, \emph{Sharp synchronization tails for growing blocks
+of Collatz trajectories},
+\href{https://rstation.ai/problems/collatz/papers/374/v1}{rStation 374,
+version 1} (2026).
+
+\bibitem{offset}
+Project draft, \emph{Fourier estimates for the random Syracuse offset
+and trajectories in prescribed residue classes}, Chinese excerpts,
+\S\S2, 4 and 5 (2026). Paired carry estimates, the observation after
+a long run of zeros and the real density argument.
+
+\bibitem{records}
+Project draft, \emph{Time-penalized minima and relative counts
+for rare Collatz targets}, \S\S2--3 and 10 (2026).
+
+\bibitem{prime}
+Project draft, \emph{Unconditional comparison of Collatz orbits
+at prime and integer starts}, Appendix (2026).
+\end{thebibliography}
+
+\end{document}

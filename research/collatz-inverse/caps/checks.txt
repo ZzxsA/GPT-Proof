@@ -1,0 +1,20 @@
+$ python3 check.py
+caps, parameters, targets, visits, peak equalities: 50 8 7160 38763 458
++5 scaled visits, -1 true-height visits: 4107 1844
+
+$ python3 check_extra.py
+Local {'cases': 25885, 'kept': 24901, 'frontier': 12659, 'intermediate_cap_failure': 334}
+Cores {'actual_records': 5595, 'synthetic_records': 1504, 'accepted_empty_core': 1510, 'rejected': 3410, 'equal': 0}
+Merged synthetic dates 5040
+Renewal exact coefficients 343
+Spectral check (finite truncation only)
+ S      q      r*sigma   stability(+4)  max_block_l1   abs.err
+     16    306   0.0900186     0.90222986      0.667643    7.1e-15
+     64    665    0.129564     0.95808187      0.648407      8e-15
+    256    665    0.112741     0.97127343      0.569319    4.9e-15
+   1024    665    0.078215     0.99650669      0.581314    1.2e-14
+   4096    665    0.124304     0.99991832      0.592974    1.4e-14
+  16384    665    0.230108     0.99995861      0.618921    3.5e-14
+  65536  15601    0.384039     0.99997585      0.665989    1.3e-13
+ 262144  31867    0.475213     0.99998219      0.699787    1.1e-13
+1048576  79335    0.183632     0.99998485      0.646944      3e-13

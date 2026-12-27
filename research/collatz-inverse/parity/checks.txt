@@ -1,0 +1,17 @@
+$ python3 check.py
+16384 forward paths and inverse decompositions
+589611 pre-cut parities checked
+262833 inverse gaps checked
+429 empty gap words
+6000 unit roots in the offset test
+131072 quadrature points in the rearrangement test
+32764 affine words and endpoints checked
+All finite diagnostics passed.
+
+$ python3 check_residue.py
+Congruence pairs verified: 1495
+Affine numerators verified: 131068
+Rearrangement and Gaussian quadrature size: 65536
+
+$ python3 check_grid.py
+Rational grid check passed. Cycle length 29, odd count 17, minimum 103.

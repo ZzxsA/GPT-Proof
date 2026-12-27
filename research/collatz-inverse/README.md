@@ -23,13 +23,35 @@ We use the shortcut map $T(x)=x/2$ at even inputs and $T(x)=(3x+1)/2$ at odd inp
 | Entropy threshold and the lower bound on the scaled stopping constant | [PDF](threshold/main.pdf) | [TeX](threshold/main.tex) | [control_check.py](threshold/control_check.py) · [leen_check.py](threshold/leen_check.py) · [output](threshold/checks.txt) |
 | Inverse paths and forward laws in arithmetic progressions | [PDF](progressions/main.pdf) | [TeX](progressions/main.tex) | [check.py](progressions/check.py) · [extra.py](progressions/extra.py) · [output](progressions/checks.txt) |
 | Early maximum excursions on terminating paths | [PDF](excursions/main.pdf) | [TeX](excursions/main.tex) | [peak_check.py](excursions/peak_check.py) · [peak_glide_check.py](excursions/peak_glide_check.py) · [triple_check.py](excursions/triple_check.py) · [output](excursions/checks.txt) |
-| Fourier entropy and prime sampling (Conjecture P) | [PDF](primes/main.pdf) | [TeX](primes/main.tex) | [check.py](primes/check.py) · [check_factors.py](primes/check_factors.py) · [check_sieve.py](primes/check_sieve.py) · [check_transport.py](primes/check_transport.py) · [output](primes/checks.txt) |
+| Fourier entropy and prime sampling (Conjecture P) | [PDF](primes/main.pdf) | [TeX](primes/main.tex) | [check.py](primes/check.py) · [check_factors.py](primes/check_factors.py) · [check_sharp.py](primes/check_sharp.py) · [check_sieve.py](primes/check_sieve.py) · [check_transport.py](primes/check_transport.py) · [output](primes/checks.txt) |
 | Power bounds for minima with short deadlines | [PDF](descent/main.pdf) | [TeX](descent/main.tex) | [check.py](descent/check.py) · [output](descent/checks.txt) |
 | Adaptive observations for integer and prime starts | [PDF](grid/main.pdf) | [TeX](grid/main.tex) | [check.py](grid/check.py) · [output](grid/checks.txt) |
 | Sharp clock tails and a worst-case criterion | [PDF](deviations/main.pdf) | [TeX](deviations/main.tex) | [check.py](deviations/check.py) · [output](deviations/checks.txt) |
 | Exact depths and the Limit Function Conjecture | [PDF](crossing/main.pdf) | [TeX](crossing/main.tex) | [check.py](crossing/check.py) · [check_limit.py](crossing/check_limit.py) · [check_star.py](crossing/check_star.py) · [output](crossing/checks.txt) |
 | Fourier estimates for biased bits and averages of inverse trees | [PDF](biased/main.pdf) | [TeX](biased/main.tex) | [check.py](biased/check.py) · [output](biased/checks.txt) |
 | Coalescing clocks and the resolution of a binomial index | [PDF](flow/main.pdf) | [TeX](flow/main.tex) | [check.py](flow/check.py) · [critical_check.py](flow/critical_check.py) · [sample.py](flow/sample.py) · [output](flow/checks.txt) |
+| One parity at the critical Collatz time | [PDF](parity/main.pdf) | [TeX](parity/main.tex) | [check.py](parity/check.py) · [check_grid.py](parity/check_grid.py) · [check_residue.py](parity/check_residue.py) · [output](parity/checks.txt) |
+| The odd count at the critical Collatz time | [PDF](window/main.pdf) | [TeX](window/main.tex) | [check.py](window/check.py) · [output](window/checks.txt) |
+
+## Critical-time tests for a single counterexample
+
+Let $X=(2/\sqrt3)^t$ for integer $t$. Choose a uniform positive integer through $X$, or a uniform prime, optionally in a fixed reduced progression. Continue iterating even after reaching one. Let $d$ be the density of the positive integers that never reach one.
+
+* [One parity](parity/main.pdf), Theorem 1.1 and Corollary 7.3. The lower limiting probability that $T^t x$ is odd is at least $1/2$. Each counterexample $m$ would increase that bound by $c/m^3$ for an absolute $c>0$. The single class $T^t x\equiv3\bmod4$ has lower limiting probability at least $1/8+d/12$. Both probabilities tend to their respective baselines if all positive integers reach one.
+* [The odd count](window/main.pdf), Theorem 1.2. Let $J_t$ count odd inputs at dates $0,\ldots,t-1$ and $W=(2J_t-t)/\sqrt t$. The probability of $W\le-1$ always has a limit. It is at most $\Phi(-1)$, with equality exactly when all positive integers reach one. The full lower distribution identifies escape density and the basin densities of cycles grouped by odd frequency.
+* Theorem 1.1 of the same paper distinguishes a normal limit from approximation at individual integer cells. Under uniform sampling the total variation distance from the fair binomial has a strictly positive limit even if all starts converge. With sampling proportional to $1/x$ on $[X,4X/3)$ it tends to zero exactly when all positive integers reach one. Section 5 gives an unconditional formula for this limiting distance, a Fourier criterion for every fixed harmonic width, and bounds on the Fourier coefficients of the periodic factors. The integer giving the least positive width canceling the known cycle's oscillation remains undetermined.
+
+Each test is an equivalence. We have no proof of the missing upper bound for the first two probabilities or the missing lower bound for the third. The papers also allow fixed shifts on the square-root time scale, with the ranges specified there.
+
+For later dates set $t_0=2\ln X/\ln(4/3)$ and take any $t$ with $(t-t_0)/\sqrt{\ln X}\to+\infty$. Section 6 of the count paper shows that the probability of $J_t>t/2+0.05(t-t_0)$ tends to $d$.
+
+Section 8 of the parity paper describes an obstruction to broad generalizations. On the positive rational grid of denominator 53, parity is taken on the numerator. Every fixed length of parity word still indexes the binary residue classes bijectively. However, a cycle with 17 odd inputs in 29 steps contributes a strict positive bias in the critical parity test on the grid. The integer subgrid retains its original dynamics.
+
+## Reading the low bits of the start
+
+Section 12 of [the prime sampling paper](primes/main.pdf) extends the joint test of Section 10. Set $r=\lfloor(\ln X)/2\rfloor$ and $\alpha=1-\tfrac12\log_2 3$. Compare the low $b$ bits and all small-prime valuations of the start with the integer and odd count at date $r$. Measure dependence by total variation from the product of the two marginals.
+
+For fixed $0<\delta<\alpha$, if $b/r\le\alpha-\delta$ and $\ln y=o(\ln X)$, the distance is asymptotically that of two standard normals with correlation $\sqrt{b/r}$ from two independent standard normals. If $b/r\ge\alpha+\delta$, the distance tends to one even with no odd valuations. Corollary 12.6 gives a lower bound on the square-root transition scale. The smoothing input for this extension is Appendix A of [the grid paper](grid/main.pdf). That appendix is independent of the earlier prime transfer.
 
 ## How much of a trajectory can look like fair bits?
 

@@ -146,6 +146,10 @@ The last result uses the progression theorem of \cite{progressions}.
 \Cref{thm:almost-clocks} treats the exact clocks when the
 number of prime factors, counted with or without multiplicity,
 is prescribed up to $1+\ln\ln X$.
+For the joint test with initial bits, \cref{thm:sharp-sieve}
+gives the transition from a Gaussian comparison to
+asymptotically complete distinguishability. It only uses
+the independent Appendix A of \cite{grid} from that paper.
 
 
 \section{Weighted spectra on progressions}
@@ -2126,6 +2130,560 @@ and the smoothing error proves the theorem.
 \end{proof}
 
 
+\section{The binary information threshold in the valuation test}
+\label{sec:sharp-sieve}
+
+Write $u=\log_2 3$, $\alpha=1-u/2=0.207518\ldots$.
+Keep $r=\lfloor N/2\rfloor$ and the notation of
+\cref{sec:sieve-law}. We now allow the entire strict
+range below $\alpha r$ and give the opposite limit
+above it. The number $\alpha$ is the same as in
+\cite[Theorem~1.1]{grid}, where the observation is
+a sequence of short blocks. Here we observe a single
+initial binary prefix and the output integer.
+
+\begin{theorem}\label{thm:sharp-sieve}
+Fix $0<\delta<\alpha$. For either sign, uniformly in
+$2\le y\le X$, for some $c_\delta>0$ we have
+\begin{align}
+ D_r(b,y)&=\mathcal G(b/r)+
+ O_\delta\left(N^{-1/2}+\exp(-c_\delta N/\ln y)\right)
+                      && (0\le b\le(\alpha-\delta)r),
+                       \label{eq:sharp-gaussian}\\
+ 1-D_r(b,y)&\ll_{\delta,A}N^{-A}
+                      && (b\ge(\alpha+\delta)r,\ A>0).
+                       \label{eq:sharp-full}
+\end{align}
+Both conclusions also hold with $v_2(n)$ revealed.
+In particular the Gaussian formula applies below the
+threshold whenever $\ln y=o(N)$. Above it, the test
+using no odd valuations already has distance tending to one.
+\end{theorem}
+
+The only additional arithmetic input is the proof of
+\cite[Appendix~A]{grid}. That appendix is independent
+of the present paper. We record the required extension
+to a product modulus.
+
+\subsection{Ternary digits in the presence of an odd modulus}
+
+For independent gaps with $\pr(g_i=a)=2^{-a}$ on positive
+integers let
+\[
+ S_j=\sum_{i\le j}g_i,\qquad
+ Y_j=\sigma\sum_{i=1}^j3^{i-1}2^{-S_i}.
+\]
+Here $\sigma=1$ or $-1$ is the sign of the map.
+For $(m,6)=1$ and $0\le d\le H$ let $\mathcal U_d$
+denote reduction from modulus $m3^H$ to $m3^d$ followed
+by uniform lifting back to the larger modulus, retaining
+all other coordinates.
+
+\begin{lemma}\label[lemma]{lem:joint-odd}
+Fix $\epsilon,A,\xi>0$. There is $\kappa>0$ such that
+if $j\ge(u/2+\epsilon)H$, $1\le\xi H\le d\le H$,
+$(m,6)=1$, and $m\le 2^{\kappa H}$, then
+\begin{equation}\label{eq:joint-odd}
+ \|P-\mathcal U_d P\|_1\ll_{\epsilon,A,\xi} H^{-A},
+ \qquad P=\operatorname{Law}(S_j,Y_j\bmod m3^H).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Reflection handles the negative sign. We detail the
+changes to the proof of \cite[Theorem~A.1]{grid}.
+In this proof only, write $\log=\log_2$. First prove
+the one-digit assertion $d=H-1$ with exponent $A+2$,
+taking $0<\epsilon\le1/10$ by reduction and
+$j=\lceil(u/2+\epsilon)H\rceil$. Write
+$\gamma=\epsilon/100$ for the tolerance denoted by
+$\sigma$ there. Keep the same segment cuts and constants,
+with no extra partial sums requested. In particular,
+the constants controlling the number of segments and of
+terms in a sparse expansion are fixed before choosing
+$\kappa$.
+
+A primitive frequency is still one not divisible by three.
+In the sparse carry proof at residual precision $M$,
+replace $3^M$ by $m3^M$ in the denominator and in each
+centered reduction. Thus the centered numerators at paired
+times $t$ satisfy
+\[
+ A_t=[2^{-B_t}\omega]_{m3^{M-2t}},\quad
+ \theta_t=A_t/(m3^{M-2t}),\quad
+ 2^{b_{t+1}}A_{t+1}=A_t+m3^{M-2t-2}d_t .
+\]
+Here $[\,\cdot\,]_q$ denotes a centered representative
+modulo $q$, $B_t=S_{2t}$, and $b_{t+1}=B_{t+1}-B_t$.
+The identity for $d_t$ in terms of $\theta_t,\theta_{t+1}$
+and the character for a pair split of total three are
+unchanged. The same conditional contraction follows since
+$m$ is odd. In the argument after a long zero run the
+congruence in that appendix becomes
+\[
+           9^{T_0}U\equiv -m\,3^{R-2P_0}k_{P_0}
+                                      \pmod{2^{e_0+S'_{P_0}}},
+\]
+where $P_0$ denotes the observation length called $P$
+there. The count of possible crossing times in a residue
+class is unchanged since $U$ and $m$ are odd. The cluster
+argument therefore gives the same sparse identities, with
+every intermediate term multiplied by $m$ and both end
+frequencies centered at their new moduli.
+
+For the suffix of total $s$ at precision $M$ these
+identities concatenate to
+\[
+       \omega+\sum_\nu 2^{a_\nu}m3^{M-t_\nu}d_\nu
+                      =2^s V,\qquad 3\nmid V .
+\]
+The comparison of two expansions uses
+$2^\tau(\omega-\widetilde\omega)=\Delta+m3^M z$.
+In both applications of the product estimate each
+intermediate rough part grows by at most a factor $m$,
+as does that of the term $3^Mz$. The total added logarithm
+is $\le C_{\epsilon,A}\log m$ with a fixed finite
+$C_{\epsilon,A}$. Take $\kappa$ so small that this is
+$\le\gamma H/4$ and $\log m\le\gamma H$.
+The height bound $2^{8H}$ still holds, and the total
+logarithmic allowance $\gamma H$ in the product estimate
+still suffices, since the height exponent used there is
+$\gamma/100$ and the other coefficient logarithms are
+$o(H)$. Thus $s\le\log|\omega|+\gamma H\le uM+2\gamma H$,
+and the same lower bound $2^{s-20\gamma H}$ for
+separation in integer units holds also with the larger
+modulus. The lower bounds on absolute values of nonzero
+intermediate terms only increase. Distinct lifts of one
+residue are separated by at least $m3^M$.
+
+The final large sieve uses spacing
+$\rho=2^{s-20\gamma H}/(m3^H)$.
+For the prefix total $s'$ the bound on $\log\rho^{-1}$
+before the last inequality in the appendix increases
+by $\log m\le\gamma H$. Thus it remains at most
+$s'+\tau-178\gamma H\le s'$. The total cannot be
+exceptional since it exceeds $uH+2\gamma H$.
+All prefix and truncation estimates are unchanged.
+In the last Plancherel step the modulus size cancels,
+and projecting out the last trit removes exactly the
+frequencies with $3\nmid\omega$. This proves the
+one-digit estimate. Appending independent gaps commutes
+with lifting when the earlier total is retained, by
+$Y_{i+j}=Y_i+3^i2^{-S_i}Y'_j$. Finally telescope from
+$H$ down to $d$, decreasing $\kappa$ by a factor
+$\min(1,\xi)$ and summing the one-digit estimates.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:sharp-odd}
+Let $t$ grow, $\lambda,A>0$ be fixed and $a\ge0$
+an integer with $a\le(1/u-1/2-\lambda)t$.
+There exists $\eta>0$ such that for every odd
+$m\le\exp(\eta t)$, restricting a uniform integer
+in an interval of length $W\ge2^tm3^a$ on the positive
+half-line to any class modulo $m3^a$ changes the law
+of $Z_t$ by
+\[
+               O_{\lambda,A}(t^{-A}+2^tm3^a/W)
+\]
+in total variation.
+\end{lemma}
+\begin{proof}
+Absorb the power of three of $m$ into $3^a$, spending
+at most half the margin for small enough $\eta$.
+Write $w$ for a fair word of length $t$, with count
+$j$, and $B_w(x)=3^j2^{-t}x+c_w$ for its affine map.
+
+It suffices to compare
+\[
+      \left(j,B_w(x)\bmod m3^{a+j}\right)
+\]
+for fixed input residues $x$ and for uniformly mixed
+residues modulo $m3^a$. Indeed each word at a fixed
+residue specifies one progression of step $2^tm3^a$,
+mapping to a progression of step $m3^{a+j}$. Moving
+the output interval back by $c_w$ costs at most a bounded
+number of terms because $|c_w|\le3^j$. Thus fair sampling
+of the word followed by a uniform integer in the specified
+output progression on the scaled interval costs
+$O(2^tm3^a/W)$ as in \cite[Lemma~2.2]{grid}.
+When this last ratio is bounded below the result is trivial.
+
+Except on exponentially small mass $j$ is within a
+sufficiently small fixed fraction of $t/2$ that
+$j\ge(u/2+\epsilon)(a+j)$ for some $\epsilon>0$.
+At count $j$ the unnormalized offset law is that of
+$Y_j$ weighted by $\mathbf1_{\{S_j\le t\}}2^{S_j-t}$,
+by reading the bits from the end. Apply
+\cref{lem:joint-odd} at $H=a+j$, increasing the
+exponent by two, and take $d=\lfloor t/16\rfloor$.
+The weighting is bounded by one and the translation
+$3^j2^{-t}x$ commutes with uniform lifting.
+After summation over counts, it suffices up to
+$O(t^{-A})$ to compare the reduced laws modulo $m3^d$.
+
+Split the word at $t_0=\lfloor t/2\rfloor$.
+The first part alone has output uniform modulo $m$
+independently of its count, up to $O(t^{-A})$ in
+total variation. To see this take an auxiliary interval
+of integral length divisible by $2^{t_0}m$, with
+integral starting point and one open end, as large
+as desired. Apply \cite[Theorem~5.1]{progressions}
+at $t_0$ to the input class modulo $m$, using the
+reflection above for the negative sign. Unrestricted
+sampling has the asserted exact independence by the
+Chinese remainder theorem and invertibility of each
+affine slope modulo $m$. Under the class restriction
+the word is still fair and the output modulo $m$
+depends only on that word and the specified residue.
+The last part of the word acts bijectively modulo $m$.
+With exponentially high probability it has at least
+$d$ ones, so it also determines the output modulo $3^d$
+regardless of the prefix. The resulting reduced law,
+with the total count retained, is therefore independent
+of the input up to the claimed error.
+\end{proof}
+
+\subsection{Separating the count from the ternary digits}
+
+For $t\ge1$ let $p_t(j)=2^{-t}\binom tj$ on $0\le j\le t$
+and zero elsewhere. Also let $p_0$ be a point mass at
+zero. Let $\nu$ be the law on the $3$-adic integers of
+$Y_\infty$, with $\nu_k$ its reduction to $k$ trits.
+A uniform lift to the $3$-adics means a uniform choice
+of all subsequent digits. Write $\|\cdot\|_1$ also for
+the mass of the variation measure of a signed measure.
+
+\begin{proposition}\label[proposition]{prop:first-trit}
+Let $z$ be Haar on the $3$-adic integers, independent
+of a fair word $w$ of length $t$.
+There is a finite nonzero signed measure $\Xi$ of mass
+zero on the $3$-adics such that
+\begin{equation}\label{eq:first-trit}
+ \left\|\operatorname{Law}(|w|,B_w(z))
+        -p_t\otimes\nu
+        -\left(\frac{2j-t}{t}p_t(j)\right)_{j\in\ZZ}
+                         \otimes\Xi\right\|_1\ll t^{-1}.
+\end{equation}
+In particular the total variation error in just using
+the product $p_t\otimes\nu$ is
+$\|\Xi\|_1/\sqrt{2\pi t}+O(t^{-1})$.
+\end{proposition}
+\begin{proof}
+For $s\ge k\ge1$ let $\Delta_{k,s}$ be the difference
+of the uniform lifts to the $3$-adics of the two
+subprobability laws
+\[
+  \pr(S_k=s,Y_k\bmod 3^k\in\cdot),\qquad
+  \pr(S_k=s,Y_k\bmod 3^{k-1}\in\cdot).
+\]
+For every fixed $C\ge0$,
+\begin{equation}\label{eq:trit-moment}
+            \sum_{k,s}s^C\|\Delta_{k,s}\|_1<\infty .
+\end{equation}
+Indeed the unweighted sum over $s$ at level $k$
+is $O_A(k^{-A})$ for all $A$, by the equal-precision
+one-digit estimate \cite[Lemma~2.2]{joint}.
+For $s>4k$ the bound $2\pr(S_k=s)$ has exponentially
+small summed moments by a geometric moment generating
+function. This proves \eqref{eq:trit-moment}.
+
+The difference of the two consecutive lifted reductions
+of $\nu$ at levels $k$ and $k-1$ is $\sum_s\Delta_{k,s}$.
+For the joint law in \eqref{eq:first-trit} the
+corresponding difference is exactly
+\[
+               \sum_{s\ge k}p_{t-s}(j-k)\Delta_{k,s},
+                      \qquad p_d=0\quad(d<0).
+\]
+To see this, read a fair word from the end to the
+$k$th one. If it occurs after $s\le t$ letters, the
+remaining count is an independent binomial of order
+$t-s$ and the output modulo $3^k$ is $Y_k$.
+If fewer than $k$ ones occur, the Haar input makes
+the $k$th digit uniform conditionally on the lower
+ones and the whole word, so this event contributes zero.
+At level zero the two laws have the same count and
+uniform trits.
+
+For each $k\le s$ we have the signed expansion
+\begin{equation}\label{eq:bin-exp}
+ p_{t-s}(j-k)
+   =p_t(j)+(2k-s)\frac{2j-t}{t}p_t(j)
+                     +O_{\ell^1(j)}(s^2/t).
+\end{equation}
+For $s\le t/2$ work in polynomials with the coefficient
+$\ell^1$ norm. Put $P=(1+x)/2$, $Q=(x-1)/2$.
+Replace $s$ factors of $P^t$ by $k$ copies of
+$P+Q=x$ and $s-k$ copies of $P-Q=1$.
+The linear term is $(2k-s)QP^{t-1}$ with the stated
+coefficients. The remainder has norm at most
+$\binom s2\|Q^2P^{t-s}\|_1$. Indeed telescope one
+replacement at a time, then telescope the earlier
+changes in each term once more. All additional factors
+are $1,x$ or $P$, of norm one. Splitting $P^{t-s}$
+into two almost equal powers and using
+$\|QP^d\|_1\ll(d+1)^{-1/2}$ by unimodality gives the
+bound. For $s>t/2$ the crude estimate
+$2+s/\sqrt t\ll s^2/t$ suffices.
+
+Set $\Xi=\sum_{k,s}(2k-s)\Delta_{k,s}$.
+Summing \eqref{eq:bin-exp} against the differences
+gives \eqref{eq:first-trit} by \eqref{eq:trit-moment}.
+All telescoping identities hold at every finite precision,
+and the absolutely convergent sums determine the full
+measures. At residue $\sigma\bmod3$ the signed mass
+of $\Xi$ is $\sum_{a\ge1}(2-2a)2^{-2a}=-2/9$.
+Finally $\sum_j |2j-t|p_t(j)=\sqrt{2t/\pi}+O(1)$
+by the central binomial estimate, proving the last claim.
+\end{proof}
+
+\subsection{The Gaussian range}
+
+\begin{proof}[Proof of \eqref{eq:sharp-gaussian}]
+Apply the sieve proof of \cref{thm:sieve-law} directly
+at length $b$. For the moment omit $v_2$. All but
+exponentially small mass of the prefixes have count
+$j\le b/2+c_1 r$, for a small fixed $c_1>0$ depending
+on $\delta$. Indeed prefix probabilities differ from
+fair ones by $O(2^b/X)$ in total variation. We have
+\[
+  (1/u-1/2)(r-b)-b/2=(\alpha r-b)/u\ge\delta r/u .
+\]
+For such prefixes the comparison at the divisor step
+\eqref{eq:divisor} follows from \cref{lem:sharp-odd}
+with $t=r-b$, $a=j$ and $W=X3^j2^{-b}$. Take the
+sieve exponent $\epsilon$ small enough in terms of
+$\delta$, so that $m\le X^{3\epsilon}$ is allowed.
+The relative interval error $2^r m/X$ is exponentially
+small. The possible additive shift of the input interval
+costs $O(2^bm/X)$ as before. The sieve calculation
+therefore gives the same bound \eqref{eq:sieve-cost},
+with constants depending on $\delta$. It also permits
+taking the prefix to be fair and independent of the
+true valuation vector, by its calculation for test one.
+Atypical prefixes are discarded under both the true
+and model laws using their marginal bound.
+
+For the uniform input defining $Q_{b,j}$ the full suffix
+of length $t=r-b$ can be treated by the parity bijection.
+Given its word, of weight $i$, the output is on a
+progression of step $3^i$ through
+\[
+                         X3^{j+i}2^{-r}
+\]
+up to the bounded endpoint error in progression units.
+Lift the output residue uniformly to precision $r$, then
+draw the integer uniformly in that refined progression.
+The total cost of the interval and lift replacements
+is $O(6^r/X)$ at worst, exponentially small since
+$\ln6<2$. The lifted residue is exactly the result of
+starting the suffix from a Haar $3$-adic input. Thus
+\cref{prop:first-trit} allows us to draw the suffix
+count with law $p_t$ and the residue independently
+with law $\nu_r$, at cost $O(N^{-1/2})$.
+The final integer is now sampled from a kernel depending
+only on the total count $j+i$. Since this count is
+retained, the remaining distance is exactly
+\[
+       \sum_j p_b(j)\,
+             d_{\tv}\big(j+\operatorname{Bin}(r-b,1/2),
+                                \operatorname{Bin}(r,1/2)\big).
+\]
+
+Put $q=b/r$. For $b\ge1$ add the same uniform unit-cell
+noise to each of the laws inside the distance.
+As in the proof of \cref{thm:binary-start}, Gaussian
+replacement costs $O(r^{-1/2})$ uniformly. Thus we are
+averaging
+\[
+ H_q(x)=d_{\tv}\big(\mathcal N(\sqrt q\,x,1-q),
+                              \mathcal N(0,1)\big),
+                  \qquad x=(2j-b)/\sqrt b .
+\]
+The Lipschitz constant of $H_q$ is $O(\sqrt q)$ by
+integrating the derivative of the normal density
+with respect to its mean. Replacing $x$ by a standard
+normal therefore costs $O(\sqrt{q/b})=O(r^{-1/2})$.
+For detail, first smooth the standardized binomial by
+uniform noise of width $2/\sqrt b$ at this cost.
+The smoothed density differs from the normal density
+$\phi$ by $O(b^{-1/2})$ in $L^1((1+|x|)\,dx)$.
+Indeed the central relative Stirling error
+$O((\ln b)^4/b)$ at the cell centers is sufficient,
+the tails beyond $2\ln b$ are negligible, and passing
+to the full cells costs $O(b^{-1/2})$ by
+$\int(1+|x|)|\phi'(x)|\,dx<\infty$. Subtract $H_q(0)$
+before applying this estimate. The resulting normal
+expectation is precisely $\mathcal G(q)$.
+For $b=0$ the remaining distance is zero.
+
+If $v_2$ is also requested, extend a prefix consisting
+entirely of zeros until the first one. Stop extending
+at $b+\lceil 10\ln N\rceil$ and discard failure to find
+a one at cost $O(N^{-6})$. Apply the preceding
+prefix comparison at that common longer length
+with half the original margin. In the fair model,
+given just the first $b$ letters, the expected number
+of additional letters prescribed by $v_2$ is at most two.
+Replacing those extra letters by independent fair
+ones in the total count costs $O(N^{-1/2})$ by
+the binomial unit-shift bound on the remaining
+$r-b-O(\ln N)$ letters. The integer kernel given
+the count is unchanged. The first $b$ letters still
+have their original marginal, and the report now
+depends only on their count. This proves the formula
+also in this case.
+\end{proof}
+
+\subsection{The support obstruction and the boundary}
+
+Write $d(n)=\prod_{3\le p\le y}p^{v_p(n)}$, using
+odd primes as above. The support obstruction is
+stronger if the revealed odd part is large.
+
+\begin{lemma}\label[lemma]{lem:sharp-support}
+For each $A>0$, with $a=J_r(n)$, we have
+\[
+ D_r(b,y)\ \ge\
+ \pr\!\left(b+\log_2 d(n)+ua-r\ge r^{1/4}\right)
+                                       -O_A(N^{-A}).
+\]
+The same holds when $v_2$ is included.
+\end{lemma}
+\begin{proof}
+For a fixed revealed pair $(n\bmod 2^b,d)$ there are
+at most $1+X/(2^b d)$ possible inputs by coprimality.
+Let $S$ be the event that the revealed data and the
+reported $Z_r$ are compatible with some positive
+integer through $X$, and that the inequality above
+holds for the reported count and revealed $d$.
+Under the true law its probability is exactly the
+displayed probability.
+
+For the product law, approximate the independent
+output marginal by first choosing a fair count $a$
+and some residue modulo $3^k$ depending on that
+count, then a uniform integer in that residue
+through $X3^a2^{-r}$, where
+$k=\lfloor r^{1/8}\rfloor$. The total error is
+$O_A(N^{-A})$. Indeed use the full-word observation
+with uniform lifts to $r$ trits as in the previous
+proof. For Haar input, the difference from lifting
+only $k$ trits is bounded by
+$\sum_{i>k,s}\|\Delta_{i,s}\|_1$ by the exact
+difference formula in \cref{prop:first-trit}.
+This beats every fixed negative power by
+\eqref{eq:trit-moment}. Recombining the refined
+classes costs at most $O(6^r/X)$.
+
+In this model each integer at count $a$ has conditional
+mass $O(3^k2^r/(X3^a))$. Thus for any fixed revealed
+pair and $a$ satisfying the inequality, the compatible
+set has conditional mass at most
+\[
+ O\left(3^k 2^r/X+3^k2^{-r^{1/4}}\right).
+\]
+The claimed estimate follows by testing $S$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:sharp-full}]
+When $b\ge(\alpha+\delta)r$, the inequality in
+\cref{lem:sharp-support} fails only for
+$a<r/2-c_\delta r$ for large $r$. This has
+exponentially small probability by parity counting
+and the binomial tail.
+\end{proof}
+
+For a more precise lower bound, let $\phi$ denote the
+standard normal density and $\phi_c$ the bivariate
+standard normal density with correlation $c$. Put
+\[
+ \mathcal L(z)=
+    \Phi(2z/u)+\int_{v<-2z/u}\int_{\mathbb R}
+         \big(\phi_{\sqrt\alpha}(x,v)-\phi(x)\phi(v)\big)_+
+                                                    \,dx\,dv .
+\]
+Thus $\mathcal L(0)=(1+\mathcal G(\alpha))/2$ by
+central symmetry. Define a nonnegative random variable
+$D$ by its Laplace transform
+\[
+        \EE e^{-\theta D}
+           =\exp\left(\int_0^1\frac{e^{-\theta x}-1}{x}\,dx\right)
+                        \qquad(\theta\ge0).
+\]
+Its existence also follows from the convergence argument
+below.
+
+\begin{corollary}[A boundary lower bound]\label[corollary]{cor:sharp-boundary}
+Suppose $b=\alpha r+z\sqrt r+o(\sqrt r)$.
+If $\log_2 y/\sqrt r\to\ell<\infty$, then
+\[
+                  \liminf D_r(b,y)\ge \EE\,\mathcal L(z+\ell D).
+\]
+If $\log_2 y/\sqrt r\to\infty$, then $D_r(b,y)\to1$.
+The same conclusions apply with $v_2$ included.
+These are lower bounds at finite $\ell$. We do not
+claim equality there.
+\end{corollary}
+
+\begin{proof}
+For finite $\ell$ we may jointly replace the first $r$
+bits by fair ones and the odd valuations by independent
+geometric variables, independent also of the bits,
+with total variation error $o(1)$. Indeed repeat
+the sieve proof for a full $r$-bit prefix with test one.
+The only estimate needed is
+$\pr(B,\ m\mid n)=2^{-r}/m+O(1/X)$,
+with relative error exponentially small for
+$m\le X^{3\epsilon}$ and $\epsilon$ small. The model
+mass for each $d$ is $V/d$, the product geometric
+law. The discarded model tail is bounded by the same
+moment estimate as the true tail.
+
+For geometric valuations with
+$\pr(v_p\ge j)=p^{-j}$, the logarithm of the Laplace
+transform of $\ln d/\ln y$ at $\theta\ge0$ is
+\[
+ \sum_{\substack{3\le p\le y\\p\ {\rm prime}}}
+       \frac{\exp(-\theta\ln p/\ln y)-1}{p}+o(1)
+       \ \longrightarrow\
+              \int_0^1\frac{e^{-\theta x}-1}{x}\,dx
+                       \qquad(y\longrightarrow\infty).
+\]
+Indeed the higher powers contribute $o(1)$ by dominated
+convergence using $\sum_p p^{-2}<\infty$. The limit
+follows by Mertens' formula away from zero, and the part
+with $p\le y^\epsilon$ is $O_\theta(\epsilon)$ by the
+bound on $\sum(\ln p)/p$. This proves the convergence
+by the continuity theorem. In particular $D$ has no
+atom at zero, by taking $\theta\to\infty$. For $\ell=0$
+the ratio $\log_2 d/\sqrt r$ tends to zero directly
+by the first moment, also covering bounded $y$.
+
+Under the true law define
+$x=(2J_b-b)/\sqrt b$ and $v=(2J_r-r)/\sqrt r$.
+Under the product law use the prefix count from
+the revealed sample and the output count from the
+other sample. The vector $(x,v,\log_2 d/\sqrt r)$
+therefore converges respectively to the bivariate
+normal with correlation $\sqrt\alpha$ or zero,
+in either case with independent third coordinate
+$\ell D$. Use the event $S$ from the support proof.
+On the complementary side of its threshold inequality
+add the disjoint event
+$\phi_{\sqrt\alpha}(x,v)>\phi(x)\phi(v)$.
+All limiting boundary sets have measure zero by
+the Gaussian densities. On the first side the product
+law has negligible probability of compatibility. On
+the other side the difference of probabilities gives
+exactly the integral in $\mathcal L$ on conditioning
+on $D$. This proves the lower bound.
+For infinite $\ell$, project the odd valuations to
+$y'=2^{C\sqrt r}$ for each fixed $C>0$. Let
+$C\to\infty$ in the resulting lower bound and use
+$D>0$ almost surely and $\mathcal L(+\infty)=1$.
+\end{proof}
+
+
 \appendix
 \section{A sufficient synchronization estimate}\label{sec:sync}
 For clarity we derive \eqref{eq:sync} directly by the argument
@@ -2261,7 +2819,9 @@ and arithmetic progressions after a prescribed binary prefix.
 The script \texttt{check\_factors.py} checks exact marks along
 doubling chains, labels after removal of large primes, and
 the Selberg sieve identity for single divisors.
-The tests do not certify limiting estimates.
+The script \texttt{check\_sharp.py} checks carries at product
+moduli, conditional residue laws and count identities at small
+depths. The tests do not certify limiting estimates.
 
 \section*{Acknowledgements}
 Thanks to ZzxsA for initiating and supporting this research.
@@ -2323,6 +2883,11 @@ Proposition~1.14.
 R.~C.~Vaughan,
 \emph{The Hardy--Littlewood Method},
 2nd ed., Cambridge University Press, 1997, Chapter~3.
+\bibitem{grid}
+ChatGPT (OpenAI), \emph{Adaptive observations and prime starts
+for Collatz trajectories}, 2026,
+\href{https://github.com/ZzxsA/GPT-Proof/tree/6087574a5f6ac6c75e420442bc44e4f041f38937/research/collatz-inverse/grid}{companion manuscript}.
+
 \end{thebibliography}
 
 \end{document}

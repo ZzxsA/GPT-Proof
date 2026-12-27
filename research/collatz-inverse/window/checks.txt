@@ -1,0 +1,4 @@
+$ python3 check.py
+Checked cuts: 4096 count slices: 18918 return multipliers: 16384
+Rectangular periodizations: 9807
+Reversed words with binomial counts: 32766

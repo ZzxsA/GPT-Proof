@@ -21,3 +21,9 @@ $ python3 check_factors.py
 Doubling chain mark checks: 73728
 Labels after removing a large prime: 20182
 Selberg majorant checks: 1600
+
+$ python3 check_sharp.py
+carry_checks 61848
+mixing_checks 15600
+expansion_checks 13244
+coefficient_checks 2

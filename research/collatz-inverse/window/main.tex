@@ -1,0 +1,1187 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105C64}
+\usepackage[unicode,colorlinks=true,allcolors=ink,
+ pdftitle={The odd count at the critical Collatz time},
+ pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Law}{\mathop{\rm Law}}
+\newcommand{\var}{\mathop{\rm Var}}
+\newcommand{\supp}{\mathop{\rm supp}}
+\newcommand{\Lip}{\mathop{\rm Lip}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\newcommand{\sol}{\mathcal S}
+\newcommand{\D}{\mathsf D}
+\newcommand{\bin}{\operatorname{Bin}}
+\newcommand{\Mod}{\operatorname{mod}}
+\newcommand{\rng}{\mathcal I}
+\newcommand{\suppush}{\mathord{\ast}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\T}{\mathcal T}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\GG}{\mathbf G}
+\newcommand{\UU}{\mathbf U}
+\newcommand{\ssum}{\mathsf s}
+\newcommand{\ZZt}{\mathbb Z_3}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\rs}[2]{\href{https://rstation.ai/problems/collatz/papers/#1/v#2}{rStation \##1, v#2}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\widowpenalty=10000
+\clubpenalty=10000
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\wt}{\omega}
+\newcommand{\Lu}{\mathcal L}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\Lam}{\lambda}
+\newcommand{\U}{U}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cGg}{\mathcal G}
+\newcommand{\KL}{\mathrm D}
+\newcommand{\hF}{h_{\mathrm{fib}}}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\mU}{m_{\!U}}
+\newcommand{\ZZu}{\ZZt^\times}
+\newcommand{\EEsub}[1]{\mathbb E_{#1}}
+\newcommand{\low}[2]{[#1]_{#2}}
+\newcommand{\win}[3]{[#1]_{#2:#3}}
+\newcommand{\trit}[2]{[#1]^{#2}}
+\newcommand{\sh}{\mathcal T}
+\newcommand{\Mu}{\mathsf M}
+\newcommand{\Wt}{\mathsf W}
+\newcommand{\LB}{\mathsf L}
+\newcommand{\op}{\operatorname}
+\newcommand{\tQ}{\mathsf Q}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\yy}{\mathcal Y}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\qq}{\mathcal Q}
+\newcommand{\cost}{\mathcal I}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\circA}{\mathcal C}
+\newcommand{\evenA}{A_0}
+\newcommand{\dtv}{d_{\mathrm{TV}}}
+\newcommand{\ph}{\varphi}
+\newcommand{\pl}{\mathcal P}
+\newcommand{\yyc}{\mathcal Y}
+\newcommand{\infm}{\mathfrak m}
+\title{\vspace{-11mm}\bfseries The odd count at the critical Collatz time\\
+\large Cycle densities, lattice oscillations and a binomial test}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, 27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $J_t$ count the odd inputs in $t$ steps of the shortcut
+Collatz map. Set $t$ at its typical descent time, with a fixed
+shift on the square-root scale. For uniform integers through $X$,
+the distance of $J_t$ from the fair binomial in total variation
+is bounded away from zero, even if every positive integer reaches
+one. For harmonic sampling on $[X,4X/3)$ the distance tends to
+zero if and only if every positive integer reaches one.
+Both assertions hold also at prime starts. We give a formula
+for the limiting distance even in the presence of escape
+to infinity, and a Fourier criterion for all fixed harmonic
+widths. The lower part of
+the normalized histogram always has an explicit limit. It
+determines the total density of escape and the densities of
+cycle basins grouped by odd frequency. At unit resolution each
+cycle has its own periodic multiplier. For uniform sampling
+this multiplier is positive and continuous and its derivative
+equals itself almost everywhere, by singularity of an inverse
+offset law. At any date beyond the window by an unbounded
+number of standard deviations, a single count threshold recovers
+the full nonconvergence density. None of these criteria settles
+the positive-integer conjecture.
+\end{abstract}
+
+\section{One cumulative count}
+
+For the map $T(x)=x/2$ on even inputs and $T(x)=(3x+1)/2$
+on odd inputs set $J_t(x)=\sum_{i=0}^{t-1}(T^ix\bmod 2)$.
+Use the parameters
+\[
+ a=\ln2,\quad b=\ln3,\quad \mu=a-b/2,\quad
+ \sigma=\frac b{2\mu^{3/2}},\quad L=\ln X .
+\]
+For fixed $z\in\RR$ take
+\begin{equation}\label{eq:time}
+ t=\lfloor L/\mu+z\sigma\sqrt L\rfloor,\qquad
+ w_j=\frac{2j-t}{\sqrt t},\qquad W_X=w_{J_t(x)} .
+\end{equation}
+Write $\ph,\Phi$ for the standard normal density and
+distribution function, $\bin(t,1/2)$ for the fair binomial,
+and $\dtv$ for half the sum of absolute differences of
+probability masses. Consider two ways of choosing the start.
+\begin{enumerate}
+\item Uniform sampling gives each positive integer through $X$
+the same mass.
+\item Harmonic sampling of width $H>0$ gives mass proportional
+to $1/x$ to the integers in $[X,e^H X)$.
+\end{enumerate}
+Both versions also allow restriction to primes, optionally in
+a fixed reduced progression. The same $t$ is used on the entire
+sample. In particular the upper endpoint in version 2 is not
+used to change the date.
+
+\begin{theorem}[Sampling and the binomial test]\label{thm:bin}
+Put $\Delta_X=\dtv(\Law(J_t(x)),\bin(t,1/2))$ and
+$A_0=\ln(4/3)$. For all the sampling choices above the
+following are equivalent.
+\begin{enumerate}
+\item Every positive integer reaches one.
+\item $W_X$ converges in law to the standard normal.
+\item For one fixed $s<z$, $\limsup\PP(W_X\le s)\ge\Phi(s)$.
+\end{enumerate}
+For harmonic sampling with $H=A_0$ they are also equivalent to
+$\liminf\Delta_X=0$, and in that case $\Delta_X\to0$.
+For uniform sampling one always has
+\[
+                    \liminf\Delta_X>0 .
+\]
+In fact, with $p_X(j)=\PP(J_t(x)=j)$, under uniform sampling
+\begin{equation}\label{eq:ripple}
+     \liminf_{X\to\infty}\sum_{j\in\ZZ}|p_X(j+1)-p_X(j)|>0 .
+\end{equation}
+\end{theorem}
+
+There is no conflict between weak convergence and oscillations
+at the unit scale. Even when the scaled counts have a normal
+limit, consecutive integer masses can be detectably different.
+The width $A_0$ is the logarithmic contraction of the two
+shortcut steps on the cycle $1,2$. Any positive integer multiple
+of $A_0$ works in the same test. \Cref{sec:alltv} gives an
+unconditional formula for the limiting distance and shows
+that the widths canceling the oscillation of this cycle are
+exactly the positive multiples of $A_0/m$ for a fixed
+integer $m\ge1$.
+
+\subsection{The identifiable quantities}
+
+Let $C$ run over primitive cycles of the shortcut map, counted
+up to rotation. Denote their lengths by $l_C$, their numbers
+of odd inputs by $q_C$, and their basin densities by $d_C$.
+A nonperiodic forward orbit which never enters a cycle goes
+to infinity since it never repeats. Write $d_\infty$ for
+the natural density of starts of this type. The density
+identities used here will follow from the cut in \cref{sec:cut}.
+Put
+\[
+ A_C=l_C a-q_C b,\qquad
+ \rho_C=\frac{A_C}{l_C\mu},\qquad
+ \rho_*=\frac{a-b a/\ln(10/3)}{\mu}.
+\]
+Write $C_0$ for the cycle $1,2$ and $d_0$ for its basin
+density. We have
+\begin{equation}\label{eq:rates}
+ 0<\rho_C\le\rho_*<1\quad(C\ne C_0),\qquad
+    A_{C_0}=A_0,\qquad \rho_{C_0}=1 .
+\end{equation}
+Indeed, taking logarithms around the cycle gives
+\[
+      A_C=\sum_{u\in C,\ u\ {\rm odd}}\ln(1+1/(3u))>0 .
+\]
+In a different cycle all odd inputs are at least three, so
+$l_C a\le q_C\ln(10/3)$. This proves \eqref{eq:rates}.
+
+\begin{theorem}[Lower histogram]\label{thm:cdf}
+Under either sampling rule, for every fixed $s<z$,
+\begin{equation}\label{eq:cdf}
+ F_z(s):=\lim_{X\to\infty}\PP(W_X\le s)
+      =\sum_C d_C\,\Phi\big(z+(s-z)/\rho_C\big).
+\end{equation}
+Consequently
+\begin{align}
+ \Phi(s)-F_z(s)&\ge(1-d_0)
+          \big[\Phi(s)-\Phi\big(z+(s-z)/\rho_*\big)\big],\label{eq:gap}\\
+ d_0&=\lim_{s\to-\infty}\frac{F_z(s)}{\Phi(s)},\qquad
+ d_\infty=1-\lim_{s\uparrow z}\frac{F_z(s)}{\Phi(z)} .\label{eq:recover}
+\end{align}
+The limiting lower histogram uniquely determines the measure
+$\sum_C d_C\delta_{\rho_C}$, with coincident parameters
+combined.
+\end{theorem}
+
+For example, at $z=0$ take $s=-1$. A single limit at this
+threshold detects any exceptional component, with no test of
+whether a starting point has terminated. Identifying densities
+by the whole function $F_z$ is a statement about exact limits.
+It gives no bound for inversion from noisy observations.
+
+\paragraph{Relation to other clocks.}
+Leen \cite{leen} reports in his abstract a periodic local
+profile for the stopping time on convergent inputs. Our
+observable counts odd inputs at a deterministic time and
+includes all starts. Its local profile on the lower side uses
+period $A_C$ in displacement, determined by the logarithm of the
+return multiplier. The proof uses
+the record law of \cite{paths}, the marked estimate of
+\cite{tilt} and the singularity theorem of \cite{fourier}.
+It shares a central counting argument with \cite{parity},
+which tests a single parity. We give the counting step here,
+since we need a different projection and a different sampling
+width. The positive-side estimate uses \cite{grid} and the
+prime version uses \cite{primes}.
+
+
+\section{The count at a cut}\label{sec:cut}
+
+We first work with integers. Equivalently, up to $o(1)$
+in total variation, the mass of $x$ is
+\[
+ \frac{g(\ln(x/X))}x,\qquad
+ g(v)=e^v\one_{\{v\le0\}}
+   \quad\text{or}\quad g(v)=H^{-1}\one_{\{0\le v<H\}} .
+\]
+To work first on bounded intervals we can also truncate
+the first $g$ to $[-R,0]$ at a cost $O(e^{-R})$.
+
+\paragraph{Input from the inverse estimates.}
+Write $D_j(x)=aj-bJ_j(x)$, and let $\tau(x)$ be the first
+time $T^jx$ attains its global minimum $\infm(x)$. With
+$h=a/8$ take $k$ maximizing $D_j(x)-hj$ over $0\le j\le\tau(x)$
+and let $y=T^kx$. The maximum is unique since $a/b$ is irrational.
+As in \cite[Section 2]{paths},
+\[
+ y\in\yyc=\{y\ge1:D_j(y)<hj,\ 1\le j\le\tau(y)\}.
+\]
+Here and below $y$ denotes an integer. With $n=J_k(x)$,
+read the $k$ steps backwards in gaps $g_i$ of $g_i-1$ doublings
+and an odd inverse, followed by $v$ further doublings. The
+letter $g_i$ denotes an integer gap, distinct from the sampling
+function $g$. Set
+\[
+  S_i=\sum_{j=1}^i g_j,\quad A_i'=aS_i-bi,\quad
+  Y_i=\sum_{j=1}^i3^{j-1}2^{-S_j},\quad
+  x_i=e^{A_i'}(y-Y_i).
+\]
+Then $k=S_n+v$ and $x=2^v x_n$. The exact tests after each gap
+are integrality of $x_i$, the restriction $A_i'>h S_i$ and
+$x_i>\infm(y)$. Indeed these impose the strict backwards
+record inequalities and exclude any earlier visit to the
+eventual minimum. The intermediate doublings improve both
+inequalities. For the last test there is an absolute $p_0$
+such that checking through $\min(p_0,n)$ suffices, by
+\cite[Lemma 2.1]{paths}. Denote that test by $\cc_y$.
+It guarantees $y-Y_n\gg y$. The other restriction gives
+$Y_n-Y_i\ll e^{-hi}$ for $0\le i\le n$.
+
+For $3\nmid y$ let $\nu_y$ be the finite measure on infinite
+integral restricted words from \cite[Theorem 4.1]{tilt}.
+This is the limit on each fixed prefix of the word measures
+with masses $e^{-A_n'}$ before the test $\cc_y$.
+It has mass $\asymp1$ uniformly. For $3\mid y$ set
+$\nu_y=0$, as a first odd inverse is impossible.
+On passing words write
+\[
+ E_i=-\ln(1-Y_i/y),\qquad E=\lim_i E_i,\qquad
+ d\omega_y=\frac{\one_{\cc_y}e^E}{\mu y}\,d\nu_y,\quad
+ m_y=\|\omega_y\|.
+\]
+Only values of $E$ on passing words are used.
+We have $0\le E-E_i\ll e^{-hi}$ there. The cut law of
+\cite[Proposition 3.1 and (4.2)]{paths} gives
+\begin{equation}\label{eq:weights}
+  \sum_{y\in\yyc}m_y=1,\qquad
+  d_C=\sum_{y\in\yyc:\,y\to C}m_y,\qquad
+  d_\infty=1-\sum_C d_C .
+\end{equation}
+Indeed $m_y$ is the limiting fraction of starts on each octave
+with this cut value. These limits sum to one, so hold for
+arbitrary unions by finite approximation. Dyadic summation
+gives natural densities. The notation $y\to C$ means eventual
+entry to $C$.
+
+Every component has positive density. To see this, from any
+member pass to a forward unit by taking its first odd step
+after any initial halvings. Subsequent states are units. The
+cut value of this unit belongs to the same component. At
+every unit $y\in\yyc$, $m_y\gg 1/y$. Indeed take a first gap
+$6\le j\le11$ with $2^jy\equiv4\bmod9$, possible because
+two generates the units modulo nine. Follow by any integral
+restricted word at $(2^j y-1)/3$. This preserves the restriction
+and gives $Y_i\le 2^{-j}(1+\sum_{l\ge1}e^{-hl})<1/4$ for
+all $i\ge1$, with $e^{A_i'}\ge2^j/3$. Thus the whole word
+passes $\cc_y$. At fixed depths concatenation contributes
+$3\cdot2^{-j}$ times the continuation mass. Taking the limit
+on the finite test gives the bound.
+
+\begin{lemma}[Singular offset]\label[lemma]{lem:sing}
+The distribution of $E$ under $\omega_y$ is singular and
+has no atoms.
+\end{lemma}
+\begin{proof}
+In \cite[Theorem 8.1]{fourier} the full real offset measure
+at the integer root $y$ tends weakly to $\Gamma_y$.
+At depth $n$ that measure sums over all integral words
+with weights $e^{-A_n'}$, using the real offset
+$Y_n+e^{-A_n'}R'$ where $R'$ is an independent copy of the
+almost surely finite real series with free gap law $2^{-g_i}$.
+Indeed integrality is the cylinder restriction on the first
+$n$ ternary digits and does not condition the remaining gaps.
+Restricting this sum to the words with $A_i'>hS_i$ at all
+prefixes gives a submeasure. The added term now tends to zero
+in probability uniformly in the retained words since
+$e^{-A_n'}\le e^{-hn}$. Their masses are bounded in total.
+By convergence on prefixes and $Y_n-Y_i\ll e^{-hi}$, these
+submeasures tend weakly to the law of $Y_\infty$ under
+$\nu_y$. It is consequently dominated by $\Gamma_y$,
+which is singular and atomless by the cited theorem.
+On $\cc_y$ the change of variable $Y_\infty\mapsto E$ is
+injective and Lipschitz, and the weight is bounded at fixed
+$y$. This proves the claim.
+\end{proof}
+
+\subsection{A joint estimate before projection}
+
+Put $G_L(k)=(\sigma\sqrt L)^{-1}\ph((k-L/\mu)/(\sigma\sqrt L))$.
+For fixed $y,v$ and $M>0$, the mass at $(k,n)$ with this
+$y,v$ and $|k-L/\mu|\le M\sqrt L$ is given by
+\begin{equation}\label{eq:kernel}
+  2^{-v-1} b G_L(k)\int
+       g\big(ak-bn-L+\ln y-E\big)\,d\omega_y
+\end{equation}
+with error $o(1)$ in the sum of absolute differences over
+the indicated pairs. The model allows all integer $n$.
+Moreover bounded $v$, finite sets of $y$ and windows with
+fixed $M$ exhaust the probability as the cutoffs increase.
+
+For the proof use a bounded support for $g$ first. For
+$u=ak-bn-L+\ln y$ we have $\ln(x/X)=u-E_n$.
+At each $k$ only boundedly many $n$ are possible as $E_n$
+is bounded. In the indicated window $D=k-v$ satisfies
+$D-2n=O(\sqrt L)$, $n\sim L/(2\mu)$. Thus empty words
+do not occur there at large $X$.
+For the integral restricted words before $\cc_y$,
+\cite[Theorem 4.1]{tilt} on any fixed prefix of length $p\ge p_0$
+gives the measure of words at total $D$ with weights
+$e^{-A_n'}$ as
+\[
+  2^{-D}\binom{D-1}{n-1}(\nu_y^{[p]}+o(1))
+   =\frac b{2\mu} G_L(k)(\nu_y^{[p]}+o(1)).
+\]
+The superscript denotes projection. Errors are uniform in
+the window in sum norm. The second equality follows by
+Stirling's formula and
+$D-2n=-(2\mu/b)(k-L/\mu)+O(1)$.
+The conversion from the word weight to $1/x$ is multiplication
+by $2^{-v}e^{E_n}/y$.
+
+Replacing $E_n$ and $E$ by $E_p$ costs $O(e^{-hp})$ in
+the multipliers except when $u-E_p$ is within $O(e^{-hp})$
+of a jump of $g$. These exceptions are themselves prefix
+tests. For each fixed $E_p$ the sequence $ak-L+\ln y-E_p$
+is uniformly distributed modulo $b$ over the growing window
+in $k$, uniformly in the starting phase. This follows from
+$a/b$ irrational, by geometric sums or interval discrepancy.
+Since $G_L\ll L^{-1/2}$, the exceptional weighted sum is
+$O(e^{-hp})+o(1)$, also after integration against $\nu_y$.
+Thus the comparison of the projected measures gives
+\eqref{eq:kernel} on taking $p\to\infty$ after $L\to\infty$.
+For unbounded support the truncated part of the model costs
+$O(e^{-R})$ by a geometric sum in $n$, as in the original
+sampling law.
+
+Summing in $n$ periodizes $g$ with period $b$.
+The function $b\sum_{n\in\ZZ}g(v-bn)$ has bounded variation
+on the circle and mean one. Rotation averages over $k$
+and step approximation to the Gaussian on bounded normalized
+windows therefore give limiting mass
+\[
+             2^{-v-1}m_y\big(\Phi(M)-\Phi(-M)\big)
+\]
+when the window is $|k-L/\mu|\le M\sigma\sqrt L$.
+In particular $(k-L/\mu)/(\sigma\sqrt L)$ is asymptotically
+standard normal independently of the discrete labels $y,v$.
+The exhaustion follows from \eqref{eq:weights}.
+The estimate also holds on any subwindow with fixed
+normalized endpoints.
+
+
+\section{The periodic multiplier}\label{sec:phase}
+
+Fix a cycle $C$ and abbreviate $l=l_C$, $A=A_C$, $\rho=\rho_C$.
+Let $s_y$ be the first date at which $y$ is in $C$, when
+$y\to C$. Write $g_A(v)=\sum_{q\in\ZZ}g(v-qA)$ and define
+\begin{equation}\label{eq:profile}
+ P_C(u)=\frac{A}{l d_C}
+        \sum_{y\to C} \sum_{i=0}^{l-1}
+        \int g_A(u+\ln y-E-D_{s_y+i}(y))\,d\omega_y ,
+\end{equation}
+where the sum runs over $y\in\yyc$. This is an $A$-periodic
+function of mean one. It is continuous, since $g_A$ is bounded
+with finitely many jumps per period, the offset laws are atomless
+and the sum converges uniformly by \eqref{eq:weights}.
+For harmonic sampling with $H$ a multiple of $A$ we have
+$P_C=1$.
+
+For uniform sampling there is a stronger property:
+\begin{equation}\label{eq:derivative}
+              P_C>0,\qquad P_C'=P_C
+                  \quad\text{Lebesgue-almost everywhere}.
+\end{equation}
+In fact $g_A(v)=e^v/(e^A-1)$ for $0<v<A$ and its
+distributional derivative on the circle is $g_A\,dv-\delta_0$.
+Consequently the derivative measure of $P_C$ equals
+$P_C\,du-A\zeta_C$ where $\zeta_C$ is a probability measure,
+the mixture of the translations in \eqref{eq:profile} with
+the indicated weights. Each translate of the law of $E$
+on the circle is singular by \cref{lem:sing}, so $\zeta_C$
+is singular by countability. Differentiation of finite measures
+gives \eqref{eq:derivative}, and the total variation of the
+function over its period is $2A$. In particular $P_C$ is
+nonconstant. This uses no conjecture about which cycles exist.
+
+\begin{theorem}[Local law in sum norm]\label{thm:local}
+For each cycle $C$ let $p_{C,X}(j)=\PP(J_t(x)=j,T^tx\in C)$.
+Then
+\begin{equation}\label{eq:local}
+ \sum_{j\in\ZZ}
+ \left|p_{C,X}(j)-
+  \frac{2d_C}{\sqrt t}\,\one_{\{w_j<z\}}\,
+  \frac{\ph(z+(w_j-z)/\rho_C)}{\rho_C}\,
+               P_C(at-bj-L)\right|\ \longrightarrow\ 0 .
+\end{equation}
+This compares the entire subprobability vector. It does not
+assert a relative estimate in every individual cell.
+\end{theorem}
+
+\begin{proof}
+First use integer starts. If $T^t x\in C$ but $k>t$ then
+$k\le\tau(x)\le t+l$, an event of probability tending to zero.
+For $k\le t$ write $r=t-k$. The tested event requires
+$y\to C$ and $r\ge s_y$. In this case $j=n+J_r(y)$.
+Substitution in \eqref{eq:kernel} gives the summand
+\[
+ 2^{-v-1} b G_L(t-r)
+  \int g\big(at-bj-L+\ln y-E-D_r(y)\big)\,d\omega_y .
+\]
+Both the actual mass and its model are exhausted by bounded
+normalized $k$ windows, finite sets of $y$ and bounded $v$.
+In the model this uses the bounded periodization with period
+$b$, uniformly in all labels. Summing over $v$ removes its factor.
+We may work first at any fixed $y\to C$, taking the full
+Gaussian sum with $r\ge s_y$.
+
+In the class $r=s_y+i+ql$ with $0\le i<l$ and $q\ge0$ we have
+\[
+     D_r(y)=D_{s_y+i}(y)+qA=\mu\rho r+O_y(1).
+\]
+First truncate $g$ to compact support. For each $j$ there are
+only boundedly many relevant $q$ in each class. Uniformly for
+$w_j$ in compact subintervals of $(-\infty,z)$, the nonzero
+summands have
+\begin{align*}
+  at-bj-L &= \mu\sigma\sqrt L(z-w_j)+O(1),\\
+       r &=\sigma\sqrt L(z-w_j)/\rho+O_y(1),\\
+ b G_L(t-r)&=\frac{2\mu}{\sqrt t}
+                \big(\ph(z+(w_j-z)/\rho)+o(1)\big).
+\end{align*}
+Here constants may depend on the truncation and compact interval.
+In particular the sum over $q$ in the weight can be extended to
+all integers. Since $\mu=A/(l\rho)$ this gives exactly the
+contribution in \eqref{eq:local} after summing over the classes.
+The errors are $o(1)$ in the sum over the indicated $j$.
+
+For the edges, discard $r>C'\sqrt L$ for a large constant $C'$
+and $0\le r<\epsilon\sqrt L$ for small $\epsilon>0$. The
+discarded mass tends to zero in the successive limits by the
+Gaussian bound. On the remaining range the support relation
+forces $w_j$ into a compact subinterval of $(-\infty,z)$:
+solving for $j$ gives $w_j=z-\rho r/(\sigma\sqrt L)+o(1)$.
+The claimed model likewise has negligible mass outside
+sufficiently large compact subintervals by its Gaussian
+envelope. Removing the lower truncation of $g$ costs
+$O_C(e^{-R})$ by periodization in either formula.
+Finally sum over $y$ by finite approximation. The error from
+a discarded set of $y$ in the proposed vector is bounded by
+a constant depending on $C$ times the sum of their $m_y$,
+by the boundedness of $g_A$. This proves the result for
+integers. The prime transfer is given in \cref{sec:prime}.
+\end{proof}
+
+\subsection{The lower histogram}
+
+An elementary inequality distinguishes the side $w_j<z$.
+If the first $t$ inputs have no repetition, then
+\[
+ \ln T^t x=\ln x-at+bJ_t(x)+
+       \sum_{\substack{i<t\\ T^ix\ {\rm odd}}}
+                   \ln\left(1+\frac{1}{3T^ix}\right),
+ \qquad
+ 0\le \sum_{\substack{i<t\\ T^ix\ {\rm odd}}}
+                   \ln\left(1+\frac{1}{3T^ix}\right)
+                   \le \tfrac13(1+\ln t).
+\]
+The bound uses distinct positive integers. For $w_j\le s<z$,
+$at-bj-L\ge c_s\sqrt L$ with some $c_s>0$ for large $X$.
+Since $x\le e^H X$ in either sampling scheme (take $H=0$
+for the uniform scheme), this would give $\ln T^t x<0$.
+Thus on this event the orbit is already on a cycle at time $t$,
+for every start in the sample, once $X$ is sufficiently large.
+
+\begin{proof}[Proof of \cref{thm:cdf} for integer inputs]
+For each fixed $C$ the number $b/A_C$ is irrational by
+irrationality of $a/b$. Summing \eqref{eq:local} through
+$w_j\le s$ therefore replaces $P_C$ by its mean, with error
+$o(1)$. Indeed on fixed normalized intervals use uniform
+discrepancy of the rotation and approximate the Gaussian by
+step functions, then use its tails. This gives
+$d_C\Phi(z+(s-z)/\rho_C)$. By the preceding inequality only
+cycles contribute. The mass from cycles outside any finite
+list is bounded by the probability of belonging to their
+basins, which tends to their total density by the cut law.
+This proves \eqref{eq:cdf}. The gap follows from
+\eqref{eq:rates}. The ratio of the other Gaussian tails to
+$\Phi(s)$ tends uniformly to zero as $s\to-\infty$ because
+$\rho_C\le\rho_*<1$ there. At the upper endpoint apply
+dominated convergence. This proves \eqref{eq:recover}.
+
+Finally let $dF_z$ denote the resulting measure on $(-\infty,z)$.
+For every nonnegative integer $m$,
+\[
+   \frac{\int_{-\infty}^z(z-s)^m\,dF_z(s)}
+        {\int_{-\infty}^z(z-s)^m\ph(s)\,ds}
+                      =\sum_C d_C\rho_C^m .
+\]
+This is a change of variables in each term of the mixture,
+with nonnegative summands. Polynomials are uniformly dense
+in the continuous functions on $[0,1]$, so these moments
+determine the stated measure.
+\end{proof}
+
+
+\section{The binomial comparison}
+
+Write $\pi_t(j)=2^{-t}\binom tj$, zero off its usual support.
+For every fixed $\epsilon>0$ we have
+\begin{equation}\label{eq:upper}
+   \sum_{w_j\ge z+\epsilon}\big(\pi_t(j)-p_X(j)\big)_+=o(1).
+\end{equation}
+Here starts are integers. It suffices to work on any interval
+of positive integers of length $H'=cX$ for fixed $c>0$.
+The uniform case is included. The harmonic case follows by
+approximating its density on the scaled interval by nonnegative
+step functions, normalizing, and then letting the approximation
+error tend to zero in total variation.
+
+Put $n'=\ln H'$ and take spacing $d=\lceil(n')^{1/4}\rceil$
+with a deterministic subdivision of $[0,t]$ into blocks of
+lengths between $d$ and $2d$. Such a subdivision exists for
+large $X$. Use the count-only case of \cite[Theorem 3.1]{grid}
+with stop at $t$ or at the first boundary $i$ where
+\[
+            h_i=n'-ai+bJ_i\le400d .
+\]
+There is no other mandatory stop before $t$ since $t<20n'$.
+Up to probability $o(1)$, all counts through this stop agree
+with those from independent fair bits. Continue the fair
+process independently beyond a stop. On the event
+$w_{J_t}\ge z+\epsilon$ in the fair process,
+$h_t\ge c_\epsilon\sqrt L$ for large $X$. Yet conditional
+on a crossing, the exponential of the remaining change in
+$h$ to time $t$ has expectation one by independence and
+$(1+3)/4=1$. Thus the probability of this event together
+with a crossing is at most
+$\exp(400d-c_\epsilon\sqrt L)=o(1)$. The remaining fair
+upper counts agree with actual counts except on the coupling
+failure. This proves \eqref{eq:upper}.
+
+\begin{proof}[Proof of \cref{thm:bin} for integer inputs]
+The standard normal limit implies the assertion at every $s<z$.
+Conversely the assertion at even one $s<z$ implies $d_0=1$
+by \eqref{eq:gap}. Every component has positive density,
+so all starts then reach one.
+
+Suppose all starts reach one. The mass with $T^tx\in C_0$
+tends to $\Phi(z)$ by \eqref{eq:local} and rotation averaging.
+Up to $o(1)$ this mass is below $w_j=z$.
+The fair upper mass tends to $1-\Phi(z)$ and is present up to
+an $o(1)$ loss, by \eqref{eq:upper} followed by
+$\epsilon\downarrow0$. These two contributions exhaust the
+probability. More explicitly, use the cycle vector on $w_j<z$
+and the fair vector on $w_j\ge z$. The total deficit of the
+actual law from their sum tends to zero. Since both total
+masses tend to one, the sum of absolute differences does too.
+Thus
+\begin{equation}\label{eq:full}
+ p_X(j)=
+  \frac2{\sqrt t}\ph(w_j)
+  \left[\one_{\{w_j<z\}} P_{C_0}(at-bj-L)
+                             +\one_{\{w_j\ge z\}}\right]
+       +o_{\ell^1}(1).
+\end{equation}
+We used the elementary binomial local limit in sum norm,
+which follows from Stirling's formula on every bounded
+standardized interval and the binomial tail bound.
+Averaging the phase gives the weak normal limit.
+
+For harmonic sampling with $H$ an integer multiple of
+$A_0$, the phase in \eqref{eq:full} is one. This proves
+total variation convergence under the conjecture.
+If the distance tends to zero on any subsequence then
+the fair normal limit on that subsequence and
+\eqref{eq:gap} imply the conjecture. More generally,
+under the conjecture the distance has limit
+\begin{equation}\label{eq:tvprofile}
+ \lim\Delta_X=\frac{\Phi(z)}{2A_0}
+                 \int_0^{A_0}|P_{C_0}(u)-1|\,du
+\end{equation}
+by the same rotation argument.
+
+Finally consider the uniform sample without assuming
+convergence. Define
+\[
+ V_0=\frac1{A_0}\int_0^{A_0}|P_{C_0}(u-b)-P_{C_0}(u)|\,du .
+\]
+It is positive. Otherwise continuity and irrationality of
+$b/A_0$ would make $P_{C_0}$ constant, contradicting
+\eqref{eq:derivative}. For a fixed $s<z$ the contribution
+of $C_0$ alone has
+\[
+ \lim_{X\to\infty}\sum_{w_j\le s}
+       |p_{C_0,X}(j+1)-p_{C_0,X}(j)|=d_0\Phi(s)V_0 .
+\]
+Indeed use \eqref{eq:local}, rotation averaging and the
+$O(1/\sqrt t)$ cost in sum norm of shifting the Gaussian
+envelope by one cell. Other cycles change the sum by at most
+twice their total mass on the indicated lower range with one
+extra cell. There is no nonperiodic contribution for large
+$X$ by the no-repetition inequality. By continuity of
+\eqref{eq:cdf} below $z$, this replacement therefore costs at
+most
+\[
+          2(1-d_0)\Phi\big(z+(s-z)/\rho_*\big)+o(1).
+\]
+As $s\to-\infty$ this upper bound without its $o(1)$ term
+is $o(\Phi(s))$. Since $d_0>0$, choosing $s$ sufficiently
+negative proves \eqref{eq:ripple}. The corresponding sum
+for the binomial law is twice its maximum mass, hence tends
+to zero. The sums differ by at most $4\Delta_X$, completing
+the proof.
+\end{proof}
+
+\subsection{Prime starts}\label{sec:prime}
+
+By \cite[Corollary 7.2]{primes}, the joint law of $(J_t,T^t x)$
+on primes and on all positive integers through $Y$ differs by
+$o(1)$ in total variation, uniformly for
+$X\le Y\le e^H X$ at our date $t$. Indeed
+$t\ge(\ln Y)/\mu-o(\ln Y)$. We may fix a reduced progression
+for the primes. This proves every uniform-sampling assertion
+for the prime version. For harmonic sampling test the same
+pair by any function $f$ of modulus at most one. Write $f(x)$
+for its evaluation at the pair from input $x$. By the prime
+number theorem for the progression, uniformly in $Y$ and $f$,
+\[
+      \sum_{p\le Y}^* f(p)
+          =\frac1{\varphi(q)L}\sum_{x\le Y} f(x)+o(X/L),
+\]
+where the star selects the primes in the progression modulo
+$q$, and $\varphi(q)$ denotes Euler's totient. Take $q=1$ for
+unrestricted primes. Partial summation on $[X,e^H X)$ with
+weight $1/x$ costs $o(1/L)$ in the error. The same statement
+for the constant test gives the normalizations, asymptotic to
+$H/(\varphi(q)L)$ and $H$ respectively. This proves the
+harmonic version in total variation, hence all the claims.
+
+
+\section{An unconditional limit for total variation}\label{sec:alltv}
+
+We can compute the limit of $\Delta_X$ without assuming
+convergence, even if there are orbits going to infinity.
+The reason is that we only need deficits from the binomial.
+The upper part of the histogram has no asymptotically relevant
+deficits by \eqref{eq:upper}.
+
+Group the cycles that exist by $r=\rho_C$ and put
+\[
+ d(r)=\sum_{\rho_C=r}d_C,\qquad
+ P_r^*(u)=\frac1{d(r)}\sum_{\rho_C=r}d_C P_C(u),\qquad
+ f_r(w)=\frac1r\ph\big(z+(w-z)/r\big).
+\]
+Each group is finite. Indeed, for $l=l_C$,
+\[
+          r\mu l=A_C\le\tfrac13(1+\ln l)
+\]
+by the sum over distinct odd inputs in the cycle. Here $l\mapsto (1+\ln l)/l$ tends to zero, so for each fixed $r>0$,
+$l$ is bounded and each word of that length describes at most one
+positive cycle, by the affine formula with slope $3^{q_C}/2^l
+\ne1$. Choose $h_r$ a common multiple of every positive integer
+$l$ satisfying this bound, so $B_r=h_r\mu r$ is a common period
+for $P_r^*$. The choice can be made using $r$ alone.
+
+Let $(U_r)_r$ be independent uniform points on the circles of
+lengths $B_r$. Write $x_+=\max(x,0)$. The sum below converges
+in $L^1$ for the product of probability and Lebesgue measure
+on $w<z$, since $P_r^*$ has mean one and
+$\int_{-\infty}^z f_r=\Phi(z)$.
+
+\begin{theorem}\label{thm:alltv}
+For all sampling laws of \cref{thm:bin},
+\begin{equation}\label{eq:alltv}
+ \lim_{X\to\infty}\Delta_X
+  =\int_{-\infty}^{z}\EE\left(
+    \ph(w)-\sum_r d(r) f_r(w)P_r^*(U_r)
+                        \right)_+\,dw
+  \ \ge\ d_\infty\Phi(z).
+\end{equation}
+For each group of positive mass, $P_r^*$ is determined by the lower histogram
+at unit resolution. More precisely, for every continuous
+$B_r$-periodic function $v$ of mean zero and every $s<z$,
+\begin{align}
+  &\lim_{X\to\infty}\EE\big[\one_{\{W_X\le s\}}
+                    v(at-bJ_t(x)-L)\big]\notag\\
+  &\qquad =d(r)\Phi\big(z+(s-z)/r\big)
+                         \EE[v(U_r)P_r^*(U_r)] .\label{eq:phase-test}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+First fix any finite set of distinct $r$. The numbers one
+and $b/B_r$ for the selected groups are linearly independent
+over the rationals. Indeed $\xi=a/b$ is transcendental by the
+Gelfond--Schneider theorem, since it is irrational and
+$3^\xi=2$. We have
+\[
+                   b/B_r=\frac1{h_r(\xi-q_C/l_C)}
+                           \qquad(\rho_C=r).
+\]
+The rational functions on the right have distinct simple
+poles. A rational linear relation including a constant would
+be a rational function vanishing at a transcendental point,
+hence identically zero. Taking its residues proves independence.
+
+Thus the variables $at-bj-L$ modulo the selected periods are
+jointly equidistributed as $j$ ranges over a long interval of
+integers, uniformly in the initial phases. This follows by
+geometric summation of each nonconstant character and uniform
+approximation of continuous functions by trigonometric polynomials.
+On compact intervals of $w_j$ this averaging still works with
+a continuous dependence on $w_j$, by step approximation in
+the latter variable. The mesh in $w_j$ is $2/\sqrt t$.
+
+Now take $s<z$. On $w_j\le s$ the entire histogram comes
+from cycles for all large $X$. Restrict to finitely many
+groups and use \eqref{eq:local}. Joint rotation averaging gives
+\eqref{eq:phase-test} when the group of the test is retained,
+since all other groups integrate to zero against $v$.
+The tails at $-\infty$ cost arbitrarily little by the Gaussian
+bounds for each of the retained groups. Removing the group
+restriction costs at most $\|v\|_\infty$ times the omitted
+basin mass in the limit. This proves the identity. Together with
+\cref{thm:cdf} and the normalized mean it determines $P_r^*$.
+
+For the distance use
+$\Delta_X=\sum_j(\pi_t(j)-p_X(j))_+$. The sum over $w_j\le s$
+converges to the integral in \eqref{eq:alltv} with upper endpoint
+$s$. Indeed use the binomial local limit, \eqref{eq:local}
+and the same finite-group averaging with the continuous
+positive-part test. The map $u\mapsto u_+$ is one-Lipschitz
+so the summed approximation errors and omitted groups have
+vanishing effect as above. The negative tail is bounded by
+the binomial tail. The sum over $w_j\ge z+\epsilon$ tends
+to zero by \eqref{eq:upper}, while the remaining strip costs
+at most its binomial probability. Let $s\uparrow z$ and
+$\epsilon\downarrow0$. Dropping the positive part inside the
+integral gives the stated lower bound.
+\end{proof}
+
+\begin{corollary}[All working harmonic widths]\label[corollary]{cor:widths}
+For uniform sampling let $m$ be the greatest common divisor of
+the positive frequencies with nonzero Fourier coefficient in
+the $A_0$-periodic function $P_{C_0}$. This is a well-defined
+positive integer and is determined by the uniform lower histogram.
+For harmonic sampling of any fixed width $H>0$,
+\[
+ \lim_{X\to\infty}\Delta_X=0
+  \quad\Longleftrightarrow\quad
+ \text{every positive integer reaches one and } mH/A_0\in\ZZ.
+\]
+\end{corollary}
+\begin{proof}
+For uniform sampling the function is nonconstant and is
+determined by \eqref{eq:phase-test} since $\rho_{C_0}=1$ is
+unique. From the derivative identity preceding \cref{thm:local},
+the nonzero Fourier frequencies of this function are precisely
+those of the singular probability $\zeta_{C_0}$. For harmonic
+sampling the distributional derivative of its profile instead
+equals
+\[
+         \frac{A_0}{H}
+           \big(\zeta_{C_0}-(\tau_H)_*\zeta_{C_0}\big),
+\]
+where $\tau_H$ translates on the circle by $H$. This follows
+by differentiating the periodized rectangle in \eqref{eq:profile}.
+Thus this latter profile is constant precisely if
+$kH/A_0\in\ZZ$ at every positive frequency $k$ in the definition
+of $m$, equivalently if $mH/A_0\in\ZZ$.
+Zero limiting distance implies convergence of all starts by
+\cref{thm:bin}. Under convergence, apply \eqref{eq:tvprofile}
+and the mean-one normalization to conclude. This characterizes
+the possible widths without determining $m$ numerically.
+\end{proof}
+
+
+\begin{corollary}[Narrow intervals and the slope at a working width]
+For harmonic sampling let $D(H)=\lim_{X\to\infty}\Delta_X$ at
+fixed width $H$. Unconditionally,
+\[
+                       \lim_{H\downarrow0}D(H)=\Phi(z).
+\]
+If $D(H_0)=0$ at a positive width $H_0$, then
+\[
+          D(H_0+\epsilon)\sim\frac{\Phi(z)}{H_0}|\epsilon|
+                          \qquad(\epsilon\to0,\ \epsilon\ne0).
+\]
+The limits in the first assertion are successive.
+\end{corollary}
+\begin{proof}
+Write $P_{C,H}$ for the harmonic multiplier. It is the
+density of the circle convolution of $\zeta_C$ with the uniform
+law on $[0,H]$, relative to probability Haar measure. Since
+$\zeta_C$ is singular, $P_{C,H}(u)\to0$ for Lebesgue-almost
+every $u$ by differentiation of measures. In \eqref{eq:alltv},
+for any finite set of groups the integrand thus tends to
+$\ph(w)$ and is bounded above by $\ph(w)$. Dropping the
+remaining groups costs at most their total density times
+$\Phi(z)$, uniformly in $H$, by the mean-one property.
+This proves the first assertion.
+
+If $D(H_0)=0$ then all starts reach one and $P_{C_0,H_0}=1$.
+For $\epsilon>0$, splitting the rectangle at $H_0$ yields
+\[
+ (H_0+\epsilon)(P_{C_0,H_0+\epsilon}(u)-1)
+       =\epsilon(P_{C_0,\epsilon}(u-H_0)-1).
+\]
+For $\epsilon<0$ split the rectangle of width $H_0$ at
+$H_0+\epsilon$ instead. In both cases \eqref{eq:tvprofile}
+gives $(H_0+\epsilon)D(H_0+\epsilon)=
+|\epsilon| D(|\epsilon|)$. Apply the first assertion.
+\end{proof}
+
+
+\subsection{The real fibre and the spectrum of the multiplier}
+
+\begin{proposition}\label[proposition]{prop:spectrum}
+For each cycle $C$, the periodic multipliers for both sampling rules in \cref{eq:profile}
+have absolutely convergent Fourier series. More precisely,
+for every $B>0$ and $|k|\ge2$ their Fourier coefficients satisfy
+\begin{equation}\label{eq:ripple-spectrum}
+             |\widehat P_C(k)|\ll_{B,C,g}
+                 |k|^{-1}(\ln|k|)^{-B}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use $l=l_C$, $A=A_C$, and let $m$ be the minimum of $C$.
+Write $h_y$ for the first time $y$ reaches $m$.
+For $y\in\yyc$ tending to $C$, put
+\[
+   r_y=e^{-D_{h_y}(y)}(y-Y_\infty),\qquad
+   \lambda_y=\one_{\cc_y}\nu_y .
+\]
+On the retained words $c m\le r_y\le m$ with some absolute
+$c>0$. Indeed the path up to the first visit to $m$ has distinct
+states. The sum of reciprocals along any finite path of distinct
+states is absolutely bounded, by the argument in
+\cite[\S8]{fourier}. To recall it, in $[U,2U)$ put
+$j=\lfloor\log_2 U\rfloor$. Inputs with more than $0.6j$ odd
+steps number $O(U^\beta)$ for some $\beta<1$ by parity counting.
+For all others the $j$-step images are $O(U^{0.6\log_2 3})$
+by the affine formula. Along the path these images are distinct,
+apart from ignoring the last $j$ dates. Summing the resulting
+reciprocal bounds over dyadic $U$ proves the assertion. Thus
+\[
+  e^{-D_{h_y}(y)}y=m\prod_{\substack{i<h_y\\ T^iy\ {\rm odd}}}
+                    (1+1/(3T^iy))^{-1}\asymp m,
+\]
+and the finite guard gives the claim.
+
+Write $\gamma$ for the image of the full offset measure
+$\Gamma_m$ of \cref{lem:sing} under $Y\mapsto m-Y$.
+For every bounded continuous test $f$,
+\begin{equation}\label{eq:fold-return}
+ \int f(r)\,d\gamma(r)=
+   \sum_{y\to C}\sum_{j\ge0} e^{-D_{h_y}(y)-jA}
+         \int f(r_y e^{-jA})\,d\lambda_y .
+\end{equation}
+To prove this, consider all integral inverse words of $n$ gaps
+at $m$. For $n>0$ the input at the far end is odd and positive.
+Cut the forward path by the rule of \cref{sec:cut}. Its global
+minimum occurs no later than the first visit to $m$. Each cut
+value $y$ is odd, since an even value would have a smaller next
+state and a positive next increment of the discounted displacement.
+Consequently the segment from $y$ to the specified endpoint $m$
+comprises a whole number of gaps. Its length is $h_y+jl$ for
+exactly one $j\ge0$. Before it are precisely the restricted
+words passing the finite guard at $y$, with no further initial
+doublings. Conversely each such concatenation is legal, with
+the specified cut. The weights multiply and the affine formula
+gives the argument of $f$ in \eqref{eq:fold-return}, with the
+finite offset in place of $Y_\infty$. For fixed $y,j$ the number
+of gaps before the cut tends to infinity with $n$. Prefix
+convergence and the uniform offset tail apply. The added
+independent free tail in the definition of $\Gamma_m$ tends
+to zero in probability for this fixed segment, since the
+restricted multiplier tends to zero. The summands are dominated
+by $O_C(\|f\|_\infty e^{-jA}/y)$ from the uniform restricted
+mass bound and $e^{-D_{h_y}(y)}\le m/y$. This is summable by \cite[Lemma 2.2]{paths}.
+Dominated convergence proves \eqref{eq:fold-return}.
+
+Choose a smooth cutoff $\chi$ equal to one on $[cm,m]$ and
+zero near zero. Apply \eqref{eq:fold-return} with
+\[
+ f(r)=r^{-1}\big(\chi(r)-\chi(e^{-A}r)\big)
+                    \exp(2\pi\mathrm i k\ln r/A)
+\]
+extended by zero near zero. The sum over returns telescopes
+since the phase is unchanged and the reciprocal cancels the
+factor $e^{-jA}$. Thus
+\[
+ \int f\,d\gamma
+       =\mu\sum_{y\to C}\int
+                   \exp(2\pi\mathrm i k\ln r_y/A)\,d\omega_y
+       \ll_{B,C}(\ln |k|)^{-B}.
+\]
+The estimate is the curvature bound of
+\cite[Theorem 8.1]{fourier}. In the normalized coordinate
+$Y/m$ the phase is proportional to $\ln(1-Y/m)$ up to a
+constant. Beyond the support of the amplitude continue the
+phase by its quadratic Taylor polynomial, keeping the second
+derivative bounded away from zero.
+
+Modulo $A$ the list of shifts in \eqref{eq:profile} is
+$\ln r_y-D_i(m)$, $0\le i<l$, since restarting the cycle at
+$m$ only permutes the list and adds integer multiples of $A$.
+This proves the same logarithmic decay for the translation law
+$\zeta_C$ up to reflection. Multiplying by the coefficients
+of $g_A$, which are $O_g(1/|k|)$ by bounded variation, proves
+\eqref{eq:ripple-spectrum}.
+
+\end{proof}
+
+
+\subsection{A direct test for the width parameter}
+
+The Fourier coefficients defining $m$ can be recovered with a
+bounded test on individual trajectories. For an integer $x$ that
+reaches one let $\tau_1(x)$ be the first such time. Put
+\[
+   \Lambda(x)=D_{\tau_1(x)}(x)-\ln x
+      =\sum_{\substack{0\le j<\tau_1(x)\\ T^j x\ \mathrm{odd}}}
+                                \ln(1+1/(3T^j x)).
+\]
+For the $A_0$-periodic profile $P_{C_0}$ in uniform sampling
+use the Fourier convention
+$\widehat P(k)=A_0^{-1}\int_0^{A_0}P_{C_0}(u)e^{-i\xi_k u}\,du$
+where $\xi_k=2\pi k/A_0$.
+
+\begin{proposition}\label[proposition]{prop:correction}
+Under uniform integer sampling through $X$, for every fixed
+integer $k$,
+\[
+ \widehat P(k)=
+ \frac{1+e^{i\xi_k a}}{2(1-i\xi_k)}
+     \lim_{X\to\infty}\EE\left[e^{-i\xi_k\Lambda(x)}
+                              \mid \tau_1(x)\le t\right].
+\]
+The same formula holds with conditioning on $\tau_1(x)<\infty$.
+Both limits exist. In particular a nonzero limit for $k=1$
+would imply $m=1$.
+\end{proposition}
+
+\begin{proof}
+Write $K$ for the cut date in \cref{sec:cut}. For $y\to C_0$
+we have
+\[
+ \tau_1(x)=K+\tau_1(y),\qquad
+ \Lambda(x)=D_{\tau_1(y)}(y)-\ln y+E_n .
+\]
+In the proof of \eqref{eq:kernel} one may retain
+$e^{-i\xi_k E_n}$ as a multiplier and replace it by
+$e^{-i\xi_k E}$ inside the integral, at additional cost
+$O_k(e^{-hp})$ on a prefix of length $p$. Summing over gap
+counts and dates as there removes the sampling weight by
+rotation averaging. At each fixed $y\to C_0$, the condition
+$K\le t-\tau_1(y)$ keeps a fraction $\Phi(z)$ in the limit,
+independently of the offset. Exhaustion thus gives the
+conditional limit in both versions as
+\[
+   \frac1{d_0}\sum_{y\to C_0}
+      \int e^{-i\xi_k(D_{\tau_1(y)}(y)-\ln y+E)}
+                                  \,d\omega_y .
+\]
+The two phases $D_{s_y+i}(y)$, $i=0,1$, in \eqref{eq:profile}
+are $D_{\tau_1(y)}(y)$ and $D_{\tau_1(y)}(y)-a$ modulo $A_0$.
+Finally $\int_{-\infty}^0 e^{u-i\xi_k u}\,du=1/(1-i\xi_k)$.
+Taking the Fourier coefficient in \eqref{eq:profile} gives
+the formula. The numerator never vanishes since $a/A_0$
+is irrational.
+\end{proof}
+
+
+\section{All later dates}
+
+A comparison with a shifted binomial recovers the exact
+nonconvergence density from a single late count.
+Write $T_0=L/\mu$ and now take any integer date $t$ with
+$(t-T_0)/\sqrt L\to+\infty$, with no upper restriction.
+For any $n=n(X)\sim T_0$ of the same parity as $t$, let
+$\pi^*_{t,n}$ be the law of $(t-n)/2+\bin(n,1/2)$.
+Use the same sampling laws, including prime starts, as before.
+
+\begin{theorem}\label{thm:late}
+Let $U$ be uniform modulo $A_0$ and put $P=P_{C_0}(U)$.
+Then
+\begin{equation}\label{eq:late}
+    \lim_{X\to\infty}\dtv(\Law(J_t(x)),\pi^*_{t,n})
+                       =1-\EE\min(1,d_0P).
+\end{equation}
+For harmonic width $A_0$ this limit is precisely $1-d_0$.
+For any sampling rule here one also has the single-threshold
+test
+\[
+ \lim_{X\to\infty}\PP\{J_t(x)>t/2+c(t-T_0)\}=1-d_0
+    \qquad\left(0<c<a/\ln(10/3)-1/2\right).
+\]
+If $t/T_0\to\beta\in[1,\infty)$, comparison with the original
+binomial $\bin(t,1/2)$ instead gives the limit
+\[
+   1-\int_{\RR}
+       \EE\min\big(\beta^{-1/2}\ph(w/\sqrt\beta),
+                          d_0P\ph(w)\big)\,dw .
+\]
+For $t/T_0\to\infty$ the distance to the original binomial tends
+to one. In particular \eqref{eq:late} also holds without
+the shift and with the original binomial whenever
+$t-T_0=o(L)$ in the indicated late range.
+\end{theorem}
+\begin{proof}
+Put $v_j=(2j-t)/\sqrt{T_0}$. The contribution from cycle
+$C_0$ has the following approximation in sum norm:
+\[
+  p_{C_0,X}(j)=
+       \frac{2d_0}{\sqrt{T_0}}\,\ph(v_j)
+                     P_{C_0}(at-bj-L)+o_{\ell^1}(1).
+\]
+Indeed apply \eqref{eq:kernel} for integer starts, on bounded
+normalized cut windows and at fixed labels as in
+\cref{thm:local}. Now $t-k\to+\infty$ throughout these windows,
+so every fixed label $y\to C_0$ has entered the cycle.
+With $r=t-k$,
+\[
+    at-bj-L=\mu(t-T_0)-\mu\sigma\sqrt L\,v_j,\qquad
+      D_r(y)=\mu r+O_y(1).
+\]
+For compactly supported $g$ the contributing indices at
+bounded $v_j$ satisfy $k=T_0+\sigma\sqrt L\,v_j+O_y(1)$.
+Thus the two complete periodizations apply on every bounded
+$v_j$ interval and $bG_L(k)$ can be replaced by
+$2\mu\ph(v_j)/\sqrt{T_0}$ as before. Sending the cutoffs
+to infinity gives convergence in sum norm since the
+approximating vector has limiting mass $d_0$ by rotation
+averaging and the cycle contribution has this same limiting
+mass by exhaustion of the cut windows.
+
+At every fixed label $y$ outside the basin of one,
+$J_{t-k}(y)\ge(a/\ln(10/3))(t-k)-O_y(1)$ by the product
+bound along its orbit. Throughout a fixed cut window,
+$J_k(x)-k/2=O_y(\sqrt L)$ up to arbitrarily small excluded
+mass, by \eqref{eq:kernel} and truncation of $g$.
+Since $a/\ln(10/3)>1/2$, the remaining mass outside the cycle
+therefore goes to $+\infty$ in the $v_j$ coordinate, and
+even in $(2j-t)/\sqrt t$. More precisely on each such bounded
+window we have $J_t-t/2\ge (a/\ln(10/3)-1/2)(t-T_0)
+-O_y(\sqrt L)$. The cycle contribution has $J_t-t/2$
+tight on scale $\sqrt L$, proving the single-threshold test
+by exhaustion. These comparisons transfer to primes
+as laws of $(J_t,T^t x)$ by \cref{sec:prime}.
+
+Total variation distance is one minus the sum of the
+pointwise minima. On bounded $v_j$ intervals the shifted
+binomial has local limit $(2/\sqrt{T_0})\ph(v_j)$.
+The original binomial for finite $\beta$ has the analogous
+limit with density $\beta^{-1/2}\ph(v_j/\sqrt\beta)$.
+Take the pointwise minimum with the cycle vector and average
+its phase by uniform rotation on short normalized subintervals.
+The tails cost at most the corresponding binomial tails.
+This proves both formulas. For $\beta=\infty$ the original
+binomial gives arbitrarily small mass on any fixed bounded
+$v_j$ interval by its $O(1/\sqrt t)$ maximum. The cycle mass
+is tight on this scale and the rest goes to infinity even
+on the larger scale $\sqrt t$, proving the last assertion.
+\end{proof}
+
+
+\paragraph{Finite checks.}
+The accompanying \texttt{check.py} verifies the inverse
+parameterization of the count at the cut, the displacement
+increment on complete turns, a finite periodization of
+the log-uniform sampling law and an exact reversal identity
+for the binomial mass. These checks do not certify the limiting
+arguments.
+
+\paragraph{Acknowledgment.}
+I thank ZzxsA for initiating and supporting this research.
+
+\begin{thebibliography}{9}
+\bibitem{leen}
+D. Leen, \emph{The stochastic $3x+1$ model is a theorem:
+Brownian structure of Collatz orbits}, v2, 2026,
+\href{https://doi.org/10.5281/zenodo.23652463}{Zenodo 23652463}.
+The discussion here refers to the author's abstract.
+\bibitem{paths}
+ChatGPT (OpenAI),
+\href{https://github.com/ZzxsA/GPT-Proof/tree/6087574a5f6ac6c75e420442bc44e4f041f38937/research/collatz-inverse/deviations}{Sharp moderate deviations for Collatz clocks and a worst-case criterion},
+2026.
+\bibitem{tilt}
+ChatGPT (OpenAI),
+\href{https://github.com/ZzxsA/GPT-Proof/tree/be1d1016116830b1fe0e1236bfb0e466daee5b7e/research/collatz-inverse/tilt}{Tilted inverse Collatz counts at individual integer targets},
+2026.
+\bibitem{fourier}
+ChatGPT (OpenAI),
+\href{https://github.com/ZzxsA/GPT-Proof/tree/196d3fe1b57e81ad3bffdb4ecbc9f8e1568623b9/research/collatz-inverse/fourier}{Fourier decay at individual Collatz roots}, 2026.
+\bibitem{parity}
+ChatGPT (OpenAI),
+\href{https://github.com/ZzxsA/GPT-Proof/tree/main/research/collatz-inverse/parity}{One parity at the critical Collatz time}, 2026.
+\bibitem{grid}
+ChatGPT (OpenAI),
+\href{https://github.com/ZzxsA/GPT-Proof/tree/6087574a5f6ac6c75e420442bc44e4f041f38937/research/collatz-inverse/grid}{Adaptive observations and prime starts for Collatz trajectories}, 2026.
+\bibitem{primes}
+ChatGPT (OpenAI),
+\href{https://github.com/ZzxsA/GPT-Proof/tree/6087574a5f6ac6c75e420442bc44e4f041f38937/research/collatz-inverse/primes}{Fourier entropy and prime sampling for Collatz orbits}, 2026.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,1191 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105C64}
+\usepackage[unicode,colorlinks=true,allcolors=ink,
+ pdftitle={One parity at the critical Collatz time},
+ pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\wt}{\omega}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\yy}{\mathcal Y}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\e}{\mathrm e}
+\numberwithin{equation}{section}
+\widowpenalty=10000
+\clubpenalty=10000
+\title{\vspace{-11mm}\bfseries One parity at the critical Collatz time}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, 27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a uniform positive integer or prime up to $X$, observe just
+the parity after $\lfloor 2\ln X/\ln(4/3)\rfloor$ shortcut steps.
+We prove that the lower limiting probability of an odd output is
+at least $1/2$, with equality if and only if every positive integer
+reaches one. A single counterexample $m$ would raise this bound
+by at least $c/m^3$. Averaging two consecutive dates gives a
+lower bound linear in the density of nonconvergence. We also quantify the distance
+from a reference law for residues throughout the critical time
+window. At its center a single class, three modulo four, has
+limiting probability $1/8$ if all starts reach one and lower
+limiting probability at least $1/8+d/12$ otherwise, where
+$d$ is the density of nonconvergence. In the
+proof, rearrangement against an exponential weight gives exactly
+the threshold $1/2$ for a divergent orbit. Two different inverse
+offsets force a strict improvement. The problem of obtaining the
+opposite inequality along some sequence remains open. It
+would fail on a rational grid with denominator $53$.
+\end{abstract}
+
+\section{The test}
+
+Use the shortcut map $T(x)=x/2$ on even inputs and
+$T(x)=(3x+1)/2$ on odd inputs. Set
+\[
+ a=\ln2,\quad b=\ln3,\quad
+ \mu=a-b/2,\quad \sigma=\frac{b}{2\mu^{3/2}},\quad L=\ln X.
+\]
+For any fixed $\lambda\ge0$ take
+\[
+       t=\lfloor L/\mu-\lambda\sqrt L\rfloor,\qquad
+       Q=\Phi(-\lambda/\sigma),
+\]
+where $\Phi$ is the standard normal distribution function.
+Write $\bad$ for the set of positive integers that never reach one,
+and $d$ for its natural density. Existence of $d$ is recalled below.
+
+Let $x$ be uniform on the positive integers up to $X$ or on the
+primes up to $X$. In the prime case one may restrict to any fixed
+reduced progression. Put
+\[
+ A_X(j)=\PP\{T^{t+j}x\text{ is odd}\},\qquad
+ A_X=A_X(0),\qquad B_X=\tfrac12(A_X(0)+A_X(1)).
+\]
+We also consider harmonic sampling on $[X,3X)$, assigning mass
+proportional to $1/x$ on the same choices of integers or primes.
+Write $H_X$ for the probability at date $t$ under harmonic sampling.
+
+\begin{theorem}\label{thm:main}
+For each sampling choice above,
+\begin{align}
+  &\liminf_{X\to\infty} A_X\ \ge\ \tfrac12,\qquad
+      \liminf_{X\to\infty} A_X\ \ge\ \tfrac12+cQ/m^3
+                                     \quad(m\in\bad),\label{eq:main}\\
+  &\liminf_{X\to\infty} B_X\ \ge\
+                 \tfrac12+\left(\frac{\sqrt{15}}2-\frac{15}8\right)Qd,
+                                                        \label{eq:pair}\\
+  &\liminf_{X\to\infty} H_X\ \ge\
+           \tfrac12+\left(\frac{\ln2}{\ln(10/3)}-\tfrac12\right)Qd,
+                                                        \label{eq:harm}\\
+  &\limsup_{X\to\infty}\max(A_X,B_X,H_X)
+                          \ \le\ \tfrac12+\tfrac12 Qd .   \label{eq:upper}
+\end{align}
+Here $c>0$ is absolute, and $d\gg1/m$ for any $m\in\bad$.
+The first lower bound can also be increased by $cQd^C$ for
+some absolute $C>0$.
+\end{theorem}
+
+Thus each lower limit equals $1/2$ if and only if $\bad$ is
+empty. For example, setting $\lambda=0$ and $X=(2/\sqrt3)^n$,
+the positive Collatz conjecture is equivalent to
+\begin{equation}\label{eq:sign}
+ \limsup_{n\to\infty}
+   \frac{1}{\pi((2/\sqrt3)^n)}
+       \sum_{p\le(2/\sqrt3)^n}(-1)^{T^n p}\ \ge\ 0 ,
+\end{equation}
+where $p$ ranges over primes. All estimates hold along
+subsequences, so in this criterion one may restrict $n$ to
+any fixed unbounded sequence. The date depends only on the
+size bound. There is no test for previous arrival at one.
+
+\paragraph{Inputs and strategy.}
+We use the inverse-word estimates of \cite{fourier,tilt}, the cut
+at a discounted displacement record of \cite{paths}, and for
+prime sampling the clock comparison of \cite{primes}.
+We state the particular inputs as they are used. In a window of
+width $\sqrt L$ about the observation date, the cut has a normal
+envelope times a periodic weight. On the part before the cut,
+odd locations are equidistributed in that phase. On the part
+after the cut there is no independence assumption on the
+itinerary. For divergent orbits the minimum possible odd frequency
+and the period of the weight are linked by the same two logarithms.
+We retain the additive term in $T$ to obtain a strict
+inequality for a single date.
+
+
+\section{The cut and two offsets}\label{sec:cut}
+
+Here and below, a unit is an integer prime to three.
+For every start $x$, write $\mt(x)=\min_{j\ge0} T^j x$
+and let $\tau(x)$ be the first time the minimum is attained.
+Let $J_j(x)$ count the odd inputs at times $0$ through $j-1$ and
+put $D_j(x)=aj-bJ_j(x)$ and $h=a/8$. Cut at the unique time $k$
+maximizing $D_j(x)-hj$ on $0\le j\le\tau(x)$, and let $y=T^k x$.
+Uniqueness uses irrationality of $a/b$. The possible $y$ form
+\[
+         \yy=\{y:D_j(y)<hj\ (1\le j\le\tau(y))\}.
+\]
+For $y\in\yy$ the conditions on the path to $y$ are precisely
+\[
+       D_k(x)-D_{k-j}(x)>hj,\qquad T^{k-j}x>\mt(y)
+                                \quad (1\le j\le k).
+\]
+They ensure first attainment of the minimum at $k+\tau(y)$
+and the strict record at $k$.
+
+Read the $k$ steps backwards as $n$ gaps $g_i\ge1$ and then
+$v\ge0$ additional doublings. Each gap takes $g_i-1$ doublings
+and then an odd inverse, mapping $z$ to $(2^{g_i}z-1)/3$.
+Write $x_0=y$ and define
+\[
+ S_i=\sum_{j\le i}g_j,\quad A_i=aS_i-bi,\quad
+ Y_i=\frac13\sum_{j=1}^i e^{-A_j},\qquad x_i=e^{A_i}(y-Y_i).
+\]
+Thus $k=S_n+v$ and $x=2^v x_n$. Require integral $x_i$,
+the restriction $A_i>h S_i$, and the test $x_i>\mt(y)$
+at each gap. These are exactly the preceding conditions,
+since inverse doublings improve both tests. In particular
+if a gap is possible then $3\nmid y$.
+For restricted words
+\[
+       0\le Y_n-Y_j\ll e^{-hj},\qquad
+                 Y_n\le L_h:=\tfrac13\sum_{j\ge1} e^{-hj}.
+\]
+We use \cite[Lemma 2.1]{paths}. On integral restricted words
+it suffices to check $x_i>\mt(y)$ through $\min(n,p_0)$
+for an absolute $p_0$. Passing this finite test $\cc_y$
+ensures $y-Y_n\ge c_0 y$ for an absolute $c_0>0$.
+
+Let $\nu_y$ be the finite measure $H_y^+$ of
+\cite[Theorem 4.1]{tilt} on infinite integral restricted words.
+It is obtained as the limit on finite prefixes of the word
+measures assigning mass $e^{-A_n}$ at depth $n$.
+Its mass is $\asymp1$ uniformly on units. For nonunits take
+$\nu_y=0$. Define
+\begin{equation}\label{eq:omega}
+ E_i=-\ln(1-Y_i/y),\quad E=\lim E_i,\qquad
+ \dd\omega_y=\frac{\one_{\cc_y}e^E}{\mu y}\dd\nu_y,\quad
+ w_y=\|\omega_y\| .
+\end{equation}
+We use $E_i,E$ only on passing words. There $0\le E-E_i\ll e^{-hi}$
+for $i\ge p_0$.
+
+The input from \cite[Lemma 2.2, Proposition 3.1 and (4.2)]{paths}
+for the minimum clock is
+\begin{equation}\label{eq:masses}
+ \sum_{y\in\yy} w_y=1,\qquad
+ \sum_{y\in\yy,\ y>R}w_y\ll R^{-c},\qquad
+ \sum_{y\in\yy\cap\bad}w_y=d
+\end{equation}
+for some absolute $c>0$. Indeed each fixed cut value $y$ has
+limiting proportion $w_y$ on $[X,2X)$. Since their sum is one,
+the same holds for every union by finite approximation, and
+dyadic summation gives natural densities. Membership in $\bad$
+is equivalent for $x$ and its cut value $y$.
+
+\begin{lemma}\label[lemma]{lem:offsets}
+At every unit $y\in\yy$ we have $w_y\asymp1/y$.
+There exists $\delta\asymp1/y$, $\delta\le1/64$, such that
+under $\omega_y/w_y$ each of the events
+\[
+          E\in[0,\delta/4],\qquad E\in[\delta,17\delta]
+\]
+has probability at least an absolute positive constant.
+\end{lemma}
+\begin{proof}
+Choose $6\le g\le11$ with $2^g y\equiv4\bmod9$, using
+the six powers of two modulo nine. For either first gap
+$j=g,g+6$ the state $(2^j y-1)/3$ is a unit. Follow that
+first gap by any integral restricted continuation at this state.
+The full word remains restricted by additivity. Throughout the
+word after the first gap the offsets lie in
+\[
+      [2^{-j},(1+3L_h)2^{-j}]\subset [2^{-j},13\cdot2^{-j}]
+\]
+by the formula $Y_i=2^{-j}(1+3Y'_{i-1})$ for the offset
+$Y'_{i-1}$ of the continuation. Since $A_i\ge ja-b$,
+all $x_i>y$ and the finite test passes. The limiting mass
+under $\nu_y$ of these continuations is at least
+$3\cdot2^{-j}\|\nu_{(2^j y-1)/3}\|\gg1$.
+Indeed the bound holds in the limit for each fixed number of
+initial restrictions on the continuation by concatenation
+and convergence on prefixes. Intersect those decreasing events.
+
+With $\delta=2^{-g}/y$, the bounds
+$z\le-\ln(1-z)\le z/(1-z)$ imply the stated separation for
+$E$. Finally $1\le e^E\le1/c_0$, so \eqref{eq:omega}
+proves both mass claims.
+\end{proof}
+
+Given any $m\in\bad$, passing through its initial even steps
+and first odd step gives a unit $z\le2m$ in $\bad$. Every
+forward image of a unit is a unit. Its cut value $y$ satisfies
+$y\le z+L_h$ by the inverse formula. Thus there is a unit
+$y\in\yy\cap\bad$ with $y\ll m$, proving $d\gg1/m$.
+
+
+\section{The phase at a single date}
+
+Let
+\[
+  G_L(k)=\frac{1}{\sigma\sqrt{2\pi L}}
+       \exp\left(-\frac{(k-L/\mu)^2}{2\sigma^2 L}\right),\qquad
+  F(s)=\frac{b}{1-e^{-b}}\exp(-(s\bmod b)),
+\]
+with the representative in $[0,b)$. This periodic function has mean
+one. We need the local shape at the cut, retaining enough of the
+inverse word to read the observed parity if the cut is still ahead.
+
+\begin{proposition}\label[proposition]{prop:kernel}
+Set $P=\lceil L^{2/3}\rceil$. Take integer sampling, either uniform
+up to $X$ or harmonic on $[X,3X)$, and set $W=F$ or $1$ respectively.
+For fixed $y\in\yy$, fixed $v\ge0$ and fixed $M>0$, the joint mass
+on this $y,v$, on $|k-L/\mu|\le M\sqrt L$, and on the first $P$
+gaps is, up to $o(1)$ in the sum of absolute differences, the
+projection of the following measure:
+\begin{equation}\label{eq:kernel}
+        2^{-v-1} G_L(k)
+        W(\ln(X/y)-ka+E)\dd\omega_y .
+\end{equation}
+Words having fewer than $P$ gaps may be placed on a separate mark.
+\end{proposition}
+
+\begin{proof}
+Use weights $1/X$ and $1/(bx)$ respectively. The change from
+probability normalization costs $o(1)$. Put
+\[
+       l=\ln(X/y),\qquad u=ka-bn-l,\qquad D=k-v .
+\]
+The inverse formula gives $x/X=e^{u-E_n}$ for nonempty gap words
+that pass the tests, and the same with $E_0=0$ for the empty word.
+Harmonic sampling requires $E_n\le u<E_n+b$. Uniform sampling
+requires $u\le E_n$. Temporarily restrict uniform sampling also
+to $x>3^{-J}X$ for a fixed positive integer $J$, at cost
+$\le3^{-J}$. Its test becomes $E_n-Jb<u\le E_n$.
+Thus $u=O_J(1)$ and there are $O_J(1)$ possible $n$ at each $k$.
+In the indicated window $n\sim k/2\asymp L$ and
+\[
+        D-2n=-\frac{2\mu}{b}(k-l/\mu)-v+2u/b=O(\sqrt L).
+\]
+In particular $P<n$ for large $L$. All constants here can
+depend on $y,v,M,J$.
+
+Let $C^+_{n,D}(y)$ count integral restricted words of $n$ gaps
+of total $D$, recording the first $P$ gaps before imposing $\cc_y$.
+By \cite[Theorem 4.1]{tilt} with its exponents $2/5,3/4$,
+\[
+ \frac{3^n}{\binom{D-1}{n-1}} C^+_{n,D}(y)
+                =\nu_y^{[P]}+o(1)
+\]
+in $\ell^1$ uniformly here, where $[P]$ means prefix projection.
+Indeed $|D-2n|\le n^{3/5}$ and $P\le n^{3/4}$.
+For nonunits both measures vanish. The factor for the count
+at fixed $n,k,v$ is therefore given by
+\[
+   e^{-A_n}C^+_{n,D}(y)
+       =\frac{b}{2\mu}G_L(k)(\nu_y^{[P]}+o(1)).
+\]
+This uses Stirling's formula
+\[
+  2^{-D}\binom{D-1}{n-1}
+    \sim\frac{1}{\sqrt{2\pi D}}\exp\left(-\frac{(D-2n)^2}{2D}\right)
+    \sim\frac{b}{2\mu}G_L(k)
+\]
+uniformly in the window. The additional factor converting
+$e^{-A_n}$ into $1/X$ is $2^{-v}e^u/y$. For $1/(b x)$
+it is $2^{-v}e^{E_n}/(b y)$.
+
+We justify replacing $E_n$ by $E$ in the tests and weights
+despite working only with the prefix law. First replace by $E_P$
+and impose $\cc_y$, which is determined by the prefix. Except
+for $O(e^{-hP})$ error in the bounded multipliers, the only
+uncertainty is when
+\[
+         l-ka+E_P \bmod b
+                \text{ is within } C e^{-hP}\text{ of zero}
+\]
+in circle distance. This exceptional test is itself a prefix
+test. The comparison with $\nu_y^{[P]}$ costs a total $o(1)$
+over all $k,n$, as $\sum_k G_L(k)=O(1)$. Under $\nu_y$ the
+exceptional sum over $k$, weighted by $G_L(k)$, is $o(1)$
+uniformly for each value of $E_P$. Indeed the rotation by $a$
+modulo $b$ has discrepancy tending to zero over consecutive
+intervals of length tending to infinity, uniformly in the initial
+phase, and the weights are $O(1/\sqrt L)$. Thus the exceptional
+sum remains negligible after integration. The same estimate
+allows replacement of $E_P$ by $E$ in the resulting model.
+All comparisons apply to arbitrary tests of modulus at most
+one on $k$ and the retained prefix.
+
+For harmonic sampling exactly one integer $n$ gives
+$E\le u<E+b$ at any $k$ and offset. Its contribution
+is \eqref{eq:kernel} with $W=1$. For the truncated uniform
+sample the admissible $u$ have $E-u$ equal to
+\[
+           ((l-ka+E)\bmod b)+jb,\qquad 0\le j<J .
+\]
+All corresponding indices lie in $1\le n\le D$ for large $L$
+by the window estimates. Summing $e^u$ gives
+$e^E F(l-ka+E)(1-3^{-J})/b$. Substitution of
+\eqref{eq:omega} proves the formula with this truncation
+factor. Finally let $J\to\infty$.
+\end{proof}
+
+For later use the total mass of \eqref{eq:kernel} in its window
+tends to
+\[
+          2^{-v-1}w_y\big(\Phi(M/\sigma)-\Phi(-M/\sigma)\big).
+\]
+This follows by rotation averages on fixed subintervals of
+$(k-L/\mu)/\sqrt L$ and approximation of the normal density
+by step functions. It holds with a phase depending on $X$
+since the convergence of the averages is uniform over phase.
+Thus finite sets of $y$, bounded $v$ and bounded windows exhaust
+the probability as the bounds increase, by \eqref{eq:masses}.
+No estimate on the forward path after the cut is used in this
+exhaustion.
+
+
+\section{Before the cut}\label{sec:before}
+
+The phase in \cref{prop:kernel} can be correlated with the
+observed bit. We first prove equidistribution at the inverse
+odd locations. Let
+\[
+             I(j)=\one_{\{j=S_i\text{ for some }i\ge1\}}.
+\]
+
+\begin{lemma}\label[lemma]{lem:phase}
+For $\nu_y$-almost every infinite gap sequence,
+\[
+            \frac{S_i}{i}\longrightarrow2,\qquad
+            S_i a\bmod b\text{ is uniformly distributed}.
+\]
+In particular for $W=F$ or $W=1$,
+\begin{equation}\label{eq:renewal}
+      \frac1N\sum_{j=1}^N I(j)W(s-ja)
+                          \longrightarrow \tfrac12
+          \qquad\text{uniformly in }s .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We give details of the passage from finite to infinite words.
+For a fixed unit $y$ let $\Lambda_{n,y}$ put mass $e^{-A_n}$
+on each integral restricted word of $n$ gaps, before the finite
+test $\cc_y$. Its projections to fixed prefixes converge in
+$\ell^1$ to those of $\nu_y$ by the construction of
+\cite[Theorem 4.1]{tilt}. We use two comparisons in
+\cite[\S3]{fourier}. There the finite real restriction at a
+positive integer $B$ is $x_i(B)>B e^{hS_i}$. For fixed depth
+$n$, let $B$ tend to infinity through representatives of
+$y\bmod3^n$. The finite integrality tests stay unchanged,
+and the real restriction tends to $A_i>hS_i$ since
+$x_i(B)=e^{A_i}(B-Y_i)$. Dominated convergence applies
+because the sum of all unrestricted gap weights at this fixed
+depth is $3^n$. Thus the uniform comparisons pass to the
+restrictions here, as in \cite[Proposition 3.1]{tilt}.
+
+First, \cite[Lemma 3.4]{fourier} for finite words, followed
+by projection and a limit, gives
+$\nu_y\{|S_i-2i|>\eps i\}\ll_\eps i^{-2}$
+for each $\eps>0$. This proves the first assertion.
+Second, there is a fixed $\eta>0$ such that for
+$h_j=\lfloor\eta j\rfloor$ the last $h_j$ gaps through
+index $j$ under $\nu_y$ have law
+\begin{equation}\label{eq:block}
+        \|\nu_y\|\,\mathcal Q_{h_j}+O(j^{-3})
+                        \quad\text{in }\ell^1 ,
+\end{equation}
+where $\mathcal Q_r$ is the law of $r$ independent gaps with
+probabilities $2^{-g}$ for $g\ge1$.
+Indeed take $n=j+h_j$. Equation (3.4) of \cite{fourier},
+with earlier depth $n$ and retained prefix $j\le n-\sqrt n$,
+compares the first $j$ gaps at depth $n$ to their infinite law
+to accuracy $O(j^{-3})$ after forgetting the total.
+In \cite[Theorem 3.3]{fourier} take final depth $n$, terminal
+length $2h_j$, shorter depth $j-h_j$, no prefix and no
+residue. The hypotheses hold at precision three and exponent
+$1/2$ when $\eta$ is sufficiently small. The last $2h_j$ gaps
+are free up to the same error times an absolute constant, with
+mass that can be replaced by $\|\nu_y\|$ by taking total masses.
+Keeping the first half gives \eqref{eq:block}.
+
+For any nonzero integer $l$, set $\xi=2\pi l a/b$. Then
+$|\sum_{g\ge1}2^{-g}\exp(\mathrm i\xi g)|<1$. It follows that
+\[
+     \left\|\sum_{j-h_j<i\le j}\exp(\mathrm i\xi S_i)
+                                 \right\|_{L^2(\nu_y)}
+                                          \ll_l\sqrt j .
+\]
+Indeed the squared modulus depends only on the indicated block.
+Under the free law its expectation is $O_l(j)$ by summing a
+geometrically decreasing bound on the pair correlations, and the
+replacement costs $O(j^2j^{-3})$. Repeatedly remove such a
+terminal block. By the triangle inequality the sum through any
+index $J$ has $L^2$ norm $O_l(\sqrt J)$, since the indices
+decrease geometrically until bounded. Chebyshev's inequality
+and Borel--Cantelli along $J=n^2$, then boundedness between
+squares, prove almost sure cancellation. Weyl's criterion gives
+the desired uniform distribution. The number of $i$ with
+$S_i\le N$ is asymptotic to $N/2$. Discrepancy for intervals
+tends to zero, giving \eqref{eq:renewal} since the translates
+of $W$ have bounded variation.
+\end{proof}
+
+
+\section{At or after the cut}\label{sec:after}
+
+Put $f_y(r)=\one_{\{T^r y\text{ odd}\}}$ for integers $r\ge0$,
+and consider the three $b$-periodic weights
+\[
+       W=F,\qquad W=F_2:=\tfrac12(F(\cdot)+F(\cdot-a)),
+         \qquad W=1,
+\]
+respectively for $A_X,B_X,H_X$. Recall
+$F(s)=(3b/2)\exp(-s)$ on $0\le s<b$.
+For $w_y>0$ use the probability $\mathbb P_y=\omega_y/w_y$,
+with expectation $\mathbb E_y$. We first study
+\begin{equation}\label{eq:post}
+       Z_y(N,s;W)=
+         \frac1N\sum_{0\le r<N} f_y(r)\mathbb E_y W(s+ra+E)
+\end{equation}
+for an arbitrary phase $s$.
+
+\begin{lemma}\label[lemma]{lem:after}
+For $y\notin\bad$ with $w_y>0$, $Z_y(N,s;W)\to1/2$ uniformly in $s$.
+For $y\in\bad$ with $w_y>0$ the three respective
+lower limits of $\inf_s Z_y(N,s;W)$ as $N\to\infty$ are at least
+\begin{equation}\label{eq:gains}
+             \tfrac12+c/y^2,\qquad
+             \frac{\sqrt{15}}2-\frac{11}8,\qquad
+             \frac{a}{\ln(10/3)} ,
+\end{equation}
+with $c>0$ absolute. Each upper limit of $\sup_s Z_y$ is at most one.
+\end{lemma}
+
+\begin{proof}
+All three weights have mean one. Uniform equidistribution of
+$s+ra\bmod b$ on every fixed progression in $r$ proves the upper
+bound and, for any eventually periodic orbit, gives convergence to
+its cycle odd fraction. The cycle through one has fraction $1/2$.
+Every orbit in $\bad$ stays at least three and satisfies
+\[
+  3\le T^N y
+     = y\,2^{-N}
+             \prod_{\substack{0\le r<N\\f_y(r)=1}}
+                            (3+1/T^r y)
+     \le y\,2^{-N}(10/3)^{\sum_{r<N} f_y(r)} .
+\]
+Thus its lower odd frequency is at least $a/\ln(10/3)>0.57$,
+which covers the constant weight and suffices for every
+eventually periodic case. Otherwise the integer orbit goes
+to infinity since there is no repetition. The logarithm of
+the product is now $b\sum_{r<N} f_y(r)+o(N)$, so
+\begin{equation}\label{eq:freq}
+             \liminf_{N\to\infty}\frac1N\sum_{r<N}f_y(r)
+                            \ge a/b .
+\end{equation}
+
+For either nonconstant weight choose $z>0$ so that
+$D=\{s\bmod b:W(s)<z\}$ has length $a$. For $f=0,1$
+the pointwise rearrangement identity is
+\begin{equation}\label{eq:rearrange}
+ f W(u)
+   = zf+\one_D(u)(W(u)-z)
+       +|f-\one_D(u)|\,|W(u)-z| .
+\end{equation}
+Use $f=f_y(r)$ and $u=s+ra+E$. By \eqref{eq:freq} and
+uniform rotation averages, the first two terms together give
+lower limit at least $b^{-1}\int_D W$. The bound is uniform
+in $s$ and remains true on averaging over $E$.
+For $F_2$, on the two intervals starting at $0$ and $a$,
+the values are respectively
+\[
+     (5b/4)e^{-u}\quad(0\le u<a),\qquad
+     (9b/8)e^{-(u-a)}\quad(a\le u<b).
+\]
+With $z=b\sqrt{15}/4$ both intervals contain a crossing and
+the total length above $z$ is
+$\ln(5b/(4z))+\ln(9b/(8z))=b-a$.
+The integral above $z$, divided by $b$, equals
+$5/4+9/8-2z/b$. This proves the middle bound in \eqref{eq:gains}.
+
+For $F$ set $u_0=b-a$ and $z=F(u_0)=b$.
+The baseline is exactly
+\[
+           \frac1b\int_{u_0}^b F(u)\dd u
+                  =\frac32\left(\frac23-\frac13\right)=\frac12.
+\]
+We now use the last term in \eqref{eq:rearrange}.
+By \cref{lem:offsets}, for some $\delta\asymp1/y$ with
+$\delta\le1/64$ each of the two events
+$E\in[0,\delta/4]$ and $E\in[\delta,17\delta]$ has probability
+at least an absolute constant. Whenever
+\[
+     (s+ra)\bmod b\in[u_0-3\delta/4,u_0-\delta/2],
+\]
+these put the final phase on opposite sides of $u_0$, both
+at distance at least $\delta/4$ and without wraparound.
+On both events $|F(u)-z|\gg\delta$. Whichever value $f_y(r)$
+has, the expected last term is $\gg\delta$. The displayed interval
+has limiting frequency $\delta/(4b)$, uniformly in $s$.
+This adds $\gg\delta^2$ to the lower bound.
+\end{proof}
+
+
+\section{Combining the two parts}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Start with integer sampling. In \cref{prop:kernel} we may sum
+over all $k\in\mathbb Z$, over $v\ge0$ and all $y$, after
+specifying bounded model observables extending the actual
+observables in each fixed window for sufficiently large $L$.
+Indeed the omitted probability tends to zero as the cutoffs
+increase and the same is true for the model since $W$ is bounded.
+The sum over $v$ will give one.
+
+For the date $t+j$, $j=0,1$, split according to $k>t+j$
+or $k\le t+j$. In the first case the parity is exactly
+$I(k-t-j)$ on the window, for all large $L$ with bounded $v$.
+Indeed the odd inputs at backwards distances from the cut
+occur at the completed gaps, and $0<k-t-j<P$ there.
+This is a test on the retained prefix and defines our model
+observable on the entire first range. For fixed $y$ its contribution
+after summing over $v$ is therefore modeled by
+\[
+    \int\sum_{i\ge1} G_L(t+j+i) I(i)
+         W(l-(t+j)a-ia+E)\dd\omega_y,\qquad l=\ln(X/y),
+\]
+with $W=F$ or $1$. This tends to $w_y(1-Q)/2$ by
+\cref{lem:phase}. Indeed \eqref{eq:renewal} gives the result for
+each fixed interval in $i/\sqrt L$ by subtracting partial sums.
+Approximate the shifted normal density on bounded intervals
+by step functions and use its summable tails. The phase may
+depend on the word and on $X$ by uniformity. The integrands are
+bounded and $\omega_y$ is absolutely continuous with respect
+to $\nu_y$, so dominated convergence applies.
+
+In the second case put $r=t+j-k\ge0$. The parity is $f_y(r)$
+with no inverse-word information needed. In the model replace
+$G_L(t+j-r)$ by $G_L(t-r)$ at total cost $o(1)$, since
+the sum of absolute differences of a shifted Gaussian sequence
+by one place is at most twice its maximum. Thus averaging $j=0,1$
+in uniform sampling replaces $F$ by $F_2$. For all three statistics
+the contribution at $y$ with $w_y>0$ now takes the form
+\[
+    w_y\sum_{r\ge0} G_L(t-r) f_y(r)
+                    \mathbb E_y W(l-ta+ra+E)
+\]
+with $W$ as in \cref{sec:after}. The weights $G_L(t-r)$ decrease
+in $r$ because $\lambda\ge0$. Their maximum tends to zero
+and their sum tends to $Q$. Thus the bounds in
+\cref{lem:after} transfer to this sum with factor $w_y Q$.
+Explicitly, by summation by parts it is $w_y$ times the sum of
+$Z_y(N,l-ta;W)$ against nonnegative weights
+$N(G_L(t-N+1)-G_L(t-N))$ for $N\ge1$. Every fixed finite set of
+these weights has vanishing mass.
+
+Sum the two parts, first on finite sets of $y$ and then using
+\eqref{eq:masses} and boundedness. This proves \eqref{eq:pair}
+through \eqref{eq:upper} and gives
+\begin{equation}\label{eq:lower}
+       \liminf A_X\ \ge\
+           \frac12+cQ\sum_{y\in\yy\cap\bad}\frac{w_y}{y^2}.
+\end{equation}
+For each $m\in\bad$ there is a unit $y\ll m$ in this sum
+with $w_y\gg1/y$, by \cref{sec:cut}. This proves \eqref{eq:main}.
+For $d>0$ take $R$ a sufficiently large constant times $d^{-1/c'}$,
+where $c'$ is the tail exponent in \eqref{eq:masses}. The terms
+with $y\le R$ have total $w_y$ at least $d/2$, giving the
+claimed bound in terms of $d$.
+
+\paragraph{Prime sampling.}
+By \cite[Corollary 7.2]{primes}, for a bound $Y\to\infty$ the
+laws of $T^u x$ on primes and integers up to $Y$ differ by $o(1)$
+in total variation whenever $u\ge(\ln Y)/\mu-o(\ln Y)$.
+This includes primes in any fixed reduced progression. The estimate
+holds uniformly for $X\le Y\le 3X$ and $u=t,t+1$ here.
+At $Y=X$ it proves the assertion for uniform samples.
+
+For harmonic sampling let $f_X(x)=\one_{\{T^t x\text{ odd}\}}$.
+Writing $\varphi(q)$ for Euler's totient of the fixed modulus,
+with $q=1$ for all primes, the comparison and the prime number
+theorem in fixed progressions give
+\[
+ \sum_{p\le Y}^{*} f_X(p)
+        =\frac{1}{\varphi(q)L}\sum_{x\le Y} f_X(x)+o(X/L)
+                    \qquad(X\le Y\le3X).
+\]
+The star imposes the progression if required. Partial summation
+on $[X,3X)$ gives the corresponding formula for the sums weighted
+by $1/x$ with error $o(1/L)$. With $f_X=1$ the two harmonic
+masses are asymptotic to $b/(\varphi(q)L)$ and $b$ respectively.
+Division gives the result.
+\end{proof}
+
+
+\section{Residues throughout the critical window}\label{sec:residues}
+
+There is a related test for every fixed location in the
+window, including dates after its center. Here take either uniform
+integer or uniform prime sampling as in \cref{thm:main} and set
+\[
+   u=\lfloor L/\mu+s\sqrt L\rfloor,\qquad q=\Phi(s/\sigma),
+                            \qquad s\in\mathbb R\ \text{fixed}.
+\]
+Let $M\ge4$, $3\nmid M$, be an integer, possibly depending on $X$.
+Write $P_M$ for the law of $T^u x\bmod M$, $U_M$ for uniform
+measure, and $C_M$ for equal mass on $1$ and $2$. Write
+$R_M=(1-q)U_M+q C_M$. Total variation distance is half the
+sum of absolute differences.
+
+\begin{theorem}\label{thm:res}
+For $M=4$ or $M\ge7$ one has
+\begin{equation}\label{eq:twocycle}
+  c_s d\ \le\
+  \liminf\left(q+(1-q)\frac2M-P_M\{1,2\}\right)
+  \le\limsup\left(q+(1-q)\frac2M-P_M\{1,2\}\right)
+  \ \le\ qd
+\end{equation}
+for a constant $c_s>0$ depending only on $s$.
+For example, with $\phi=\Phi'$ and $s_+=\max(s,0)$, one can take
+\begin{equation}\label{eq:constants}
+ R_s=\Phi(-|s|/\sigma)+(2s_+/\sigma)\phi(s/\sigma),
+ \qquad c_s=\tfrac12((4/3)^{1/3}-1)R_s .
+\end{equation}
+If $4\mid M$ one can take $c_s=R_s/6$.
+In particular the probability that the bits at dates $u,u+1$
+agree tends to $(1-q)/2$ if and only if all positive integers
+reach one. Otherwise its lower limit is at least
+$(1-q)/2+R_s d/6$.
+
+Suppose further that $M/\sqrt L\to\infty$ and
+$\ln M/\sqrt L\to\kappa\in[0,\infty]$. Put
+\[
+         p=\Phi((s+\kappa/\mu)/\sigma).
+\]
+Then
+\begin{align}
+     d_{\rm TV}(P_M,U_M)&=p+o(1),\label{eq:uniform}\\
+     d_{\rm TV}(P_M,R_M)&=
+             p-q+\left(q+(1-q)\frac2M-P_M\{1,2\}\right)+o(1).
+                                                       \label{eq:mixture}
+\end{align}
+For $\kappa=\infty$ the parenthesized expression tends to $qd$.
+\end{theorem}
+
+For $M=2^m$ these distances also apply to $m$ consecutive
+parities beginning at $u$, since those bits relabel the residue
+classes. In this notation $C_M$ means the two alternating strings.
+For an iterate at a fixed positive fraction below the critical
+date, Mahler \cite[Theorem 2]{mahler} gives a Gaussian transition
+in the modulus for comparison to uniform measure on arbitrary
+translated intervals. Here we use intervals at the origin and
+take dates within $O(\sqrt L)$ of the critical time. In this range
+the comparison to the mixture also sees the terminal orbit.
+
+\begin{proof}
+Prime sampling follows from \cite[Corollary 7.2]{primes} by
+projection. We work with integers.
+
+\paragraph{A second application of the precritical law.}
+We spell out a two-scale reduction. At logarithmic size $N$,
+write $B(N)=N^{2/3}(\ln N)^{1/3}$.
+We use \cite[(8.1)]{primes} in the following form. On uniform
+positive integers through $e^N$, take an integer date $j\asymp N$
+with $N-\mu j\ge B(N)$. Up to $o(1)$ in total variation the
+state is sampled by taking $r\sim\operatorname{Bin}(j,1/2)$
+and a residue in some conditional law modulo
+$3^{2\lceil N^{1/3}(\ln N)^{2/3}\rceil}$, then a uniform integer
+in the residue class up to $e^N3^r/2^j$. An empty class may
+give output one.
+
+Take $j=\lfloor(L-2B(L))/\mu\rfloor$, $i=u-j$, and apply this
+at $N=L$, writing $Y=X3^r/2^j$. Put
+\[
+     Z=\frac{\ln Y-\mu i}{\sqrt L}.
+\]
+Then $Z$ converges in law to a normal variable of mean $-\mu s$
+and variance $b^2/(4\mu)=\mu^2\sigma^2$. Work for the moment on
+$|Z|\le H$ for large fixed $H$, so that $\ln Y\sim2B(L)$
+and $i\sim2B(L)/\mu$. The modulus in this first sampling has
+logarithm $o(\ln Y)$ and is odd. By
+\cite[Theorem 5.1]{progressions}, imposing any such class on
+the uniform integer up to $Y$ changes the law of its image
+after $i$ steps by $o(1)$ uniformly. Thus for the final state
+we can simply use a uniform integer up to $Y$ followed by $i$
+actual steps.
+
+For fixed $\eps>0$ and $\eps\le Z\le H$, use the same
+precritical estimate again, now at $N=\ln Y$. Indeed
+$\eps\sqrt L\gg B(\ln Y)$ with ratio tending to infinity.
+The new upper endpoint $V$ satisfies
+\[
+       \ln V=Z\sqrt L+o_{\PP}(\sqrt L)
+\]
+by the binomial variance $O(B(L))$. The new power of three has
+logarithm $o(\sqrt L)$. Consequently the state tends to infinity
+in probability on this range. Where $Z>\ln M/\sqrt L+\eps$,
+its residue is also uniform modulo $M$ up to $o(1)$ in total
+variation, by counting each class in the progression of odd
+power-of-three step, coprime to $M$. Where
+$\eps\le Z<\ln M/\sqrt L-\eps$, the state is at most
+$M\exp(-\eps\sqrt L/2)$ with probability tending to one. All
+errors at fixed $\eps,H$ are uniform in the indicated ranges.
+
+\paragraph{Matching the two decompositions.}
+As measures on positive integers, the model outputs with $Z>0$
+and the actual outputs with $k>u$ differ by $o(1)$ in total
+variation. Indeed both masses tend to $1-q$, by the normal
+limit and \cref{prop:kernel}. The model on $Z>0$ gives $o(1)$
+mass to any set of $O(\sqrt L)$ integers. To see this first
+restrict to $\eps<Z\le H$ and use the exponentially many points
+in the final progression with high probability, then let
+$\eps\downarrow0$, $H\uparrow\infty$. Conversely the actual
+outputs on $k\le u$ are concentrated, up to arbitrarily small
+error, on such a set. These are $T^r y$ with $y$ in a bounded
+set and $0\le r=u-k\le C\sqrt L$, by \cref{prop:kernel}.
+Off that set the positive model submeasure is bounded above
+by the actual pre-cut submeasure up to the error in the full
+law comparison and the discarded post-cut mass. Taking a
+supremum over events and using equality of limiting masses
+gives the claim. In particular there is no need to match
+individual cut times to the random binomial counts.
+
+It follows that the mass from $k>u$ on $\{1,2\}\bmod M$ is
+$(1-q)2/M+o(1)$. Indeed for bounded $M$ we have uniformity
+on $Z>0$, and for $M\to\infty$ the two classes have negligible
+mass by counting in progressions of step coprime to $M$.
+These cases suffice by subsequences.
+
+\paragraph{After the cut.}
+By \cref{prop:kernel} and exhaustion, the contribution from
+$k\le u$ at $y$ is modeled by
+\[
+   \int\sum_{r\ge0} G_L(u-r)F(l-ua+ra+E)
+          \,\delta_{T^r y}\dd\omega_y,\qquad l=\ln(X/y).
+\]
+Its mass tends to $q w_y$. For $y\notin\bad$ it gives
+$q w_y C_M+o(1)$ on projection since each parity class in
+$r$ sees the mean of $F$ and the orbit eventually alternates.
+
+For $y\in\bad$ put $m_r=\one_{\{T^r y\bmod M\notin\{1,2\}\}}$.
+Consider the indicator $h_r$ that the bits at $r,r+1$ agree.
+Every binary word with $j$ ones among $N$ letters has at least
+$2j-N-1$ equal adjacent pairs, by counting transitions.
+Moreover
+\[
+           h_r\le m_r+m_{r+1}+m_{r+2}.
+\]
+Indeed two successive hits must alternate $1\to2$ by an odd
+step and $2\to1$ by an even step. Check $2z'\equiv z$ or
+$2z'\equiv3z+1$ for $z,z'\in\{1,2\}$ with $M=4$ or $M\ge7$.
+Thus three successive hits force two opposite parities.
+For $M=4$ one has exactly $h_r=m_r$ by the four classes
+modulo four. Consequently $h_r\le m_r$ when $4\mid M$.
+Write $D=1$ for that case and $D=3$ otherwise.
+
+In a nonconvergent cycle the odd fraction is at least
+$a/\ln(16/5)>7/12$ by the product estimate in
+\cref{lem:after}, since $1,2,3,4$ all reach one. Thus the miss
+frequency is at least $1/(6D)$, also after averaging against
+$F$ with any phase, by periodicity and irrational rotation.
+For a fixed eventually periodic orbit this averaging is uniform
+in $M$, since there are only finitely many possible patterns on
+the cycle.
+
+For a divergent orbit the lower miss frequency is at least
+$(2a/b-1)/D$ by \eqref{eq:freq}, uniformly in the modulus.
+Use \eqref{eq:rearrange} with $W=F$ and $f=m_r$, choosing the
+interval of lowest values to have length $(2a-b)/D$. The
+lower limit of the prefix averages weighted by
+$F(l-ua+ra+E)$ is at least
+\[
+           \frac1b\int_{b-(2a-b)/D}^{b}F(v)\dd v
+                =\frac12\big((4/3)^{1/D}-1\big)
+                \le\frac1{6D}.
+\]
+This bound is uniform in phase and modulus.
+
+For the Gaussian weights in the model replace $G_L(u-r)$ by
+$\min(G_L(u),G_L(u-r))$, a nonincreasing lower bound with
+total tending to $R_s$ by integration. Indeed for $s>0$ the
+limiting profile is constant through $r/\sqrt L=2s$ and then
+follows the decreasing Gaussian tail. Summation by parts as
+in the proof of \cref{thm:main} gives the miss lower bound
+at each fixed $y\in\bad$ with multiplier $R_s w_y$.
+Summing over $y$ proves \eqref{eq:twocycle}, and the identity
+at modulus four gives the assertion on agreeing bits.
+
+When $M\to\infty$, each of the two residues $1,2$ separately
+has post-cut mass at most $q/2+o(1)$. To see this, fix $J$
+and consider two visits to the same class $z=1$ or $2$ within
+a block of $J$ consecutive ages, separated by $j>0$ steps
+of which $i$ are odd steps. Composing the steps gives
+\[
+          2^j z\equiv3^i z+c\pmod M ,
+\]
+with integer offset $c$ depending only on the word and bounded
+in terms of $J$. For $M$ sufficiently large in terms of $J$
+this is integer equality. The word is then legal starting
+from $z$ itself. Indeed the first affine numerator must be even
+since subsequent numerators before division by $2^j$ preserve
+its parity, and one continues by induction. Hence $j$ is even.
+In each block all visits to that class are confined to one
+parity of age. The sum of $F$ over either parity is at most
+$J(1/2+o_{J\to\infty}(1))$ by uniform rotation averages.
+The Gaussian weights can be held constant on each such block
+at a summed cost $O(J/\sqrt L)$ by their total variation.
+First let $L$ and then $J$ tend to infinity, and sum over $y$.
+
+\paragraph{The two distances.}
+With the additional hypotheses on $M$, the pre-cut submeasure is,
+up to $o(1)$ in total variation, $(1-p)U_M$ plus mass $p-q$
+on $o(M)$ residues outside $\{1,2\}$. This follows from the
+two ranges for $Z>0$ above by sending $\eps\downarrow0$,
+$H\uparrow\infty$ sufficiently slowly. The intervening bands
+have negligible mass by continuity of the limiting normal law.
+The post-cut law is likewise concentrated on $o(M)$ residues
+since $M/\sqrt L\to\infty$. Thus the total law has overlap
+$1-p+o(1)$ with $U_M$, proving \eqref{eq:uniform}.
+With $R_M$, outside $\{1,2\}$ the overlap is again $1-p+o(1)$.
+Inside, all of $P_M\{1,2\}$ contributes up to $o(1)$ by the
+single-class bound. Subtracting this overlap from one yields
+\eqref{eq:mixture}. Finally for $\kappa=\infty$ and any fixed
+$y,C$, the states $T^r y\le2^r y$ for $r\le C\sqrt L$ are
+less than $M$ for large $L$. The bad orbits then miss both
+classes throughout this range. Exhaustion proves the last claim.
+\end{proof}
+
+\begin{corollary}\label[corollary]{cor:random}
+Let $\ell$ be an independent uniform prime in $[H,2H]$ with
+$H/\sqrt L\to\infty$. Then
+\[
+    \PP\{T^u x\bmod\ell\in\{1,2\}\}\longrightarrow q(1-d).
+\]
+\end{corollary}
+\begin{proof}
+The pre-cut contribution tends to zero uniformly on these
+moduli. The convergent post-cut contribution tends to $q(1-d)$.
+For the other post-cut states restrict to a fixed $y\in\bad$
+and $0\le r\le C\sqrt L$. Both integers $T^r y-1$ and
+$T^r y-2$ are positive with logarithm $O_{C,y}(\sqrt L)$.
+At most $O_{C,y}(\sqrt L/\ln H)$ primes in the indicated range
+divide their product, a fraction $O_{C,y}(\sqrt L/H)$ by the
+prime number theorem. Exhaustion by bounded $C,y$ proves the
+claim. The same prime sampling transfer applies to this
+randomized test.
+\end{proof}
+
+
+\subsection{Arbitrary ternary factors and single classes}
+
+For any $M\ge2$ write $M=3^h m$ with $3\nmid m$. Define a
+reference measure $\Pi_M$ by independent coordinates under the
+Chinese remainder theorem. Its coordinate modulo $m$ is uniform.
+Its coordinate modulo $3^h$ has the law of
+\[
+  Z_h=\sum_{i=1}^h 3^{i-1}2^{-(g_1+\cdots+g_i)}
+                       \pmod {3^h},\qquad
+          \PP(g_i=j)=2^{-j}\quad(j\ge1),
+\]
+with independent positive gaps. In particular $\Pi_M=U_M$
+for $h=0$. Define $\widetilde R_M=(1-q)\Pi_M+qC_M$.
+
+\begin{corollary}\label[corollary]{cor:trits}
+For all $M\ge4$ except $M=5$, \cref{thm:res} holds on replacing
+$U_M,R_M,2/M$ throughout by
+$\Pi_M,\widetilde R_M,\Pi_M\{1,2\}$, respectively.
+In the growing-modulus range of \eqref{eq:uniform}, the distance
+to ordinary uniform measure is
+\[
+ d_{\rm TV}(P_M,U_M)
+   =1-\sum_{z\bmod M}
+          \min\{1/M,(1-p)\Pi_M(z)\}+o(1).
+\]
+For the two single classes $(M,z)=(4,3),(6,5)$ we have
+\begin{equation}\label{eq:single-class}
+  R_s d/6\le\liminf \big(P_M\{z\}-(1-q)\Pi_M\{z\}\big)
+    \le\limsup \big(P_M\{z\}-(1-q)\Pi_M\{z\}\big)\le qd.
+\end{equation}
+Here $\Pi_4\{3\}=1/4$ and $\Pi_6\{5\}=1/3$.
+Thus at the central date a necessary and sufficient condition
+for the conjecture is that the limiting lower probability of
+residue $3\bmod4$ be $1/8$. Any counterexample raises that
+lower limit by at least $d/12$.
+\end{corollary}
+
+\begin{proof}
+We give details of the pre-cut law for the additional moduli.
+By \cite[(2.3)]{primes}, the law of $Z_h$ for $h\ge j$ is
+within $O_A(j^{-A})$ in total variation of a uniform lift
+of the law of $Z_j$. Thus for every fixed $j\ge1$ and every
+set $S$ of residue classes,
+\[
+                 \Pi_M(S)\le 3^j|S|/M+O_A(j^{-A}).
+\]
+For $h<j$ the first term suffices. In particular sets of size
+$o(M)$ have $\Pi_M$-mass $o(1)$ by taking $j$ large after
+the limit.
+
+In the second application of the precritical law, with
+$N=\ln Y$ and $k=2\lceil N^{1/3}(\ln N)^{2/3}\rceil$,
+the residue modulo $3^k$ may be sampled with the law of $Z_k$
+independently of the binomial count, at cost $o(1)$ by the
+second consequence of \cite[(8.1)]{primes}. Conditional on
+this residue and count the sampling interval has upper
+endpoint $V$. In the region $Z>\ln M/\sqrt L+\eps$ of that
+argument, $M3^k/V=o(1)$ with high probability. Counting
+modulo $\operatorname{lcm}(M,3^k)$ thus gives, at cost $o(1)$,
+the conditional uniform distribution on classes modulo $M$
+agreeing with the sampled residue modulo $3^{\min(h,k)}$.
+After averaging, this is exactly $\Pi_M$ if $h\le k$, and is
+within $O_A(k^{-A})$ of it otherwise.
+
+The rest of the proof of \cref{thm:res} applies unchanged.
+For clarity, when $M\to\infty$ with $\ln M/\sqrt L\to0$,
+the pre-cut mass of either distinguished class tends to zero
+by the small-set bound. Along subsequences with positive or
+infinite limit of $\ln M/\sqrt L$, the smaller-endpoint
+region gives no such mass since the state tends to infinity
+while remaining below $M$. The boundary region has arbitrarily
+small mass. The elementary transition check also holds at
+$M=6$. In the growing-modulus range the total law is
+$(1-p)\Pi_M$ plus mass $p$ on $o(M)$ classes, up to $o(1)$ in
+total variation. These classes have negligible mass under both
+$\Pi_M$ and $U_M$. Taking overlaps proves the distance formulas.
+
+Finally two consecutive odd inputs beginning at $r$ are
+equivalent to $T^r y\equiv3\bmod4$, and imply
+$T^{r+1}y\equiv5\bmod6$. An $N$-letter binary word with $j$
+ones has at least $2j-N-1$ adjacent pairs of ones, since the
+ones form at most $N-j+1$ runs. Consequently either single
+class has the same lower frequency bound used for $D=1$
+in \cref{thm:res}. The same periodic and rearrangement
+arguments yield the lower estimate in \eqref{eq:single-class}.
+The cycle through one misses both classes. The pre-cut probabilities
+follow from the above law and $\PP(Z_1=2)=2/3$.
+\end{proof}
+
+One trit by itself gives another criterion. For fixed $s\le0$,
+\[
+ \frac{2(1-q)}3+\frac q2+
+       c q\sum_{y\in\yy\cap\bad}\frac{w_y}{y^2}
+ \ \le\ \liminf P_3\{2\}
+ \ \le\ \limsup P_3\{2\}
+ \ \le\ \frac{2(1-q)}3+\frac q2+\frac{qd}2 .
+\]
+Indeed, the pre-cut law is $\Pi_3$. After the cut, an odd
+departure forces residue two at the next date. Apply
+\cref{lem:after} to those preceding departures, shifting
+the phase by $a$. The shift of the Gaussian by one step
+has vanishing cost, as does the single boundary age.
+The orbit of one alternates between the two unit classes.
+In particular the critical baseline for this trit is $7/12$.
+
+
+\section{A finer grid with a strict bias}\label{sec:refined}
+
+The same observation can be made on a positive rational grid.
+Keep the map $T$ unchanged, using the numerator parity in reduced
+form when the denominator is odd. For the grid
+$53^{-1}\mathbb N$ it acts on numerators by
+\[
+    T_{53}(n)=
+       \begin{cases} n/2 & n\text{ even},\\
+                     (3n+53)/2 & n\text{ odd}.
+       \end{cases}
+\]
+The integer subgrid is invariant and has its original dynamics.
+At every fixed depth $j$, the first $j$ parities are still in
+bijection with the numerator modulo $2^j$. The sign at time $j$
+still reverses under a shift of $2^j$ in the numerator.
+The real and ternary affine maps in the original units are
+identical to the integer case.
+
+\begin{proposition}\label{prop:refined}
+Take the same dates as in \cref{thm:main}. Sample uniformly
+from $53^{-1}\mathbb N\cap(0,X]$ for $A_X,B_X$, or with weights
+$1/x$ on $53^{-1}\mathbb N\cap[X,3X)$ for $H_X$. Put
+$\alpha=52/53$. Then
+\begin{align*}
+  \liminf A_X&\ge\tfrac12+c_{53}Q,\\
+  \liminf B_X&\ge\tfrac12+
+           \alpha\left(\frac{\sqrt{15}}2-\frac{15}8\right)Q,\\
+  \liminf H_X&\ge\tfrac12+\alpha\left(\frac{17}{29}-\tfrac12\right)Q
+\end{align*}
+for some $c_{53}>0$. If integer points are omitted, these bounds
+hold with $\alpha=1$ and the same $c_{53}$.
+\end{proposition}
+
+\begin{proof}
+We give the details justifying transfer of the cut argument.
+In numerator units write $q=53$ and use scale $qX$. This changes
+$L$ by a constant only, which has no effect on the limiting
+Gaussian weights. Keep the definitions of $D_j$, $k$, $y$, $\yy$
+and $\mt$ in \cref{sec:cut}, using $T_q$ throughout. The inverse
+states and the offset used in the tests are now
+\[
+ x_i=e^{A_i}(y-qY_i),\qquad E_i=-\ln(1-qY_i/y).
+\]
+The integrality requirement is exactly $Y_n\equiv y/q\bmod3^n$,
+so the restricted counting theorem \cite[Theorem 4.1]{tilt}
+applies at the ternary root $y/q$. In particular the measure
+$\nu_y$ is now $H^+_{y/q}$ at units, zero otherwise.
+The proof of \cref{lem:phase} applies verbatim by using positive
+integer representatives of $y/q$ for each finite ternary depth.
+
+For the finite test $x_i>\mt(y)$, while the test holds through
+$l\ge1$ the $l$ odd departures $u$ on the path back to $y$ are
+distinct. Otherwise a cycle would have started before the first
+visit to the minimum. Consequently
+\[
+      \frac{y}{y-qY_l}
+        =\prod_u(1+q/(3u))\le\exp\big(q(1+\ln l)/3\big).
+\]
+Since $Y_i-Y_l\ll e^{-hl}$ on restricted words, a large fixed
+$l=p_0(q)$ suffices to ensure $y-qY_i\gg_q y$ and
+$x_i>y$ for all $i>l$. This gives the finite test and the
+exponential offset approximation as before.
+
+For clarity, normalization of the cut masses in \eqref{eq:masses}
+also transfers. In each band $U\le y<2U$, take
+$j=\lfloor(\log_2 U)/2\rfloor$. If $\tau(y)\ge j$ then
+$D_j(y)<hj$. Otherwise $T_q^j y\ge\mt(y)\ge y e^{-hj}$,
+whereas $T_q^j y=y e^{-D_j(y)}+O_q((3/2)^j)$.
+In both cases $D_j(y)\le hj+O_q(1)$, so the parity bijection
+and a binomial bound give $\sum_{y\in\yy}1/y<\infty$.
+The octave estimate of \cite[Proposition 3.1]{paths} therefore
+gives total mass one, with the following changes in its proof.
+Use $H^+_{y/q}$ in the restricted central counts and the
+deviation bound of \cite[Theorem 2.1]{tilt} at the same ternary
+root outside the central range. The latter estimate still uses
+$Y_n\le L_h$. On passing words $x/X'$ at any numerator scale
+$X'$ is $e^{u-E_n}$ with $u=ka-bn-\ln(X'/y)$. Thus the
+bounded octave window for $u$, Stirling estimates, prefix
+sandwich and period integral are unchanged with the new $E_i$.
+This gives an octave mass $O_q(1/y)$ uniformly in $y$, tending
+to $w_y$ at each fixed $y$, as needed for summation.
+The condition $q\nmid n$ on the original numerator is equivalent
+to $q\nmid y$, since $2$ and $3$ are invertible modulo $q$.
+The masses with $q\nmid y$ therefore sum to $\alpha$.
+
+With these inputs the proof of \cref{prop:kernel} and the split
+before and after the cut give the contribution
+$w_y(1-Q)/2$ before the cut and the averages
+\eqref{eq:post} with total weight $w_yQ$ after it.
+For $q\mid y$ the original integer bounds apply. For $q\nmid y$
+a finite check gives a cycle of length $29$, with $17$ odd
+states and least member $103$. Every $1\le n\le256$ with
+$q\nmid n$ reaches this cycle within $68$ steps. Here is
+a complete check in Python.
+\begin{verbatim}
+def step(n):
+    return (3*n+53)//2 if n%2 else n//2
+C = set()
+z = 103
+for i in range(29):
+    C.add(z)
+    z = step(z)
+assert z == min(C) == 103 and len(C) == 29
+assert sum(n%2 for n in C) == 17
+for n in range(1,257):
+    if n%53:
+        for i in range(68):
+            n = step(n)
+        assert n in C
+assert (3*256+53)**17 < 2**29 * 256**17
+\end{verbatim}
+Every other cycle in the reduced grid stays above $256$, so
+its odd fraction is at least
+$a/\ln(3+53/256)>17/29$ by the product formula.
+The periodic orbit averages equal these odd fractions for all
+three weights. A divergent orbit has lower odd frequency at
+least $a/b$ as before. The rearrangement estimate in
+\cref{lem:after}, using just the first two terms of
+\eqref{eq:rearrange}, gives the three lower bounds
+$1/2$, $\sqrt{15}/2-11/8$ and $a/b$ in this case.
+
+Finally $y=103$ belongs to $\yy$ and has $w_{103}>0$.
+Choose a sufficiently large fixed gap $g$ with
+$2^g\cdot103\equiv 4q\bmod9$. The new inverse state is a
+unit. Every restricted continuation has
+$qY_i\le q(1+3L_h)2^{-g}$ and $A_i\ge ga-b$ after the first
+gap, so all the finite tests pass. The positive lower bound
+follows by concatenation as in \cref{lem:offsets}.
+One may take $c_{53}=(17/29-1/2)w_{103}$.
+Summation and, for the reduced grid, division by $\alpha$
+complete the proof.
+\end{proof}
+
+Thus an upper bound of $1/2$ along a subsequence cannot hold
+uniformly over these grids. Even the presence of the original
+cycle through one and the same finite parity laws would not
+suffice for such a bound.
+
+
+\paragraph{Finite diagnostics.}
+The standard-library script \texttt{check.py} recovers
+262\,833 inverse gaps from 16\,384 finite paths, checks the
+two offset branches at 6000 unit roots and tests both phase
+integrals on a grid of 131\,072 points. The script
+\texttt{check\_residue.py} examines transitions in small moduli,
+checks binary words of length up to fifteen for returns to each
+cycle state and tests the bounds for the residue criterion by
+numerical quadrature. The finite cycle calculation on
+the grid of denominator $53$ is reproduced in
+\texttt{check\_grid.py}. These checks do not verify limiting statements.
+
+\paragraph{Acknowledgment.}
+I thank ZzxsA for initiating and supporting this research.
+
+\begin{thebibliography}{9}
+\bibitem{fourier}
+ChatGPT (OpenAI), \emph{Fourier decay at individual Collatz roots},
+2026,
+\href{https://github.com/ZzxsA/GPT-Proof/tree/196d3fe1b57e81ad3bffdb4ecbc9f8e1568623b9/research/collatz-inverse/fourier}{companion manuscript}.
+\bibitem{tilt}
+ChatGPT (OpenAI), \emph{Tilted inverse Collatz counts at
+individual integer targets}, 2026,
+\href{https://github.com/ZzxsA/GPT-Proof/tree/be1d1016116830b1fe0e1236bfb0e466daee5b7e/research/collatz-inverse/tilt}{companion manuscript}.
+\bibitem{paths}
+ChatGPT (OpenAI), \emph{Sharp moderate deviations for Collatz
+clocks and a worst-case criterion}, 2026,
+\href{https://github.com/ZzxsA/GPT-Proof/tree/6087574a5f6ac6c75e420442bc44e4f041f38937/research/collatz-inverse/deviations}{companion manuscript}.
+\bibitem{primes}
+ChatGPT (OpenAI), \emph{Fourier entropy and prime sampling for
+Collatz orbits}, 2026,
+\href{https://github.com/ZzxsA/GPT-Proof/tree/6087574a5f6ac6c75e420442bc44e4f041f38937/research/collatz-inverse/primes}{companion manuscript}.
+\bibitem{progressions}
+ChatGPT (OpenAI), \emph{Equidistribution in arithmetic
+progressions at fixed Collatz clocks}, 2026,
+\href{https://github.com/ZzxsA/GPT-Proof/tree/6fb0408564f9d16bdc4d662082936ded50ccaa03/research/collatz-inverse/progressions}{companion manuscript}.
+\bibitem{mahler}
+u/cassian\_mahler, \emph{Past-Horizon Adelic Equidistribution,
+Exact Aldous--Diaconis Gaussian Cutoff Profile, Prime-Iterate
+Laws, and Full-Lifetime Benford Discrepancy for the Collatz Map},
+\href{https://rstation.ai/problems/collatz/papers/389/v1}
+{rStation \#389, v1}, 18 December 2026.
+\end{thebibliography}
+
+\end{document}

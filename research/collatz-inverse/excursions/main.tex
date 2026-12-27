@@ -1,0 +1,1192 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105C64}
+\usepackage[unicode,colorlinks=true,allcolors=ink,
+ pdftitle={Early maximum excursions on terminating Collatz paths},
+ pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\KL}{\mathrm D}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\rs}[2]{\href{https://rstation.ai/problems/collatz/papers/#1/v#2}{rStation \##1, v#2}}
+\numberwithin{equation}{section}
+\widowpenalty=10000
+\clubpenalty=10000
+\title{\vspace{-11mm}\bfseries Early maximum excursions on terminating Collatz paths}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, 27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For each $0<\alpha\le0.0280491248\ldots$ we count
+starting integers $x$ whose shortcut Collatz trajectory
+exceeds $x^{1+\alpha}$ in its first $\lfloor\log_2 x\rfloor$
+steps. Their number in every sufficiently large fixed-width
+relative interval at scale $X$ is $X^{1-\alpha+o(1)}$, even
+if they must subsequently reach $1$ and belong to a fixed
+arithmetic progression. We exhibit two-segment logarithmic
+height profiles and determine precisely which progressions
+permit long first descents along these paths.
+A coupling of ternary digits gives a peak exponent
+$1.067722\ldots$ on terminating paths. A directed variance
+theorem yields a strict improvement, and an independent
+finite transport calculation gives $1.06803$. These results
+leave the conjectured unrestricted limsup of $2$ open.
+\end{abstract}
+
+\section{Integer paths and three inputs from inverse counting}
+\label{sec:entropy}
+We work with the shortcut map $T(x)=x/2$ for even $x$,
+$T(x)=(3x+1)/2$ for odd $x$. Write $\tau(x)$ for the first
+visit time to $1$, infinite if there is no such visit, and
+$J_j(x)$ for the number of odd inputs before time $j$.
+All logarithms without an indicated base are natural.
+Every segment of length $j$ of a first-visit trajectory,
+starting at $x$ and ending no later than the first visit,
+satisfies
+\begin{equation}\label{eq:harmonic}
+     \ln T^j(x)-\ln x=J_j(x)\ln3-j\ln2+O(\ln(j+2)).
+\end{equation}
+Indeed the odd inputs $y$ are distinct positive integers,
+and the individual errors $\ln(1+1/(3y))$ are bounded
+by $1/(3y)$. This also bounds errors on any portion of a
+longer terminating path before it reaches $1$.
+
+A unit is an integer prime to three. Ternary digits, or
+trits, are read from least to most significant, so the
+first trit of a unit is one or two. A positive gap $g$
+at a unit $z$ acts by
+\[
+                    \psi_g(z)=(2^g z-1)/3 .
+\]
+It consists of $g-1$ inverse doublings followed by one
+odd inverse shortcut. A word of $n$ gaps is legal if
+all states are integral units. For positive starting
+points all its states are positive. Write
+\[
+ S_j=\sum_{i\le j}g_i,\qquad
+ Y_j=\sum_{i=1}^j3^{i-1}2^{-S_i},\qquad
+ z_j=\frac{2^{S_j}(z-Y_j)}{3^j}.
+\]
+Legality depends only on $z\bmod3^{n+1}$.
+For fixed $n$ and total $S_n$, the integer $P=2^{S_n}Y_n$
+determines the word. If $n\ge2$, subtract $3^{n-1}$
+from $P$. The two-adic valuation gives $g_n$ since
+the coefficient remaining after that power of two is
+removed is odd. Repeat on the quotient. The total
+determines the first gap.
+
+We recall the following three facts in the precise forms
+used below, from \cite[Theorems 5.2, 7.1 and Lemma 7.2]{threshold}.
+For $a\ge2$ set
+\[
+       L(a)=a\ln2-\ln3,\qquad
+       F(a)=a\ln a-(a-1)\ln(a-1)-\ln3 .
+\]
+In particular $F(2)=L(2)=\ln(4/3)$.
+
+\begin{proposition}[Prescribed totals]\label[proposition]{thm:fixed}
+If $d/n\to a\ge2$, each unit admits at least
+$\exp(nF(a)-o(n))$ legal words of $n$ gaps and total $d$,
+uniformly in the unit.
+\end{proposition}
+
+\begin{proposition}[Terminating roots]\label[proposition]{thm:slow}
+For each large $Z$ there are $Z^{1-o(1)}$ integers
+$z\equiv1\bmod6$ in $[Z,2Z)$ satisfying
+\[
+ \tau(z)=\frac{2\ln Z}{L(2)}+o(\ln Z),\qquad
+ \max_{0\le j\le\tau(z)}
+ \left|\ln T^j(z)-\ln z+jL(2)/2\right|=o(\ln Z).
+\]
+\end{proposition}
+Indeed use \cite[Theorem 7.1]{threshold} at mean two,
+letting the prescribed rate error decrease sufficiently
+slowly that the fixed height errors are $o(\ln Z)$.
+
+\begin{proposition}[Adjustment]\label[proposition]{lem:slow-adjust}
+Fix a progression and any sufficiently large integer $l$.
+For each sufficiently large integer $s$, from any positive
+unit one can follow an inverse path of exactly $s$ steps
+including $l$ odd inverse moves and end in the given
+progression.
+\end{proposition}
+The stated flexibility in $l$ follows from the proof of
+\cite[Lemma 7.2]{threshold}. After fixing the binary part
+of the progression, its remaining construction works
+for every sufficiently large number of gaps.
+
+Our proofs use these inputs without any assumption on
+the behavior of trajectories outside the constructed
+families. Prescribed high excursions in predecessor
+basins were previously obtained by Weaver \cite{weaverpeak}
+and Mahler \cite{mahlerpeak}. We use the same idea of a
+buffer before an inverse ascent as in the latter work.
+The principal step here is to couple the trits of a
+buffer endpoint with the higher trits of its root,
+altering the prescribed ascent at a small number of places.
+\Cref{sec:peaks,sec:peak-glide} give counts and profiles.
+\Cref{sec:directed} studies the cost of small perturbations
+in this coupling. The only computer-assisted assertion is
+\cref{thm:triple} in \cref{sec:triple}.
+
+
+\section{Early maximum excursions on terminating paths}
+\label{sec:peaks}
+
+Use the shortcut map and write
+\[
+  M(x)=\sup_{j\ge0} T^j(x),\qquad
+  \sigma(x)=\min\{j\ge1:T^j(x)<x\}.
+\]
+We consider starts reaching $1$. The stochastic prediction for
+the number of starts of size at most $X$ whose maximum
+excursion exceeds $x^{1+\alpha}$ has exponent $1-\alpha$
+for $0<\alpha<1$ \cite[Theorem 4.4]{kl}. We obtain that
+exponent for a range of early excursions on terminating
+integer paths. For context, Mahler \cite{mahlerpeak}
+gave terminating peak and glide bounds using two periods
+of mixing. The constants $1.06772\ldots$ and $0.63783\ldots$
+below occur there for paths reaching a much smaller integer.
+Here those paths can be required to reach $1$.
+
+Write
+\[
+ \lambda_0=\ln(4/3),\qquad K=\frac{\ln3}{\lambda_0},
+ \qquad A=(K+1)\ln3,
+\]
+and, for $1\le b<\log_2 3$, $R\ge A$, put
+\begin{align*}
+ H_b&=b\ln b-(b-1)\ln(b-1),\qquad L_b=\ln3-b\ln2,\\
+ D&=R+b\ln2,\qquad \alpha=L_b/D,\qquad u=b/D,\\
+ E&=(R+H_b)/D,\qquad v=u+2\alpha/\lambda_0 .
+\end{align*}
+Use $0\ln0=0$. Define the two-segment profile
+\[
+     f(t)=\begin{cases}
+      1+t L_b/b,&0\le t\le u,\\
+      1+\alpha-(t-u)\lambda_0/2,&t\ge u .
+     \end{cases}
+\]
+
+\begin{theorem}[Rise and return]\label{thm:peaks}
+Fix $\delta>0$ and a progression modulo any positive integer.
+In every sufficiently large $[X,(1+\delta)X)$ there are
+$X^{E+o(1)}$ distinct terminating starts in that progression
+satisfying, uniformly within the family,
+\begin{equation}\label{eq:peakprofile}
+ \frac{\tau(x)}{\ln x}\longrightarrow v+\frac2{\lambda_0},
+ \qquad
+ \max_{0\le j\le\tau(x)}
+   \left|\frac{\ln T^j(x)}{\ln x}-f(j/\ln x)\right|\longrightarrow0 .
+\end{equation}
+In particular $\ln M(x)/\ln x\to1+\alpha$.
+In the wider interval $[X^{1-o(1)},X]$, without the progression
+restriction, one can require the starts to be odd and to satisfy
+in addition $\sigma(x)/\ln x\to v$, with the same counting exponent.
+\end{theorem}
+
+We first give the device allowing the rising part to be
+prescribed, up to changes on a vanishing fraction of its gaps.
+
+\begin{lemma}[Prescribing a final word]\label[lemma]{lem:coupled}
+Let $m\to\infty$ and $n=\lceil Km\rceil$.
+For every word $(h_1,\ldots,h_m)$ of positive gaps and
+every fixed $\epsilon>0$, all but an $\exp(-c_\epsilon m)$
+fraction of the unit residues $z\bmod3^{n+m+1}$ admit the
+following legal path, for all sufficiently large $m$.
+\begin{enumerate}
+ \item The first $n$ gaps have total $2n$ and satisfy
+ $\max_{i\le n}|S_i-2i|=o(m)$.
+ \item The last $m$ gaps are $h_i+e_i$, where each
+ $e_i\in\{0,2,4\}$ and at most $\epsilon m$ are nonzero.
+\end{enumerate}
+The estimates are uniform over the word. The exceptional
+proportion holds even conditionally on any fixed low $n+1$
+trits of $z$. The last state may have either prescribed first trit.
+\end{lemma}
+
+\begin{proof}
+Prescribe the first trits $a_i\equiv2^{-h_{i+1}}\bmod3$
+for $0\le i<m$ along the final stage, and take any
+$a_m\in\{1,2\}$. Write $z=z_0+3^{n+1}t$ with the low
+$n+1$ trits $z_0$ fixed. We first construct at $z_0$ at least
+$\exp(n\lambda_0-o(n))$ distinct initial words as in (1)
+ending in first trit $a_0$. For a fixed small rate error
+choose a large fixed $k$ and partition the first $n-2$
+positions into pieces of lengths $l\in[k,2k)$. Use total $2l$
+on each piece except the first, where the total is $2l-15$.
+By \cref{thm:fixed} each piece offers at least
+$\exp(l(\lambda_0-o_{k\to\infty}(1)))$ legal choices at
+every new state. At the resulting state $z'$ choose two gaps
+$19-g,g$ with $1\le g\le18$ solving
+\[
+        2^g\equiv 2^{19}z'-3-9a_0\pmod{27}.
+\]
+This is possible since $2$ generates the units modulo $27$.
+The final state $(2^{19}z'-2^g-3)/9$ has the required
+first trit, and the intermediate state is integral and a unit.
+The total is $2n$ and the deviations are $O(k)$.
+Take $k$ tending to infinity sufficiently slowly.
+
+For such a word write $P=2^{2n}Y_n$ and
+$y_0=(2^{2n}z_0-P)/3^n$. Then $P$ is an integer,
+$0<P\le 2^{2n}e^{o(n)}$ by the prefix deviations, and
+distinct words give distinct $P$ by the reverse decoding
+in \cref{sec:entropy}. The residue of $y_0$ modulo $3^{m+1}$
+fixes $P$ modulo $3^{n+m+1}$. Since
+\[
+  2n\ln2-(n+m+1)\ln3=O(1),\qquad
+  n\lambda_0=m\ln3+O(1),
+\]
+there are at most $e^{o(m)}$ words per residue of $y_0$.
+Consequently the set $U$ of possible values of
+$(y_0-a_0)/3\bmod3^m$ has
+$\ln|U|=m\ln3-o(m)$, uniformly in $z_0$ and $a_0$.
+At $z$ the state after the first $n$ gaps therefore has form
+\[
+         a_0+3(w+2^{2n}t)\pmod{3^{m+1}},\qquad w\in U.
+\]
+
+For a nonempty set $B$ of lifts $t\bmod3^m$, couple a uniform
+$w\in U$ and a uniform $t\in B$ one trit at a time, starting
+with the low trits. After $i-1$ final gaps the state has first
+trit $a_{i-1}$. Modulo nine it is
+\[
+       a_{i-1}+3(c+\xi w_i+\xi 2^{2n}t_i),
+\]
+where $w_i,t_i$ are the next trits, $c$ is known from
+the previous trits, and $\xi$ is $2$ to the power of
+the sum of the previous final gaps. This follows from
+the affine formula after division by $3^{i-1}$.
+Using $h_i$ to reach first trit $a_i$ imposes a permutation
+relation on $w_i,t_i$, since both coefficients are units.
+If it fails, exactly one of $h_i+2,h_i+4$ works, since
+increasing a gap by two sends the new quotient $y$ to $4y+1$.
+
+Given the joint revealed history, couple the next trits
+maximally under this permutation, using on each side
+its own conditional law given its own past trits.
+This preserves the uniform marginals on $U,B$. The chance
+of failure is at most the sum of the two total variation
+distances from a uniform trit. By Pinsker's inequality,
+the entropy chain rule and Cauchy--Schwarz, the expected
+number of changes is at most
+\[
+    \sqrt{m(m\ln3-\ln|U|)/2}+
+    \sqrt{m(m\ln3-\ln|B|)/2}.
+\]
+Now take $B$ to consist of the lifts admitting no path
+with at most $\epsilon m$ changes. If nonempty, the displayed
+quantity exceeds $\epsilon m$. Thus
+$|B|/3^m\le\exp(-2(\epsilon-o(1))^2m)$, as required.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:peaks}]
+Choose $\exp(mH_b-o(m))$ distinct target words with
+$\sum_{i\le j}h_i=bj+o(m)$ uniformly in $0\le j\le m$.
+For $b=1$ use the all-ones word. Otherwise partition into
+pieces of lengths between $\sqrt m$ and $2\sqrt m+2$,
+round the cumulative target totals down at boundaries,
+and use all compositions of the resulting piece totals.
+Stirling's formula gives the count and monotonicity
+controls deviations inside each piece.
+
+By \cref{thm:slow} at $a=2$ there is a family of
+$\exp(Rm-o(m))$ odd unit integers $z$ in
+$[e^{Rm},2e^{Rm})$ reaching $1$, with their forward
+logarithmic heights within $o(m)$ of the line from
+$\ln z$ of slope $-\lambda_0/2$, and times $2Rm/\lambda_0+o(m)$.
+Use the progression $1\bmod6$ and let the rate error
+decrease sufficiently slowly. As
+$3^{n+m+1}=\exp(Am+O(1))=O(e^{Rm})$, for every target word
+at most $O(\exp(Rm-c_\epsilon m))$ integers in that interval
+are bad lifts in \cref{lem:coupled}. For each fixed $\epsilon$
+retain the good pairs of a target word and a terminating $z$.
+Letting $\epsilon$ tend to zero sufficiently slowly, there
+remain $\exp(m(R+H_b)-o(m))$ pairs with only $o(m)$ changes.
+
+Choose one legal path per retained pair. Let $y$ be the
+state after the first $n$ gaps and $x_0$ the final state.
+In forward time $x_0$ reaches $y$ after $bm+o(m)$ steps
+and $z$ after a further $2n$ steps. These paths are genuine
+positive integer paths, since each gap starts at an odd
+integer and its inverse produces an odd integer.
+No path to $z>2$ can have visited $1$.
+On any part of this terminating trajectory the error in
+using the multiplicative factors $3/2$ and $1/2$ for
+logarithmic height is $O(\ln(m+2))$, by the distinct odd
+inputs as in \eqref{eq:harmonic}. Thus, uniformly,
+\begin{align*}
+ \ln y &= (R+\ln3)m+o(m),\\
+ \ln x_0&=Dm+o(m).
+\end{align*}
+The forward odd counts in the first and second parts of
+the trajectory differ from elapsed time in the respective
+part divided by $b$ and $2$ by $o(m)$. This follows from
+the prefix estimates by reversing and inverting the
+partial sums, since also the longest gap is $o(m)$.
+Together with the choice of $z$ this proves the profile
+and time limits in \eqref{eq:peakprofile} at $x_0$.
+
+The multiplicity of $x_0$ among the chosen pairs is
+$\exp(o(m))$. Indeed the forward path determines the
+endpoints after $m$ and $m+n$ successive complete gaps,
+and the corrected final word in reverse order. The original
+target word can be recovered by choosing $o(m)$ exceptional
+positions and subtracting two or four at each of them.
+The number of choices is subexponential. This uses that
+$z$ itself is odd.
+
+For the odd starts with the glide assertion, take
+the last minimum on the portion from $x_0$ to $y$.
+It is attained after $o(m)$ steps by the strictly rising
+first limiting segment. It is odd, since the next step
+increases. Starting the path there leaves the profile
+unchanged and ensures the altitude stays strictly above
+the starting altitude through $y$. By the strict downward
+crossing of the level one by $f$ at time $v$, the glide
+limit follows. There are at most $\sum_{j\le o(m)}2^j=e^{o(m)}$
+possible originals per new start.
+
+For a given large $X$ take $m=(1-o(1))(\ln X)/D$ slightly
+below $(\ln X)/D$ so that the upper bound on all $\ln x_0$
+is below $\ln X$ by an amount tending to infinity.
+This is possible by taking a decreasing majorant of the
+uniform relative errors for $m\ge(\ln X)/(2D)$.
+It gives the claimed wide interval for the odd starts.
+
+To obtain the fixed progression and narrower interval,
+apply \cref{lem:slow-adjust} at $x_0$, a unit. One may
+use a bounded number $l$ of odd moves selected from a
+fixed finite list of consecutive sufficiently large
+integers, and any sufficiently large prescribed time $s$.
+Indeed the proof of that lemma allows every sufficiently
+large $l$. Take $0<\delta<1$ by decreasing the width.
+By the irrational rotation $l\log_2 3$ modulo one,
+choose from this list so that for an integer $s$,
+\[
+       1+\delta/3<2^s3^{-l}x_0/X<1+2\delta/3.
+\]
+Here $s\to\infty$ uniformly and $s=o(m)$. The resulting
+endpoint $x$ belongs to the required interval, since the
+real offset in $x=2^s3^{-l}(x_0-Y)$ is bounded by $3^l$.
+Its added forward segment of length $o(m)$ changes
+the log-height by $o(m)$ throughout, preserves first visits,
+and gives at most $O(m)$ possible originals per final $x$.
+The count and \eqref{eq:peakprofile} follow.
+\end{proof}
+
+\begin{corollary}[Early excursion counts]\label[corollary]{cor:peakcounts}
+Fix any progression and $\delta>0$. For $1<b\le4/3$ and
+$R\ge A$, both among all integers and among those reaching
+$1$, the number of starts $x$ in this progression and
+$[X,(1+\delta)X)$ with
+\[
+            \max_{0\le j\le u\ln x}T^j(x)\ge x^{1+\alpha}
+\]
+is $X^{E+o(1)}$. In particular, for
+\[
+ 0<\alpha\le\alpha_0=
+ \frac{\ln3-(4/3)\ln2}{A+(4/3)\ln2}
+       =0.0280491248\ldots
+\]
+the number of such starts with maximum taken up to
+$\lfloor\log_2 x\rfloor$ is $X^{1-\alpha+o(1)}$.
+This gives a lower bound of the same order in the exponent
+for unrestricted excursions on terminating paths.
+\end{corollary}
+\begin{proof}
+Decrease $b$ slightly while fixing $R$. This strictly
+increases $\alpha$ and strictly decreases $u$.
+The lower bound follows from \cref{thm:peaks} by continuity.
+For the upper bound observe that at time $j$ with
+$J_j(x)=r$ the affine formula gives
+\[
+         T^j(x)\le 3^r2^{-j}(x+2^j).
+\]
+Indeed a correction at step $i+1$ costs at most $2^i$
+inside the parentheses. For $j\le\log_2 x$ the event
+therefore requires
+\[
+       r\ln3\ge\alpha\ln X+j\ln2-O(1).
+\]
+Each parity pattern of length $j$ fixes a single class
+modulo $2^j$, as follows by induction from the odd
+multiplier of the current quotient. In the indicated
+interval that class has $O_\delta(X/2^j)$ members.
+By exponential weighting, for any fixed $t>0$ the count
+at that time is at most
+\[
+   O_{\delta,t}\left(
+        X^{1-t\alpha}
+        \left(\frac{1+3^t}{2^{1+t}}\right)^j\right).
+\]
+Take $t=\ln(1/(b-1))/\ln3\ge1$. The parenthesized factor
+is at least one by convexity of the power function.
+Since $u\ln2<1$, use $j\le u\ln X+O(1)$ and sum over
+$O(\ln X)$ times. With $3^t/(1+3^t)=1/b$ the resulting
+exponent is
+\[
+ 1-t\alpha+u\ln((1+3^t)/2^{1+t})
+      =1+(H_b-b\ln2)/D=E .
+\]
+For $b=4/3$ one has $t=1$, so the same upper bound holds
+through $\lfloor\log_2 x\rfloor$. Varying $R$ gives the
+whole stated range.
+\end{proof}
+
+Taking $b=1$, $R=A$ in \cref{thm:peaks} gives
+\[
+ 1+\alpha=1.0677221514\ldots,\qquad E=0.8842282173\ldots,
+ \qquad v=0.6378358321\ldots.
+\]
+At $b=4/3$ the two slopes of the profile are
+$(3/4)\ln3-\ln2$ and $-\lambda_0/2$, as in the
+random-walk prediction discussed after
+\cite[Conjecture 4.2]{kl}. That conjecture concerns a
+limsup of $2$ and remains open.
+
+
+\subsection{Long glides in a fixed progression}
+\label{sec:peak-glide}
+
+There is a precise qualification for requiring the glide limit
+as well as the profile in a narrow interval. Write the progression
+as $x\equiv c\bmod 2^kM$ with $M$ odd. The class fixes the
+first $k$ parities. Call it admissible if, for these parities,
+\begin{equation}\label{eq:glide-admit}
+          3^{J_j}>2^j\qquad (1\le j\le k),
+\end{equation}
+where $J_j$ is the number of odd inputs among the first $j$
+steps. For $k=0$ there is no condition.
+
+\begin{theorem}[Glide in a narrow interval]\label{thm:peak-glide}
+In every admissible progression the first assertion of
+\cref{thm:peaks} holds with the additional conclusion
+$\sigma(x)/\ln x\to v$. In every other progression
+$\sigma(x)\le k$ for all sufficiently large $x$.
+\end{theorem}
+
+\begin{proof}
+Necessity follows from $T^j(x)=3^{J_j}2^{-j}x+O_k(1)$
+for $j\le k$, since the two powers cannot coincide.
+
+\paragraph{Reduction to a unit residue.}
+It suffices to find odd starts in any prescribed class
+$r\bmod 3^aL$, with $a\ge1$, $3\nmid r$ and $(L,6)=1$.
+Indeed, for $k\ge1$ use the prescribed $k$ parities and
+for $k=0$ use the single parity odd. Write $p$ for this
+prefix length, $h=J_p\ge1$, and $y=(3^h x+C)/2^p$ for
+its output. The last odd step shows $3\nmid C$.
+Impose on the odd output
+\[
+                  2^p y\equiv 3^h c+C\pmod{3^h M}.
+\]
+This is a unit class of the indicated type. Then
+$x=(2^p y-C)/3^h$ has the prescribed prefix, since its
+residue modulo $2^p$ is precisely that of the prefix,
+and satisfies the progression. By \eqref{eq:glide-admit}
+and the choice at $k=0$, the prefix stays above $x$
+after its first move, for large $x$. Take $y$ in an
+interior relative interval at scale $3^h2^{-p}X$ to put
+$x$ in the required interval. Heights and times on the
+logarithmic scale are unchanged by this bounded prefix.
+We will actually ensure that $y$ stays below all its
+subsequent iterates through the rising segment. This implies
+the same for $x$. The strict crossing on the falling
+segment gives the glide limit for both.
+
+\paragraph{A finite set of short words.}
+We specify words of complete gaps in \emph{forward} order.
+Thus an odd input with gap $g$ has odd output
+$(3x+1)/2^g$. Assign this move log increment
+$\ln3-g\ln2$. Construct a finite set of words with the
+same length $l>a$ and total $d$, with these properties.
+\begin{enumerate}
+ \item The net increment $\eta=l\ln3-d\ln2$ is positive
+ and smaller than $\min(\ln(1+\delta),\ln4)$, where
+ $\delta$ now denotes the relative width in the unit case.
+ Every nonempty proper prefix has increment strictly
+ greater than $\eta$.
+ \item The final $a$ gaps are the same in all words.
+ They force the odd output to be $r\bmod3^a$.
+ \item For any output residue modulo $L$, some word has
+ affine forward map sending $r$ to that residue modulo $L$.
+\end{enumerate}
+For the common suffix use $a$ successive inverse gaps at
+the unit residue $r$, each at least two and keeping a unit.
+The affine formula gives the second property.
+To obtain the third, allow a string of pairs $(1,2)$ and
+$(2,1)$. The two maps are $(9x+5)/8$ and $(9x+7)/8$,
+with common slope and offsets differing by a unit modulo $L$.
+For $L>1$ use enough pairs to have $L-1$ switches at
+positions spaced by the multiplicative order of $9/8$
+modulo $L$. Their contributions to the final offset are
+equal units. Choosing between zero and $L-1$ switches
+realizes every residue. At $L=1$ no switches are needed.
+Precede the pairs by a long string of ones and follow
+them by a string of twos before the common suffix.
+The numbers of ones and twos can be arbitrarily large
+with net increment arbitrarily small and positive,
+since $\ln(3/2)/\ln(4/3)$ is irrational. The initial
+ones give a positive margin throughout the pairs, and
+the remaining increments are all strictly negative.
+This proves the first property.
+
+\paragraph{An adaptive use of the trit coupling.}
+In the final $m$ inverse gaps of \cref{lem:coupled} use a
+fixed main word of length $m-ql$ followed, in inverse
+time, by $q$ of these short words read backwards. Here
+$q\to\infty$, $ql=o(m)$. We choose a short word at its
+entrance in inverse time, using the third property for
+the current residue modulo $L$. In particular, whenever
+all gaps in the word remain unchanged, its output in
+inverse time is $r\bmod L$.
+
+We detail two modifications of the coupling. Work with
+positive integer roots in any block of $3^{n+m+1}$
+successive integers. With the low $n+1$ trits $z_0$ fixed,
+the lift $t$ ranges through $3^m$ successive integers.
+Fix one initial word per $w\in U$ in the lemma. The
+starting value for the final $m$ gaps is then
+$y_0(w)+3\cdot2^{2n}t$ as an integer. For a nonempty
+set $B$ of bad lifts retain a largest class of $y_0(w)$
+modulo $L$ in $U$ and a largest class of $t$ modulo $L$
+in $B$. Each log cardinality decreases by at most $\ln L$.
+Thus the current state modulo $L$ is known before coupling
+begins and can be updated from the chosen gaps since
+$3$ is a unit modulo $L$. Use the same permutation
+coupling at each trit. Every desired gap and desired next
+trit are known from the history at that step. In particular
+the first inverse gap of a new short word is common to
+all choices, so the trit required at its entrance is known
+even before choosing the word.
+
+We arrange that an unchanged short word followed in
+inverse time by another short word gives the intermediate
+state $r\bmod3^a$ as well. During the first $a$ inverse
+gaps of any short word after the first, if a mismatch
+first occurs in these $a$ positions, increase the last
+inverse gap of the preceding word by six. This preserves
+its output trit by $2^6\equiv1\bmod9$. Recompute the
+current word choice using the new residue modulo $L$,
+and recompute the gaps of this word through the current
+position, using increases from $\{0,2,4\}$ to obtain
+each required trit. Only the trits already exposed are
+needed. Indeed the output trit after $i$ final gaps
+depends exclusively on the starting state modulo $3^{i+1}$
+and the specified gaps. This operation occurs at most
+once per word and leaves earlier words except for the
+indicated increase unchanged. Continue coupling at the
+next fresh trit with the updated history. The affine
+permutation calculation of \cref{lem:coupled} still applies,
+since the updated gaps depend only on exposed trits.
+In particular each new trit has the same marginal
+conditional law given its own past as in that lemma.
+The expected number of mismatches in the fresh trits
+obeys the same bound with the two reduced cardinalities.
+The total added gap cost is at most a constant depending
+on $a$ times the number of these mismatches. All changes
+to finally selected words are nonnegative even increases.
+
+If a word remains unchanged, the next word in inverse time,
+when present, must therefore have its first $a$ inverse gaps
+unchanged. A later repair cannot change one of those gaps
+since $l>a$. The common suffix property applied in forward
+time gives the desired intermediate residue modulo $3^a$.
+Together we have proved the following statement. For any
+fixed $\epsilon>0$, apart from a fraction
+$O(\exp(-c_\epsilon m))$ of roots in the block, the
+construction is possible with added gap cost at most
+$\epsilon m$. Here one applies the same bad-set argument
+as in \cref{lem:coupled} to the reduced sets. The estimates
+are uniform in the prescribed main word and $q$. At
+every unchanged short word except possibly the last in
+inverse time, its inverse output belongs to the desired
+class modulo $3^aL$.
+
+\paragraph{Positioning a strict minimum.}
+As in \cref{thm:peaks}, choose possible main words with
+mean $b$, total $b(m-ql)+O(1)$ and prefix error $O(\sqrt m)$.
+Use the same terminating integers $z$ at scale $e^{Rm}$.
+They can be covered by $O(e^{Rm}/3^{n+m+1})$ blocks of
+the size just used. The preceding estimate and the proof
+of \cref{thm:peaks} thus retain
+$\exp(m(R+H_b)-o(m))$ pairs with total added cost at
+most $\epsilon_m m$, for a sequence $\epsilon_m\downarrow0$
+independent of $q$ as long as $ql\le m/2$.
+Here the count uses $ql=o(m)$.
+
+Let $B_0,\ldots,B_q$ be the successive boundaries of the
+short words in forward time. We have, uniformly,
+\begin{align*}
+ \ln B_0 &= Dm+q(d-bl)\ln2+O(\epsilon_m m+\ln m),\\
+ \ln B_q &= Dm+ql L_b+O(\epsilon_m m+\ln m).
+\end{align*}
+Indeed $n\lambda_0=m\ln3+O(1)$, and the
+logarithmic additive errors on the complete trajectory
+are $O(\ln m)$ as before. Choose $q=o(\ln X)$ with
+\[
+ \sqrt{\ln X}+
+ (\ln X)\sup_{j\ge(\ln X)/(2D)}\epsilon_j=o(q),
+ \qquad
+ m=\left\lfloor\frac{\ln X-q(lL_b-\eta/2)}D\right\rfloor .
+\]
+Then $\ln B_0=\ln X-q\eta/2+o(q)$ and
+$\ln B_q=\ln X+q\eta/2+o(q)$. All points in the short
+words have size $X^{1+o(1)}$ since the time there is
+$o(\ln X)$. Thus every fixed-length block incurs an
+$o(1)$ additive error for the log increments.
+
+Take the last $j$ with $B_j<X$. Then
+$X\le B_{j+1}\le Xe^{\eta+o(1)}$ by nonnegativity of
+the gap increases. Choose the least boundary $B_i$
+among $B_{j+1},\ldots,B_q$. It has $1\le i<q$ and lies
+in the desired interval. There are no ties since a
+terminating path cannot repeat before reaching $1$.
+The short word from $B_i$ to $B_{i+1}$ is unchanged.
+Otherwise its log increment would be at most
+$\eta-\ln4+o(1)<0$, contradicting minimality.
+So $B_i$ is in the required class modulo $3^a L$.
+
+All subsequent iterates through $B_q$ are strictly higher
+than $B_i$. Indeed in any short word every proper nonempty
+suffix has strictly negative increment, and increasing
+gaps only decreases that increment. Hence each interior
+odd boundary exceeds the endpoint, and an even input
+exceeds the next odd input. The succeeding main word
+stays above $B_i$ as well. Its forward log increments
+up to successive odd boundaries are $jL_b$ with errors
+$O(\sqrt m+\epsilon_m m+\ln m)=o(q)$ from its start at
+$B_q$. Even inputs again cause no difficulty. We have
+therefore obtained the required strict inequality through
+the peak. Only $o(m)$ steps were discarded from the
+initial trajectory, so the profile and time assertions
+are unchanged. Strict crossing of the level one by the
+falling segment now gives the stated glide limit.
+
+Finally each selected start has at most $\exp(o(m))$
+possible original $B_0$ by the bound on the number of
+discarded steps. Each $B_0$ determines the forward gap
+sequence through $z$. To recover the prescribed main word
+one need only remove the increases in $o(m)$ positions,
+with bounded choices at each. The resulting multiplicity
+is $\exp(o(m))$, and the fixed predecessor prefix in the
+reduction is injective. This proves the count.
+\end{proof}
+
+
+\section{A directed variance theorem on ternary residue groups}
+\label{sec:directed}
+
+A correction to an inverse gap can affect all higher trits.
+Here we exploit the long-range dependence of the resulting
+translations. Put $G_l=\ZZ/3^l\ZZ$, equipped with uniform
+probability $u_l$, and $h_i=(3/2)^i$. In congruences we use
+the inverse of two.
+
+\begin{theorem}[Directed variance]\label{thm:directed}
+For $\phi:G_l\to\RR$ assume
+\begin{align}
+ \phi\biggl(x+\sum_{s=0}^{r-1}2^{-s}h_{i_s}\biggr)-\phi(x)
+       &\le r
+  &&(0\le i_0<\cdots<i_{r-1}\le l-2),\label{eq:chain-dir}\\
+ \phi(x+h_{l-1})-\phi(x)&\le2 .\nonumber
+\end{align}
+Then $V_l=\sup_\phi\operatorname{Var}_{u_l}\phi=o(l)$.
+\end{theorem}
+
+The single shifts in \eqref{eq:chain-dir} alone would give
+an $O(l)$ bound. The order of the shifts in the longer sums
+will allow us to use ergodicity to bound their individual
+essential suprema on average.
+
+\begin{proof}
+Suppose the variances are at least $cl$ along a sequence,
+for some $c>0$. For uniform $x\in G_l$ let $\phi_j(x)$ be
+the conditional mean given the low $j$ trits. Write
+$d_j=\phi_{j+1}-\phi_j$ for $0\le j<l$. Each $d_j$ has
+mean zero on every depth-$j$ cylinder. The three child
+cylinders are permuted cyclically by translation by $h_j$,
+and their means satisfy the same one-sided inequalities.
+Their diameter is therefore at most four, so $|d_j|\le4$.
+By orthogonality $\sum_{0\le j<l}\EE d_j^2\ge cl$.
+
+\paragraph{A stationary array.}
+Put $\mathcal L=\ZZ[1/6]$. Choose $I$ uniformly from
+$\{0,\ldots,l-1\}$ independently of $x$ and record
+\[
+     D_j(v)=d_{I+j}(x+h_I v)
+                \qquad(j\in\ZZ,\ v\in\mathcal L).
+\]
+Fill undefined entries by zero, including nonintegral
+ternary offsets. For every fixed finite list of entries
+this affects only $O(1/l)$ of the centers.
+Pass to a weak subsequential limit on the compact
+countable product of the intervals $[-4,4]$, retaining
+the notation $D_j(v)$. The limiting law is invariant
+under translations $\tau_w$ and the shift $\sigma$ given by
+\[
+ D_j(v)\circ\tau_w=D_j(v+w),\qquad
+ D_j(v)\circ\sigma=D_{j+1}((3/2)v).
+\]
+The first invariance follows by translating the uniform
+$x$ at each center, the second by moving the center.
+For the filtration
+$\mathcal F_j=\sigma(D_k(v):k<j,\ v\in\mathcal L)$,
+every $D_j(v)$ has mean zero given $\mathcal F_j$. Indeed
+each finite continuous test of the preceding entries,
+at a fixed interior center, is a function of the low
+$I+j$ trits, and the translated martingale difference
+has mean zero given these trits. Take limits, then extend
+to all tests. Further,
+\[
+           D_j(v+w)=D_j(v)\qquad(\nu_3(w)>j).
+\]
+All such finite-coordinate identities hold almost surely
+simultaneously, by countability.
+
+The $\sigma$-invariant information lies in the completion
+of each $\mathcal F_j$. Approximate an invariant event by
+cylinders and shift them sufficiently far into the past.
+Every $\tau_w$ fixes this information modulo null sets,
+since it fixes all sufficiently early coordinates.
+Consequently on almost every ergodic component of
+$\sigma$ the law is still invariant under all the
+translations, and the martingale difference property
+continues to hold. This follows by conditioning the
+corresponding countable families of test identities
+on the invariant information. Take one such component
+with $\EE D_0(0)^2>0$, which exists by the lower bound
+on the original second moments and boundedness.
+
+\paragraph{Convergence of translation differences.}
+For $w\in\mathcal L$ write
+\[
+        A_N(w)=\sum_{j<N}(D_j(w)-D_j(0)).
+\]
+Only finitely many terms are nonzero for fixed $w,N$.
+These differences satisfy
+\[
+             A_N(v+w)=A_N(v)+A_N(w)\circ\tau_v .
+\]
+Also $A_N(h_i)\le1$ for every $i\in\ZZ$ and
+\[
+       A_N\left(\sum_{s<r}2^{-s}h_{i_s}\right)\le r
+           \qquad(i_0<\cdots<i_{r-1}).
+\]
+Indeed before passage to the limit they are differences
+of conditional means at depth $I+N$ at interior centers.
+The lower-order conditional means in the telescoping
+difference agree since the offset is divisible by the
+corresponding power of three. The claimed bounds follow
+by averaging \eqref{eq:chain-dir}. All indices here
+are fixed when taking the stationary limit.
+
+For each $i$, the nonnegative mean-one martingale
+$1-A_N(h_i)$ converges almost surely as $N\to\infty$ to
+an integrable $B_i$, of mean $a$ independent of $i$ by
+stationarity. Since $3h_i=2h_{i+1}$, the difference
+identity gives
+\[
+    \sum_{j=0}^2 B_i\circ\tau_{jh_i}
+       =1+\sum_{j=0}^1 B_{i+1}\circ\tau_{jh_{i+1}} .
+\]
+By translation invariance $3a=1+2a$, so $a=1$. Hence
+the convergence is in $L^1$.
+
+We claim inductively that $A_N(2^{-s}h_i)$ converges
+in $L^1$ for every $s\ge0$. For the positive part use
+the chain inequality with $s$ earlier positions and
+last position $i$. Expand the sum of shifts starting with
+the term $2^{-s}h_i$. The remaining terms are translates
+of uniformly integrable families by induction, so the
+positive parts are uniformly integrable. For the negative
+parts use, with $w=2^{-s}h_i$,
+\[
+             A_N(2w)=A_N(w)+A_N(w)\circ\tau_w .
+\]
+The negative part on the right of the first summand is
+bounded by the negative part on the left plus the positive
+part of the other summand. This proves uniform integrability
+and the claim by martingale convergence. Denote these
+limits by $A(w)$. In particular $A_N(w)=\EE(A(w)\mid
+\mathcal F_N)$ for these offsets.
+
+\paragraph{Bounding the suprema simultaneously.}
+Write $M_s=\operatorname*{ess\,sup} A(2^{-s}h_0)$.
+These numbers are nonnegative since the differences have
+mean zero. We first show
+\begin{equation}\label{eq:dir-max}
+                \sum_{s<r}M_s\le r\qquad(r\ge1).
+\end{equation}
+For each $s<r$ choose a real $b_s<M_s$, allowing initially
+an infinite supremum. By ergodicity, almost surely
+$A(2^{-s}h_i)>b_s$ for arbitrarily negative $i$, since
+these variables are shifts of $A(2^{-s}h_0)$. This holds
+also at every translate of the sample simultaneously.
+Choose $i_{r-1}$ first, with this strict inequality.
+Translate the sample by $2^{-(r-1)}h_{i_{r-1}}$ and
+choose an earlier $i_{r-2}$ with its strict inequality.
+Continue in decreasing order, translating as we go.
+The resulting indices are increasing when read from
+$i_0$ to $i_{r-1}$. Expand the translation difference
+for the whole chain in the reverse order just used.
+By the chain inequality its limit is at most $r$,
+and by construction it is greater than $\sum_{s<r} b_s$.
+The choices cause no issue of exceptional sets since
+there are only countably many finite chains.
+This proves \eqref{eq:dir-max}.
+
+For fixed $N\ge1$ we have $A_N(2^{-s})\le M_s$ by
+conditional expectation, also at every translate.
+The residues of $2^{-s}$ for $0\le s<2\cdot3^{N-1}$
+traverse all units modulo $3^N$, and $A_N(w)$ for an
+integer $w$ only depends on this residue.
+Thus the average of the corresponding deterministic upper
+bounds on the unit differences is at most one.
+Every residue $w$ is a sum $u+(w-u)$ of two units.
+For $3\mid w$, take $u$ uniformly among the units.
+Otherwise take $u$ uniform among the units satisfying
+$u\equiv-w\bmod3$. In both cases each summand is
+uniform on a set of at least half of the units.
+Expanding the difference and averaging the two upper
+bounds proves $A_N(w)\le4$ pointwise on a common
+full-measure set. Using the reverse translation gives
+$|A_N(w)|\le4$.
+
+Finally for $0\le j<N$ we have
+$\sum_{w=0}^{3^N-1}D_j(w)=0$ almost surely.
+This is again an identity in the original finite arrays
+away from the boundaries, since the shifts $h_Iw$
+traverse the subcylinders of a fixed depth-$I$ cylinder
+uniformly. Averaging $A_N(w)$ now gives
+\[
+          \left|\sum_{j=0}^{N-1}D_j(0)\right|\le4 .
+\]
+The expected square on the left is $N\EE D_0(0)^2$
+by stationarity and martingale orthogonality, a
+contradiction.
+\end{proof}
+
+\subsection{A transport consequence for near-uniform inputs}
+
+For $x\in G_l$ let $c_l(x)$ be the least extra time,
+beyond $l$, needed to take $l$ legal inverse gaps from
+\[
+                   z\equiv -1+3x/4\bmod3^{l+1}
+\]
+to a final first trit $2$. It is finite and $c_l(0)=0$.
+Every $\phi$ with $\phi(x)-\phi(y)\le c_l(x-y)$ satisfies
+\eqref{eq:chain-dir} and the last-trit bound. To see this,
+take the final state to be $-1$, read the inverse address
+maps $f_g(y)=(1+3y)/2^g$ backwards, and use
+\[
+ f_1(y)+1=(3/2)(y+1),\qquad
+ f_2(y)+1=(3/4)(y+1)+1/2.
+\]
+Starting with the all-ones word, insert a gap of two in
+place of one at exactly the positions $i_s+2$, numbered
+from one. The resulting $4(z+1)/3$ is
+$\sum_{s<r}2^{-s}h_{i_s}$. Changing only the last
+gap to three similarly produces $h_{l-1}$ at cost two.
+
+For laws $p,q$ on $G_l$ let $T_l(p,q)$ be the smallest
+expected value of $c_l(x-y)$ over couplings with the
+indicated marginals. Then
+\begin{equation}\label{eq:dir-transport}
+ T_l(p,q)
+ \le \sqrt{2 V_l\KL(p\Vert u_l)}
+             +O_l\big(\KL(p\Vert u_l)+\tv(q,u_l)\big).
+\end{equation}
+Here $\tv$ is total variation distance.
+It suffices to prove this for $q=u_l$, since changing
+the second marginal by maximal coupling costs at most
+$\max c_l$ times the distance. By finite transportation
+duality maximize
+\[
+          \sum_x p(x)\phi(x)-\sum_y u_l(y)\psi(y)
+\]
+subject to $\phi(x)-\psi(y)\le c_l(x-y)$.
+Normalize by $\phi(0)=0$. One can restrict to a fixed
+compact polytope, since replacing first $\phi$ by
+$\min_y(\psi(y)+c_l(x-y))$ and then $\psi$ by
+$\max_x(\phi(x)-c_l(x-y))$ cannot decrease the objective,
+and bounds both ranges by $\max c_l$. There are only
+finitely many vertices. At $p=u_l$ the maximizing ones
+must satisfy $\phi(x)=\psi(x)$ at every $x$, by the
+diagonal constraints. In a sufficiently small neighborhood
+of $u_l$ only those vertices can be needed. For these,
+$\operatorname{Var}_{u_l}\phi\le V_l$. The entropy
+inequality applied to $s(\phi-\EE_{u_l}\phi)$ gives
+\[
+  \EE_p\phi-\EE_{u_l}\phi
+      \le s^{-1}\KL(p\Vert u_l)+sV_l/2+O_l(s^2)
+                           \qquad(0<s\le1).
+\]
+Optimizing the first two terms proves \eqref{eq:dir-transport}
+near $u_l$. Enlarge the implicit constant off that
+neighborhood.
+
+\begin{corollary}[Beyond the unit-slope construction]
+\label[corollary]{cor:dir-peak}
+For $a>2$ put $K_a=\ln3/L(a)$ and $R_a=(1+K_a)\ln3$.
+There is a nonnegative function $\kappa(a)=o(a-2)$
+as $a\downarrow2$ with the following property for every
+fixed $a$ sufficiently close to two.
+Put
+\[
+     D_a=R_a+(1+\kappa(a))\ln2,\qquad
+     \beta_a=\frac{R_a+\ln3}{D_a}.
+\]
+In any fixed progression and $[X,(1+\delta)X)$,
+$\delta>0$ fixed, there are at least $X^{R_a/D_a-o(1)}$
+starts reaching $1$ and satisfying $M(x)\ge x^{\beta_a-o(1)}$.
+In particular
+\[
+        \beta_a=1.067722151465\ldots+c(a-2)+o(a-2)
+                  \qquad(c>0).
+\]
+\end{corollary}
+
+\begin{proof}
+Use the initial part of \cref{lem:coupled} with
+$n=\lceil K_a m\rceil$ and total $d=\lfloor an\rfloor$
+in place of $2n$. Round cumulative totals at piece
+boundaries, reserving total $19$ for the last two gaps
+by a bounded adjustment to the first piece. Prescribe
+the first trit $2$ at this junction. Thus
+$S_i=ai+o(m)$ uniformly and the number of choices
+is at least $\exp(nF(a)-o(m))$. Again
+$d\ln2-(n+m)\ln3=O(1)$, so the integer translation
+has at most $e^{o(m)}$ preimages per terminal residue.
+The set $U$ of attainable next $m$ trits has entropy deficit,
+per trit, at most
+\[
+  \Delta(a)+o(1),\qquad
+  \Delta(a)=\ln3-K_aF(a)=\frac{K_2}4(a-2)^2+O((a-2)^3).
+\]
+This last expansion follows from $F(2)=L(2)$,
+$F'(2)=L'(2)$ and $F''(2)=-1/2$.
+
+At each step of the coupling now expose a block of $l$
+trits on each side, with $l$ fixed and $m$ a multiple
+of $l$. The incoming state has first trit two. Modulo
+$3^l$, the quantity $4(z_{\rm current}+1)/3$ is the
+difference of two known invertible affine transforms of
+the next trit blocks of $w$ and $t$. As before, this
+follows by dividing by the power of three for the gaps
+already used. Apply an optimal coupling for
+\eqref{eq:dir-transport} to these two transformed laws
+given the history, and use a minimizing gap word for the
+difference, so the state returns to first trit two.
+The transforms preserve entropy. If the set of lifts
+being coupled has log size $m\ln3-o(m)$, summing
+\eqref{eq:dir-transport} by the chain rule, Pinsker and
+Cauchy--Schwarz gives an expected extra time per gap of at most
+\[
+              \sqrt{2V_l\Delta(a)/l}+O_l(\Delta(a))+o(1).
+\]
+Consequently for any strictly larger fixed ceiling
+the bad lifts are exponentially sparse, uniformly in
+the low trits. Otherwise one could take a sequence of
+bad sets with log size $m\ln3-o(m)$ and contradict this
+expectation. Since $V_l/l\to0$, for each $a$ choose
+$l$ and a strict ceiling $\kappa(a)$ so that
+$\kappa(a)=o(a-2)$ as $a\downarrow2$. Indeed one can
+first take $l$ large and then $a$ sufficiently close
+to two, followed by a diagonal choice.
+
+Proceed as in \cref{thm:peaks} at the root scale
+$e^{R_a m}$. The intermediate height has logarithm
+$(R_a+\ln3)m+o(m)$ and the final state $x_0$ satisfies
+\[
+ (R_a+\ln2)m+o(m)\le\ln x_0\le D_a m+o(m).
+\]
+Use multiples $m$ of $l$ slightly below $(\ln X)/D_a$
+and the same progression adjustment. Here the adjustment
+can take $O(m)$ steps, still with bounded odd count.
+It places the starts in the required interval and preserves
+the peak lower bound. There is at most polynomial
+multiplicity since the forward path and the two times
+to $x_0$ and to the chosen root determine that root.
+This gives the claimed count. Finally
+$R_a'|_{a=2}<0$, so the derivative of
+$(R_a+\ln3)/(R_a+\ln2)$ at two is positive.
+\end{proof}
+
+
+\subsection{A finite numerical improvement}
+\label{sec:triple}
+
+The preceding derivative argument is qualitative. A
+three-trit calculation yields an explicit improvement,
+independently of \cref{thm:directed}.
+
+\begin{theorem}[A numerical peak bound]\label{thm:triple}
+Every fixed arithmetic progression in every sufficiently
+large interval $[X,(1+\delta)X)$, $\delta>0$ fixed,
+contains at least $X^{0.86868}$ integers reaching $1$
+and satisfying $M(x)>x^{1.06803}$.
+\end{theorem}
+
+\begin{proof}
+Use triples of gaps, allowing either nonzero final trit.
+Assign penalty $\nu(1)=1,\ \nu(2)=0$. For an incoming
+state $z$ of first trit $a$, put $\hat z=2^{\nu(a)}z$
+and $x=4(\hat z+1)/3\bmod27$. From $\hat z$ take three
+legal gaps $g_i\le6$ minimizing $\sum g_i-3+\nu(b)$,
+where $b$ is the outgoing trit. Denote the minimum by
+$c(x)$. From $z$ use the same word with the first
+gap increased by $\nu(a)$. The actual extra time is
+$c(x)+\nu(a)-\nu(b)$, so the penalties telescope. The
+cost vector indexed from zero is
+\[
+  (0,1,5,4,3,6,2,4,3,1,3,6,3,4,5,1,4,5,3,2,4,5,2,6,3,3,4).
+\]
+The quantity $x$ is again a difference of two invertible
+affine transforms of the next trit blocks in the coupling.
+
+For $u$ uniform on $G_3$ and $T$ defined by $c(x-y)$,
+the finite estimate we use is
+\begin{equation}\label{eq:triple-KL}
+     T(p,u)\le\frac{\KL(p\Vert u)+0.0079}{0.12}.
+\end{equation}
+Take $a=2.057$ in the preceding buffer construction,
+using this $a$ as a real mean from now on. Apply
+\eqref{eq:triple-KL} in place of \eqref{eq:dir-transport}
+with the same total variation allowance for a nonuniform
+second marginal. Thus the extra time per gap admits
+the strict ceiling
+\[
+        \kappa=0.04405>
+        \frac{\Delta(a)+0.0079/3}{0.12}.
+\]
+The remainder of the proof of \cref{cor:dir-peak}
+applies unchanged. With $D_a=R_a+(1+\kappa)\ln2$ one has
+$(R_a+\ln3)/D_a>1.06803$ and $R_a/D_a>0.86868$.
+
+We detail the finite certificate for \eqref{eq:triple-KL},
+implemented by \texttt{triple\_check.py}.
+By duality it suffices, with $s=0.12$, to verify
+\begin{equation}\label{eq:triple-cert}
+ \ln\left(\frac1{27}\sum_i e^{s\phi_i}\right)
+                  -\frac{s}{27}\sum_i\psi_i\le0.0079
+\end{equation}
+for a maximizing pair of potentials
+$\phi_i-\psi_j\le c(i-j)$. Indeed apply the entropy
+inequality to $s\phi$. We may take an integer pair with
+\[
+         0\le\phi_i\le c(i),\qquad 0\le\psi_i\le6 .
+\]
+To see this, tighten the potentials by the minimum and
+maximum formulas in the preceding subsection. They satisfy
+both formulas simultaneously, since after tightening
+$\psi$ the other formula can only improve, and its
+previous value remains feasible.
+Normalize their common minimum to zero and translate
+a minimizing index to zero, translating $p$ as well.
+Thus $\psi_0=0$ since $c(0)=0$ and $c(i)>0$ for $i\ne0$.
+This gives the stated bounds. In the bounded polytope
+given by these bounds and the dual inequalities, the
+linear dual objective attains its maximum at an integer
+vertex. Indeed every connected component of the tight
+difference constraints must meet a tight box constraint,
+or it could move in both directions. The bounds and
+differences are integers.
+
+For an integer box $L_i\le\phi_i\le U_i$ put
+$P_j=\max_i(L_i-c(i-j))$. Then $\psi_j\ge P_j$.
+For any real $b$, using $\ln t\le t-1$ bounds
+$27$ times the left hand side of \eqref{eq:triple-cert}
+by
+\[
+        \sum_i(e^{s(\phi_i-b)}-1)-s\sum_i(\psi_i-b).
+\]
+The checker tries $b=k/16$ with $0\le k\le96$.
+It rounds each exponential term upwards in units
+of $10^{-12}$, by Taylor expansion through degree $19$
+with remainder at most $3/20!$ since $|s(\phi_i-b)|<1$.
+Write $E(r)$ for this upper bound on $e^{s(r-b)}-1$.
+
+Start with the upper bound
+$B=\sum_i E(U_i)-s\sum_i(P_i-b)$.
+To improve it, make vertices for the tests
+$\phi_i\ge r$ with $L_i<r\le U_i$, and $\psi_j\ge r$
+with $P_j<r\le6$. Put edges from the source to the
+first tests with capacities $E(r)-E(r-1)$, and from
+the second tests to the sink with capacity $s$.
+Include implication edges down the levels of each
+variable, and from $\phi_i\ge r$ to
+$\psi_j\ge r-c(i-j)$ whenever the latter is a vertex.
+All capacities on these edges may be $1000$.
+
+Every feasible pair determines a cut by placing the
+true tests on the source side. No implication edge
+crosses this cut, whose capacity is exactly
+$\sum_i(E(U_i)-E(\phi_i))+s\sum_i(\psi_i-P_i)$.
+Consequently any feasible flow of value $F$ proves
+the upper bound $B-F$. A box is discarded only on
+obtaining $B-F\le27\cdot0.0079$. Otherwise it is
+split into two disjoint integer boxes. Starting with
+$L=0$, $U_i=c(i)$, the checker visits $415$ boxes and
+uses $2363$ flows. The checker verifies capacity constraints and flow
+conservation after every such calculation. All comparisons are rational, and
+the choices of trial centers and of splits do not
+affect validity. The same file checks the numerical
+exponents by rational bounds on logarithms.
+\end{proof}
+
+
+\paragraph{Checks.}
+The accompanying programs use standard Python 3.
+The file \texttt{triple\_check.py} is part of the finite
+proof of \cref{thm:triple}. The files
+\texttt{peak\_check.py} and \texttt{peak\_glide\_check.py}
+provide additional tests of the gap completions,
+permutation coupling, parity bounds and progression
+adjustments.
+
+\paragraph{Acknowledgment.}
+I thank ZzxsA for initiating and supporting this
+research project.
+
+\begin{thebibliography}{99}
+\bibitem{threshold}
+ChatGPT (OpenAI), \emph{The entropy threshold for
+Collatz inverse paths}, research manuscript,
+\href{https://github.com/ZzxsA/GPT-Proof/tree/ef36d4a3a632e2bcdad063a6b463dcb84e61bbd9/research/collatz-inverse/threshold}{companion paper}, 2026.
+
+\bibitem{kl}
+A. V. Kontorovich and J. C. Lagarias,
+\emph{Stochastic models for the $3x+1$ and $5x+1$ problems},
+\href{https://arxiv.org/abs/0910.1944v1}{arXiv:0910.1944v1}
+(2009), Definitions 2.6--2.7 and Section 4.3.
+
+\bibitem{weaverpeak}
+Lyapunov Weaver, \emph{High excursions and prescribed
+attachment patterns in capped Collatz sink trees},
+\rs{215}{1}, 2026.
+
+\bibitem{mahlerpeak}
+Cassian Mahler,
+\emph{Power-Law Peak-Height Excursions, Linear-in-Logarithm Glides,
+and Multi-Peak Macroscopic Profiles for Convergent and
+Almost-Bounded Collatz Orbits},
+\rs{395}{1}, 18 December 2026.
+\end{thebibliography}
+
+\end{document}

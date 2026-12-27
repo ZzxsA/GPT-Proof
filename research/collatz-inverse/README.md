@@ -21,6 +21,36 @@ We use the shortcut map $T(x)=x/2$ at even inputs and $T(x)=(3x+1)/2$ at odd inp
 | One digit of a Collatz product | [PDF](digits/main.pdf) | [TeX](digits/main.tex) | [check.py](digits/check.py) · [output](digits/checks.txt) |
 | Tilted inverse counts and first visits | [PDF](tilt/main.pdf) | [TeX](tilt/main.tex) | [check.py](tilt/check.py) · [moderate_check.py](tilt/moderate_check.py) · [output](tilt/checks.txt) |
 | Entropy threshold and the lower bound on the scaled stopping constant | [PDF](threshold/main.pdf) | [TeX](threshold/main.tex) | [control_check.py](threshold/control_check.py) · [leen_check.py](threshold/leen_check.py) · [output](threshold/checks.txt) |
+| Inverse paths and forward laws in arithmetic progressions | [PDF](progressions/main.pdf) | [TeX](progressions/main.tex) | [check.py](progressions/check.py) · [extra.py](progressions/extra.py) · [output](progressions/checks.txt) |
+| Early maximum excursions on terminating paths | [PDF](excursions/main.pdf) | [TeX](excursions/main.tex) | [peak_check.py](excursions/peak_check.py) · [peak_glide_check.py](excursions/peak_glide_check.py) · [triple_check.py](excursions/triple_check.py) · [output](excursions/checks.txt) |
+
+## Excursions of terminating positive integers
+
+[Early maximum excursions](excursions/main.pdf) gives the following bound in Theorem 3.3. Write $M(x)=\sup_{j\ge0} T^j(x)$. For every fixed progression and fixed $\delta>0$, every sufficiently large $[X,(1+\delta)X)$ contains at least $X^{0.86868}$ starts in the progression with
+
+$$
+                 M(x)>x^{1.06803},\qquad \tau(x)<\infty .
+$$
+
+A coupling of ternary digits first gives exponent $1.06772215\ldots$ in the limit. Theorem 3.1 proves that a variance term for directed changes of the digits is sublinear. A separate three-digit argument yields the numerical improvement. The [finite certificate](excursions/triple_check.py) is part of that last proof. It uses rational bounds and verifies all 2,363 flows, including capacity and conservation.
+
+For $0<\alpha\le0.0280491248\ldots$, the number reaching $x^{1+\alpha}$ within the first $\lfloor\log_2 x\rfloor$ steps is $X^{1-\alpha+o(1)}$ in the same intervals and progressions. This exponent holds even when only terminating starts are counted. Theorem 2.4 characterizes the progressions allowing the stated first-descent limit on the two-segment profiles. The upper count is restricted to the early time window. [Kontorovich and Lagarias, Conjecture 4.2](https://arxiv.org/pdf/0910.1944) predicts a limsup of two for the unrestricted peak exponent.
+
+## Arithmetic progressions, stopping times and simultaneous meetings
+
+[Equidistribution at fixed clocks](progressions/main.pdf) begins with an estimate for inverse words at a fixed time and number of odd steps. The comparison holds for any set of target integers and joint restrictions at both ends of the word.
+
+* On any interval of length $H$ in the positive half-line, conditioning the starting integer on any one class modulo an odd $m\le H^\eta$ changes the joint law of the state and odd count at any time $t\ge\epsilon\ln H$ by $O((\ln H)^{-A})$ in total variation. Here $A,\epsilon>0$ are prescribed and $\eta>0$ may depend on them. Corollary 5.2 applies this to the first visit to one, including a possible infinite time. Corollary 6.5 handles the forced initial parities for even moduli by a change of interval.
+* For first visits to a unit $y\le X^{0.05}$ in a fixed relative interval at $X$, Corollary 7.2 gives **relative** error $O((\ln X)^{-A})$ in the share $1/m$ of each class for odd $m\le X^\eta$. This uses the actual number of visits on the same interval. It works up to every fixed exponent below $1-H_2(\ln2/\ln3)=0.05004447\ldots$ in bits. An optional extension in Corollary 7.3 invokes a source-residue estimate from a preprint of Avitia.
+* Section 9 extends the two lower bounds for long terminating trajectories below to arbitrary classes with $M\le X^\eta$ for some absolute $\eta>0$, including even moduli. Section 10 treats the entire finite set of integer translates of a start that agree after a specified time in both the endpoint and the odd count. It gives simultaneous congruence estimates and a central limit theorem for the logarithm of the size.
+
+**Relative density with both clocks.** Theorem 8.1 gives a direct main term. Let $d_y$ be the natural density of all integers that reach the positive unit $y$. Prescribe the starting class modulo $M$, and the classes modulo $q$ of the first hitting time and its odd count. In $[X,(1+\delta)X)$ the number satisfying all three restrictions and visiting $y$ is
+
+$$
+\frac{X d_y}{M q^2}\left(\delta+O((\ln X)^{-\sigma})\right).
+$$
+
+This holds simultaneously for $0<\delta\le1$, $y\le X^{0.05}$, $M\le X^\eta$ including even moduli, and $q\le(\ln X)^\kappa$ for suitable positive $\eta,\kappa,\sigma$. The formula does not determine whether $d_1=1$.
 
 ## The entropy threshold and long first visits
 

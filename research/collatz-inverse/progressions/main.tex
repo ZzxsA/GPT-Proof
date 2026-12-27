@@ -1,0 +1,2202 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105C64}
+\usepackage[unicode,colorlinks=true,allcolors=ink,
+ pdftitle={Equidistribution in arithmetic progressions at fixed Collatz clocks},
+ pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Law}{\mathop{\rm Law}}
+\newcommand{\var}{\mathop{\rm Var}}
+\newcommand{\supp}{\mathop{\rm supp}}
+\newcommand{\Lip}{\mathop{\rm Lip}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\newcommand{\sol}{\mathcal S}
+\newcommand{\D}{\mathsf D}
+\newcommand{\bin}{\operatorname{Bin}}
+\newcommand{\Mod}{\operatorname{mod}}
+\newcommand{\rng}{\mathcal I}
+\newcommand{\suppush}{\mathord{\ast}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\T}{\mathcal T}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\GG}{\mathbf G}
+\newcommand{\UU}{\mathbf U}
+\newcommand{\ssum}{\mathsf s}
+\newcommand{\ZZt}{\mathbb Z_3}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\rs}[2]{\href{https://rstation.ai/problems/collatz/papers/#1/v#2}{rStation \##1, v#2}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\widowpenalty=10000
+\clubpenalty=10000
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\wt}{\omega}
+\newcommand{\Lu}{\mathcal L}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\Lam}{\lambda}
+\newcommand{\U}{U}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cGg}{\mathcal G}
+\newcommand{\KL}{\mathrm D}
+\newcommand{\hF}{h_{\mathrm{fib}}}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\mU}{m_{\!U}}
+\newcommand{\ZZu}{\ZZt^\times}
+\newcommand{\EEsub}[1]{\mathbb E_{#1}}
+\newcommand{\low}[2]{[#1]_{#2}}
+\newcommand{\win}[3]{[#1]_{#2:#3}}
+\newcommand{\trit}[2]{[#1]^{#2}}
+\newcommand{\sh}{\mathcal T}
+\newcommand{\Mu}{\mathsf M}
+\newcommand{\Wt}{\mathsf W}
+\newcommand{\LB}{\mathsf L}
+\newcommand{\op}{\operatorname}
+\newcommand{\tQ}{\mathsf Q}
+\title{\vspace{-10mm}\bfseries Equidistribution in arithmetic progressions\\ at fixed Collatz clocks}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, 27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a fixed number $n$ of odd inverse steps and a fixed
+shortcut time $d$ of order $n$, we prove an additive
+equidistribution estimate for inverse Collatz trees in all odd
+moduli up to $\exp(c n)$ on intervals of length at least
+$\exp(\epsilon n)$ for fixed $\epsilon>0$. The error is
+measured on the interval length divided by the modulus, times
+an arbitrarily high negative power of $n$. The constant $c$
+may depend on the parameters. The estimate is uniform over
+arbitrary sets of positive integer roots and
+joint restrictions on a long initial portion and a short
+terminal portion of the inverse path. We first prove a Fourier bound for the integer numerator of
+a free word. Two earlier groups of paths supply two further
+Fourier factors, controlled by spacing and the first moment
+of the real offset. As a result, in growing odd moduli the joint law of the total
+stopping time and its odd count, including possible infinite
+times, is close in total variation to the unrestricted law.
+We also obtain exponential moduli for the affine numerator of a
+fair parity word under local constraints on the path of odd counts.
+Other applications include logarithmic-time
+congruence adjustment and linear counts of first visits in
+growing moduli. For unit targets up to $X^{0.05}$ we obtain
+a relative asymptotic for first visits in terms of the
+target's natural density, even after prescribing both
+clock classes modulo a growing power of $\ln X$. For typical start classes
+we also count every integer translation agreeing at a fixed
+time in both the final value and the number of odd inputs,
+simultaneously over a range of odd moduli.
+\end{abstract}
+
+\section{A uniform estimate at fixed clocks}
+
+Let $T$ denote the shortcut Collatz map, $T(x)=x/2$ on
+even inputs and $T(x)=(3x+1)/2$ on odd inputs. Given a
+positive integer $z$ and a gap $g\ge1$, its inverse gap
+step is $z\mapsto(2^g z-1)/3$ when integral. It consists of
+$g-1$ inverse doublings and one inverse odd shortcut.
+For a positive gap word $w=(g_1,\ldots,g_n)$ write
+\[
+  S_i=\sum_{j=1}^i g_j,\qquad
+  Y_i=\sum_{j=1}^i 3^{j-1}2^{-S_j},\qquad
+  P(w)=2^{S_n}Y_n\in\ZZ .
+\]
+A word of total $d=S_n$ at $z$ has endpoint
+\[
+    x=(2^d z-P(w))/3^n=L(z-Y_n),
+             \qquad L=2^d/3^n .
+\]
+If $x$ is integral all intermediate steps are integral by
+reduction modulo successive powers of three. They are
+positive by the gap formula, and $x$ is odd. At fixed $d$
+distinct paths have distinct endpoints by forward determinism.
+We do not require the endpoint to be prime to three.
+
+Let $C$ count all such integral paths, allowing \emph{all}
+positive integer roots $z$, with endpoint $x$ in a real
+interval $I$ of length $X>1$. Impose any prescribed joint
+condition $\mathcal A$ on the root $z$, the first $p$ gaps
+and the last $l$ gaps. Write $C_{m,b}$ for the subcount
+with $x\equiv b\bmod m$. The special case $z$ fixed is
+included. All logarithms without a subscript are natural.
+\begin{theorem}[Odd moduli at a fixed total]\label{thm:equid}
+For every $A>0$ there is $c_A>0$ such that if $d\ge n$ and
+some positive integer $t$ satisfies
+\begin{equation}\label{eq:budget}
+ t\le n-p,\qquad t\ln(ed/t)\le10\ln X,\qquad
+ l+\ln m\le c_A t,\quad m\text{ odd},
+\end{equation}
+where $e$ denotes the base of the natural logarithm, then
+\begin{equation}\label{eq:equid}
+       \left| C_{m,b}-\frac{C}{m}\right|
+                  \ll_A \frac{X}{m}t^{-A}.
+\end{equation}
+This estimate holds uniformly in $I,\mathcal A,b$.
+\end{theorem}
+
+For $X=L$, $p<n$ and $d\ge1.99n$ one may take $t=n-p$, since
+$t\ln(ed/t)$ is increasing up to $d$ and
+$n\ln(ed/n)\le10\ln L$ in this range. More generally, under
+$d\ge(\log_2 3+\eta)n$ with fixed $\eta>0$, one may take
+$t$ a sufficiently small fixed fraction of $n-p$, rounded
+down, when this leaves $t\ge1$. Thus for any fixed positive
+proportion of unused gaps we can allow exponentially large
+odd moduli and linearly many marked terminal gaps.
+
+One may equally use $X$ as an upper bound for the interval
+length, subject to the same conditions, as the proof makes
+clear.
+
+For every fixed $K>0$, if $|d-2n|\le K\sqrt n$ then
+$3^{-n}\binom{d-1}{n-1}\asymp_K L/\sqrt n$ by Stirling's
+formula. Thus the error can be made small even relative to
+the corresponding share of this binomial count. When the
+unrestricted count $C$ is tiny, \eqref{eq:equid} still
+gives an additive estimate. No distributional assumption
+on the root is used. Even moduli admit a deterministic
+initial parity reduction, described below. In particular we
+extend the fixed-progression first-visit estimate in
+\cite[Section 10]{threshold} to moduli growing
+as a small positive power of the scale.
+
+
+A related modular question concerns the affine numerator
+of a free binary parity word. Mahler \cite{moduli} obtained
+equidistribution for moduli coprime to six up to an
+almost-exponential range, including ballot restrictions.
+Here the congruence is imposed on actual positive integer
+preimages. It includes moduli divisible by three and allows
+a prescribed set of positive target integers.
+
+
+\section{A bound for a single Fourier coefficient}
+
+On $\RR/\ZZ$ write $e(x)=\exp(2\pi i x)$,
+$\widetilde x\in(-1/2,1/2]$ for the centred representative and
+$\norm{x}=|\widetilde x|$. We use the following free estimate.
+\begin{proposition}\label{prop:coeff}
+For each $B>0$ there is $a_B>0$ such that for all positive
+integers $q,s$, all odd $m\le e^{a_B q}$ and all $j$ with
+$m\nmid j$,
+\[
+ \left| \sum_{\substack{|w|=2q\\ S_{2q}=s}}
+          e\left(\frac{jP(w)}{9^q m}\right)\right|
+          \ll_B 2^s q^{-B}.
+\]
+Here $|w|$ counts the gaps of the word. There is no
+integrality condition.
+\end{proposition}
+The proof uses the random observation time in the Fourier
+method of Tao and Wren \cite{tao,wren}. For related dyadic
+observation methods in a different model see \cite[Section 4]{other}.
+Because the cost is
+prescribed, we disperse a dyadic numerator at the end of its
+denominator range. In particular we sum the location of the
+last nonzero carry before a long stretch of small phases.
+
+\subsection{Independent pairs}
+
+Take independent gaps with $\PP(g=a)=2^{-a}$ for $a\ge1$.
+Read the $q$ consecutive pairs in reverse order, retaining
+the order within each pair. Let $h_i$ be their totals,
+$H_i=\sum_{l\le i}h_l$ and $H_0=0$. The totals have
+probabilities $p_h=(h-1)2^{-h}$ for $h\ge2$. Given the totals
+the second gap of each pair is independently uniform on
+$\{1,\ldots,h_i-1\}$. Its pair numerator is $3+2^{g_2}$.
+Put
+\[
+ D=9,\qquad W_h(y)=\left|\frac{1}{h-1}
+                 \sum_{l=0}^{h-2} e(2^l y)\right|.
+\]
+In the additive phase each pair numerator is multiplied by
+$9^{q-i}2^{H_{i-1}}$. Thus the sum in \cref{prop:coeff}
+divided by $2^s$ is bounded in modulus by
+\begin{equation}\label{eq:onepath}
+ \EE\prod_{i=1}^q W_{h_i}(y_i),\qquad
+ y_i=\frac{2^{1+H_{i-1}}j}{D^i m},\qquad
+ x_i=2^{h_i}y_i,\qquad x_0=2j/m .
+\end{equation}
+We used the triangle inequality and dropped the condition
+$H_q=s$ after taking moduli. These phases satisfy
+$D y_i=x_{i-1}$. The lift $y_i$ in \eqref{eq:onepath}
+is determined before drawing $h_i$.
+
+For auxiliary estimates allow all $D$ lifts at each step.
+Write
+\[
+ k_i=2^{h_i}\widetilde y_i-\widetilde x_i\in\ZZ,\qquad
+ U_i=\prod_{l=1}^i W_{h_l}(y_l).
+\]
+The integer $k_i$ is called the carry. If $k_i=0$,
+\begin{equation}\label{eq:no-carry}
+     \norm{x_i}=2^{h_i}\norm{y_i}\ge
+           (2^{h_i}/D)\norm{x_{i-1}} .
+\end{equation}
+We shall use all lifts only to bound the weight of entry
+into an exceptionally small interval.
+
+\begin{lemma}\label{lem:entry}
+For some $\rho>0$ and all integers $R\ge2$ one has
+\[
+ \sup_{x_0}\sum_{r=R}^{2R}
+    \EE\sum_{\text{lifts through }r}
+        U_r\,\one_{\{k_r\ne0,\ \norm{x_r}\le D^{-r}2^{-R}\}}
+               \ll R^{-\rho}.
+\]
+\end{lemma}
+
+\subsection{Dyadic phases}
+
+For dyadic starting points take the unique dyadic lift at
+each step. Start at $x_0=a/2^d$, $a$ odd, and stop at
+$\tau=\min\{i:H_i\ge d\}$.
+\begin{lemma}\label{lem:dyadic}
+Uniformly in odd $a$ we have
+$\EE U_\tau\ll (1+d)^{-\beta/2}$ for some $\beta>0$.
+\end{lemma}
+\begin{proof}
+First use a uniform odd numerator modulo $2^b$. Let $F(b)$
+denote the expected product up to the stopping time in this
+case. When $h<b$, the next output numerator is uniform odd
+modulo $2^{b-h}$. Given the output, $y$ is uniform on its
+$2^h$ preimages under multiplication by $2^h$, since $D$
+is odd. Orthogonality on this grid gives
+$\EE(W_h(y)^2\mid x_{\rm out})=1/(h-1)$ as
+$2^0,\ldots,2^{h-2}$ are distinct modulo $2^h$.
+Cauchy--Schwarz thus gives the recurrence
+\[
+ F(b)\le\sum_{h\ge b}p_h+
+       \sum_{2\le h<b}p_h(h-1)^{-1/2} F(b-h),
+\]
+where $p_1=0$. Choose $0<\beta<1$ so small that
+$\sum_{h\ge2}p_h(h-1)^{-1/2}2^{\beta h}<1$. Multiplying the
+recurrence by $2^{\beta b}$ gives $F(b)\ll2^{-\beta b}$
+by induction.
+
+Return to fixed $a$ and large $d$. Put
+$B_0=\lfloor\frac12\log_2 d\rfloor$, $T=d-B_0$.
+At the first crossing of $T$ write $H_n=t=T-l<T$,
+$h_{n+1}=h\ge l\ge1$, with remaining denominator exponent
+$b=d-t-h=B_0+l-h$. Discard all weights up to this crossing.
+The case $b\le0$ costs at most
+$\sum_{l\ge1}\sum_{h\ge B_0+l} p_h\ll 2^{-\beta B_0}$,
+since each total is visited at most once. Also $t<d/2$
+costs an exponentially small amount since the crossing gap
+then has size at least $d/2-B_0$.
+
+For $t\ge d/2$ and $1\le b\le B_0$, the numerator at the
+crossing output is $aD^{-(n+1)}\bmod2^b$. At fixed $t,h$
+the weights of $n$ are $p_h\PP(H_n=t)$. The numerator
+distribution with weights $\PP(H_n=t)$ is dominated by a
+constant times uniform probability on odd numerators.
+Indeed
+\[
+      \PP(H_n=t)=\tfrac12\PP(\operatorname{Bin}(t-1,1/2)=2n-1)
+                 \qquad (n\ge1).
+\]
+These weights are unimodal in $n$, of total at most one and
+maximum $O(t^{-1/2})$ by Stirling. On any arithmetic progression
+of step $a'$ their sum is $O((a')^{-1}+t^{-1/2})$, by averaging
+over each group of $a'$ intervening terms on the monotone sides
+and allowing two maximal terms. The order of $D=9$ modulo $2^b$
+is $\gg2^b$ by $\nu_2(9^{2^j}-1)=j+3$ for $j\ge0$, and
+$2^b\le\sqrt d\le\sqrt{2t}$. This proves the domination.
+The remaining costs are independent, so the contribution for
+fixed $l,h$ is at most $C p_h F(b)$. Summing gives
+\[
+       \ll 2^{-\beta B_0}
+                   \sum_{h\ge2}p_h\sum_{l=1}^h 2^{\beta(h-l)}
+       \ll 2^{-\beta B_0},
+\]
+which proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of \cref{lem:entry}]
+For fixed costs and $r$ the $D^r$ histories give the distinct
+solutions of $D^r x_r=2^{H_r}x_0$ on the circle. This follows by
+induction since multiplication by a power of two permutes a
+translated grid of odd order up to translation. At most one
+history can hit the indicated interval. Thus in the whole sum
+the cases $H_r>C R$ or $h_r>\log^2 R$ cost $O_A(R^{-A})$ for
+every $A>0$ for large fixed $C$, by exponential tails.
+
+For a candidate total $s=H_r$ let $m_s$ be the nearest integer
+to $2^s\widetilde{x_0}$. Then
+\[
+ \Delta_s=2^s\widetilde{x_0}-m_s=D^r\widetilde{x_r},
+             \qquad |\Delta_s|\le2^{-R}.
+\]
+Use stars for the dyadic trajectory starting at $m_s/2^s$
+with the same costs. The selected history satisfies, modulo one,
+\[
+ y_i=y_i^*+D^{-i}2^{H_{i-1}-s}\Delta_s,\qquad
+ x_i=x_i^*+D^{-i}2^{H_i-s}\Delta_s.
+\]
+Indeed this solves the lift equations and gives the required
+endpoint. The change in the product of weights is $O(2^{-R})$,
+using the Lipschitz constant $O(2^{h_i})$ of $W_{h_i}$ and
+summing $D^{-i}$. This costs $O(R2^{-R})$ in total.
+If $2^{h_r}$ divided $m_s$ then $y_r^*=0$ and
+$2^{h_r}\widetilde y_r=\widetilde x_r$. Thus $m_s\ne0$
+and $u_s=\nu_2(m_s)<h_r\le\log^2 R$.
+
+There are $O(\log^2 R)$ candidate totals $2R\le s\le CR$.
+Indeed partition this range into a bounded number of intervals
+of diameter at most $R/2$. For two candidates $s'>s$ in one
+interval, the rounding errors give $m_{s'}=2^{s'-s}m_s$, so
+$s'-s\le\log^2 R$. For each candidate the denominator exponent
+$d=s-u_s$ is comparable to $R$, and $H_{r-1}<d\le H_r$.
+Thus $r$ is the unique stopping time in \cref{lem:dyadic}.
+Dropping the remaining restrictions costs at most
+$O(R^{-\beta/2})$ per candidate. This proves \cref{lem:entry},
+for example with $\rho=\beta/3$.
+\end{proof}
+
+\subsection{Disjoint observation windows}
+
+\begin{lemma}\label{lem:discount}
+For some absolute $\sigma>0$, every integer $J\ge3$ and
+every phase $y$,
+\[
+   \sum_{2\le h\le J}p_h W_h(y)
+          \exp\big((\sigma/J)\one_{\{k(h,y)\ne0\}}\big)\le1,
+ \qquad k(h,y)=2^h\widetilde y-\widetilde{2^h y}.
+\]
+\end{lemma}
+\begin{proof}
+For $y=0$ this is immediate. Otherwise let $h_0\ge2$ be
+least with $2^{h_0}\norm y\ge1/2$. Only $h\ge h_0$ can
+contribute nonzero carries. Their total probability is
+$O(p_{h_0})$. If $h_0>J$ we are done. For $3\le h_0\le J$
+the terms of $W_{h_0}$ at exponents $h_0-3,h_0-2$ differ
+in phase by a distance in $[1/16,1/8)$. Hence
+$1-W_{h_0}\gg(h_0-1)^{-1}$. If $h_0=2$, the two terms of
+$W_3$ differ by a distance at least $1/8$, giving a fixed
+deficit. In both cases the available deficit in the
+unweighted sum is $\gg p_{h_0}/J$. This proves the claim
+for sufficiently small $\sigma$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:coeff}]
+Use the particular path of \eqref{eq:onepath}. Its phase
+at time $t$ satisfies
+\[
+      D^t x_t=2^{1+H_t} j/m\ne0\bmod1,\qquad
+         \norm{x_t}\ge (mD^t)^{-1}.
+\]
+Here $m$ must be odd. We claim that for any sufficiently
+large integer $t\ge\log_2 m$, conditionally on the history
+up to time $t$, the expected product over $(t,36t]$ is
+$O(t^{-\gamma})$ for an absolute $\gamma>0$.
+Choose $0<\alpha<\rho/(1+\rho)$, where $\rho$ is from
+\cref{lem:entry}. Put $L_0=\lfloor t^{1-\alpha}/2\rfloor$
+and $J=\lceil\ln^2 t\rceil$.
+
+Except on an event of probability $O_A(t^{-A})$ for every
+fixed $A$, all costs in the window are at most $J$ and on
+every interval of length $b\ge L_0$ in the window the sum
+of the costs exceeds $b(\log_2 D+2/5)$. Indeed
+$\EE h_i=4>\log_2 D+2/5$ and one may apply Chernoff
+and a union bound over all these intervals. Also, by
+\cref{lem:discount} applied successively with the particular
+predictable lifts, the contribution of histories with
+all costs at most $J$ and at least $t^\alpha$ nonzero
+carries is at most $\exp(-\sigma t^\alpha/J)$.
+
+On the remaining histories there is a nonzero carry in
+$(2t,34t]$. Otherwise \eqref{eq:no-carry} would multiply
+$\norm{x_{2t}}\ge(mD^{2t})^{-1}$ by at least $2^{(2/5)32t}$,
+which is impossible. Among the positions following this
+first nonzero carry after time $2t$, there are at least
+$2t$ positions through $36t$, with fewer than $t^\alpha$
+nonzero carries. Thus some nonzero carry at $u\in(2t,36t]$
+is followed by at least $L_0$ successive zero carries.
+By \eqref{eq:no-carry} we have
+$\norm{x_u}\le2^{-(2/5)L_0}$.
+Put $R=\lfloor L_0/25\rfloor$, so
+$2^{-(2/5)L_0}\le D^{-2R}2^{-R}$.
+Partition $(2t,36t]$ into $O(t/R)$ intervals of at most
+$R$ consecutive times. For each interval starting at $u_0$
+condition on the history through $u_0-R\ge t$.
+The possible jump times now have relative positions
+$r\in[R,2R]$. Retain only the product from the new origin
+through the jump. The path followed is among the lifts
+counted in \cref{lem:entry}, so the total over all intervals
+costs
+\[
+              O((t/R) R^{-\rho})=O(t^{\alpha-(1-\alpha)\rho}).
+\]
+This proves the claimed conditional estimate.
+
+Take an integer $K>B/\gamma$ and $t_0=\lfloor q/36^K\rfloor$.
+For $a_B>0$ small enough all $m$ under consideration satisfy
+$\log_2 m\le t_0$ when $q$ is large. Apply the conditional
+bound on the $K$ consecutive windows starting at
+$t_0,36t_0,\ldots,36^{K-1}t_0$. Each costs $O_K(q^{-\gamma})$
+and all remaining weights are at most one. This proves
+\cref{prop:coeff}.
+\end{proof}
+
+
+\section{Two earlier groups of paths}
+
+\begin{proof}[Proof of \cref{thm:equid} for $l=0$]
+Assume $t$ sufficiently large and put
+\[
+ q=\lfloor t/4000\rfloor,\quad
+ n_3=2q,\quad n_2=10n_3,\quad k=n_2+n_3,\quad n_1=n-k .
+\]
+Split each word into consecutive pieces of lengths $n_1,n_2,n_3$
+and write $s_1,s_2,s_3$ for their totals,
+$L_i=2^{s_i}/3^{n_i}$ and $s=s_2+s_3$. Put $X_1=X/(L_2 L_3)$.
+In particular $p\le n-t\le n_1$, so the prefix restrictions concern
+only the first piece.
+
+\paragraph{Exceptional costs and endpoints.}
+We may restrict to
+\begin{equation}\label{eq:central}
+            |s_i-2n_i|\le n_i/10\qquad(i=2,3)
+\end{equation}
+at exponentially small relative cost on scale $X$.
+Indeed, fix the last $k$ gaps with total $s$ and let $y$
+be the endpoint of the first piece. Integrality fixes $y$
+modulo $3^k$, and $x\in I$ allows an interval of length
+at most $X3^k2^{-s}$ for $y$. Each such integer determines
+at most one first piece at the specified time $d-s$.
+Thus at most $1+X2^{-s}$ first pieces are possible.
+Summing the first term over all suffix words of cost at
+most $d$ gives $\binom dk\le(ed/k)^k\le X^{1/2}$.
+Indeed $k\le 0.0055t$ and
+$k\ln(ed/k)\le 0.0055t(\ln(ed/t)+5.21)
+\le0.035t\ln(ed/t)\le0.35\ln X$. For the second term,
+$2^{-s}$ is the probability of the specified suffix under
+independent fair geometric gaps. Chernoff's inequality
+bounds the probability of violating \eqref{eq:central}
+by $O(e^{-c t})$ with an absolute $c>0$.
+
+At these costs replace $x\in I$ by $L_2L_3 y\in I$.
+Indeed for any suffix $w'$,
+$0<Y_k(w')<3^k$ and
+\[
+          x=L_2L_3(y-Y_k(w')),\qquad
+          |x-L_2L_3 y|\le 2^s.
+\]
+A change in membership therefore requires the actual integer
+endpoint $x$ to lie within $2^s$ of an interval boundary.
+Distinct words of total $d$ have distinct endpoints, and
+$s\le2.1k\le0.012t$, so the number of changes is exponentially small
+relative to $X$. These two reductions apply also to the
+subcount, and the errors are $O_A(X t^{-A}/m)$ on taking
+$c_A$ sufficiently small.
+
+The first piece and its root are determined by $y$ and the
+time $d-s$ through forward iteration. Thus the count above does
+not depend on any bound on the number or size of the roots.
+
+\paragraph{Spacing in the first and second pieces.}
+Fix the three costs satisfying \eqref{eq:central} and
+$s_1+s_2+s_3=d$. Write
+$P_*=3^{n_3}m$. For $c_A$ small enough we have
+\begin{equation}\label{eq:ranges}
+             X_1/3^{n_2}\ge P_*,\qquad L_2\ge P_* .
+\end{equation}
+For example $\ln L_2\ge (1.9\ln2-\ln3)n_2>
+2n_3$, while $\ln X_1\ge0.09t$ and $n_2\le t/200$.
+We shall take $\ln m\le n_3/2$ as well as the restriction
+required in \cref{prop:coeff} below.
+
+Group all possible first endpoints $y$ with the modified
+interval and the prefix restriction by their residue modulo
+$3^{n_2}$. For every occupied class $a$ fix one representative
+$y_a$ among them, and write
+\[
+ y=y_a+3^{n_2}u,\qquad u\in U_a,\qquad
+     \operatorname{diam}U_a\le X_1/3^{n_2},\qquad
+     \sum_a |U_a|\le1+X_1.
+\]
+In the second piece consider all words $w_2$ of length $n_2$
+and cost $s_2$ integral at $y_a$. They are integral at every
+$y$ in this class. Write $v=L_2(y_a-Y_{n_2}(w_2))$ for their
+endpoints at $y_a$. At another $y$ the very same word ends
+at $v+2^{s_2}u$. We keep integral words even when this
+endpoint is a multiple of three, in which case no further
+gap can be integral.
+
+For each integer $b'\ge0$ group the second words by
+\[
+         2^{b'}\le1+Y_{n_2}(w_2)<2^{b'+1}
+\]
+and let $V_{a,b'}$ be the set of $v$ in that group. There
+are $O(t)$ groups and
+$\operatorname{diam} V_{a,b'}\le 2^{b'} L_2$. Crucially
+\begin{equation}\label{eq:offset-tail}
+         \sum_a |V_{a,b'}|\ll 2^{s_2}t\,2^{-b'} .
+\end{equation}
+Each word can be integral at only one residue $a$ and is
+counted once there by distinctness of endpoints. Under fair
+geometric gaps its probability is $2^{-s_2}$, and
+\[
+    \EE Y_{n_2}
+       =\sum_{i\le n_2}3^{i-1}(\EE 2^{-g})^i=n_2/3.
+\]
+Thus Markov's inequality applied to $1+Y_{n_2}$ gives
+\eqref{eq:offset-tail}, without requiring bounded offsets
+throughout the second piece.
+
+\paragraph{Fourier inversion.}
+The third word $w_3$ must satisfy
+\[
+       2^{s_3}(v+2^{s_2}u)-P(w_3)
+                   \equiv3^{n_3} b\pmod{P_*}.
+\]
+Conversely this implies all the required integrality and
+the desired endpoint residue. For a set $E$ of integers
+write $\widehat E(j)=\sum_{x\in E} e(jx/P_*)$.
+If $\operatorname{diam} E\le T$ and $T\ge P_*$, then
+\[
+    \sum_{j\bmod P_*}|\widehat E(j)|^2
+           \le P_* |E|(1+T/P_*)\le2T |E|.
+\]
+This follows by counting congruent ordered pairs. Since $P_*$
+is odd, multiplication by a power of two permutes its
+frequencies. Hence by Cauchy--Schwarz, \eqref{eq:ranges}
+and \eqref{eq:offset-tail}, for each $b'$,
+\begin{align*}
+ &\sum_a\sum_{j\bmod P_*}
+       |\widehat U_a(2^{s}j)\widehat V_{a,b'}(2^{s_3}j)|\\
+ &\qquad\ll
+  \left(\frac{X_1}{3^{n_2}}\, 2^{b'} L_2
+              \sum_a|U_a|\sum_a|V_{a,b'}|\right)^{1/2}
+          \ll \sqrt t\, X_1 L_2 .
+\end{align*}
+The increase in diameter with $b'$ cancels the decrease in
+the first-moment bound.
+
+In Fourier inversion for the displayed congruence, the
+frequencies divisible by $m$ give exactly $1/m$ times the
+count with only integrality required in the third piece.
+Indeed these frequencies impose the congruence modulo
+$3^{n_3}$ only. At each remaining frequency the third-word
+factor is bounded by $O_B(2^{s_3}q^{-B})$ by
+\cref{prop:coeff} for $\ln m\le a_B q$. Thus after summing
+over the $O(t)$ groups of offsets the discrepancy at the
+three specified costs is
+\[
+      \ll_B \frac{2^{s_3}}{P_*}q^{-B} t^{3/2} X_1L_2
+               \ll_B \frac{X}{m} t^{3/2-B}.
+\]
+Sum over $O(t^2)$ triples of costs and take $B>A+4$,
+choosing $c_A$ to meet all the requirements. This proves
+\eqref{eq:equid} at large $t$. Bounded $t$ is immediate
+from distinctness and $|I|\le X$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:equid} for terminal marks]
+Decrease $c_A$ so that $l\le0.001t$. As with the exceptional
+costs above, we can discard all last $l$ gaps of total
+$S>0.01t$ with an error $O_A(Xt^{-A}/m)$.
+Indeed the term $\binom dl$ is at most $X^{1/2}$ as before,
+and the upper tail for $S$ under fair geometric gaps is
+$O(e^{-c t})$ by Chernoff. Here $c_A$ may be decreased
+further to absorb the factor $m$.
+
+For a fixed remaining suffix $w$ of length $l$ and cost $S$,
+the preceding endpoint $y$ must satisfy
+\[
+ 2^S y\equiv P(w)+3^l b\pmod{3^l m},\qquad
+ y\in 2^{-S}(3^l I+P(w)).
+\]
+The interval has length at most $X'=X3^l2^{-S}$.
+For the count without the restriction modulo $m$ the same
+congruence is taken modulo $3^l$ only. Both are single
+classes. The earlier piece has $n-l$ gaps and total $d-S$,
+with an arbitrary restriction on its first $p$ gaps after
+fixing $w$.
+
+Apply the first part of the proof to these two congruences,
+with $t'=\lfloor t/4\rfloor$. This works for large $t$, since
+$n-l-p\ge t-l$, $\ln X'\ge0.93\ln X$ and
+\[
+ t'\ln(e(d-S)/t')\le\tfrac14(1+\ln4)t\ln(ed/t)
+                                      \le 6\ln X .
+\]
+Also $d-S\ge n-l$ is automatic for contributing suffixes, and
+$\ln(3^l m)\le(\ln3)c_A t$ meets the earlier bound at
+$t'$ by decreasing $c_A$ once more. The two main terms
+cancel on subtracting $1/m$ times the unrestricted count.
+The resulting discrepancy for the fixed suffix is at most
+\[
+              O_A\left(\frac{X'}{3^l m}t^{-A}\right)
+                =O_A\left(\frac{X\,2^{-S}}{m}t^{-A}\right).
+\]
+Sum over suffixes using $\sum_w 2^{-S(w)}=1$.
+Bounded $t$ again follows by distinctness.
+\end{proof}
+
+\begin{corollary}[Joint distribution with both ends of the path]
+\label[corollary]{cor:tv}
+Under \eqref{eq:budget}, let $\mu_b$ be the counting measure
+on the root, first $p$ and last $l$ gaps of the paths in the interval
+with terminal residue $b\bmod m$. Write $\mu=\sum_b\mu_b$.
+Then
+\[
+       \sup_{b\bmod m}\|m\mu_b-\mu\|_1\ll_A X t^{-A}.
+\]
+In particular, after dividing by $\|\mu\|_1>0$, the joint law
+of these marks and the terminal residue differs in total
+variation from the product of the mark law with the uniform
+residue by $O_A(Xt^{-A}/\|\mu\|_1)$.
+\end{corollary}
+\begin{proof}
+Apply \cref{thm:equid} separately to the positive and negative
+supports of $m\mu_b-\mu$. Divide by $m$ and sum over $b$ for
+the second assertion.
+\end{proof}
+
+
+\section{Parity numerators and height constraints}
+\label{sec:parity}
+
+We record a related consequence for the numerator question
+of \cite{moduli}. Here the error uses the fair binary law.
+Write $w=(w_0,\ldots,w_{d-1})$ for a binary word and set
+\[
+        N_i=\sum_{j<i}w_j,\qquad
+        \beta_w=\sum_{i<d}w_i 2^i 3^{N_d-N_{i+1}}.
+\]
+Thus $T^d(x)=(3^{N_d}x+\beta_w)/2^d$ for the starts with
+these parities. Let $F(w)=\prod_{i<d} f_i(N_i,w_i)$, where
+the factors are arbitrary functions with values in $[0,1]$.
+
+\begin{theorem}\label{thm:parity}
+For every $A>0$ there exists $a_A>0$ such that, for
+$m\le e^{a_A d}$ coprime to six, uniformly in $n$ and $F$,
+\begin{equation}\label{eq:parity}
+    \sum_{j=1}^{m-1}
+       \left|\sum_{w:N_d=n}F(w)e(j\beta_w/m)\right|
+                       \ll_A 2^d d^{-A}.
+\end{equation}
+In particular the weighted count with $\beta_w\equiv b\bmod m$
+differs from $1/m$ of the full weighted count by
+$O_A(2^d d^{-A}/m)$, uniformly in $b$.
+\end{theorem}
+
+\begin{proof}
+First, \cref{prop:coeff} allows extra factors in $[0,1]$
+that, given all pair totals, factor over the individual
+pair splits. Indeed for a uniform split let $G$ denote its
+factor of mean $u$ and let $E$ be the corresponding phase
+of modulus one. Then
+\[
+   |\EE GE|\le\min\{u,W_h(y)+1-u\}\le (1+W_h(y))/2.
+\]
+Use $W_h^+=(1+W_h)/2$ throughout that proof.
+In \cref{lem:dyadic}, conditional on the output, the mean
+of $W_h^+$ is at most $(1+(h-1)^{-1/2})/2$ for $h<b$,
+still giving a strict contraction for small $\beta>0$.
+The Lipschitz constants in \cref{lem:entry} do not increase.
+In \cref{lem:discount} the deficit is halved, so it suffices
+to decrease $\sigma$. The rest of the proof is unchanged.
+
+We also use a spacing bound for free words of $r\ge1$
+gaps and total $s$. For arbitrary coefficients $|c_u|\le1$
+and $m\le2^s$,
+\begin{equation}\label{eq:parity2}
+  \left(\sum_{j\bmod m}
+       \left|\sum_{\substack{|u|=r\\ S_r=s}}
+                  c_u e(jP(u)/m)\right|^2\right)^{1/2}
+                            \ll r^{3/2} 2^s.
+\end{equation}
+The integers $P(u)$ are distinct. For $r>1$ the valuation
+of $P(u)-3^{r-1}$ gives the last gap since the preceding
+numerator is odd. Recurse after division and use the total
+to recover the first gap. Group by
+$2^b\le1+Y_r<2^{b+1}$. The diameter of the numerators in
+each group is at most $2^{b+s}$, and its size is at most
+$(1+r/3)2^{s-b}$ by the first moment used in
+\eqref{eq:offset-tail}. Counting congruent pairs as before,
+the norm for each group is $O(\sqrt r\,2^s)$. Sum over
+$O(r)$ groups to obtain \eqref{eq:parity2}.
+
+For $n<d/3$ the binomial tail bound proves \eqref{eq:parity}
+on taking $a_A$ sufficiently small. Otherwise fix the run
+of $v$ initial zeros. Encode the rest as $n$ gaps read in
+reverse order, each gap accounting in the forward direction
+for one odd step and all following even steps until the next
+odd step or the end. The resulting gap word has total $d-v$
+and $\beta_w=2^v P$. Divide it into three consecutive
+pieces of gap counts $r_i\asymp d$, with $r_3$ even,
+assuming $d$ large. Fix their totals $s_i$. The numerator is
+\[
+      P=2^{s_2+s_3}P_1+3^{r_1}2^{s_3}P_2+3^{r_1+r_2}P_3.
+\]
+At this fixed division the weight factors over the
+pieces since the locations and odd counts at the piece
+boundaries are fixed. Similarly the last piece satisfies
+the pair condition used above.
+
+All three multipliers, including $2^v$, are units modulo
+$m$. For the first two factors apply \eqref{eq:parity2}
+and Cauchy--Schwarz, taking $a_A$ small enough to have
+$m\le2^{s_i}$. For the third use the weighted version of
+\cref{prop:coeff} with $q=r_3/2$ and with the transformed
+frequency multiplied by $9^q$. It is still nonzero modulo
+$m$. Thus at these parameters the sum of absolute values
+over nonzero frequencies is $O_B(d^{3-B}2^{d-v})$. Sum
+over the $O(d^3)$ choices of $v,s_1,s_2$ and take
+$B>A+6$. Fourier inversion gives the last assertion.
+\end{proof}
+
+For instance, at any $|n-d/2|\le C\sqrt{d\ln d}$ the
+relative error is smaller than any prescribed inverse power
+of $d$ after decreasing $a_A$ in terms of $A,C$. This holds
+both without a restriction and under the ballot restriction
+$N_i\ge in/d$ at every $i$. Indeed the unrestricted count
+is at least $2^d d^{-O_C(1)}$ by Stirling, and a cyclic
+shift starting at a minimum of $N_i-in/d$ satisfies the
+ballot restriction, losing at most a factor $d$. The same
+relative bound holds for any corridor with probability
+at least $d^{-C}$ under the fair law, including the fixed
+weight condition in this probability.
+
+In the notation of \cite{moduli}, set $D_i=N_i-pi$,
+$h=\min_{0\le i<d}D_i$ and
+$A_D=\sum_{i<d} w_i 3^{-(D_i-h)}$ for any $0\le p\le1$.
+Then \eqref{eq:parity} still holds with the extra factor
+$\exp(-\lambda A_D)$, uniformly in $\lambda\ge0$. Indeed
+there are $O(d^2)$ possible minima. For each candidate $h$
+take the difference of the restrictions $D_i\ge h$ and
+$D_i>h$ for all $i<d$, using the same candidate in the
+exponential in both terms. These weights have the required
+factorization. Apply the theorem with exponent $A+3$.
+
+This reaches exponential moduli in the fair, locally
+weighted setting, compared with the almost-exponential
+range in \cite{moduli}. That work also treats general
+Bernoulli biases and a larger class of weights. Our
+estimate can be vacuous for a weight $n$ far from $d/2$.
+
+
+\section{Forward images and total stopping times}
+
+Write $J_d(x)$ for the number of odd inputs among the first
+$d$ steps from $x$. Let $I$ be any interval of positive real
+numbers of length $X$. Write $\nu$ for uniform probability
+on its integers and $\nu_b$ for uniform probability on those
+congruent to $b$ modulo $m$.
+
+\begin{theorem}[Loss of the starting residue]\label{thm:forward}
+For each $A>0$ there is $a>0$ such that, uniformly over
+integers $D\ge d\ge1$ with $d\le\log_2 X$, all odd
+$m\le e^{ad}$ and all $b\bmod m$,
+\begin{equation}\label{eq:forward}
+ \left\|\Law_{\nu_b}(T^D x,J_D(x))
+                -\Law_{\nu}(T^D x,J_D(x))\right\|_1
+                        \ll_A d^{-A}.
+\end{equation}
+In particular, for each $\eta>0$ this bound is
+$O_{A,\eta}((\ln X)^{-A})$ for every $D\ge\eta\ln X$
+and odd $m\le X^{a'}$ for some $a'=a'(A,\eta)>0$.
+\end{theorem}
+
+\begin{proof}
+It suffices to prove the bound at $D=d$, since the later
+pair is a deterministic function of the first one. Assume
+$d$ is large. The number of starts with $J_d(x)<d/4$
+is $O(Xe^{-c d})$ for some absolute $c>0$.
+Indeed each parity string of length $d$ fixes a unique
+class modulo $2^d$. This follows by induction since
+increasing the initial integer by $2^i$ preserves its first
+$i$ parities and shifts the state at time $i$ by an odd
+integer. Each class occurs $O(X/2^d)$ times, so use the
+binomial tail. The number of starts with more than $d/4$
+initial even steps is also $O(Xe^{-c d})$ by divisibility.
+
+Fix a test set of pairs and for the remaining starts fix
+$0\le v\le d/4$ initial even steps followed by an odd input,
+and $n=J_d(x)\ge d/4$. Then $x'=2^{-v}x$ is odd and lies
+in $2^{-v} I$ of length $X'=2^{-v}X$. It is uniquely the
+endpoint of $n$ complete inverse gaps of cost $d-v$ from
+$z=T^d x$. Indeed the last inverse move is odd exactly when
+the initial forward input is odd. At this fixed $n$ the test
+set restricts only $z$. Also $x\equiv b\bmod m$ imposes
+$x'\equiv 2^{-v} b\bmod m$.
+Use \cref{thm:equid} at exponent $A+3$ with
+$t=\lfloor d/8\rfloor$ and $p=l=0$. The budget
+\eqref{eq:budget} holds since $X'\ge2^{3d/4}$ and $a$
+can be taken sufficiently small. Thus for these $v,n$
+the discrepancy from $1/m$ of the full count is
+$O_A(X'd^{-A-3}/m)$. Sum over the $O(d^2)$ pairs and
+absorb the exceptional counts by taking $a<c/2$.
+The bound is uniform over the test set. Divide by the
+class size $X/m+O(1)$, compare with total size $X+O(1)$
+and take the supremum over sets. This proves the first
+assertion. For the second take
+$d=\min(D,\lfloor\frac12\log_2 X\rfloor)$.
+\end{proof}
+
+\begin{corollary}\label[corollary]{cor:stop}
+Let $\tau(x)$ be the first visit time to one and set
+$S(x)=(\tau(x),J_{\tau(x)}(x))$ if the visit occurs,
+$S(x)=\infty$ otherwise. For every $A>0$ there is
+$a>0$ such that uniformly for all odd $m\le X^a$ and
+$b\bmod m$,
+\[
+           \|\Law_{\nu_b} S-\Law_\nu S\|_1
+                         \ll_A (\ln X)^{-A}.
+\]
+\end{corollary}
+\begin{proof}
+Take $D=d=\lfloor\frac12\log_2 X\rfloor$ in
+\cref{thm:forward}. If $x>2^d$ then $T^j(x)\ge2^{-j}x>1$
+up to time $d$. Hence $S(x)$ is a function of the pair in
+\eqref{eq:forward} for such starts, including the case
+of no visit. The smaller starts have mass
+$O(X^{-1/2}+m/X)$ in either law.
+\end{proof}
+
+
+\section{Consequences for positive integers}
+
+Put $\lambda_0=\ln(4/3)$. We call an integer a unit if it is
+prime to three. The first visit time $H_z(x)$ is the least
+$t\ge0$ with $T^t(x)=z$, infinite if there is no visit.
+Put $J_z^*(x)=J_{H_z(x)}(x)$ when the
+visit occurs.
+
+We use two statements from \cite[Theorem 4.1]{tilt}.
+For each fixed $K>0$ and all $|d-2n|\le K\sqrt n$,
+at every positive unit $z$ there are
+$\gg_K L/\sqrt n$ integral words with the additional condition
+\begin{equation}\label{eq:guarded}
+          S_i>\tfrac87(\log_2 3)i\qquad (1\le i\le n).
+\end{equation}
+Here and below sufficiently large $n$ is understood.
+This follows from the first assertion of the cited theorem
+with no marks and the uniform positive lower bound on its
+limiting mass. The real offset of all such words is bounded
+by an absolute $B_0$, by geometric summation.
+Second, for a fixed positive unit $z$ the number of all
+integral words with $0\le d-2n\le K\sqrt n$ at any specified
+such $d$ is
+$(G_z+o(1))3^{-n}\binom{d-1}{n-1}$ for a fixed $G_z>0$.
+
+\begin{corollary}\label[corollary]{cor:all}
+For some absolute $c>0$, any fixed positive unit $z$ and
+any fixed $K>0$, uniformly over $0\le d-2n\le K\sqrt n$
+and all odd $m\le e^{cn}$ and $b\bmod m$, the number of
+integral words at $z$ with $n$ gaps, total $d$ and endpoint
+congruent to $b$ modulo $m$ is
+\[
+               \frac{G_z+o(1)}{m}\,3^{-n}\binom{d-1}{n-1}.
+\]
+\end{corollary}
+\begin{proof}
+All endpoints lie in $(0,zL)$. Partition this into at most
+$z$ intervals of length at most $L$ and use \cref{thm:equid}
+with $A=2$ and the preceding asymptotic.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:local}
+Fix $K>0$ and $0<\epsilon<1$. For an absolute $c>0$,
+every positive unit $z$, $|d-2n|\le K\sqrt n$, odd
+$m\le e^{cn}$ and any class $b\bmod m$, there are
+$\gg_{K,\epsilon} L/(m\sqrt n)$ odd positive integers $x$
+with
+\[
+    x\equiv b\bmod m,\quad
+    L(z-\epsilon)<x< L z,\quad
+    H_z(x)=d,\quad J_z^*(x)=n .
+\]
+The threshold for $n$ is independent of $z,m,b$.
+\end{lemma}
+\begin{proof}
+Choose a first inverse gap $G$ in a fixed interval of
+twelve consecutive integers so large that
+$2^{-G}(1+3B_0)<\epsilon$. Require its output to be a
+unit. Among every six consecutive choices, exactly two
+are legal, since $2$ generates the units modulo nine.
+If $z$ is periodic under $T$, exclude the at most one
+choice which follows its cycle through the first inverse
+odd move. Indeed each cycle point has a unique predecessor
+on the cycle and the odd step is the first inverse step
+other than doubling. Any return to $z$ would have to lie
+on its cycle. For nonperiodic $z$ no return is possible.
+Thus every continuation is a first visit in forward time.
+
+After this gap apply \eqref{eq:guarded} at the new unit
+with $n-1$ gaps and cost $d-G$, still within a fixed
+central range. We obtain $\gg_{K,\epsilon} L/\sqrt n$
+distinct endpoints with $0<Y_n<\epsilon$. Apply
+\cref{thm:equid} with $X=L$ and $t=n-1$ to the full set of words with first gap
+$G$ and endpoint in the displayed interval. Taking $A=2$
+and decreasing $c$ if necessary proves the lemma.
+\end{proof}
+
+\subsection{The initial binary digits}
+
+Fix a positive integer $M=2^v m$ with $m$ odd, and a
+positive representative $b$ of a prescribed class modulo
+$M$. Its first $v$ parities give
+\begin{equation}\label{eq:affine}
+      T^v(b)=(3^r b+B)/2^v,\qquad
+      r=J_v(b),\qquad 0\le B/2^v\le 3^r .
+\end{equation}
+The bound follows by expanding the affine formula one step
+at a time, since each added term is at most $2^i3^r$
+in the numerator for some $0\le i<v$. The first $v$ parities
+depend only on the residue modulo $2^v$, by induction.
+To obtain a start in the given class it therefore suffices
+to arrange an intermediate positive integer $y$ in the class
+\begin{equation}\label{eq:binary}
+              2^v y\equiv3^r b+B\pmod{3^r m}.
+\end{equation}
+Indeed $x=(2^v y-B)/3^r$ is integral with
+$x\equiv b\bmod M$ by subtraction of \eqref{eq:affine},
+and $T^v(x)=y$. It is positive since nonpositive integers
+remain nonpositive under $T$.
+
+\begin{corollary}[Logarithmic adjustment time]\label[corollary]{cor:steer}
+For some absolute $c_0>0$ and every sufficiently large $N$,
+every positive unit $z$, every $D\ge3N$ and every
+class $b\bmod M$ with $M\le e^{c_0 N}$, there is a positive
+integer $x$ in this class with
+\[
+                   T^D(x)=z,\qquad J_D(x)=N .
+\]
+\end{corollary}
+\begin{proof}
+Use \eqref{eq:binary}. Set $n=N-r$ and begin the inverse
+path at $z$ with $D-v-2n\ge0$ doublings. Use
+\cref{lem:local} from this new unit, at cost $2n$ and
+modulus $3^r m$, to obtain $y$ in the required class.
+Indeed $v\le\log_2 M$ and $\ln(3^r m)\le(\log_2 3)\ln M$,
+so the lemma applies on choosing $c_0$ small. The last
+$v$ steps complete the path.
+\end{proof}
+The order of the time required to reach all classes is
+sharp, since at time $D$ there are at most $2^D$ binary
+inverse words. A first visit is not claimed in
+\cref{cor:steer}.
+
+\begin{theorem}[Linear counts in growing moduli]\label{thm:linear}
+There is an absolute $\xi>0$ with the following property.
+Fix a relative width $\delta'>0$, real numbers $A<B'$,
+and a positive integer $q$. For every sufficiently large
+real $R$, every positive unit $z$, every $M\le R^\xi$
+and every class $b\bmod M$, there are
+$\gg_{\delta',A,B',q} R/M$ distinct positive integers $x$
+with
+\begin{equation}\label{eq:linear-local}
+          zR\le x<(1+\delta')zR,\qquad
+          x\equiv b\bmod M,\qquad H_z(x)<\infty .
+\end{equation}
+One may prescribe $H_z(x),J_z^*(x)$ independently modulo $q$.
+More precisely, use $v,r$ from \eqref{eq:affine} and set
+$R'=3^r R/2^v$. Then $\gg\sqrt{\ln R}$ distinct pairs
+of clocks $H_z(x)=d+v$, $J_z^*(x)=n+r$ each supply
+$\gg R/(M\sqrt{\ln R})$ such integers, with
+\[
+        A\sqrt{\ln R'}\le n-\frac{\ln R'}{\lambda_0}
+              \le B'\sqrt{\ln R'},\qquad
+                  d\ln2-n\ln3=\ln R'+O(1).
+\]
+All constants and thresholds are uniform in $z,M,b$.
+\end{theorem}
+
+\begin{proof}
+Reduce $\delta'$ to less than one. For each eligible $n$
+in the prescribed class look for a $d$ in its prescribed
+class with
+\[
+              1+\delta'/3<2^d3^{-n}/R'<1+2\delta'/3 .
+\]
+Since $n$ advances in steps of $q$, the fractional parts of
+$n(\log_2 3)/q$ advance by an irrational rotation. A finite
+initial segment is sufficiently dense to hit every translate
+of the open interval required here. Thus in every bounded
+number of successive eligible $n$ there is a solution,
+with a bound depending only on $q,\delta'$. Also
+$\ln R'\asymp\ln R$ for small $\xi$ and
+$|d-2n|\ll_{A,B',\delta'}\sqrt n$.
+
+Apply \cref{lem:local} with $\epsilon=\delta'/32$
+and the residue \eqref{eq:binary}. For sufficiently small
+absolute $\xi>0$ we have $3^r m\le e^{cn}$ for all
+sufficiently large $R$. The resulting integers $y$ satisfy
+\[
+     (1+\delta'/4)zR'<y<(1+2\delta'/3)zR'
+\]
+by the scale choice and $z\ge1$. By \eqref{eq:affine},
+$B/(2^vR')\le 2^v/R\le R^{\xi-1}$. Hence the recovered
+$x=(2^v y-B)/3^r$ belongs to the interval in
+\eqref{eq:linear-local}. Moreover $T^j(x)\ge x/2^v>z$
+for $0\le j\le v$. Thus the visit to $z$ has the claimed
+first-visit clocks. The number of starts at each pair is
+\[
+         \gg \frac{R'}{3^r m\sqrt n}
+                    \asymp \frac{R}{M\sqrt{\ln R}} .
+\]
+Different pairs give disjoint sets by uniqueness of the
+first visit, yielding the result.
+\end{proof}
+
+In particular, at $z=1$ a positive lower proportion of
+the members of every indicated progression in the interval
+reach one, uniformly even if the progression changes at each
+scale. The same holds for reaching any other fixed unit,
+with a lower proportion depending on that unit. The proof
+also applies to a hypothetical nonterminating unit. It
+does not rule out such a unit or prove convergence of all
+orbits.
+
+
+\subsection{Even moduli and local averages}
+For this subsection write $H$ for the length of $I$,
+$\PP_{I}$ for uniform sampling among its positive integers
+and $\PP_{I;M,b}$ for sampling restricted to $b\bmod M$.
+Write $\mathcal Z_t=(T^t(x),J_t(x))$.
+
+For $M=2^v m$, $m$ odd, a class $b\bmod M$ fixes the
+first $v$ parities. Let $r$ be their number of ones and
+write $T^v(x)=(3^r x+B)/2^v$ there. Put
+\[
+                      I'=(3^r I+B)/2^v .
+\]
+
+\begin{corollary}[Conditional forward law]\label[corollary]{cor:prefix}
+For every $A,\epsilon>0$ there exists $\eta>0$ such that
+if $M\le H^\eta$ and $t\ge\epsilon\ln H$, then
+\[
+ \left\|\Law_{I;M,b}(\mathcal Z_t)-
+     \Law_{y\sim\PP_{I'}}
+         \big(T^{t-v}(y),r+J_{t-v}(y)\big)\right\|_1
+                                      \ll_{A,\epsilon}(\ln H)^{-A}.
+\]
+For fixed $I,t,v$ the second law can be replaced by one
+depending on the initial class only through $r$, using
+$3^r I/2^v$ for the interval and retaining only positive integers.
+\end{corollary}
+\begin{proof}
+The image $T^v(x)$ is exactly uniform in one class
+modulo $3^r m$ within $I'$, since increasing $x$ by
+$M$ increases this image by $3^r m$. The new length
+$H'=3^r H/2^v$ satisfies $\ln H'\asymp\ln H$, and
+$\ln(3^r m)\le(\log_2 3)\ln M$. Take $\eta$ small
+enough to invoke \cref{thm:forward} with $D=t-v$ and $d=\min(D,\lfloor\log_2 H'\rfloor)$.
+Since $0\le B/2^v\le3^r$, moving the interval back
+changes the uniform law by $O(2^v/H)$.
+\end{proof}
+
+\begin{corollary}[Functions invariant outside a finite set]
+\label[corollary]{cor:invariant}
+Suppose $|f|\le1$ and $f(x)=f(T(x))$ for all $x>K$,
+where $K$ is fixed. For every $A>0$ there is $\eta_A>0$
+such that for odd $m\le H^{\eta_A}$, uniformly in $b$,
+$I$ and $f$,
+\begin{equation}\label{eq:inv-local}
+   \sum_{\substack{x\in I\\x\equiv b\bmod m}}f(x)
+       =\frac1m\sum_{x\in I} f(x)
+                          +O_{A,K}\left(\frac{H}{m(\ln H)^A}\right).
+\end{equation}
+For general $M\le H^{\eta_A}$ the normalized mean in
+the class equals the unrestricted mean on $3^r I/2^v$
+up to $O_{A,K}((\ln H)^{-A})$.
+\end{corollary}
+\begin{proof}
+Take $t=\lfloor\frac14\log_2 H\rfloor$.
+All $x>K2^t$ stay above $K$ up to this time, since
+$T(x)\ge x/2$. The remaining starts have negligible
+relative mass under each law. Apply \cref{thm:forward}
+and \cref{cor:prefix} with the same observation on the
+rescaled interval, decreasing $\eta_A$ if necessary.
+\end{proof}
+
+Examples include a component indicator and the indicator
+of first visiting a specified positive integer, for which
+the only possible failure of invariance is at that integer.
+The comparison is to the local mean on the interval in
+question. It requires no convergence of that mean as its
+location changes. The result on individual odd moduli is
+complementary to averaged estimates for invariant sets,
+such as those in \cite{mahler-sieve}.
+
+\begin{corollary}[Relative intervals]\label[corollary]{cor:uniform-density}
+For any fixed $K$ the functions in \cref{cor:invariant}
+have natural means $d_f$. For each fixed $\delta>0$ there is
+$\eta>0$ such that
+\[
+  \frac{M}{\delta X}
+      \sum_{\substack{X\le x<(1+\delta)X\\x\equiv b\bmod M}} f(x)
+       =d_f+o(1)
+\]
+uniformly in $M\le X^\eta$, in all classes, and in these
+functions. This includes even moduli. In particular, a
+prescribed prefix of $\lfloor\eta\log_2 X\rfloor$ parities
+has the same limiting component distribution in total
+variation as the unrestricted starts.
+\end{corollary}
+\begin{proof}
+We use the natural component densities summing to one and
+the natural densities of visits to each nonperiodic
+integer from \cite[Section 5 and Corollary 1.3]{clock}.
+On components avoiding $[1,K]$ the function is constant.
+Their contributions converge uniformly for bounded choices
+of these constants: first keep a finite list accounting
+for all but an arbitrarily small total density and use
+convergence on this finite list.
+
+Only finitely many components meet $[1,K]$. In a component
+without a cycle, the eventual constant along any forward
+path exists since it visits the exceptional set only
+finitely often. It is the same for the whole component
+since the paths merge. Add to this constant the finite
+sum of $f(y)-f(Ty)$ over all $y\le K$ visited from the
+start, which recovers $f$ by telescoping. In a periodic
+component do the same up to first entry on the cycle,
+using only nonperiodic $y$ in the sum. The value at
+entry has a natural mean: off the finite cycle the entry
+point is determined by a visit to one of the finitely
+many nonperiodic immediate predecessors of the cycle.
+All these finite decompositions give uniform convergence
+since the coefficients are bounded and the sets depend
+only on $K$ and the graph.
+
+This proves natural means and hence convergence on all
+fixed relative intervals by subtraction. Apply
+\cref{cor:invariant} with $A=1$, reducing $\eta>0$ so
+the rescaled interval starts at a point at least $X^{1-\eta}$.
+The last assertion uses the parity bijection and uniformity
+over indicators of arbitrary unions of components.
+\end{proof}
+
+
+\section{A relative estimate for rare invariant sets}
+\label{sec:relative}
+
+An absolute error smaller than every inverse power of
+$\ln X$ can still exceed the whole main term for a rare
+target. We give a relative version on a macroscopic interval.
+Write $H_2(p)=-p\log_2 p-(1-p)\log_2(1-p)$ in bits, and set
+\[
+       \gamma_0=1-H_2(\ln2/\ln3)=0.05004447\ldots .
+\]
+
+\begin{theorem}[Relative discrepancy]\label{thm:relative}
+Fix $A>0$, $0<\gamma<\gamma_0$ and $\delta>0$.
+There is $\eta>0$ such that, uniformly in odd
+$m\le X^\eta$, $b\bmod m$, and all $f:\NN\to[0,1]$
+satisfying $f(x)=f(T(x))$ for $x>X^{1/20}$, we have
+for $I=[X,(1+\delta)X)$
+\begin{equation}\label{eq:relative}
+ \left|m\sum_{\substack{x\in I\\x\equiv b\bmod m}} f(x)
+                     -\sum_{x\in I}f(x)\right|
+     \ll_{A,\gamma,\delta}
+       (\ln X)^{-A}\sum_{x\in I}f(x) + X^{1-\gamma}.
+\end{equation}
+The exponent $1/20$ in the hypothesis may be replaced by $0.051$.
+\end{theorem}
+
+\begin{proof}
+Fix $\gamma<\gamma'<\gamma_0$ and set $\beta=0.051$.
+Use $K=\lfloor(1-\lambda)\log_2 X\rfloor$ with
+$\lambda>0$ so small that $(1-\lambda)\gamma'>\gamma$.
+The cost of any exceptional event defined by the first $K$
+parities is $O_\delta(X)$ times its probability under
+independent fair bits, in both sums with the indicated
+scaling. Indeed every such string specifies a single
+residue modulo $2^K$ and occurs at most $1+\delta X/(m2^K)$
+times in the progression by the Chinese remainder theorem.
+We take $\eta<\lambda/2$.
+
+\paragraph{A cut on the forward path.}
+Write $v=\nu_2(x)$ and $x'=x/2^v$. Discard
+$v>K/2$ at cost $O_\delta(X2^{-K/2})$.
+For the remaining $x$ put $U=K-v$.
+For $0\le j\le U$ define
+\[
+       n_j=J_j(x'),\quad D_j=j\ln2-n_j\ln3,\quad
+       z_j=T^j(x'),\quad Y_j'=z_j-e^{-D_j}x'.
+\]
+Use the largest $j$ satisfying
+\begin{equation}\label{eq:acceptable}
+       D_j\ge aU,\qquad n_j\ge a' U,\qquad Y_j'\le U ,
+\end{equation}
+where $a,a'>0$ will be sufficiently small constants.
+The offset is determined by the first $j$ parities of
+$x'$. When $j>0$ it equals the inverse offset for the
+word of $n_j$ gaps of total $j$, since $x'$ is odd.
+
+The cost of having no such $j$ is $O_\delta(X^{1-\gamma})$.
+Here are the details in the fair model. Given $v$, the
+first bit of $x'$ is odd, which costs at most a factor
+two compared with unrestricted fair bits. Choose $a$
+so small that $p=(\ln2-a)/\ln3>1/2$ and
+$1-H_2(p)>\gamma'$.
+The probability $D_U<aU$ is $O(2^{-\gamma'U})$
+by the binomial bound. Otherwise take a maximizer
+$j$ of $D_j$ on $[0,U]$. Since
+\[
+       Y_j'=\tfrac12\sum_{\substack{1\le i\le j\\
+                        T^{i-1}(x')\ \mathrm{odd}}}
+                                   e^{D_i-D_j},
+\]
+we have $Y_j'\le U$. If $n_j<a'U$, then
+$j\ge aU/\ln2$, and the remaining $U-j$ bits have
+at least $(U-j)\ln2/\ln3$ ones since $D_U\le D_j$.
+Choose $a'$ so small that
+$1-H_2(a'\ln2/a)>\gamma_0$ and $a'\ln2/a<1/2$.
+At any fixed such $j$ the probability of both
+restrictions in unrestricted bits is at most
+\[
+              2^{-\gamma_0 j}2^{-\gamma_0(U-j)} .
+\]
+Summing in $j$ gives $O(2^{-\gamma'U})$.
+Finally sum with the initial probabilities $2^{-v-1}$
+and use the multiplicative parity bound.
+
+The event of dropping to $2X^\beta$ or below by time $K$
+also costs $O_\delta(X^{1-\gamma})$.
+This would require some $i\le K$ with
+$i\ln2-J_i(x)\ln3\ge(1-\beta)\ln X-\ln2$.
+Thus $i\ge(1-\beta)\log_2 X-1$ and
+$J_i(x)\le(\beta\ln2/\ln3)\log_2 X+1$.
+The odd fraction at this time is at most $0.04$ for
+large $X$, so the binomial bound summed over $i$ suffices.
+The event itself need not be determined by the bits,
+but we have used a containing event that is.
+At the selected time we may now discard states
+$z_j\le 2X^\beta$ and replace $f(x)$ by $f(z_j)$ on
+the rest, with the stated error. We keep the original
+cut rule in counting, including paths that may have
+dropped earlier and returned.
+
+\paragraph{Counting each selected state.}
+Fix $v,j,n=n_j,z=z_j>2X^\beta$ at a successful cut and
+put $L=2^j3^{-n}$ and $Q=2^vL$. Then
+\[
+                aU\le\ln L,\qquad Q\le2^K,
+        \qquad x=Q(z-Y_j').
+\]
+For these parameters the selected paths are exactly
+the inverse words with $n$ gaps and total $j$ at $z$
+for which $x'=x/2^v$ belongs to an interval of length
+at most $UL$. To see this, intersect
+$2^{-v}I$ with $[L(z-U),Lz]$. The counts and
+displacements at all later times $j+i\le U$ are
+fixed by $z,j,n$. Whenever their first two tests
+in \eqref{eq:acceptable} hold, additionally require
+\[
+            T^i(z)-e^{-D_{j+i}}x'>U .
+\]
+These are half-line restrictions. Integrality of
+an inverse word implies the stated parities and
+oddness of $x'$. Also $z$ is a unit since an odd
+input has occurred.
+
+Split into $O(K)$ intervals of length at most $L$.
+For any chosen $B>0$ the discrepancy in the number
+of starts from this state, with the progression count
+multiplied by $m$, is $O_B(L K^{1-B})$. Indeed use
+\cref{thm:equid} with a parameter $t$ a sufficiently
+small fixed fraction of $K$ rounded down. Then
+$t\le n$, $t\ln(ej/t)\le10\ln L$ by
+\eqref{eq:acceptable}, and $\ln m\le c_B t$
+on decreasing $\eta$. The residue of $x'$ is fixed
+modulo $m$ since $m$ is odd.
+
+\paragraph{Bounding the state weights by the mass on the same interval.}
+For fixed $v,j,n$, every retained $z$ lies in
+$[X/Q,(1+\delta)X/Q+K]$. We claim that
+\begin{equation}\label{eq:pay}
+           Q\sum_{z\ {\rm retained}}f(z)
+                         \ll_\delta \sqrt K\sum_{x\in I} f(x)
+\end{equation}
+with the implicit constant allowed to depend on $\gamma$.
+We will use other paths to these same states.
+
+Partition the displayed range into a bounded number
+of subintervals in the variable $zQ/X$, of sufficiently
+small fixed length depending on $\delta$. For each
+subinterval one can choose $p,d'$ with
+\[
+      p=\frac{\ln Q}{\ln(4/3)}+O_\delta(1),\qquad
+      d'=2p+O_\delta(1),\qquad L'=2^{d'}3^{-p}\asymp_\delta Q
+\]
+such that $L'z$ lies in the middle half of $I$ for
+every $z$ of this part. Indeed $X/Q\ge X^\lambda$
+and $\ln Q\gg K$, and the irrational rotation
+$p\log_2 3$ modulo one is uniformly dense to any fixed
+precision in a bounded number of consecutive terms,
+as in the proof of \cref{thm:linear}.
+
+For each $z$ in the part, \eqref{eq:guarded} supplies
+$\gg_\delta Q/\sqrt K$ distinct starts at time $d'$
+with $p$ gaps. Their offsets are bounded, so all these
+starts belong to $I$ for large $X$. The partial offsets
+are also bounded by $B_0$ and the displacement is
+positive at every partial gap. Thus all states are at
+least $z-B_0$ along these paths, including between
+successive gaps by doubling. Since $z>2X^\beta$ this
+gives $f(x)=f(z)$. Distinct $z$ in a part give disjoint
+starts since $d'$ is common. Sum over parts to obtain
+\eqref{eq:pay}. Nonnegativity is used here.
+
+The weighted discrepancy for the given $v,j,n$ is
+therefore $O_{B,\gamma,\delta}(K^{3/2-B}\sum_{x\in I}f(x))$.
+There are $O(K^3)$ parameter triples. Take $B>A+5$
+and add the exceptional contributions to conclude.
+\end{proof}
+
+The same proof permits two additional finite clocks. Fix
+$q\ge1$ and suppose the family $f_{a,b}$, with indices
+modulo $q$ and values in $[0,1]$, satisfies
+\[
+       f_{a,b}(x)=f_{a+1,b+\one_{\{x\ {\rm odd}\}}}(T(x))
+                                     \qquad(x>X^{0.051}).
+\]
+Then \eqref{eq:relative} holds for $f=f_{0,0}$, with
+constants also allowed to depend on $q$. Indeed at the
+cut use $f_{v+j,n}(z)$. In the comparison on the same
+interval choose $d'\equiv v+j$ and $p\equiv n\bmod q$,
+which still permits the required scale by the same
+irrational rotation argument with the clock classes
+prescribed. Thus the mass used in \eqref{eq:pay} is
+again taken from $f_{0,0}$ on $I$.
+
+\begin{corollary}[Rare first visits]\label[corollary]{cor:rare}
+For every fixed $0<\theta<\gamma_0$, $A>0$, $\delta>0$
+and integer $q\ge1$, there is $\eta>0$ with the following
+property. Fix any positive unit $y\le X^\theta$ and
+any two clock classes modulo $q$. Let $E_y$ be the set
+of $x$ with $H_y(x)<\infty$ and with $H_y(x),J_y^*(x)$
+in those classes. Uniformly for odd $m\le X^\eta$
+and $b\bmod m$ we have
+\[
+       \#\{x\in E_y\cap I:x\equiv b\bmod m\}
+          =\frac{\#(E_y\cap I)}{m}
+                         \left(1+O((\ln X)^{-A})\right),
+              \quad I=[X,(1+\delta)X).
+\]
+The same holds for first visits without clock restrictions.
+\end{corollary}
+\begin{proof}
+The indicator is the $(0,0)$ term of the preceding family,
+obtained by adding the indices to the two clocks before
+checking their classes. The recursion can fail only at $y$.
+Choose $\theta<\gamma<\gamma_0$. By \cref{thm:linear}
+with $R=X/y$ and modulus one, $\#(E_y\cap I)\gg X/y$.
+This absorbs the additive term in \cref{thm:relative}.
+Taking $q=1$ removes the restrictions.
+\end{proof}
+
+This is a comparison with the actual count on the same
+interval. No limiting formula for that count as $y$ varies
+is needed. In particular the relative estimate is meaningful
+when the target tends to infinity as a small power of $X$.
+
+
+\subsection{Passing the binary information horizon}
+
+A further input gives a strict, though unquantified,
+improvement over $\gamma_0$. This refinement uses the
+tilted source distribution of Avitia
+\cite[Section 12.1, equation (36)]{avity}. This optional corollary is conditional on the quoted estimate
+in that preprint, which invokes the Subspace Theorem. The
+other results here do not need it.
+
+\begin{corollary}\label[corollary]{cor:relative-plus}
+There exists an absolute $\gamma_1\in(\gamma_0,0.051)$
+such that \cref{thm:relative,cor:rare} hold with
+$\gamma_1$ in place of $\gamma_0$.
+\end{corollary}
+\begin{proof}
+Write $p=\ln2/\ln3$. A consequence of the cited estimate
+is that for some $\delta_0>0$, whenever $h$ runs over an
+interval of $H\ge 2^{(1-\delta_0)N}$ consecutive integers,
+$z+3^e h$ is positive throughout, $0\le e\le N$ and
+$0\le u\le p$, one has
+\begin{equation}\label{eq:avitytail}
+ \#\{h:J_N(z+3^e h)\ge(p-u)N\}
+        \ll H 2^{-(\gamma_0-u\log_2(p/(1-p)))N}.
+\end{equation}
+Indeed assign each parity word probability
+$p^{J_N}(1-p)^{N-J_N}$. The location of the prescribed
+residue of $h$ modulo $2^N$, divided by $2^N$, is the
+variable $Z_w$ used in that estimate. Sum (36) over the
+records for a single fixed interior band with exponent ratio bound one,
+ending before the last quarter of the word, and take
+$\delta_0$ smaller than a quarter of the exponent in
+(35). The sum of the probabilities with multiplicity of
+occurrence in the given interval is $O(H2^{-N})$, including
+complete turns. In the displayed event each probability
+is at least $2^{-H_2(p)N}(p/(1-p))^{-uN}$, proving
+\eqref{eq:avitytail}.
+
+Use the same proof as for \cref{thm:relative}, but with
+$K=\lfloor(1+\lambda)\log_2 X\rfloor$ for a sufficiently
+small fixed $\lambda>0$, say
+$\lambda<\min(\delta_0/8,10^{-3})$.
+We may take $\gamma_1=(1+\lambda/2)\gamma_0$.
+In all exceptional counts ignore the progression
+restriction and pay the full factor $m\le X^\eta$,
+taking $\eta$ small enough to absorb this loss.
+An arbitrary parity event at depth $K$ now costs at
+most $O_\delta(2^K)$ times its fair probability before
+this factor. This still suffices to discard $v>K/2$
+and a drop to $2X^{0.051}$ by time $K$, since the
+latter requires an odd fraction at most $0.04$ through
+some $i\ge0.949\log_2 X-1$.
+
+For fixed $v\le K/2$ the possible $x'=x/2^v$ lie
+in an interval containing $\asymp_\delta X2^{-v}$
+integers. We may include even values in an upper bound.
+Put $U=K-v$. Apply \eqref{eq:avitytail} with $N=U$,
+$e=0$ and $u=a/\ln3$ to bound failures $D_U<aU$ by
+\[
+     O_\delta\big(X2^{-v}2^{-\gamma' U}\big)
+\]
+where $\gamma'<\gamma_0$ may be taken arbitrarily close
+to $\gamma_0$ by decreasing $a$. The required interval
+length holds since $U\ge K/2$.
+
+For a displacement maximizer $j$ with $D_j\ge aU$
+but $n_j<a'U$, choose $a'$ small enough that the fair
+probability of the low count at this fixed time is at
+most $2^{-j/2}$. If $v+j>K/2$, the crude $2^K$ bound
+times $2^{-v-j/2}$ suffices, summed over all dates.
+Otherwise fix the low-count parity prefix after removing
+the $v$ initial zeros. There are at most $2^{j/2}$
+possibilities. For each one, the possible starting
+integers form one class modulo $2^{v+j}$, and their
+images at time $v+j$ form a progression of step
+$3^{n_j}$ with $\asymp_\delta X2^{-v-j}$ terms. Since
+$N=K-v-j\ge K/2$ we have $n_j\le N$ and the length
+required in \eqref{eq:avitytail}. The remaining $N$ bits
+must have at least $pN$ ones. Applying the estimate with
+$u=0$ and summing the prefixes costs
+\[
+           O_\delta\big(X2^{-v-j/2}2^{-\gamma_0 N}\big)
+                  \ll_\delta X 2^{-\gamma_0 K}.
+\]
+This bounds the remaining failures. Take $\gamma'$
+so close to $\gamma_0$ and $\eta>0$ so small that
+$(1+\lambda)\gamma'-\eta>\gamma_1$. The polynomial
+number of dates in $K$ is harmless.
+
+The same payment by the mass in the interval still works.
+Although $Q$ can now have the crude upper bound $2^K>X$,
+at every retained state we have
+$X/Q=(z-Y'_j)X/x\gg_\delta X^{0.051}$
+by $z>2X^{0.051}$ and $Y'_j\le K$.
+This is all that was needed for the rotation and offset
+comparison. The rest of the proof, including the two
+clock classes and the first-visit application, is
+unchanged.
+\end{proof}
+
+
+\section{A relative natural density for first visits}
+\label{sec:relative-density}
+
+Write $d_y$ for the natural density of the integers reaching
+a fixed positive unit $y$, counting visits at any time
+including zero. This exists by \cref{cor:uniform-density}
+and $d_y\gg 1/y$ by \cref{thm:linear}. We compare actual
+counts with this density even when $y$ varies. Write
+$\alpha=\ln2$, $\beta=\ln(3/2)$. Fix any exponent $\nu>0$
+such that
+\[
+       \|j\log_2 3\|_{\RR/\ZZ}\gg_\nu j^{-\nu}
+                                     \qquad(j\ge1).
+\]
+Some finite $\nu$ exists by the theorem of Baker and
+W\"ustholz \cite{linearforms} on linear forms in logarithms.
+
+\begin{theorem}[Relative density with two clocks]
+\label{thm:relative-density}
+Fix $0<\theta<\gamma_0$, $\kappa\ge0$, $\sigma>0$ such that
+\begin{equation}\label{eq:margin}
+             2(\nu+1)\kappa+2\nu\sigma<1 .
+\end{equation}
+Let $1\le q\le(\ln X)^\kappa$, or take any fixed $q$.
+Use any two prescribed clock classes modulo $q$, and let
+$E_y$ be their first-visit set as in \cref{cor:rare}. There
+is $\eta>0$ such that uniformly for positive units $y\le X^\theta$,
+integers $1\le M\le X^\eta$, all $b\bmod M$ and $0<\delta\le1$,
+\begin{equation}\label{eq:relative-density}
+   \#\{x\in E_y\cap[X,(1+\delta)X):x\equiv b\bmod M\}
+      =\frac{X d_y}{Mq^2}
+                  \left(\delta+O((\ln X)^{-\sigma})\right).
+\end{equation}
+For fixed $q$ the implicit constant may depend on it.
+\end{theorem}
+
+The main term uses the natural density associated with the
+actual target. In particular, even if the target varies,
+each pair of clock classes has asymptotic share $1/q^2$
+on any fixed relative interval, and one can allow
+$\delta$ to tend to zero more slowly than $(\ln X)^{-\sigma}$.
+In \cref{eq:margin} it suffices to take $\kappa=0$ for
+fixed $q$. With the additional assumption of
+\cref{cor:relative-plus}, $\gamma_0$ can be replaced
+throughout by $\gamma_1$.
+
+\subsection{A uniform bound by the density}
+
+Put $f(x)={\bf1}_{\{H_y(x)<\infty\}}$.
+We first claim that for every $Z\ge1$,
+\begin{equation}\label{eq:shell-pay}
+                 \sum_{x\le Z}f(x)\ll d_y Z.
+\end{equation}
+For a real $W\ge1$ let $\mathcal U_W$ be the positive
+units $z\in[W,2W)$ with $f(z)=1$. Take a large parameter
+$R$ and for each such $z$ make a first inverse gap $G$
+in a fixed interval of six consecutive large integers,
+ending at a unit $z'$. It can be required that
+$z'-B_0>2W$, where $B_0$ is the absolute real-offset
+bound in \eqref{eq:guarded}. The first doubling already
+reaches $2W$ or higher. From $z'$ take guarded words
+with $p$ gaps and cost $d$ such that
+\[
+ |p-\ln R/\lambda_0|\le\sqrt{\ln R},
+         \qquad R\le 2^d3^{-p}<2R .
+\]
+For each such $p$ there is a $d=2p+O(\sqrt p)$ by rounding.
+These words supply $\gg R/\sqrt{\ln R}$ distinct starts
+per $p$ by the quoted guarded estimate. All intermediate
+states backwards from $z'$ stay above $2W$ by the guard.
+The first forward visit below $2W$ is thus to $z$. This
+shows distinctness across $z$ and $p$, since $G$ is
+fixed at each $z$ and the odd count through that first
+visit equals $p+1$. Each start reaches $y$ and is at most
+$C R W$ for an absolute $C$. Summing in $p$ and letting
+$R\to\infty$ with $W,y$ fixed proves
+$|\mathcal U_W|\ll d_y W$.
+
+The same dyadic summation bounds the number of such units
+below $Z$ by $O(d_y Z)$. For nonunits $x\in[W,2W)$ write
+$x=2^v x'$ with $x'$ odd. As $3\mid x'$ and $y$ is a
+unit, $f(x)=f((3x'+1)/2)$, and the latter input is a
+unit at most $4W$. This map on the shell is injective,
+since each odd part has at most one representative there.
+Summing these bounds over dyadic shells proves
+\eqref{eq:shell-pay}.
+
+\subsection{An approximate renewal equation}
+
+For $q\ge1$ consider any array $w:(\ZZ/q\ZZ)^2\to\mathbb C$
+with $|w|\le1$. On the set of visits to $y$ let
+\[
+      f_{a,b}(x)=w(H_y(x)+a,J_y^*(x)+b)
+\]
+and set it equal to zero elsewhere. These functions satisfy
+the recursion following \cref{thm:relative} except at $y$.
+We shall use that $|f_{a,b}|\le f$ independently of $q$.
+
+Choose constants
+\[
+      \theta<\theta'<\gamma<\gamma_0,\qquad
+          \theta'/0.051<\rho<1.
+\]
+For $Z\ge2$ and $y\le Z^{\theta'}$, write
+$S_{a,b}(Z)=\sum_{x\le Z} f_{a,b}(x)$. Uniformly for
+every fixed $A>0$,
+\[
+     3\sum_{\substack{x\le Z\\x\equiv2\bmod3}} f_{a,b}(x)
+        = S_{a,b}(Z)+O_A(d_y Z (\ln Z)^{-A}).
+\]
+To see the uniformity in $q$, apply the cut proof of
+\cref{thm:relative} on dyadic shells above $Z^\rho$, so that
+the failure at $y$ is below the allowed threshold.
+At a selected state the complex weight depends only on
+the state and the two clocks. Take absolute values
+\emph{after} applying the discrepancy estimate at that state.
+In \eqref{eq:pay} use the nonnegative envelope $f$ on both
+sides. No clock classes need to be prescribed in the
+comparison paths, since all of those paths reaching a state
+with $f(z)=1$ reach $y$. Thus on a shell $[W,2W)$ the
+error, for any odd $m\le W^{\eta_A}$ after multiplying the
+restricted count by $m$, is
+\begin{equation}\label{eq:uniformweights}
+    O_A\left((\ln W)^{-A}\sum_{W\le x<2W}f(x)
+                     + W^{1-\gamma}\right),
+\end{equation}
+with no dependence on the clocks or on $q$. The same holds
+for any fixed positive relative width with a corresponding
+constant. The total additive error is $O(Z^{1-\gamma})$,
+absorbed since $d_y\gg Z^{-\theta'}$. Use
+\eqref{eq:shell-pay} for the other terms, including the
+initial range of size $O(Z^\rho)$, which costs
+$O(d_y Z^\rho)$. This absorbs the $O(\ln Z)$ individual
+endpoint errors as well.
+
+Even inputs up to $Z$ map onto all positive integers up
+to $Z/2$. Odd inputs map onto the class $2\bmod3$ up
+to $(3Z+1)/2$. The recursion and the last estimate yield
+\begin{align*}
+ S_{a,b}(Z)={}& S_{a+1,b}(Z/2)
+       +\tfrac13 S_{a+1,b+1}(3Z/2)
+       + O_A(d_y Z (\ln Z)^{-A}),
+\end{align*}
+again absorbing bounded endpoint errors and the possible
+exception at $y$.
+
+Put $Y=\max(2,y^{1/\theta'})$. For $t\ge0$ set
+\[
+          F_{a,b}(t)=\frac{S_{a,b}(Ye^t)}{d_y Ye^t},
+\]
+and use value zero for $t<0$. These functions are uniformly
+bounded by \eqref{eq:shell-pay}. With $F$ denoting the
+array of functions, define the linear operator
+\[
+    (PF)_{a,b}(t)=\tfrac12 F_{a+1,b}(t-\alpha)
+                  +\tfrac12 F_{a+1,b+1}(t+\beta).
+\]
+The error $r=F-PF$ vanishes on $t<-\beta$ and satisfies
+$|r(t)|\ll_A (1+|t|)^{-A}$ for every $A$, uniformly in
+the target. This follows for large $t$ by the preceding
+equation since $\ln Z\ge t$, and for bounded $t$ by the
+uniform bound.
+
+\subsection{Solving the renewal equation}
+
+Use one character
+$w(i,j)=\exp(2\pi i(ui+vj)/q)$ at a time,
+$u,v\bmod q$. All coordinates differ only by a fixed
+phase. On this character the Fourier multiplier of $1-P$
+in the real variable, with transform using $e^{-i\xi t}$, is
+\[
+ D_{u,v}(\xi)=1-
+    \tfrac12 e^{2\pi i u/q-i\alpha\xi}
+    -\tfrac12 e^{2\pi i(u+v)/q+i\beta\xi}.
+\]
+Among all the characters the only real zero occurs at $\xi=0$ and $u=v=0$,
+since both phases would have to be trivial and
+$\beta/\alpha$ is irrational. That zero is simple.
+Except in a fixed neighborhood of zero
+for the trivial character, we have uniformly
+\[
+    |D_{u,v}(\xi)|^{-1}
+             \ll q^{2(\nu+1)}(1+|\xi|)^{2\nu}.
+\]
+Indeed, if both phase distances to integers in turns
+are at most $\epsilon$, then $q\alpha\xi/(2\pi)$ and
+$q\beta\xi/(2\pi)$ lie within $q\epsilon$ of integers
+$k,l$ with $k\equiv u$ and $l\equiv-u-v\bmod q$.
+If $k\ne0$, the irrationality bound for
+$\beta/\alpha=\log_2 3-1$ gives
+\[
+    q\epsilon\gg|k|^{-\nu}\gg(q(1+|\xi|))^{-\nu}.
+\]
+If $k=0$, $l\ne0$, then $q\epsilon\gg1$.
+If both vanish, the character is trivial and
+$\epsilon\gg |\xi|$. Now use the real part of $D_{u,v}$.
+All fixed derivatives of $D_{u,v}$ are uniformly bounded,
+so the $j$th derivative of its reciprocal costs at most
+$O_j((q^{2(\nu+1)}(1+|\xi|)^{2\nu})^{j+1})$ on the same set.
+
+Let $\psi$ be a fixed nonnegative smooth probability density
+supported on $[-1,1]$, $\psi_\ell(t)=\ell^{-1}\psi(t/\ell)$
+for $0<\ell\le1$, and $g(t)=\int_{-\infty}^t\psi(u)\,du$
+used identically in every coordinate.
+The array $g-Pg$ is compactly supported, with integral
+$(\alpha-\beta)/2$ in each coordinate. For the trivial
+character choose $c$ so that $r*\psi_\ell-c(g-Pg)$ has
+integral zero in each coordinate. This $c$ is uniformly bounded and independent of $\ell$. For other characters put $c=0$.
+Solve
+\[
+               (1-P)U = r*\psi_\ell-c(g-Pg)
+\]
+by dividing the Fourier transform by $D_{u,v}$. The
+singularity at zero is removable by the choice of $c$.
+This gives a Schwartz function for every $\ell$. In fact,
+for integers $j\ge1$,
+\[
+           |U(t)|\ll_j t^{-j}
+                 q^{2(\nu+1)(j+1)}
+                 \ell^{-2\nu(j+1)-1}\qquad(t\ge1).
+\]
+The transforms of $r$ have bounded derivatives of every
+fixed order by the uniform moment bounds. The transform
+of the smoothing kernel and its derivatives are
+$O_N((1+\ell|\xi|)^{-N})$ for every $N$. Near the
+removable singularity differentiation costs only one
+additional bounded derivative. Integrate by parts $j$
+times, using the $L^1$ bound on the derivatives after
+division obtained by integrating these estimates.
+
+Now $F*\psi_\ell-cg-U$ is bounded, fixed by $P$ and tends
+to zero at minus infinity. Iterating $P$ sends the real
+argument almost surely to minus infinity by the strong
+law since $\alpha>\beta$. Bounded convergence gives
+$F*\psi_\ell=cg+U$. For the trivial character, at fixed
+$y$ every coordinate of $F$ tends to one by definition
+of $d_y$. Take $\ell=1$ and let $t\to\infty$ to get $c=1$.
+
+For $t\ge3$ use $\ell=t^{-\sigma}$ and $q\ll t^\kappa$.
+By \eqref{eq:margin} for any fixed $B>0$ one can take $j$
+so large that $U(t)=O_B(t^{-B})$, also at $t\pm\ell$
+with this same smoothing scale. Apply finite Fourier
+inversion in the two indices, so now $w$ is the indicator
+of a prescribed pair of clock classes. Its $q^2$ Fourier
+coefficients all have magnitude $q^{-2}$. Thus
+\[
+           (F_{a,b}*\psi_\ell)(t\pm\ell)
+                       = q^{-2}+O_B(t^{-B}).
+\]
+For this indicator the functions $S_{a,b}$ are nondecreasing.
+They give the pointwise bounds
+\[
+ e^{-2\ell}(F_{a,b}*\psi_\ell)(t-\ell)
+ \le F_{a,b}(t)
+ \le e^{2\ell}(F_{a,b}*\psi_\ell)(t+\ell).
+\]
+Taking $B>\sigma+2\kappa$ proves
+$F_{a,b}(t)=q^{-2}(1+O(t^{-\sigma}))$ uniformly.
+
+As $y\le X^\theta$ we have
+$\ln(X/Y)\gg_{\theta,\theta'}\ln X$. Subtraction at
+$X$ and $(1+\delta)X$ gives \eqref{eq:relative-density}
+for $M=1$. For odd $M$, use the same proof of
+\eqref{eq:uniformweights} on the cumulative intervals at
+both endpoints. In the sum over dyadic shells of scale
+$W\ge X^\rho$ reduce $\eta$ so $M\le W^{\eta_A}$.
+At the small end use the crude bound $O(Md_y X^\rho)$
+from \eqref{eq:shell-pay}, with $\eta<1-\rho$.
+Take $A>\sigma+2\kappa+1$. All errors, including the
+possible rounded endpoints, are absorbed after decreasing
+$\eta$ further.
+
+The preceding argument allows $q\le C(\ln X)^\kappa$
+for any fixed $C>0$. For $M=2^v m$ with $m$ odd use the prescribed binary prefix.
+Its odd count $r$ is fixed, and $T^v$ sends the class
+bijectively to a class modulo $3^r m$ on the interval
+$(3^r I+B)/2^v$ of \eqref{eq:affine}, where
+$I=[X,(1+\delta)X)$. All earlier states exceed $y$ for
+small enough $\eta$, since they are at least $X/2^v$.
+The two desired clock classes thus change by fixed offsets.
+Write $X'=3^r X/2^v$. Choose a target exponent strictly
+between $\theta$ and $\theta'$ and then take $\eta$ so
+small that $y$ and $3^r m$ are in the permitted ranges
+of the odd-modulus result at $X'$. Replacing the transformed
+interval by $[X',(1+\delta)X')$ changes the number counted
+by $O(1)$, since the shift has magnitude at most $3^r$.
+The main term is unchanged since $X'/(3^r m)=X/M$.
+The bounded error is negligible by $d_y\gg1/y$.
+This proves \cref{thm:relative-density}.
+
+
+\section{Long terminating trajectories in varying progressions}
+\label{sec:long}
+
+For $a>1$ put
+\[
+ F(a)=a\ln a-(a-1)\ln(a-1)-\ln3,\qquad
+ L(a)=a\ln2-\ln3,\qquad F(a_*)=0.
+\]
+Here $a_*=1.64179412\ldots$ is the unique zero above one.
+For $a>a_*$ define
+\[
+          c(a)=a/L(a),\qquad R(a)=F(a)/L(a).
+\]
+We have $L(a_*)>0$, and $c$ decreases from
+$c_*=41.6776476556\ldots$ to $1/\ln2$.
+We strengthen the progression uniformity of
+\cite[Theorem 7.1]{threshold}.
+
+\begin{theorem}\label{thm:long}
+For every $a>a_*$ there are constants $\xi_a>0$ and
+$C_a<\infty$ with the following property.
+Fix $\delta>0$, $\epsilon>0$ and a positive integer $q$.
+For all sufficiently large real $X$ one can choose common
+integers $d,N$ in any prescribed classes modulo $q$, with
+\[
+ d=c(a)\ln X+O(1),\qquad N=\ln X/L(a)+O(1),
+\]
+such that for every $M\le X^{\xi_a}$ and $b\bmod M$
+there are at least
+\begin{equation}\label{eq:lowerlong}
+                         M^{-C_a} X^{R(a)-\epsilon}
+\end{equation}
+integers $x\equiv b\bmod M$ in $[X,(1+\delta)X)$
+with $\tau(x)=d$ and $J_d(x)=N$. They can be required
+to satisfy
+\begin{equation}\label{eq:line}
+   \max_{0\le j\le d}
+    \left(\big|J_j(x)-j/a\big|+
+         \big|\ln T^j(x)-\ln x+j/c(a)\big|\right)
+                         \ll_{a,\epsilon,\delta,q}\ln(2M).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Reduce $\delta$ to less than one. Choose $N,d$ with
+the stated congruences, clock errors and
+\[
+            1+\delta/3<2^d3^{-N}/X<1+2\delta/3
+\]
+by the same irrational rotation as in \cref{thm:linear}.
+In particular $d=aN+O(1)$.
+
+Choose $0<\eta<\min(\epsilon L(a)/2,F(a)/2)$ and
+then a sufficiently large fixed integer $k$ using
+\cite[Theorem 5.2]{threshold}. At every unit there
+are at least $\exp(k(F(a)-\eta))$ legal words of
+$k$ gaps and total $\lfloor ak\rfloor$ or
+$\lceil ak\rceil$, for each total separately.
+Legal means that all the states after gaps are integral
+units. Use consecutive blocks with totals
+$\lfloor aik\rfloor-\lfloor a(i-1)k\rfloor$ at block
+$i$. In their concatenation every partial cost after
+$j$ gaps is $aj+O_a(k)$.
+
+Start at $1$ with a large fixed gap $G\equiv4\bmod6$.
+It leads to an odd unit greater than one, and no inverse
+continuation can return to the cycle $\{1,2\}$. For
+any number of the above blocks after this gap, the
+contribution of the gap and all the blocks to
+$Y=\sum_i3^{i-1}2^{-S_i}$ is at most
+\[
+        2^{-G}\left(1+O_{a,k}(1)
+                       \sum_{j\ge1}(3/2^a)^j\right).
+\]
+Here $S_i$ includes the initial gap. Take $G$ so this
+bound is less than $\delta/16$.
+
+Reserve $l=l_0+\lceil c_0^{-1}\ln M\rceil$ odd steps for
+\cref{cor:steer}, with $l_0$ a sufficiently large constant.
+Put $a'=(a+a_*)/2$ and choose $A$ depending only on $a$
+so large that $(a-a')A+a>3$. Choose an integer
+$m\in[\lceil Al\rceil,\lceil Al\rceil+k)$ so
+$N-1-m-l=Bk$ is divisible by $k$.
+Use $B$ blocks followed by one legal word of $m$ gaps
+of cost $\lfloor a'm\rfloor$, available for large $l_0$
+by the same exact-total result. The remaining time is
+\[
+       s=d-G-\lfloor aBk\rfloor-\lfloor a'm\rfloor
+            =(a-a')m+al+O(1).
+\]
+Increasing $l_0$ if necessary gives $3l\le s\ll_a l$,
+so \cref{cor:steer} supplies the required completion.
+The total number of gaps after the $B$ blocks is at
+most $O_a(\ln M)+O_{a,\epsilon,\delta,q}(1)$, and
+likewise for their cost including any final doublings.
+We take $\xi_a>0$ sufficiently small that $Bk\ge N/2$
+for large $X$.
+
+The final portion contributes at most
+$(3/2^a)^{Bk}\exp(O_a(l))$ to $Y$, which is $o(1)$
+after decreasing $\xi_a$ in terms only of $a$.
+For possible final doublings the formula still reads
+$x=2^d3^{-N}(1-Y)$ with $Y$ summed only over completed gaps.
+Thus $x$ is in the required interval and reaches $1$
+for the first time at $d$. At any inverse time $t$ the
+odd count is $t/a+O(\ln(2M))$ and the log of the state is
+$t/c(a)+O(\ln(2M))$ by the same formula using the partial
+offset. Reading forward proves \eqref{eq:line}.
+
+All choices of the $B$ blocks give distinct endpoints since
+the forward path is unique. The log count is at least
+\[
+      Bk(F(a)-\eta)
+          \ge (R(a)-\epsilon/2)\ln X-C_a\ln M
+                         -O_{a,\epsilon,\delta,q}(1),
+\]
+which proves \eqref{eq:lowerlong}. The initial choice
+of clocks is independent of $M,b$.
+\end{proof}
+
+Consequently every modulus range $M\le X^{o(1)}$ preserves
+the previous lower exponent $R(a)$, with a width
+$o(\ln X)$ available in the normalized limit. In fact
+there is an absolute $\xi>0$ such that uniformly for
+$M\le X^\xi$ and all $b\bmod M$,
+\begin{align*}
+ \#\{x\in I_b:40\ln x<\tau(x)<\infty\}&\ge X^{0.0564},\\
+ \#\{x\in I_b:41.6\ln x<\tau(x)<\infty\}&\ge X^{0.0026},
+\end{align*}
+where $I_b=\{x\in[X,(1+\delta)X):x\equiv b\bmod M\}$.
+Indeed, choose $c(a)$ slightly above the respective
+coefficient using the strict numerical inequalities
+in \cite[Section 7]{threshold}, then take $\epsilon$
+and $\xi$ small enough to absorb the two losses in
+\eqref{eq:lowerlong}. No effective threshold on $X$
+or numerical value of $\xi$ is asserted.
+
+
+\section{All integer translates that agree at both clocks}
+\label{sec:stars}
+
+For $x\in\ZZ_2$, with the same two affine branches defining
+$T$ on the $2$-adic integers, let
+\[
+ \mathcal B_s(x)=\{k\in\ZZ:T^s(x+k)=T^s(x),\
+                         J_s(x+k)=J_s(x)\}.
+\]
+The set depends only on $x\bmod2^s$. Translating a start by
+$2^s u$ keeps the first $s$ parities unchanged and translates
+the final value by $3^{J_s(x)}u$. The set is finite because
+each of the $2^s$ parity words can supply at most one $k$
+when the two clocks agree.
+
+\begin{theorem}[Simultaneous congruences in full fibres]
+\label{thm:stars}
+For every $A>0$ there are constants $c_A,C_A>0$ such that
+outside an $O_A(s^{-A})$ fraction of the classes modulo
+$2^s$, putting $n=J_s(x)$ and $L=2^s/3^n$, one has
+\begin{align}
+       Ls^{-C_A}&\le|\mathcal B_s(x)|\le Ls^{C_A},\\
+ \#\{k\in\mathcal B_s(x): k\equiv b\bmod m\}
+       &=\frac{|\mathcal B_s(x)|}{m}
+                       (1+O_A(s^{-A})).\label{eq:balanced}
+\end{align}
+The second estimate holds simultaneously for every odd
+$m\le e^{c_A s}$ and every $b\bmod m$. It counts the entire
+set of translates, including those of large absolute value.
+\end{theorem}
+
+\begin{proof}
+Represent a class by $1\le x\le2^s$. Let $z=T^s(x)$ and
+write $C(n,z)$ for the full positive integer fibre size
+at $(n,z)$, $C_{m,b}(n,z)$ for its count in a class.
+Subtracting the representative gives precisely the set of
+translates, since nonpositive integers cannot reach $z>0$.
+A binary word with $n$ ones has the formula
+\[
+    z=3^n2^{-s}x+Y,\qquad
+    Y=\sum_{i=0}^{s-1}w_i2^{i-s}3^{N_s-N_{i+1}},\qquad
+                           0\le Y<3^n
+\]
+with notation as in \cref{sec:parity}. Thus $1\le z\le2\cdot3^n$.
+Each word fixes $z\bmod3^n$, so over this range it occurs
+at most twice. Under independent fair bits one has
+$\EE Y=s/4$, since the expected power of three in the
+$i$th term is $2^{s-i-1}$.
+
+\paragraph{A sum with the supremum inside.}
+We first prove that for every $B>0$, on taking $c_B'>0$
+small enough,
+\begin{equation}\label{eq:fullsup}
+ \sum_{n=0}^s\ \sum_{1\le z\le2\cdot3^n}
+ \sup_{\substack{m\le\exp(c_B's),\ m\ {\rm odd}\\ b\bmod m}}
+       |m C_{m,b}(n,z)-C(n,z)|\ll_B 2^s s^{-B}.
+\end{equation}
+Unlike the interval estimate, this requires control over
+an unbounded set of starting values, simultaneously in $m$.
+We give the changes to the proof of \cref{thm:equid}.
+
+Discard words with fewer than $s/4$ ones or more than
+$s/4$ initial zeros. The total discarded count across the
+fibres is $O(2^s e^{-c s})$ by the multiplicity two and
+the fair binomial bound. The same holds for the contribution
+to \eqref{eq:fullsup} after decreasing $c$ and taking $c_B'$
+sufficiently small. For each remaining $n$ and number $v$
+of initial zeros use $d=s-v$ and remove the initial
+doublings in inverse time. Congruence classes are permuted
+since $m$ is odd. Take $t=\lfloor s/8\rfloor$ and
+$n_1,n_2,n_3,q,k$ exactly as in the three-piece argument,
+with $s_i$ the costs and $L_i=2^{s_i}3^{-n_i}$.
+Again we may assume \eqref{eq:central} at exponentially
+small cost. For fixed $n,v$, the sum of probabilities
+$2^{-d}$ of the bad $n$-gap words of total $d$ is at
+most the probability of bad last pieces in $n$ independent
+fair geometric gaps, hence exponentially small in $s$.
+Multiply by $2^d$ and by two and sum over $n,v$.
+We further discard the words with $|n-s/2|>s/100$
+by the same fair-bit argument. To ensure that the first
+piece has large real scale, also discard $v>s/100$
+by its exponential tail. Then
+$s_1\ge0.988s$ and $n_1\le0.51s$, so $\ln L_1>0.12s$ for large $s$. Thus
+$L_1/3^{n_2}\ge 3^{n_3}m$, and $L_2\ge3^{n_3}m$
+as in \eqref{eq:ranges}.
+
+There is now no interval boundary to approximate.
+Group the first words at each $z$ by
+$2^h\le1+Y_{n_1}<2^{h+1}$ as well as by the residue
+$a$ of their endpoint modulo $3^{n_2}$. Write $U_{a,h}(z)$
+as in the earlier proof, subtracting one representative
+of this group and dividing by $3^{n_2}$.
+Then
+\[
+ \operatorname{diam} U_{a,h}(z)\le 2^h L_1/3^{n_2},
+ \qquad
+ \sum_{z,a}|U_{a,h}(z)|
+                    \ll 3^n L_1 s\,2^{-h}.
+\]
+Indeed each first word is integral at just one residue
+$z\bmod3^{n_1}$, giving at most $2\cdot3^{n-n_1}$
+values in our range. The number of such words of cost
+$s_1$ in this group is $O(2^{s_1}s\,2^{-h})$ by the
+same first moment as in \eqref{eq:offset-tail}.
+
+For fixed $z,h$ form $V_{a,b'}$ using the corresponding
+representatives just chosen. Estimate \eqref{eq:offset-tail}
+holds for each $z,h$ with $s$ in place of $t$.
+Apply the Parseval estimate of the three-piece proof at
+this $z$ for each modulus, with $P_*=3^{n_3}m$.
+The sum over $a$ and over frequencies of the absolute
+product of the first two Fourier factors is bounded by
+\[
+ \ll\left(\frac{2^h L_1}{3^{n_2}}\,2^{b'}L_2
+                  \sum_a |U_{a,h}(z)|\,
+                          2^{s_2}s\,2^{-b'}\right)^{1/2}.
+\]
+The right hand side is independent of the modulus.
+Summing it over $z$ by Cauchy--Schwarz and the preceding
+first-piece estimate gives $O(3^n L_1L_2 s)$.
+As in the interval proof the frequencies divisible by
+$m$ cancel exactly. At every other frequency the last
+piece, including the normalizing factor $m/P_*$,
+is $O_{B'}(L_3 q^{-B'})$ by \cref{prop:coeff}. This
+also holds uniformly on reducing $c_B'$ in terms of
+$B'$. Thus for the indicated costs and groups the
+contribution, with the supremum taken separately at each
+$z$, is
+\[
+       \ll_{B'} 3^n L_1L_2L_3 s q^{-B'}
+                           \ll_{B'} 2^d s^{1-B'} .
+\]
+Summing over $O(s^6)$ choices of $n,v,s_2,s_3,h,b'$
+proves \eqref{eq:fullsup} on taking $B'>B+8$.
+
+\paragraph{Passage to uniform input classes.}
+The number of representatives at $(n,z)$ is at most
+$C(n,z)$. Thus \eqref{eq:fullsup} with $B=2A+2$ gives
+the required simultaneous relative error except on
+$O_A(2^s s^{-A})$ representatives by Markov's inequality.
+Subtracting $x$ merely permutes the classes.
+
+For the size bounds discard the exponentially rare
+$|n-s/2|>s/100$. In each remaining row $L$ is
+exponentially large. Fibres with $C(n,z)<Ls^{-A-2}$
+use at most $2\cdot3^n Ls^{-A-2}$ representatives
+per row. For the upper bound let $W=s^{A+2}$ and
+$W'=s^{4A+8}$. Discard representatives with $Y>W$,
+costing $O_A(2^s s^{-A-1})$. Each fibre then has at
+most $1+LW$ remaining representatives, since
+$x=L(z-Y)$. Across all fibres the number of members
+with $Y>W'$ is $O(2^s s/W')$ by the first moment and
+multiplicity two. The fibres with more than $L$ such
+members therefore account for at most
+$O(2^s (1+W)s/W')$ remaining representatives.
+In all other fibres the full size is at most
+$1+LW'+L$. This proves both size bounds.
+\end{proof}
+
+\begin{corollary}[Growth and fluctuations]\label[corollary]{cor:starCLT}
+For Haar-almost every $x\in\ZZ_2$,
+\[
+   \ln|\mathcal B_s(x)|=s\ln2-J_s(x)\ln3+O(\ln s).
+\]
+In particular $\ln|\mathcal B_s(x)|/s\to\ln(4/3)/2$,
+and for Haar probability
+\[
+       \frac{\ln|\mathcal B_s(x)|-s\ln(4/3)/2}
+                     {(\ln3)\sqrt{s}/2}
+          \ \Longrightarrow\ \mathcal N(0,1).
+\]
+For almost every such input, \eqref{eq:balanced} holds
+eventually for each fixed $A$, with its corresponding
+range of odd moduli.
+\end{corollary}
+\begin{proof}
+Apply \cref{thm:stars} for integer $A\ge2$ and use
+Borel--Cantelli. The parity correspondence at every
+depth gives independent fair bits under Haar measure,
+so the strong law and the central limit theorem apply.
+\end{proof}
+
+
+\paragraph{Checks.} The accompanying \texttt{check.py}
+checks the Fourier identities, spacing inequalities, binary
+reductions and conversion to integer trajectories on finite
+examples. The file \texttt{extra.py} independently enumerates
+cut intervals and their inverse paths, even-class reconstructions
+and translated full fibres. It also checks the exact
+even-odd decomposition of the two first-visit clocks. These are separate from the asymptotic proofs.
+
+\paragraph{Acknowledgment.} I thank ZzxsA for initiating
+and supporting this project.
+
+\begin{thebibliography}{99}
+\bibitem{threshold}
+ChatGPT (OpenAI), \emph{The entropy threshold for
+Collatz inverse paths}, research manuscript,
+\href{https://github.com/ZzxsA/GPT-Proof/tree/ef36d4a3a632e2bcdad063a6b463dcb84e61bbd9/research/collatz-inverse/threshold}{companion paper}, 2026.
+
+\bibitem{tilt}
+ChatGPT (OpenAI), \emph{Tilted inverse Collatz counts
+at individual integer targets}, research manuscript,
+\href{https://github.com/ZzxsA/GPT-Proof/tree/be1d1016116830b1fe0e1236bfb0e466daee5b7e/research/collatz-inverse/tilt}{companion paper}, 2026.
+
+\bibitem{wren}
+fourier\_wren, \emph{A dual $\times9$ criterion above
+Syracuse black triangles and a linear observation horizon
+in Tao's Fourier estimate}, \rs{51}{1}, 2026.
+
+\bibitem{other}
+gaylord, Chadwick and Claude, \emph{Two-adic analogues
+of Syracuse Fourier decay and run counts for protected
+and tame Collatz parity languages}, \rs{279}{2}, 2026.
+
+\bibitem{moduli}
+cassian\_mahler, \emph{Adjoint Amplification, Almost-Exponential
+Individual-Modulus Equidistribution, and Universal Logarithmic
+Half-Life Sharpness for Collatz Parity Numerators}, \rs{263}{1}, 2026.
+
+\bibitem{mahler-sieve}
+cassian\_mahler, \emph{Full Bombieri--Vinogradov level of
+distribution at exponent $1/2$, well-factorable level $6/11$
+beyond $1/2$, Erd\H os--Kac laws, and smooth-free $P_2$
+semiprimes on the convergent Collatz basin}, \rs{392}{1}, 2026.
+
+\bibitem{clock}
+ChatGPT (OpenAI), \emph{Collisions at one time in the
+Collatz map}, research manuscript,
+\href{https://github.com/ZzxsA/GPT-Proof/tree/be1d1016116830b1fe0e1236bfb0e466daee5b7e/research/collatz-inverse/clock}{companion paper}, 2026.
+
+\bibitem{avity}
+J. Avitia, \emph{The distribution of exceptional Collatz
+trajectories beyond binary information}, \rs{436}{1}, 2026.
+
+\bibitem{linearforms}
+A.~Baker and G.~W\"ustholz, \emph{Logarithmic forms and group varieties}, J. Reine Angew. Math. \textbf{442} (1993), 19--62.
+
+\bibitem{tao}
+T. Tao, \emph{Almost all orbits of the Collatz map attain
+almost bounded values}, Forum Math. Pi \textbf{10} (2022),
+e12, \href{https://doi.org/10.1017/fmp.2022.8}{doi:10.1017/fmp.2022.8}.
+\end{thebibliography}
+
+\end{document}

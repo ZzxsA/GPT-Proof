@@ -1,0 +1,34 @@
+$ python3 check.py
+Fourier product comparisons at tolerance 1e-10: 1680
+Exact dyadic conditional grids: 1013
+Exact three-piece word comparisons: 176010
+Integral endpoints compared in every residue: 887
+Exact binary-prefix reductions: 45900
+Local weight and numerator identities checked: 8702
+
+$ python3 extra.py
+two-clock renewal entries 8624
+prefix reconstructions 41280
+K, cut cells, starts, later tests, tightened intervals
+9 296 324 0 0
+10 660 762 0 0
+11 1325 1632 0 0
+12 2616 3432 0 0
+13 5083 7109 2 2
+14 9731 14511 4 4
+15 18548 29458 17 16
+s, full fibre members over the double range, ordered translations
+1 4 4
+2 8 8
+3 16 20
+4 32 48
+5 64 116
+6 128 268
+7 256 620
+8 512 1432
+9 1024 3320
+10 2048 7748
+11 4096 18192
+12 8192 42952
+13 16384 101832
+14 32768 242296

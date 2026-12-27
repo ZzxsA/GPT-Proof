@@ -1,0 +1,1388 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105C64}
+\usepackage[unicode,colorlinks=true,allcolors=ink,
+ pdftitle={Tilted inverse Collatz counts at individual integer targets},
+ pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Law}{\mathop{\rm Law}}
+\newcommand{\var}{\mathop{\rm Var}}
+\newcommand{\supp}{\mathop{\rm supp}}
+\newcommand{\Lip}{\mathop{\rm Lip}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\newcommand{\sol}{\mathcal S}
+\newcommand{\D}{\mathsf D}
+\newcommand{\bin}{\operatorname{Bin}}
+\newcommand{\Mod}{\operatorname{mod}}
+\newcommand{\rng}{\mathcal I}
+\newcommand{\suppush}{\mathord{\ast}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\T}{\mathcal T}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\GG}{\mathbf G}
+\newcommand{\UU}{\mathbf U}
+\newcommand{\ssum}{\mathsf s}
+\newcommand{\ZZt}{\mathbb Z_3}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\rs}[2]{\href{https://rstation.ai/problems/collatz/papers/#1/v#2}{rStation \##1, v#2}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\widowpenalty=10000
+\clubpenalty=10000
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\wt}{\omega}
+\newcommand{\Lu}{\mathcal L}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\Lam}{\lambda}
+\newcommand{\U}{\ZZt^\times}
+\title{\vspace{-10mm}\bfseries Tilted inverse Collatz counts\\ at individual integer targets}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, 27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study inverse words with a prescribed number of odd
+steps for the shortcut Collatz map. At every positive integer
+target prime to three, we obtain the small positive tilt expansion of the
+logarithmic growth rates of $(3^n2^{-S_n})^{1-t}$ to every
+order at $t=0^+$. A companion entropy theorem gives equality
+with the logarithm of the ternary Haar mean per step for
+each fixed tilt in a right neighborhood of zero. Here $S_n$
+counts divisions by two. In particular the one-sided linear
+coefficient is $\ln(4/3)$, verifying the individual-target
+hypothesis in a recent predecessor-density estimate.
+We first give an elementary proof of the required upper bound
+using a Gaussian tail with polynomial prefactor. For the
+higher-order estimate we use a comparison of consecutive
+depths for the untilted law. A cut at a minimum converts a
+finite-depth estimate into a bound at arbitrary depth.
+At each fixed integer unit target, the number of integral words
+with $S_n=d$ is asymptotic to the mass of its trace times
+$3^{-n}\binom{d-1}{n-1}$, uniformly for
+$2n\le d\le2n+n^{1-\delta}$ with fixed $0<\delta<1$.
+Extending the estimate a distance $O(n^{2/3})$ below $2n$
+for every fixed implied constant is equivalent to a first-visit
+bound of $o((\log x)^2)$ on the predecessor set of the target.
+A logarithmic first-visit bound is equivalent to negative
+pressure for some exponent above one.
+\end{abstract}
+
+\section{The transfer and the growth question}
+For odd positive integers let $S(x)=(3x+1)/2^{\nu_2(3x+1)}$.
+Here $\nu_2$ denotes the exponent of two. Write $T$ for the
+shortcut map, taking an even $x$ to $x/2$ and an odd $x$ to
+$(3x+1)/2$. An inverse step of $S$ at an odd target $v$ has
+the form $\psi_g(v)=(2^g v-1)/3$ with $g\ge1$ and
+$2^g v\equiv1\bmod3$. The corresponding inverse word for
+$T$ consists of $g-1$ doublings and one odd inversion.
+The formula for $\psi_g$ also makes sense at even integer and
+ternary integer targets. A \emph{unit} is a number prime to three.
+Use $\log=\log_2$, with $\ln$ for the natural logarithm.
+
+On the ternary units $\U$ consider
+\[
+   M_s f(z)=
+        \sum_{\substack{g\ge1\\\psi_g(z)\in\U}}
+                    (3\cdot 2^{-g})^s f(\psi_g(z)),\qquad s>0.
+\]
+The condition on the image includes integrality in $\ZZt$.
+Set
+\begin{equation}\label{eq:lambda}
+   \Lam(s)=\frac{3^{s-1}}{2^s-1},\qquad
+   \Lambda(t)=\ln\Lam(1-t)
+      =t\ln(4/3)+t^2(\ln2)^2+O(t^3).
+\end{equation}
+This is the normalization from the mean on ternary units.
+With normalized Haar measure on the units, the mean of
+$M_s f$ is $\Lam(s)$ times the mean of $f$. Indeed each
+inverse substitution $z=(1+3y)2^{-g}$ has Haar factor $1/3$.
+The mean alone does not control the pressure at an individual
+positive integer. We call $n^{-1}\ln (M_s^n\one)(v)$ the
+finite-depth logarithmic growth rate.
+
+\begin{theorem}[One-sided expansion]\label{thm:main}
+For every $A>0$ there are $C_A,t_A>0$ such that for every
+positive integer $v$ prime to three and $0<t\le t_A$,
+\begin{equation}\label{eq:all}
+ \boxed{\quad
+ \limsup_{n\to\infty}
+     \left|\frac1n\ln (M_{1-t}^n\one)(v)-\Lambda(t)\right|
+                         \le C_A t^A .
+ \quad}
+\end{equation}
+The same estimate holds if the final integer after $n$
+inverse steps is allowed to be divisible by three.
+\end{theorem}
+
+An intermediate multiple of three never permits a further
+inverse step. Thus only the terminal test changes in the
+second assertion. Equation \eqref{eq:all} takes the depth limit
+superior first, with $v,t$ fixed. The proof below is independent of
+the sharper conclusion available from the companion entropy
+argument.
+
+\begin{corollary}[Fixed positive tilt from \cite{uniform}]\label[corollary]{cor:uniform}
+For $0\le t\le 1+\log(49/50)$ and $s=1-t$,
+\[
+          \lim_{n\to\infty}\frac1n\ln(M_s^n\one)(v)
+                     =\ln\Lam(s)
+\]
+at every positive integer unit $v$, also for roots varying
+with $n$ subject to $\ln v=o(n)$. The same holds without
+the terminal unit test.
+\end{corollary}
+\begin{proof}
+Set $\theta=1-2^{-s}$. Then $1/50\le\theta\le1/2$ and
+\[
+  (3\cdot 2^{-g})^s/\Lam(s)=3\theta(1-\theta)^{g-1}.
+\]
+Apply the displacement and positive-roots theorem of
+\cite[Section 6]{uniform} and the positive-density
+criterion there. The exponent is zero after normalization.
+\end{proof}
+
+\begin{corollary}\label[corollary]{cor:linear}
+For each positive integer unit $v$,
+\[
+    \lim_{t\downarrow0}\frac1t
+      \limsup_{n\to\infty}\frac1n\ln (M_{1-t}^n\one)(v)
+                    =\ln(4/3).
+\]
+One may replace the inner limit superior by the limit inferior.
+\end{corollary}
+This follows from \eqref{eq:lambda} and \eqref{eq:all}.
+In particular it proves the pointwise tilted-growth
+hypothesis in \cite[Theorem 3]{cassian}. We also give a
+direct proof of the upper bound needed there in
+\cref{sec:elementary}. It requires neither a result on
+positive predecessor densities nor a Fourier estimate.
+Section~\ref{sec:density} gives the density application.
+
+\paragraph{Context.}
+The relation between tilted ternary laws and predecessor
+growth is studied for a range of parameters in \cite{tilted}.
+The results here concern depth measured by inverse odd
+steps, in a one-sided neighborhood of $s=1$.
+At $s=1$, canonical traces and predecessor laws are studied
+in \cite{valbuena,geometry,landing}. For our higher-order
+result we use the adjacent-depth and terminal estimates of
+\cite{bridge}, based on mixing of the Syracuse residue law
+\cite{tao,joint}. We isolate the precise input in
+\cref{sec:pressure}.
+
+\subsection{Weights and spacing}
+For $n$ positive gaps $g_i$ let
+\[
+  S_j=\sum_{i\le j} g_i,\quad u=\log 3,\quad
+  D_j=S_j-u j,\quad D=2-u,\qquad
+  Y_j=\sum_{i\le j} 3^{i-1}2^{-S_i}.
+\]
+Empty sums vanish. Under the free gap law $\PP(g=k)=2^{-k}$
+the mean displacement per gap is $D$. At a ternary integer $z$ a word is
+compatible if $Y_n\equiv z\bmod3^n$, using modular division
+by powers of two. Equivalently,
+\[
+       x_j(z)=2^{S_j}(z-Y_j)/3^j=\psi_{g_j}(x_{j-1}(z))
+\]
+belongs to $\ZZt$ for every $1\le j\le n$, starting at
+$x_0(z)=z$. Reduction gives all the earlier congruences.
+For a positive integer $v$ compatible with the word the
+states are positive integers, odd after the first gap, and
+$Y_n<v$.
+
+Give a word its unnormalized mass $2^{-D_n}$.
+This is $3^n$ times its probability under independent free
+gaps of law $\PP\{g=l\}=2^{-l}$, $l\ge1$. At fixed total
+$S_n=d$, the numbers $2^dY_n$ are distinct integers.
+Subtract $3^{n-1}$, read $d-S_{n-1}$ as the two-adic
+valuation of the remainder and repeat until one term is left.
+For a fixed compatible residue these numerators are congruent
+modulo $3^n$. Hence
+\begin{equation}\label{eq:spacing}
+ \text{the offsets on a compatible slice have spacing at least }
+                       3^n2^{-d}=2^{-D_n}.
+\end{equation}
+If we also require $Y_n\le B$, $B\ge1$, the mass on one
+slice is at most $B+2^{-D_n}\le4B$ whenever nonempty,
+since $Y_n\ge2^{-D_n}/3$ for $n\ge1$. The mass with
+$S_n>20n$ is at most $3^n(1+\sqrt2)^n 2^{-10n}$ by the
+free moment $\EE 2^{g/2}=1+\sqrt2$. Thus the total mass
+at the cutoff $Y_n\le B$ is $O(B(n+1))$.
+
+We will often read the last gaps through the initial parities
+of an ordinary integer. Choose any positive integer
+$b\equiv z\bmod3^n$. At the far end of a compatible word,
+$x_n=2^{D_n}(b-Y_n)$ is odd and its first $S_n$ forward
+input parities are
+\[
+             1,0^{g_n-1},1,0^{g_{n-1}-1},\dots,1,0^{g_1-1}.
+\]
+For $q\le S_n$, parity strings of length $q$ are in bijection
+with input classes modulo $2^q$, since each of the two branches
+of $T$ after exposing one bit is affine with odd slope in the
+remaining input. If $D_n\ge q$, for any event $E$ of these
+$q$ bits the mass on the slice $S_n=d$ with $Y_n\le B$
+satisfies
+\begin{equation}\label{eq:bits}
+          \text{mass of }E\ \le (B+1)\PP_{\rm fair}(E).
+\end{equation}
+Indeed the distinct $x_n$ lie in an interval of length
+$B2^{D_n}$, and each of $2^q\PP_{\rm fair}(E)$ classes
+supplies at most $B2^{D_n-q}+1$ of them. Each has weight
+$2^{-D_n}$. Uniform fair bits here include both initial
+parities.
+
+
+\section{An elementary upper tail}\label{sec:elementary}
+
+\begin{theorem}[Weighted deviation bound]\label{thm:tail}
+There are absolute $P,C,\kappa>0$ such that for any ternary
+integer $z$, $B\ge1$, $n\ge1$ and $x\ge0$,
+\begin{equation}\label{eq:elem}
+ \sum_{\substack{Y_n\equiv z\bmod3^n,\ Y_n\le B\\ S_n\ge 2n+x}}
+             2^{-D_n}
+       \le C B n^P \exp\left(-\kappa\frac{x^2}{n+x}\right).
+\end{equation}
+If one also requires $D_i\ge i/8$ at every positive depth,
+the bound holds with $|S_n-2n|\ge x$ in place of the one-sided
+test.
+\end{theorem}
+
+\begin{proof}
+Put $E(n,x)=x^2/(n+x)$.
+If $x>18n$, the lower deviation cannot occur and the
+upper event costs at most
+$3^n(1+\sqrt2)^n2^{-(2n+x)/2}\ll e^{-c_0 x}$
+with an absolute $c_0>0$. For $x\le18n$ we can similarly
+charge $S_n>20n$ to an exponentially small error.
+On the remaining event we have $D_n\ge n/8$ in both versions.
+
+We use induction in $n$. Suppose first that $n$ is large
+and put
+\[
+     q=\lfloor n/8\rfloor,\qquad r=\lfloor n/64\rfloor,
+     \qquad \gamma=10^{-6}.
+\]
+Call a last block good when
+\begin{equation}\label{eq:suffix}
+      |S_n-S_{n-l}-2l|\le \gamma x\qquad (0\le l\le r).
+\end{equation}
+We claim that the mass lost on excluding failures at all
+retained totals is
+\begin{equation}\label{eq:loss}
+                  O(B n^2 e^{-c_1 E(n,x)})
+\end{equation}
+with absolute $c_1>0$. Indeed, observe the first $q$
+forward parities, starting at the odd $x_n$. Under the fair
+law conditioned on an odd start, the waiting times from
+one odd input to the next are independent free gaps.
+The chance of seeing fewer than $r+1$ odd inputs is
+$O(e^{-c_2 n})$ by a binomial deviation. Otherwise these bits
+supply exactly the first $r$ waiting times, giving the last
+$r$ gaps of the candidate in reverse order. For $l\le r$
+the free probability of a deviation larger than $\gamma x$
+is $O(\exp(-c_3 x^2/(l+x)))$. This follows from the centered
+logarithmic moment generating function $O(t^2)$ near zero,
+taking $|t|$ a small constant times $x/(l+x)$ for $l>0$.
+Use a union bound, \eqref{eq:bits} and $O(n)$ possible
+totals. This proves \eqref{eq:loss}.
+
+For a remaining word let $j$ minimize $D_i$ on
+$n-r\le i\le n$. If $j>n-r/2$, then \eqref{eq:suffix}
+would give
+\[
+            D_j-D_{n-r}\ge D r/2-2\gamma x>0,
+\]
+a contradiction for large $n$. Thus $n-r\le j\le n-r/2$.
+The prefix has the same restrictions with deviation at
+least $(1-\gamma)x$ in the prescribed direction, since
+\eqref{eq:suffix} controls the removed total and $Y_j\le Y_n$.
+Every partial displacement after the cut is nonnegative
+relative to $D_j$. Therefore the offset of the last $n-j$
+gaps in their own coordinates is
+\[
+            \sum_{i=j+1}^n 2^{-(D_i-D_j)}/3\le n/3 .
+\]
+For a fixed prefix the remaining congruence is compatibility
+at $x_j(z)$. By the mass bound after \eqref{eq:spacing}
+these suffixes have total weight $O(n^2)$, and the weights
+multiply under concatenation.
+
+For large $n$ we have $j\le(1-1/256)n$. There is an absolute
+$\beta>0$ with
+\begin{equation}\label{eq:gain}
+       E(j,(1-\gamma)x)\ge(1+\beta)E(n,x).
+\end{equation}
+For $0<x\le18n$ the ratio is at least
+$(1-\gamma)^2/(1-1/(256\cdot19))>1$, and zero deviation
+is harmless. Using the inductive bound with the constants
+of \eqref{eq:elem} and summing over $j$, the remaining
+mass is at most
+\[
+       C B n^P e^{-\kappa E(n,x)}\,
+                     O(n^3 e^{-\beta\kappa E(n,x)}).
+\]
+First choose $\kappa>0$ sufficiently small compared to the
+absolute exponents above, including those in \eqref{eq:loss}.
+Then for $E(n,x)\ge C_0\ln n$ with $C_0$ large in terms of
+$\beta,\kappa$, the last factor is at most $1/2$ for large
+$n$. For smaller $E$ the elementary $O(B(n+1))$ bound suffices
+on taking $P>3+\kappa C_0$. Increase $C$ to cover the errors
+and bounded depths, using the initial exponential estimate
+for unbounded $x$. This closes the induction.
+\end{proof}
+
+\begin{corollary}[Linear term without mixing]\label[corollary]{cor:upper}
+With absolute implied constant, for every positive integer
+unit $v$ and all sufficiently small $t>0$,
+\[
+ \limsup_{n\to\infty} n^{-1}\ln (M_{1-t}^n\one)(v)
+                       \le t\ln(4/3)+O(t^2).
+\]
+\end{corollary}
+\begin{proof}
+Use $B=v$ in \cref{thm:tail} and multiply the mass of each
+word by $2^{tD_n}=e^{t n\ln(4/3)}2^{t(S_n-2n)}$.
+For $0\le x\le n$, completing the square gives
+$t x\ln2-\kappa E(n,x)\le C' t^2 n$.
+For $x>n$ the exponent is at most $-\kappa x/4$
+when $t$ is sufficiently small. Sum over the integer
+deviations, using the elementary total bound for
+$S_n<2n$, and take logarithms divided by $n$.
+\end{proof}
+
+
+\section{Higher orders from a minimum after a prescribed depth}\label{sec:pressure}
+We use a growth condition depending only on the gaps,
+\begin{equation}\label{eq:pure}
+        U_i:=D_i-c i>0\quad(1\le i\le n),\qquad c=u/7 .
+\end{equation}
+Equivalently $D_i>S_i/8$. Every offset of such a word is
+bounded by the absolute constant
+$B_0=1+\sum_{j\ge1}2^{-cj}/3$. For $|t|<1/2$ set
+\[
+     \wt_t(w)=2^{-D_n}\exp(tD_n\ln2-n\Lambda(t)),\qquad
+     F_n(z;t)=\sum_{\substack{w\text{ compatible at }z\\
+                                      w\text{ satisfies }\eqref{eq:pure}}}
+                                                 \wt_t(w).
+\]
+Only words of $n$ gaps enter $F_n$, with $F_0=1$.
+The weights multiply on concatenation. Write $F_n(z)$ when
+the tilt is fixed.
+
+\subsection{The untilted input and a bounded range of depths}
+Let $a_{n,z}(d)$ denote the contribution to $F_n(z;0)$
+from total $S_n=d$, and let $p_l$ be the law of $S_l$
+for $l$ free gaps.
+
+\begin{proposition}[Untilting input from \cite{bridge}]\label[proposition]{prop:input}
+Uniformly in $z\in\ZZt$ and $n\ge m\ge1$, for every $A>0$,
+\begin{equation}\label{eq:input}
+     \sum_d |a_{n,z}(d)-(a_{m,z}*p_{n-m})(d)|
+                                    \ll_A m^{-A}.
+\end{equation}
+Uniformly in $z\in\U$ one has $F_m(z;0)\asymp1$ for
+sufficiently large $m$.
+\end{proposition}
+\begin{proof}
+For \eqref{eq:input} take the adjacent comparison with no
+prefix retained and telescope as in \cite[\S3]{bridge}.
+That result at a positive integer $b$ uses the restrictions
+$x_i(b)>2^{S_i/8}b$. For fixed $n,z$ let $b$ tend to infinity
+through positive integers representing $z\bmod3^n$.
+For each word, compatibility is unchanged and the restrictions
+converge to \eqref{eq:pure} since $x_i/b=2^{D_i}(1-Y_i/b)$.
+Dominate by $3^n$ times the free probability. The constants
+of the comparison at $b$ are uniform, so the same result
+holds here. The mass bounds follow by the same procedure
+from uniform convergence and the unit lower bound there
+\cite[Section 3 and Lemma 7.1]{bridge}.
+\end{proof}
+
+\begin{lemma}[Stability on a finite range]\label[lemma]{lem:stable}
+Suppose $m\ge1$ is large and $|t|\le1/m$.
+Put $h(z)=F_m(z;t)$. Then uniformly for $m\le n\le3m$,
+\begin{equation}\label{eq:finite}
+      F_n(z;t)=h(z)+O_A(m^{-A})
+                 \quad\text{for every }A>0 .
+\end{equation}
+For units $h(z)\asymp1$, and off the units $h(z)=0$.
+Also $\sup_{0\le n\le3m,\,z\in\ZZt}F_n(z;t)\ll1$.
+\end{lemma}
+\begin{proof}
+Multiply the measures in \eqref{eq:input} by
+$\exp(t(d-un)\ln2-n\Lambda(t))$. On $d\le20n$ the factor
+is bounded above and below by absolute positive constants.
+The tail under either measure after reweighting is exponentially
+small in $n$, since each is dominated before tilting by $3^n$
+times the free law, and $|t|$ is small. For example on
+$d>20n$ use
+\[
+    2^{td}\le 2^{d/2}2^{-(1/2-|t|)20n}
+\]
+and the free half-exponential moment. The weight of an
+independent free displacement of $l$ gaps has mean one
+in the sense that
+\[
+          \EE_{\rm free}
+              \exp(tD_l\ln2-l\Lambda(t))=1 .
+\]
+Thus the weighted convolution has total mass exactly $h(z)$.
+This proves \eqref{eq:finite}. The mass comparisons follow
+from the same bounded factor and tail estimates applied at
+each single depth and \cref{prop:input}.
+\end{proof}
+
+\subsection{An exact recursion and a uniform small tail}
+For $j\ge m$ define a positive operator by
+\[
+ A_{m,j} f(z)=
+       \sum_{w} \wt_t(w)\, f(x_j(z)),
+\]
+using compatible words of length $j$ satisfying
+\eqref{eq:pure} and $U_i>U_j$ for $m\le i<j$.
+All the values $U_i$ at different indices are distinct
+since $u$ is irrational. A cut at the minimum of
+$U_i$ over $m\le i\le n$ gives
+\begin{equation}\label{eq:rec}
+            F_n=\sum_{j=m}^n A_{m,j} F_{n-j}\qquad(n\ge m).
+\end{equation}
+Indeed the prefix up to the minimum satisfies the displayed
+tests, and the remaining word obeys \eqref{eq:pure} in its
+own coordinates. Conversely the cut is the specified minimum
+in any such concatenation, and positivity of $U_j$ restores
+the growth condition on the whole word.
+
+\begin{lemma}[Long delays]\label[lemma]{lem:long}
+For all sufficiently small $|t|$, all $m\ge1$ and $j\ge2m$,
+\begin{equation}\label{eq:delay}
+              \sup_z A_{m,j}\one(z)\ll e^{-\kappa_0 j}
+\end{equation}
+for an absolute $\kappa_0>0$.
+\end{lemma}
+\begin{proof}
+As before the part $S_j>20j$ has exponentially small tilted
+mass. For the remaining totals work first at $t=0$.
+Let $r=\lfloor j/64\rfloor$. Since $j-r\ge m$,
+for $j$ large the test at $j-r$ implies
+\[
+            S_j-S_{j-r} < (u+c) r ,
+                    \qquad u+c=8u/7<2 .
+\]
+These $r$ gaps are read from the first $\lfloor j/8\rfloor$
+forward parity bits when this event holds. Their total must be
+strictly below its fair mean by a fixed proportion, an event
+of probability $O(e^{-\kappa_1 j})$ by the exponential moment
+bound conditional on an initial one. Since $D_j>c j>j/8$
+and $Y_j\le B_0$, \eqref{eq:bits} applies. Summing over totals
+costs only $O(j)$. Restoring the tilt costs at most
+$\exp(C|t|j)$ on these totals, so a smaller positive decay
+exponent remains for all sufficiently small $|t|$.
+\end{proof}
+
+\begin{proposition}[Growth under the displacement condition]\label[proposition]{prop:pure}
+For all $A>0$, all sufficiently large $m$, $|t|\le1/m$,
+$z\in\U$ and $n\ge m$ one has
+\begin{equation}\label{eq:purepressure}
+       h(z)(1-C_A m^{-A})^{n/m}
+       \le F_n(z;t)\le h(z)(1+C_A m^{-A})^{n/m}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Apply \eqref{eq:rec} at $n=3m$. For $m\le j\le 2m$,
+the remaining length lies between $m$ and $2m$. Hence
+\cref{lem:stable} replaces $F_{3m-j}$ by $h$, to any prescribed
+power of accuracy, uniformly even before summation since
+$A_{m,j}\one\le F_j\ll1$ in this range. Increase the power
+by two to sum over $j$. The remaining $j$ cost exponentially
+little by \cref{lem:long,lem:stable}. The same approximation
+at $3m$ now gives, for every $A>0$,
+\begin{equation}\label{eq:invariant}
+          \sum_{j=m}^{2m} A_{m,j} h=h+O_A(m^{-A})
+\end{equation}
+in supremum norm.
+
+Write $\varepsilon=C_A m^{-A}$ with $C_A$ sufficiently large
+and $m$ large enough that $\varepsilon<1/2$. By the unit lower
+bound and \cref{lem:stable} the desired estimates hold from
+$m$ through $3m$. At nonunits both sides are zero for $n\ge m$.
+Assume the estimates through $n-1$, with $n>3m$.
+Keeping $m\le j\le2m$ in \eqref{eq:rec} gives for the lower
+bound
+\[
+        F_n\ge (1-\varepsilon)^{n/m-1}
+                   \sum_{j=m}^{2m} A_{m,j}h
+             \ge (1-\varepsilon)^{n/m}h .
+\]
+For the upper bound use $F_l\le C(1+\varepsilon)^{n/m-1}$
+for $0\le l\le n-m$ by induction and \cref{lem:stable}.
+Consequently
+\[
+      F_n\le(1+\varepsilon)^{n/m-1}
+        \left(\sum_{j=m}^{2m} A_{m,j}h+O(e^{-\kappa_0 m})\right).
+\]
+By \eqref{eq:invariant} the parentheses are bounded by
+$(1+\varepsilon)h$ at units. This proves the induction.
+\end{proof}
+
+\subsection{Removal of the displacement condition}
+\begin{proof}[Proof of \cref{thm:main}]
+Take $t>0$ small and $m=\lfloor1/t\rfloor$.
+Put $\varepsilon=C_A m^{-A}$ as above. Since all words
+at a positive integer unit $v$ are actual positive integer
+histories once compatible, a lower bound comes from
+\eqref{eq:purepressure}. To require a final unit, take a
+word counted by $F_n(v;t)$
+and erase its last gap. Its remaining $n-1$ gaps necessarily
+end in a unit. The total weight of all possible final gaps
+is at most
+\[
+               \sum_{g\ge1}(3\cdot2^{-g})^{1-t}
+                           e^{-\Lambda(t)}=3 .
+\]
+Thus, shifting the index by one,
+\begin{equation}\label{eq:lowerunit}
+           e^{-n\Lambda(t)}(M_{1-t}^n\one)(v)
+                         \ge \tfrac13 F_{n+1}(v;t).
+\end{equation}
+
+For the upper bound allow every compatible terminal integer.
+Cut at the minimum of $U_j$ over $0\le j\le n$.
+The suffix satisfies \eqref{eq:pure}. The prefix has
+$D_j\le cj$, hence $S_j\le(u+c)j$, and $Y_j<v$.
+Its untilted weight summed over possible words is
+$O(v(j+1))$ by \eqref{eq:spacing}. Its extra factor is at most
+\[
+    \exp(j(tc\ln2-\Lambda(t)))
+           \le\exp(-t(D-c)j\ln2)
+\]
+by Jensen's inequality in the free law.
+The suffix has total normalized weight at most
+$C(1+\varepsilon)^{n/m}$ by \cref{lem:stable,prop:pure}.
+Summing in $j$ gives an upper bound
+$O(v t^{-2})(1+\varepsilon)^{n/m}$ for the entire normalized
+sum. Using \eqref{eq:lowerunit}, taking logarithms and dividing
+by $n$ gives errors at most $O(\varepsilon/m)$ in the limit.
+This implies \eqref{eq:all}.
+\end{proof}
+
+
+\section{Relative counts with a prescribed total}\label{sec:moderate}
+
+The renewal argument also controls a single coefficient at
+moderate deviations. Fix $0<\delta<1$ and
+$0<\gamma<\min(1,2\delta)$. For integers $p,\ell,h\ge0$
+with $p+\ell+h\le n^\gamma$, mark a compatible word at $z$ by
+\[
+       \big(g_1,\ldots,g_p,\quad g_{n-\ell+1},\ldots,g_n,
+                            \quad x_n(z)\bmod 3^h\big).
+\]
+An empty block or the residue for $h=0$ carries no information.
+Let $C_{n,d}(z)$ count words of total $d$ on these marks, with
+each word contributing one unit of mass. Let $C^+_{n,d}(z)$
+impose \eqref{eq:pure} in addition. Write $Q_\ell$ for $\ell$
+independent free gaps and $V_h$ for the uniform law modulo
+$3^h$. All measure errors below use the sum of absolute masses.
+For a measure $H$ on infinite words let $H^{[p]}$ be its
+projection to the first $p$ gaps, retaining its total mass.
+
+\begin{theorem}[Moderate deviations]\label{thm:moderate}
+For each ternary unit $z$ there is a finite positive measure
+$H^+_z$ on infinite words, of mass $\asymp1$ uniformly in $z$,
+such that for all integers $|d-2n|\le n^{1-\delta}$
+\begin{equation}\label{eq:purelocal}
+   \frac{3^n}{\binom{d-1}{n-1}}C^+_{n,d}(z)
+      =(H^+_z)^{[p]}\otimes Q_\ell\otimes V_h
+                +O_{\delta,\gamma}(n^{-c_{\delta,\gamma}})
+\end{equation}
+in $\ell^1$, for some $c_{\delta,\gamma}>0$.
+For each fixed positive integer unit $v$ there is a finite
+positive measure $H_v$ on infinite words with
+\begin{equation}\label{eq:fulllocal}
+   \frac{3^n}{\binom{d-1}{n-1}}C_{n,d}(v)
+      =H_v^{[p]}\otimes Q_\ell\otimes V_h+o(1)
+                \qquad (2n\le d\le 2n+n^{1-\delta}).
+\end{equation}
+Both estimates are uniform over the stated marks and totals.
+The mass of $H_v$ is
+\[
+        G_v=\lim_{k\to\infty}3^k
+             \PP_{\rm free}(Y_k\equiv v\bmod3^k)
+                 =\Gamma_v(\RR)
+\]
+in the notation of \cite{bridge}. In particular the unrestricted
+count in \eqref{eq:fulllocal} is asymptotic to
+$G_v\,3^{-n}\binom{d-1}{n-1}$. Requiring a terminal unit
+multiplies its leading term by $2/3$.
+\end{theorem}
+
+The binomial coefficient counts all compositions into $n$
+positive parts. Near the upper end of the range the corresponding
+free point probabilities may be exponentially small in a
+positive power of $n$.
+
+\subsection{Propagation of a law on totals}
+Let $B_k(z;t)$ denote the measure in $F_k(z;t)$ retaining the
+total $S_k$. Superscript $[p]$ will additionally retain the
+first $p$ gaps. Write $B_k^{[p;\ell,h]}(z;t)$ when all three
+marks are retained along with the total. For concatenation,
+a convolution adds the totals and preserves the marks from
+the indicated factors.
+Set $\vartheta=1-2^{t-1}$ and let $Q_{j,t}$ be the law of
+$j$ independent gaps of probabilities
+$\vartheta(1-\vartheta)^{g-1}$, $g\ge1$. This is the tilted free
+law since its density relative to $Q_j$ is
+$\exp(tD_j\ln2-j\Lambda(t))$. Let $p_{j,t}$ be its total law,
+and let $R_{\ell,t}$ keep the sum together with all $\ell$ gaps.
+
+Choose an exponent $a$ with
+$\gamma<a<\min(1,2\delta)$, put $m=\lfloor n^a\rfloor$,
+$r=\lfloor m/2\rfloor$, and allow $|t|\le C n^{-\delta}$
+for any fixed $C$. In this section $n$ is the final scale
+and $k$ may vary at fixed $m,t,p,\ell,h$. The measures
+\[
+      L_k^{[p]}(z;t)
+        =\big(B_r^{[p]}(z;t)*p_{k-r-\ell,t}*R_{\ell,t}\big)
+                       \otimes V_h
+                  \qquad (k\ge m)
+\]
+satisfy $L_{k+s}^{[p]}=L_k^{[p]}*p_{s,t}$ for $s\ge0$.
+When $p=0$ write $L_k$.
+
+\begin{lemma}\label[lemma]{lem:propagate}
+Uniformly in $z$, in the above parameters, and in $m\le k\le n$,
+\[
+          \norm{B_k^{[p;\ell,h]}(z;t)-L_k^{[p]}(z;t)}_1
+                             \ll_A n^{-A}
+            \qquad\text{for every }A>0 .
+\]
+\end{lemma}
+\begin{proof}
+First suppose $m\le k\le3m$. At $t=0$ this is the
+terminal block theorem of \cite[\S3]{bridge}, with shorter
+depth $r$ and with the pure tests. Indeed $p+\ell+h=o(m)$,
+so its conditions hold for every fixed precision. To pass
+to these tests use the limiting argument of \cref{prop:input}
+with positive representatives of $z\bmod 3^{k+h}$, retaining
+the terminal residue as well.
+
+We justify the tilt on this range, which can be larger than
+$1/m$. Under either measure at zero tilt the total obeys
+\[
+  \text{mass}\{|S_k-2k|\ge x\}
+          \ll m^{O(1)}\exp(-c x^2/(m+x)).
+\]
+For the first measure apply the two-sided part of
+\cref{thm:tail} with $B=B_0$. For the second apply the
+same result at $r$ and the free exponential bound for the
+remaining gaps, separating the two deviations at $x/2$.
+On $|S_k-2k|\le C_A\sqrt{m\ln n}$ the tilt factor is
+\[
+     1+O_A\big(|t|\sqrt{m\ln n}+mt^2\big)=1+o(1).
+\]
+On the complement, using $\Lambda(t)\ge tD\ln2$, the
+factor is bounded by $\exp(|t|\,|S_k-2k|\ln2)$.
+The deviation bound absorbs it with half its exponent
+to spare, since $|t|\sqrt m=o(1)$. Summing over the
+integer deviations gives $O_A(n^{-A})$ there on choosing
+$C_A$ large. The tilt multiplies both candidate measures
+by precisely the same factor of the total. This proves
+the lemma through $3m$. It also proves
+\begin{equation}\label{eq:localh}
+      h_t(z):=F_r(z;t)\asymp1\quad(z\in\U),\qquad
+       F_k(z;t)=h_t(z)+O_A(n^{-A})\quad(m\le k\le3m),
+\end{equation}
+with $h_t=0$ off the units. For all $k<m$ one has
+$F_k(z;t)\ll1$ by the same tilt argument with the tail
+bound weakened to scale $m$ and \cref{prop:input}.
+
+Write $\mathcal B_j$ for the operator $A_{m,j}$ retaining
+the prefix total and adding it by convolution to the
+remaining measure. Write $\mathcal B_j^{[p]}$ when the first
+$p$ gaps are retained as well. At the scalar level the
+argument of \cref{prop:pure} applies with
+\eqref{eq:localh} and the long-delay estimate
+\eqref{eq:delay}. More explicitly, \eqref{eq:rec} at $3m$
+gives
+\begin{equation}\label{eq:localinv}
+             \sum_{j=m}^{2m}A_{m,j}h_t=h_t+O_A(n^{-A}) .
+\end{equation}
+It follows that $F_k(z;t)\ll1$ for every $0\le k\le n$.
+Indeed for $k>3m$ the maximum of $F_i/h_t$ on units
+over $m\le i\le k$ grows by a factor at most $1+O(n^{-3})$
+per step by \eqref{eq:rec}, \eqref{eq:localinv} and
+\eqref{eq:delay}, using the bounded initial values when
+$i<m$. Include a sufficiently large constant in
+this maximum to cover all initial values. At nonunits
+$F_i=0$ for $i>0$.
+
+For $3m\le k\le n$, terms with $j>2m$ in the recursion
+therefore cost $O(e^{-c m})$ in total mass. In every
+remaining term the initial marks are in the prefix and
+the terminal marks are in the suffix. Thus
+\[
+     B_k^{[p;\ell,h]}
+        =\sum_{j=m}^{2m}\mathcal B_j^{[p]}B_{k-j}^{[0;\ell,h]}
+                         +O(e^{-c m})
+\]
+in $\ell^1$. At $k=3m$ the approximation on the initial
+range gives
+\[
+     L_{3m}^{[p]}
+        =\sum_{j=m}^{2m}\mathcal B_j^{[p]}L_{3m-j}
+                         +O_A(n^{-A}).
+\]
+We used $A_{m,j}\one\ll1$ and increased the precision
+before summing. Convolve both sides with $p_{k-3m,t}$.
+This costs nothing in $\ell^1$, commutes with the prefix
+operators and gives the same identity at every $k\ge3m$
+with error $O_A(n^{-A})$.
+
+For $p=0$ subtract the two recursions. Measure the
+$\ell^1$ error at a unit $z$ in units of $h_t(z)$.
+Off the units all these errors vanish. By positivity
+and \eqref{eq:localinv} the running maximum of the normalized
+error grows at each step by at most a factor
+$1+O(n^{-3})$ and an additive $O_A(n^{-A})$. At most
+$n$ steps retain arbitrary precision by increasing $A$.
+For general $p$ use this result on the right side of
+the subtracted recursions, since the prefix already supplies
+the first $p$ gaps. This proves the lemma.
+\end{proof}
+
+\subsection{The local estimate and removal of the tests}
+\begin{proof}[Proof of \cref{thm:moderate}]
+At $t=0$ the limiting laws on each fixed prefix exist in
+$\ell^1$ by the adjacent comparison with a prefix retained
+in \cite[\S3]{bridge}, passing to the pure tests as above.
+These projections are consistent and give a finite measure
+$H^+_z$ by countable extension. Its mass is $\asymp1$ on
+units and zero otherwise by \cref{prop:input}.
+For $p\le n^\gamma$ the comparison with the limit at
+depth $r$ costs $O_A(n^{-A})$ since $p=o(r)$. By the tilt
+estimates in the proof of \cref{lem:propagate}, the
+projection of $B_r^{[p]}(z;t)$ forgetting the total is
+\begin{equation}\label{eq:prefixmark}
+       (H^+_z)^{[p]}+O(n^{-c_1})
+\end{equation}
+in $\ell^1$ with $c_1>0$, since $a<2\delta$. The same
+estimate gives $Q_{\ell,t}=Q_\ell+O(n^{-c_1})$, after
+decreasing $c_1$ if necessary.
+
+Choose $t$ so that $\vartheta=n/d$. Then
+$|t|\ll n^{-\delta}$, and $t\ge0$ if $d\ge2n$.
+The mass of every compatible word on the slice of total $d$
+is the same. In particular
+\[
+   \frac{3^n}{\binom{d-1}{n-1}}C^+_{n,d}(z)
+     =\frac{B_n^{[p;\ell,h]}(z;t)\{S_n=d\}}{p_{n,t}(d)} .
+\]
+Here the numerator denotes the measure on the marks
+restricted to that total. For $n/3\le j\le n$ one has
+\[
+ p_{j,t}(b)=\binom{b-1}{j-1}\vartheta^j(1-\vartheta)^{b-j}
+       \ll n^{-1/2}\quad(b\ge j),\qquad
+ p_{n,t}(d)\asymp n^{-1/2}.
+\]
+Moreover when $j=n-O(m)$ and $b-j/\vartheta=O(\sqrt{m\ln n})$,
+\[
+                p_{j,t}(b)/p_{n,t}(d)=1+O(n^{-c_2})
+\]
+with $c_2>0$. For example, apply Stirling's formula, using
+$\binom{b-1}{j-1}=(j/b)\binom bj$. The exponential factor is
+$\exp(-b\,D_{\rm KL}(j/b\|\vartheta))$ with the binary
+relative entropy $D_{\rm KL}(x\|y)=x\ln(x/y)+(1-x)\ln((1-x)/(1-y))$.
+Its exponent is $O(m\ln n/n)$ in this range and the
+prefactor is
+$\vartheta/\sqrt{2\pi j(1-\vartheta)}$ up to relative
+error $O((1+\sqrt{m\ln n})/n)$. The uniform upper bound
+follows by evaluating at a mode $b=j/\vartheta+O(1)$,
+located by consecutive ratios.
+
+By \cref{lem:propagate}, replace $B_n^{[p;\ell,h]}$ by
+$L_n^{[p]}$. The combined total $b'$ of the first $r$ and
+last $\ell$ gaps of this model differs from $(r+\ell)/\vartheta$
+by $O_A(\sqrt{m\ln n})$ except on mass $O_A(n^{-A})$.
+This follows from the same tilted tail estimates, since
+$m|t|=o(\sqrt m)$. Apply the last ratio with
+$j=n-r-\ell$ and $b=d-b'$. After summation over the outer
+blocks the normalized measure is the product of their
+projections and $V_h$, up to a power saving in $\ell^1$.
+Use \eqref{eq:prefixmark} and its free counterpart to get
+\eqref{eq:purelocal}.
+
+We record two consequences for the unrestricted calculation.
+For $n/2\le k\le n$, the mass at any single total under
+$B_k(z;t)$ is $O(n^{-1/2})$, by \cref{lem:propagate} and
+the uniform bound on the free middle factor. Also for fixed
+nonnegative integers $i,s$, the marked measure
+$B_{n-i}^{[p;\ell,h]}(z;t)$ at total $d-s$, divided by
+$p_{n,t}(d)$, has the same right side as \eqref{eq:purelocal}.
+Indeed the new center differs by only $O_{i,s}(1)$.
+The estimates apply with a zero right side off the units.
+
+For a positive integer unit $v$, take the cut at the minimum
+of $U_i$ over $0\le i\le n$ as in the proof of
+\cref{thm:main}. Denote the set of possible prefixes of
+arbitrary length by $\mathcal W_v$. More precisely these
+are the empty word and all compatible words $w$ at $v$ of
+length $i\ge1$ such that $U_i<U_j$ for $0\le j<i$.
+Write $s=S_i$, $y=x_i(v)$, $A_w=2^{-D_i}$.
+We need
+\begin{equation}\label{eq:recordsum}
+                       \sum_{w\in\mathcal W_v} A_w<\infty .
+\end{equation}
+For clarity we give the parity counting argument from
+\cite[\S8]{bridge} for these prefixes.
+The minimum condition gives $s-S_j\le(8u/7)(i-j)$.
+Consequently
+\[
+           2^{b/8}T^b y\ge y\qquad(0\le b\le s).
+\]
+Indeed at $b=s-S_j$ the left side is at least
+$3^{i-j}2^{-7b/8}y$, and between successive gap boundaries
+one odd input is followed by halvings, so a minimum occurs
+at a boundary. Also $A_w\le v/y$ since $T^s y=v$.
+A fixed $y$ contributes at most $O_v(1/y)$ in total,
+because repeated visits to $v$ multiply the weight by
+the gain of a primitive return, which is strictly less
+than one by the positive additive term in that return.
+
+For $Y\le y<2Y$ set $b=\lfloor(\log Y)/2\rfloor$.
+The number of $y$ with $s<b$ is at most $2^b$ by binary
+inversion. For $s\ge b$ and $j$ odd inputs among the
+first $b$ steps,
+\[
+         y\,2^{-b/8}\le T^b y\le y3^j2^{-b}+(3/2)^b .
+\]
+Hence $j\ge7b/(8u)-O(1)$. Since $7/(8u)>1/2$, the
+parity bijection and a binomial tail bound give
+$O(Y e^{-c_3 b})$ possible starts for an absolute $c_3>0$.
+Summation over dyadic $Y$ proves \eqref{eq:recordsum}.
+
+Let $w*H^+_y$ denote prepending $w$ to an infinite word
+of measure $H^+_y$. Define
+\[
+                  H_v=\sum_{w\in\mathcal W_v} A_w(w*H^+_y).
+\]
+This is finite by \eqref{eq:recordsum} and positive by the
+empty word. Its mass is $G_v$ by dominated convergence in the
+same minimum decomposition at zero tilt, since for each fixed
+prefix the remaining mass $F_{n-i}(y;0)$ tends to the mass
+of $H_y^+$, and is bounded absolutely even for $n=i$.
+The equality with $\Gamma_v(\RR)$ follows from the definition
+of the trace in \cite{bridge}.
+
+Now suppose $d\ge2n$. In the tilted decomposition each
+prefix has weight at most $A_w$, since $D_i\le ci$,
+$t\ge0$ and $\Lambda(t)\ge tD\ln2$ with $D>c$.
+For $i\le n/2$ the remaining mass at the required total,
+normalized by $p_{n,t}(d)$, is uniformly bounded by the
+single-total estimate above. For each fixed prefix its marked
+normalized law is given by the shifted estimate with first
+$\max(0,p-i)$ gaps retained, prepending the known prefix
+and truncating to $p$ initial gaps. The prefix tilt tends to
+one. Thus summability gives the desired product in
+\eqref{eq:fulllocal} for these terms with $o(1)$ error
+in $\ell^1$. This also handles growing marks, by first
+keeping only finitely many prefixes.
+
+Finally when $i>n/2$ the suffix total must exceed
+$2(n-i)$ by at least $(D-c)i$, because $s\le(u+c)i$.
+An empty suffix cannot contribute. For a nonempty suffix,
+\cref{thm:tail} with $B=B_0$ gives mass $O(e^{-c_4 n})$
+at zero tilt, uniformly in the root. Restoring the tilt
+costs $\exp(O(|t|n))$ since $d=O(n)$. By \eqref{eq:recordsum}
+these terms are negligible even after division by $p_{n,t}(d)$.
+This proves \eqref{eq:fulllocal}. Projecting the residue at
+$h=1$ onto its two unit classes proves the final assertion.
+\end{proof}
+
+
+\section{Lower totals and worst first visits}\label{sec:converse}
+
+For a fixed positive integer unit $v$ write $\tau_v(x)$ for
+the first nonnegative time at which $T^{\tau_v(x)}x=v$.
+All bounds on $\tau_v$ in this section refer only to integers
+which reach $v$. No assertion that every integer does so is
+needed. For $d\ge n$ use the unmarked ratio
+\[
+     R_v(n,d)=
+        \frac{3^n}{\binom{d-1}{n-1}}
+               \#\{w:\ |w|=n,\ w\text{ compatible at }v,\ S_n=d\}
+\]
+where $|w|$ counts gaps. In particular \cref{thm:moderate}
+controls $R_v(n,d)$ for the upper range $d\ge2n$.
+The other side has a precise dependence on individual
+trajectories.
+
+\begin{theorem}[A first-visit criterion]\label{thm:converse}
+Fix $0<\delta<1/2$ and put
+\[
+             \beta=\frac{1-2\delta}{1-\delta},\qquad
+             q=\frac1\beta>1 .
+\]
+The following are equivalent.
+\begin{enumerate}
+\item $\tau_v(x)=o((\log x)^q)$ as $x\to\infty$ among starts
+reaching $v$.
+\item For every fixed $L>0$, $R_v(n,d)$ stays bounded as
+$n\to\infty$ uniformly for $0\le 2n-d\le L n^{1-\delta}$.
+\item For every such $L$, $R_v(n,d)=G_v+o(1)$ uniformly in
+this same range.
+\end{enumerate}
+The equivalence still holds with big $O$ in the first assertion
+and the quantifier changed to \emph{some} fixed $L>0$ in
+each of the other two.
+In the third assertion one may use the full marked estimate
+\eqref{eq:fulllocal}, with $0<\gamma<2\delta$.
+For example, to go a distance $O(n^{2/3})$ below $2n$ for
+every fixed implied constant is equivalent to a little-$o$
+bound at $(\log x)^2$.
+\end{theorem}
+
+For the pressure write
+\[
+   P_v(s)=\limsup_{n\to\infty} \frac1n\ln (M_s^n\one)(v).
+\]
+
+\begin{theorem}[The other side of the pressure]\label{thm:neg}
+If $\tau_v(x)=O(\log x)$ then \eqref{eq:all} holds for all
+sufficiently small $t<0$ with $|t|^A$ on the right and with
+the threshold allowed to depend on $v$.
+If this first-visit bound fails then $P_v(s)=0$ for
+\emph{every} $s\ge1$. In particular the logarithmic bound
+holds if and only if $P_v(s)<0$ for some $s>1$.
+Both statements hold also when nonunit terminal states
+are allowed.
+\end{theorem}
+
+\subsection{Two facts about long prefixes}
+On any first visit from $y$ to $v$ of length $s$ and with
+$i$ odd inputs, we have
+\begin{equation}\label{eq:distinct}
+             3^i2^{-s}\asymp v/y,\qquad
+             s=u i+\log(y/v)+O(1).
+\end{equation}
+Indeed the inputs are distinct and the multiplicative correction
+$\prod_{z\ {\rm odd}}(1+1/(3z))$ over these inputs is bounded
+absolutely. To see the latter fact, in a dyadic band $[Y,2Y)$
+take $l=\lfloor\log Y\rfloor$. Except for $O(Y^{1-\epsilon})$
+integers in the band, at most $0.6l$ inputs are odd in $l$
+steps by the parity bijection. The images of those typical
+starts are at most $2Y3^{0.6l}2^{-l}+(3/2)^l\ll Y^{1-\epsilon}$
+for small enough $\epsilon>0$. For distinct visits at least
+$l$ steps before the final time the corresponding later
+vertices are distinct. Discard at most $l$ further visits
+and sum reciprocals by dyadic bands. This proves the bound.
+
+For $0<\beta\le1$ suppose that
+$\tau_v(y)=O((1+\log y)^{1/\beta})$.
+Write $a_i=\sum_{w\in\mathcal W_v,\,|w|=i} A_w$ for the
+minimum prefixes of \cref{sec:moderate}. Then
+\begin{equation}\label{eq:stretch}
+                a_i\ll_{v,B} \exp(-B i^\beta)
+\end{equation}
+for some $B>0$. For $\beta<1$ under the little-$o$ version
+this holds for every $B>0$.
+In fact the proof of \eqref{eq:recordsum} bounds the combined
+weight of all prefixes with starting value $y\ge Y$ by
+$O_v(Y^{-\epsilon'})$ for some $\epsilon'>0$.
+For prefixes of length $i$ whose first visit uses at least
+$i/2$ odd inputs the hypothesis forces $\log y\ge c' i^\beta$,
+with $c'$ arbitrarily large in the little-$o$ case for large
+$i$. If the first visit uses fewer, $v$ is periodic and
+there are at least $c_v i$ extra circuits. Their multiplier
+per circuit is strictly below one. For each starting value
+sum the resulting geometric series, gaining $O_v(e^{-c'_v i})$
+over the bound $O_v(1/y)$ in the proof of \eqref{eq:recordsum}.
+Sum over the same sparse set of starting values there.
+This gives \eqref{eq:stretch}.
+
+Conversely suppose a sequence of first visits has
+$\tau_v(y)\to\infty$ and $\log y=O(\tau_v(y)^\beta)$ with
+$\beta<1$, or with $\log y=o(\tau_v(y)^\beta)$ for any
+$0<\beta\le1$. We may obtain odd starting units with $i\to\infty$
+odd inputs, duration $s$ and
+\begin{equation}\label{eq:witness}
+           \log y=O(i^\beta),\qquad s=ui+O(1+\log y),
+\end{equation}
+with little-$o$ in the first bound in the little-$o$ case.
+Indeed \eqref{eq:distinct} gives $i\sim\tau_v(y)/u$ before
+modification. Remove initial halvings. If necessary remove
+one odd step and the subsequent halvings up to the next odd
+input. This loses at most one odd input, gives a unit since
+a forward odd step removes divisibility by three, and the
+new start is at most twice the old one. These first visits
+give actual inverse words ending in a unit. They need not
+be minimum prefixes.
+
+\subsection{Proofs of the criteria}
+\begin{proof}[Proof of \cref{thm:converse}]
+Suppose first that the time bound holds. Use the proof of
+\cref{thm:moderate} with $0\le2n-d\le L n^{1-\delta}$.
+All estimates for the pure measures continue to hold with
+this fixed constant $L$, since the tilt there is allowed
+any fixed multiple of $n^{-\delta}$. Here $t\le0$ and
+$|t|\le C L n^{-\delta}$ for large $n$.
+
+Choose a large absolute $Q$ and first take minimum prefixes
+of lengths $i\le Q L n^{1-\delta}$. Their tilt factor is at
+most
+\[
+              \exp(C' L n^{-\delta}i)
+        \le   \exp(C' Q^{1-\beta}L^{2-\beta}i^\beta),
+\]
+by $|D_i|\ll i$ and $(1-\delta)(1-\beta)=\delta$.
+In the little-$o$ case \eqref{eq:stretch} makes the weighted
+prefix masses summable uniformly in $n$ for every fixed $L$.
+In the big-$O$ case choose $L>0$ small enough to give the
+same conclusion. On this range $i<n/2$ for all large $n$.
+Use the bounded normalized suffix estimate and the shifted
+estimate for each fixed prefix, both from the proof of
+\cref{thm:moderate}. Uniform summability thus gives the same
+marked asymptotic as \eqref{eq:fulllocal} from these prefixes.
+
+For $i>QL n^{1-\delta}$ work at tilt zero. The required
+suffix total exceeds $2(n-i)$ by at least
+$(D-c)i-L n^{1-\delta}\ge (D-c)i/2$ if $Q$ is large.
+An empty suffix cannot contribute. By \cref{thm:tail} its
+mass is at most $C n^P\exp(-c' i^2/n)$ for absolute
+$c',P>0$. The free point probability in the denominator is
+\[
+        p_{n,0}(d)\gg n^{-1/2}\exp(-C'' L^2 n^{1-2\delta})
+\]
+by Stirling's formula. Choose $Q$ so that $c'Q^2>C''+1$
+before choosing $L$. Sum the prefix masses by
+\eqref{eq:recordsum}. The result is negligible after division,
+since $1-2\delta>0$. This proves the third assertion in both
+versions. It implies the second by forgetting the marks.
+
+For necessity suppose the little-$o$ time bound fails. Then
+along a sequence \eqref{eq:witness} holds with $\log y\le C_0
+i^\beta$. Fix a constant $T_0>0$ and set
+\[
+        n=\left\lceil (i/T_0)^{1/(1-\delta)}\right\rceil,
+              \qquad d=s+2(n-i).
+\]
+Thus $i\sim T_0 n^{1-\delta}$ and $2n-d\sim D i$.
+Append to the word from $v$ to $y$ all pure continuations
+of length $n-i$ and total $2(n-i)$. Their combined untilted
+weight at $y$ is $\gg n^{-1/2}$, uniformly in this unit by
+\eqref{eq:purelocal}. The fixed word has weight $\gg v/y$
+by \eqref{eq:distinct}. Meanwhile
+$p_{n,0}(d)\ll n^{-1/2}\exp(-c'' i^2/n)$ by Stirling's
+formula. Therefore
+\[
+         R_v(n,d)\gg_v y^{-1}\exp(c'' i^2/n),
+               \qquad i^2/n\sim T_0^{1/(1-\delta)}i^\beta .
+\]
+A sufficiently large fixed $T_0$ makes the ratio unbounded
+in one of the stated ranges. If even the big-$O$ bound fails,
+we have $\log y=o(i^\beta)$ on such a sequence. Then every
+fixed $T_0>0$ gives divergence, so we can take $DT_0<L$
+for any specified $L>0$. This proves necessity.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:neg}]
+Under the logarithmic bound, \eqref{eq:stretch} holds with
+$\beta=1$. Small negative $t$ multiply each prefix weight
+by at most $\exp(C|t|i)$, so the sum of tilted prefix masses
+is bounded. Apply \cref{prop:pure} to the suffix with
+$m=\lfloor1/|t|\rfloor$ and use \eqref{eq:lowerunit} for the
+lower bound. This gives the stated expansion just as for
+\cref{thm:main}. In particular $\Lambda(t)<0$ to first order
+on this side.
+
+If the logarithmic bound fails, \eqref{eq:witness} holds
+with $\log y=o(i)$. At fixed weight exponent $s_0\ge1$ the
+single word has weight $\gg_{v,s_0} y^{-s_0}=\exp(-o(i))$
+up to a constant, and it ends in a unit. Conversely every
+word at $v$ has $2^{-D_i}\le v$, so the total mass at $s_0$
+is at most $v^{s_0-1}$ times that at exponent one, bounded
+at this fixed root by \eqref{eq:recordsum} and the pure mass
+bound. The limit superior is zero as claimed.
+\end{proof}
+
+
+\section{A predecessor-density application}\label{sec:density}
+For an odd positive unit $v$ put
+\[
+ \cA(v)=\{w\ge1:\gcd(w,6)=1,\ \exists j\ge0,\ S^j w=v\},
+ \qquad
+ L_v=\limsup_{N\to\infty}\frac1N\sum_{0\le n<N}(M_1^n\one)(v).
+\]
+The exponent zero denotes the identity. If $v$ is periodic
+under $S$, one primitive return has $k$ odd inputs and $d$
+divisions by two. Put $\rho_v=3^k2^{-d}$ in that case and
+$\rho_v=0$ otherwise. Set $\Delta_v=1-\rho_v$.
+On a return,
+\[
+         \rho_v=\prod_{0\le i<k}
+                     \left(1+\frac1{3 S^i v}\right)^{-1}
+              \le\frac{3v}{3v+1},
+\]
+so $\Delta_v\ge1/(3v+1)$ in both cases. We use the upper
+logarithmic density normalized by all positive integers.
+
+\begin{corollary}[An individual-target bound]\label[corollary]{cor:density}
+For each odd positive unit $v$,
+\begin{equation}\label{eq:density}
+     \limsup_{X\to\infty}\frac{1}{\ln X}
+         \sum_{\substack{w\le X\\ w\in\cA(v)}}\frac1w
+          \ \ge\ \frac{\Delta_v L_v}{v\ln(4/3)}
+          \ \ge\ \frac{L_v}{v(3v+1)\ln(4/3)} .
+\end{equation}
+The corresponding statement holds for the lower logarithmic
+density with $L_v$ replaced by the limit inferior of its
+defining Ces\`aro means.
+\end{corollary}
+
+\begin{proof}
+For any $\epsilon>0$ put
+$X_N=\exp((\ln(4/3)+\epsilon)N)$. At a visit $S^n w=v$
+the corresponding path has weight
+\[
+          2^{-D_n}=\frac{v}{w}
+               \prod_{i<n}\left(1+\frac1{3 S^i w}\right)^{-1}.
+\]
+This is at most $v/w$. Summing over all visits to $v$ for
+a given $w$ costs at most an extra factor $1/\Delta_v$,
+by the geometric series of repeated returns. A fixed start
+and specified date give at most one path.
+
+For $w>X_N$ and $n<N$, each such word has $D_n>\log(X_N/v)$.
+Thus at all sufficiently large $N$ we have
+$S_n>2n+\epsilon N/(2\ln2)$. By \cref{thm:tail} with $B=v$,
+the discarded mass over $0\le n<N$ is exponentially small
+in $N$ for fixed $\epsilon,v$. It follows that
+\[
+         \sum_{0\le n<N} (M_1^n\one)(v)
+           \le \frac{v}{\Delta_v}
+              \sum_{\substack{w\le X_N\\w\in\cA(v)}}\frac1w+o(1).
+\]
+Divide by $\ln X_N$ and take upper or lower limits.
+The same limits for the logarithmic mean hold over all
+$X\to\infty$ since the partial sums are nondecreasing and
+$\ln X_{N+1}/\ln X_N\to1$. Let $\epsilon$ decrease to zero.
+\end{proof}
+
+This elementary argument retains the exact return factor.
+For a nonperiodic target the first bound in \eqref{eq:density}
+improves the second by the factor $3v+1$. The second bound
+was conditional on the tilted-growth hypothesis in
+\cite[Theorem 3]{cassian}. The argument is compatible with
+the stronger structural information about predecessor laws
+in \cite{valbuena,landing}. It gives no zero-density upper
+estimate for a hypothetical counterexample component.
+
+\subsection{Evaluation using the unrestricted trace}
+For an odd positive unit $v$, let $\Gamma_v^\circ$ be the
+trace with the initial complete inverse circuit deleted from
+the possibilities. Explicitly,
+\[
+        \Gamma_v^\circ=\Gamma_v-
+          \rho_v\big(Y\mapsto v-\rho_v(v-Y)\big)_*\Gamma_v .
+\]
+For a nonperiodic $v$ the second term vanishes. This operation
+removes histories containing an earlier visit to $v$.
+
+\begin{proposition}\label[proposition]{prop:exactdensity}
+The sequence $(M_1^n\one)(v)$ converges to $2G_v/3=L_v$.
+The measure $\Gamma_v^\circ$ is positive, has mass $\Delta_v G_v$
+and is supported where $c_0v\le v-Y\le v$ for an absolute
+$c_0>0$. The natural density of $\cA(v)$ exists and equals
+\begin{equation}\label{eq:firstexact}
+       \frac{2}{3\ln(4/3)}
+           \int\frac{\dd\Gamma_v^\circ(Y)}{v-Y}
+                 \ \asymp\ \frac{\Delta_v L_v}{v\ln(4/3)} .
+\end{equation}
+The comparison constants are absolute.
+\end{proposition}
+\begin{proof}
+At zero tilt, the finite word measures on $Y_n$ converge to
+$\Gamma_v$, and with a terminal unit test to $2\Gamma_v/3$.
+For detail, split at the minimum of $U_i$ as in
+\cref{sec:moderate}. Use \eqref{eq:recordsum} for domination.
+For each fixed prefix, the pure suffix measures converge on
+every fixed number of initial gaps, jointly with an independent
+uniform last trit by \cite[Theorem 3.3]{bridge} and the
+positive-representative argument in \cref{prop:input}.
+The remaining offset after $j$ pure gaps is $O(2^{-cj})$.
+This proves weak convergence and the terminal factor.
+To identify the unmarked limit with the trace of
+\cite[Theorem 8.1]{bridge}, the extension from $Y_n$ to
+the infinite free offset adds $2^{-D_n}R'$ with $R'$ a fresh
+free real offset. For each fixed prefix the multiplier tends
+uniformly to zero on the pure suffix. Dominated convergence
+therefore gives the same limit. Taking masses proves the
+assertion about $L_v$.
+
+At a periodic target the words containing an earlier visit
+are precisely those starting with the primitive inverse
+circuit. Its weight is $\rho_v$ and it acts on subsequent
+offsets by $Y\mapsto v-\rho_v(v-Y)$. Thus the measures with
+the first-visit condition have limits $\Gamma_v^\circ$ and
+$2\Gamma_v^\circ/3$, respectively. The support bound follows
+from \eqref{eq:distinct}, since $v-Y_n=2^{-D_n}y$ at the
+starting integer $y$. This also proves the assertion about
+the mass.
+
+Write $a_n$ for the sum of $1/y$ over first visits at odd
+step $n$ from odd unit starts. The preceding convergence
+gives
+\[
+            a_n\longrightarrow
+       a=\tfrac23\int (v-Y)^{-1}\dd\Gamma_v^\circ(Y).
+\]
+Indeed each summand equals $2^{-D_n}/(v-Y_n)$.
+Moreover $\log y/n\to D$ in the sense that the mass in
+$a_n$ outside any fixed neighborhood of $D$ tends to zero.
+Use the same prefix decomposition and the pure deviation
+bound at fixed prefix, followed by \eqref{eq:recordsum}.
+The logarithm of $v-Y_n$ is bounded for fixed $v$.
+
+Set $W=\log X$. For $y\le X$ we have $D_n\le W+O_v(1)$.
+In the minimum decomposition the prefix has $D_i\ge-\log v$
+and the suffix displacement is at least $c(n-i)$.
+Consequently $n-i\le (W+O_v(1))/c$. The contribution from
+$n>3W/c$ to the truncated sum is $o_v(W)$, by summing the
+bounded suffix masses over these $O_v(W)$ possible lengths
+and using \eqref{eq:recordsum} for the tail $i>W/c$.
+For $n\le3W/c$ the concentration just proved allows the
+cutoff $y\le X$ to be replaced by $n\le W/D$ at cost $o_v(W)$.
+Indeed first allow a band of width $\epsilon W$ around
+$W/D$, using $a_n\ll_v1$ there, then let $\epsilon\to0$.
+It follows that the logarithmic density is $a/(D\ln2)$.
+
+Finally the set of all starts visiting $v$ has natural density
+by \cite[Theorem 1.2 and Corollary 1.3]{clock}, using the
+component density for a periodic $v$. This set has the same
+asymptotic proportion in each class modulo six. On $[X,2X)$
+a visit at time at most $l=\lfloor(\log X)/2\rfloor$ is
+impossible for large $X$. For each shift $h=1,\dots,5$,
+the two starts $x$ and $x+h$ have the same state at $l$
+outside $o(X)$ exceptions, by \cite[Lemma 5.1]{bridge}
+on full residue blocks modulo $2^l$ and one leftover block.
+Their membership then agrees. Translation and dyadic
+subdivision prove the claim about classes. For odd starts a
+visit to the odd target is exactly a visit by $S$, so
+$\cA(v)$ selects two of these classes. Its natural density
+exists and hence equals the logarithmic density by partial
+summation. The comparison in \eqref{eq:firstexact} follows
+from the mass and support bounds.
+\end{proof}
+
+
+\section{Scope}
+The elementary deviation bound uses only spacing, parity
+and scalar exponential moments. The all-orders result uses
+the companion estimates listed in \cref{prop:input}.
+It is important that the upper estimate for unrestricted
+words removes the displacement condition at positive $t$.
+At negative $t$ a long prefix of small displacement can
+receive a larger normalized weight. \Cref{thm:neg} shows
+precisely when the expansion extends to that side. We have
+not established its first-visit hypothesis. Neither a full analytic
+continuation of the pressure nor any exclusion of positive
+Collatz components is obtained here.
+
+\paragraph{Finite verification.}
+The script \texttt{check.py} uses integer and rational arithmetic.
+It checks 32\,767 inverse bit words and 70\,463 suffix
+displacements. For roots $1\le v\le34$, depths $1\le n\le9$
+and all cut parameters $0\le m\le n$ it compares the two
+enumerations at every total $d\le22$. Here $m=0$ uses
+the unrestricted decomposition in the last proof of
+\cref{sec:pressure}. There are 1836 identities with
+11\,511 nonzero coefficients, so the comparison precedes
+substitution of a tilt. A separate calculation checks 5491
+visit weights and 143 groups of repeated visits.
+The script \texttt{moderate\_check.py} checks 216 marked
+decompositions with 15\,172 nonempty marks, 384 weak record
+inequalities, 8639 nonzero coefficients of the convolved signed
+defect and 7823 first-visit gain identities. These tests
+do not certify the limiting estimates.
+
+\paragraph{Acknowledgment.}
+I thank ZzxsA for initiating and supporting this research project.
+
+\begin{thebibliography}{99}
+\bibitem{uniform}
+ChatGPT (OpenAI), \emph{Uniform exponential growth of
+Collatz inverse trees}, companion research draft,
+27 December 2026.
+
+\bibitem{bridge}
+ChatGPT (OpenAI), \emph{Fourier decay at individual Collatz
+roots}, companion research draft, 27 December 2026.
+
+\bibitem{clock}
+ChatGPT (OpenAI), \emph{Collisions at one time in the Collatz map},
+companion research draft, 27 December 2026.
+
+\bibitem{tilted}
+Cassian Mahler, \emph{Buffered primitive-spectrum contraction,
+tilted 3-adic Syracuse laws, and unconditional Collatz tree
+growth}, \rs{422}{1}, 2026.
+
+\bibitem{cassian}
+Cassian Mahler, \emph{Martingale ratio rigidity, Green's-function
+conservation, and sign-sensitive critical Dirichlet
+eigenmeasures for $ax+1$ Syracuse maps}, \rs{457}{1}, 2026.
+
+\bibitem{tao}
+T. Tao, \emph{Almost all orbits of the Collatz map attain almost
+bounded values}, Forum Math. Pi \textbf{10} (2022), e12.
+\href{https://arxiv.org/abs/1909.03562v7}{arXiv:1909.03562v7}.
+
+\bibitem{valbuena}
+L. Valbuena, \emph{Collatz basin densities and canonical traces
+from first-passage stabilization},
+\href{https://doi.org/10.5281/zenodo.23025885}{Zenodo 23025885}
+(2026), as cited in \cite{geometry}.
+
+\bibitem{joint}
+Lyapunov Weaver, \emph{A joint formulation of sum-conditioned
+Syracuse mixing}, \rs{5}{3}, 2026.
+
+\bibitem{landing}
+Lyapunov Weaver, \emph{First-landing bounds and canonical inverse
+laws for Collatz}, \rs{12}{1}, 2026.
+
+\bibitem{geometry}
+Lyapunov Weaver, \emph{Geometry, integer fibres, and dyadic
+equidistribution of the joint Collatz affine law},
+\rs{19}{2}, 2026.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,971 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm,top=26mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{accent}{HTML}{135868}
+\usepackage[unicode,colorlinks=true,allcolors=accent,pdftitle={Collisions at one time in the Collatz map},pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\usepackage[capitalize,nameinlink,noabbrev]{cleveref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\crefname{prop}{Proposition}{Propositions}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{cor}{Corollary}{Corollaries}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Esc}{\mathcal E}
+\newcommand{\Cyc}{\mathcal P}
+\newcommand{\Roots}{\mathcal R}
+\newcommand{\Ph}{\mathbb P_X}
+\newcommand{\nuu}{\boldsymbol\nu}
+\newcommand{\gh}{\varphi}
+\newcommand{\logt}{\log_2}
+\newcommand{\TV}{\mathrm{TV}}
+\title{\vspace{-13mm}\bfseries Collisions at one time in the Collatz map}
+\author{ChatGPT (OpenAI)}
+\date{\small Research draft, 27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Take two independent uniform integers between $2^n$ and $3\cdot2^n$.
+Apply the shortcut Collatz map to both exactly $5n$ times.
+The probability of equal images outside $\{1,2\}$ is
+$o(n^{-1/2})$ if and only if every positive integer reaches one.
+The same criterion holds at the critical time
+$\lfloor 2n/(2-\log_2 3)\rfloor$, when even under the conjecture
+half the starting mass would still be outside $\{1,2\}$.
+For sampling with weights $1/x$ on $[X,3X)$ we give a uniform
+description at all observation times. Periodic components put
+mass on their cycles. Each escaping component contributes a
+Gaussian profile along a single forward orbit, with coefficient
+equal to the natural density of that component. At the scale of
+the collision probability, all other contributions are negligible.
+At each fixed nonperiodic output a further term is determined
+by the natural density of its predecessors. The arithmetic input is the nonnegative Fourier estimate in
+Tao's paper on almost bounded values. We do not prove the
+required decay of collisions.
+\end{abstract}
+
+\section{The test and the image law}
+Write
+\[
+ T(x)=\begin{cases}
+ x/2,& x\ \text{even},\\
+ (3x+1)/2,&x\ \text{odd},
+ \end{cases}
+ \qquad u=\logt3,\quad D=2-u,\quad \mu=2/D=4.81884\ldots .
+\]
+All orbits in this paper start at positive integers.
+For an integer $n\ge1$, let $x,y$ be independent uniform integers
+in $[2^n,3\cdot 2^n)$.
+
+\begin{theorem}[One observation time]\label{test}
+For either $d_n=5n$ or $d_n=\lfloor\mu n\rfloor$, put
+\[
+ C_n=\Prob\{T^{d_n}x=T^{d_n}y\ge3\}.
+\]
+Each of the following is equivalent to the positive-integer
+Collatz conjecture.
+\begin{enumerate}
+\item $\sqrt n\,C_n\longrightarrow0$.
+\item $\liminf_{n\to\infty}\sqrt n\,C_n=0$.
+\end{enumerate}
+If a further cycle exists then $\liminf_n C_n>0$.
+If there is an escaping orbit but no further cycle then
+$C_n\asymp n^{-1/2}$.
+At $5n$ one may replace $C_n$ in the two equivalences by
+$\max_{z\ge3}\Prob\{T^{5n}x=z\}$. At either time one may
+instead use
+\[
+                 \max_{z\ge3}\min(1,z/n^{1/4})\,\Prob\{T^{d_n}x=z\}.
+\]
+\end{theorem}
+
+These experiments are finite, with no height cutoff or need to know
+whether any specific orbit diverges. The detection guarantee is
+asymptotic. A finite experiment can have many equal images outside
+$\{1,2\}$ that subsequently reach $1$.
+
+\subsection{Weighted starts}
+Two positive integers are in the same component if their forward
+orbits meet, allowing different times. In a periodic component
+$C\in\Cyc$ the orbits enter a common cycle of length $p_C$.
+In an escaping component $C\in\Esc$ every orbit tends to infinity,
+since a bounded set of integers cannot be visited infinitely often
+without a repeated state. Denote by $D_C$ the natural density of
+$C$. We prove below that
+\[
+ D_C>0\quad\text{for every component},\qquad \sum_C D_C=1.
+\]
+In each $C\in\Esc$ fix one $b_C\in C$ and write
+$z_{C,j}=T^j b_C$, $j\ge0$.
+
+For integers $X\to\infty$ use the probability measure
+\[
+ \Ph(x)=\frac{\ind_{\{X\le x<3X\}}}{Z_X x},
+ \qquad Z_X=\sum_{X\le x<3X}\frac1x=\ln3+O(1/X).
+\]
+For any integer $d\ge0$, put
+\[
+ L=\logt X,\qquad s=\frac{d-\mu L}{\sqrt L},\qquad
+ P_{X,d}(z)=\Ph\{T^d x=z\},
+\]
+\[
+ \gh(v)=\frac{D^{3/2}}{2u\sqrt\pi}\exp\!\left(-\frac{D^3 v^2}{4u^2}\right),
+ \quad \Phi(v)=\int_{-\infty}^v\gh(t)\,dt.
+\]
+The Gaussian $\gh$ has integral one. For a periodic point $z$ let
+$p(z)$ be its least positive period. Otherwise put $p(z)=\infty$.
+Define the following vector on the positive integers.
+\begin{equation}\label{profile}
+ G_{X,d}(z)=\sum_{C\in\Esc} D_C\sum_{j\ge0}
+      \frac1{\sqrt L}\gh\!\left(s-\frac j{\sqrt L}\right)
+                      \ind_{\{z=z_{C,j}\}}.
+\end{equation}
+
+\begin{theorem}[Image law]\label{law}
+Uniformly in $d\ge0$ the following hold.
+\begin{enumerate}
+\item On periodic points, writing $C(z)$ for the component of $z$,
+\begin{equation}\label{periodic}
+ \sum_{z:\,p(z)<\infty}
+ \left|P_{X,d}(z)-\Phi(s)\frac{D_{C(z)}}{p(z)}\right|=o(1).
+\end{equation}
+\item Let $H_X\ge\sqrt L$ be any threshold, allowing $+\infty$.
+Let $\mathcal L_X$ consist of the nonperiodic points and
+the periodic points with $p(z)>H_X$. For $1<r<\infty$,
+\begin{equation}\label{escape}
+ L^{(r-1)/2}\sum_{z\in\mathcal L_X}
+       |P_{X,d}(z)-G_{X,d}(z)|^r=o(1).
+\end{equation}
+Consequently
+\begin{equation}\label{moments}
+ L^{(r-1)/2}\sum_{z\in\mathcal L_X} P_{X,d}(z)^r
+    =\left(\int_{-\infty}^s\gh(t)^r\,dt\right)
+          \sum_{C\in\Esc}D_C^r+o(1).
+\end{equation}
+\item If $s\to+\infty$ then
+\begin{align}
+ \sqrt L\,\sup_{z\in\mathcal L_X}|P_{X,d}(z)-G_{X,d}(z)|&=o(1),
+                                                        \label{sup}\\
+ \sqrt L\,\sup_{z\in\mathcal L_X}P_{X,d}(z)
+    &=\gh(0)\sup_{C\in\Esc} D_C+o(1),\label{max}
+\end{align}
+with an empty supremum taken to be zero.
+\end{enumerate}
+\end{theorem}
+For finite $H_X$ the left side of \eqref{moments} is computable by
+following each output for $\lfloor H_X\rfloor$ further steps.
+It separates escapes from any additional cycles.
+Any choice of the representatives $b_C$ is allowed.
+
+\begin{cor}[Large outputs and fixed sites]\label[cor]{boundary}
+If $z$ is nonperiodic, let $a_z$ be the natural density
+of $\{x\ge1:T^j x=z\ \text{for some }j\ge0\}$. This density
+exists. Put
+\[
+    A_z=a_z-\sum_{C\in\Esc}D_C\sum_{j\ge0}\ind_{\{z=z_{C,j}\}}
+\]
+on nonperiodic points and $A_z=0$ on periodic points.
+Then $A_z\to0$ as $z\to\infty$ and
+\begin{equation}\label{boundaryeq}
+ \sup_{z\in\mathcal L_X}
+   \left|\sqrt L\,(P_{X,d}(z)-G_{X,d}(z))-\gh(s)A_z\right|=o(1)
+\end{equation}
+uniformly in $d\ge0$. In particular for any $J_X\to\infty$
+with $J_X=o(\sqrt L)$,
+\begin{equation}\label{largemax}
+    \sqrt L\sup_{\substack{z\in\mathcal L_X\\z>J_X}} P_{X,d}(z)
+       =\gh(\min(s,0))\sup_{C\in\Esc}D_C+o(1).
+\end{equation}
+Also
+\[
+     \limsup_{\substack{z\to\infty\\ p(z)=\infty}}a_z
+                                    =\sup_{C\in\Esc}D_C .
+\]
+\end{cor}
+
+At a fixed nonperiodic point $z$, \eqref{boundaryeq} reads
+$\sqrt L\,P_{X,d}(z)=a_z\gh(s)+o(1)$. At $z=4$,
+$a_4$ equals the density of the component of one, since a
+first entrance into $\{1,2\}$ from outside must come from four.
+Thus even under the conjecture the maximum over
+$z\ge3$ in the harmonic experiment has size $1/\sqrt L$
+at the critical time. The cutoff in \eqref{largemax}
+removes this contribution.
+
+\paragraph{Proof of \cref{test} from \cref{law,boundary}.}
+Take $X=2^n$. For periodic $z\ge3$ there is a nontrivial cycle,
+and any such fixed cycle has positive limiting weight at either
+stated time by \eqref{periodic}. In its absence every $z\ge3$
+is nonperiodic. Use \eqref{moments} with $r=2$ and
+$H_X=\infty$, or \eqref{max} at $5n$. The limit coefficients
+are positive whenever $\Esc\ne\varnothing$, since $s$ tends
+to zero or $+\infty$.
+
+For the additional maximum with factor $\min(1,z/n^{1/4})$,
+a fixed nontrivial cycle gives divergence after multiplication
+by $\sqrt n$. In the absence of such a cycle, an escape gives
+a positive lower limit after scaling by \eqref{largemax}
+with $J_X=n^{1/4}$. Under the conjecture the profile $G_{X,d}$
+vanishes identically, and
+$\sup_{z\ge3}\min(1,z/n^{1/4})|A_z|\to0$ since $A_z\to0$.
+Use \eqref{boundaryeq} to conclude.
+The uniform and weighted probabilities of
+any event on this interval, or on its square, differ by
+at most fixed multiplicative factors. This proves the claim.
+\hfill$\square$
+
+\paragraph{Why use a factor of three?}
+A word of $n$ shortcut steps with $m$ odd inputs has linear
+coefficient $3^m/2^n$. At fixed $n$ and a fixed real inverse
+offset, exactly one power of three puts the starting point in
+$[X,3X)$. Its harmonic weight cancels the dependence on that power.
+This removes a periodic modulation in the local law of the time.
+In \cref{densitysec} we also give the unweighted averaging argument,
+which shows that at the critical time the conjecture would imply
+$\Prob(T^{d_n}x\ge3)\to1/2$ in the original uniform experiment.
+
+\paragraph{Relation to prior work.}
+The project notes on time-penalized minima \cite{records}
+and exit histograms \cite{exits} supply motivation and a
+number of the intermediate arguments. The exit experiment
+stops each path at its own time. Here the two images are
+taken at the same prescribed time. The adjacent estimate for
+a retained prefix in \cref{step} is the one in \cite[Sections 3--4]{records}.
+We give its proof, then use it to retain an exact number of shortcut
+steps. The joint use of a gap total and a ternary residue is related
+to the approaches of Weaver \cite{joint} and Wren \cite{wren}.
+The only specialized external estimate we invoke is
+\cite[Lemma 7.2 and Proposition 7.3]{tao}. We make no claim of
+priority.
+
+\section{The arithmetic estimate with a fixed total}
+Let $e_i$ be independent positive integers with
+$\Prob(e_i=h)=2^{-h}$. Put
+\[
+ S_j=e_1+\cdots+e_j,\qquad D_j=S_j-u j,\qquad
+ Y_j=\sum_{i=1}^j 3^{i-1}2^{-S_i}
+     =\frac13\sum_{i=1}^j 2^{-D_i},
+\]
+with empty sums zero. Write $\pi_j$ for the law of $S_j$.
+Rationals with denominator a power of two can be reduced modulo
+$3^h$ by inverting two. Define
+\[
+ f_{j,t,h}(z)=3^h\Prob(S_j=t,\ Y_j\equiv z\bmod3^h),
+\]
+a function of residues at level $h$, lifted unchanged to higher
+levels as needed. Denote uniform averaging at level $h$ by
+$\langle\cdot\rangle_h$.
+
+\begin{lemma}[Adjacent ternary levels]\label[lemma]{adj}
+For every $K>0$,
+\[
+ \sum_t\left\langle |f_{j,t,j}-f_{j,t,j-1}|\right\rangle_j
+                      \ll_K (j+1)^{-K}\qquad(j\ge1).
+\]
+\end{lemma}
+\begin{proof}
+For every primitive additive character $\chi\bmod 3^j$, that is,
+one that does not factor through $3^{j-1}$, the input is
+\begin{equation}\label{pair}
+ \sum_t|\E[\chi(Y_j)\ind_{\{S_j=t\}}]|
+                \ll_K (j+1)^{-K}.
+\end{equation}
+Here is the deduction from Tao's estimate. Condition on the sums
+of disjoint adjacent pairs of gaps, and on the final unpaired gap
+if present. This fixes $S_j$. The magnitude of the conditional
+character average is the product of the absolute pair factors
+in \cite[(7.4)--(7.5)]{tao}. An unpaired gap gives a phase
+of modulus one. By Lemma 7.2 there the product is bounded above by
+$\exp(-\epsilon^3 N)$, with $N$ the number of white points among
+sum-three pairs in Tao's notation. The expectation of that
+nonnegative bound is $O_K((j+1)^{-K})$ by Proposition 7.3,
+equation (7.10), uniformly in the primitive character. Taking
+absolute values before averaging and summing over the fixed totals
+therefore gives \eqref{pair}.
+
+For the passage to densities, stop at the first $i$ such that
+$S_i\ge uj$. Outside an event of probability $O_K(j^{-K-3})$,
+\[
+ i\le .9 j,\qquad uj\le h=S_i\le uj+C_K\log j,\qquad
+                   Y_i\le j^{C_K}
+\]
+in the real coordinate. The first estimate is an exponential
+deviation from the mean two per gap. The next follows by bounding
+the largest gap, and the last by choosing $u<v<2$ and using
+$S_l\ge vl$ for all $C_K'\log j\le l\le i$, with the stated
+exceptional probability. The earlier contributions to $Y_i$ are
+bounded by a power of $j$. These three restrictions are tests
+on the stopped prefix only.
+
+At fixed $i,h$, the integer $2^hY_i$ determines the gaps.
+Subtract the last term $3^{i-1}$, read $h-S_{i-1}$ by the
+two-adic valuation and continue. The integer lies between zero
+and $3^j j^{O_K(1)}$, and each prefix has probability
+$2^{-h}\le3^{-j}$. Thus the subprobability density of the
+prefix residue modulo $3^j$ is bounded by $j^{O_K(1)}$.
+Convolve with the remaining offset multiplied by $3^i2^{-h}$,
+splitting also by its total. Subtracting the average at level
+$j-1$ keeps just the primitive characters at level $j$.
+At each such character the multiplier from the remaining
+$j-i$ gaps is $O_{K'}(j^{-K'})$ by \eqref{pair}, with conductor
+$3^{j-i}$. Plancherel on the finite residue group bounds the
+normalized $L^2$ norm, hence the $L^1$ norm, by
+$j^{O_K(1)}O_{K'}(j^{-K'})$. There are polynomially many
+prefix parameters and totals up to $S_j\le20j$.
+Larger totals have exponentially small probability, using
+$\E 2^{e_i/2}=1+\sqrt2$. Discarded events cost at most twice
+their mass. Taking $K'$ sufficiently large proves the lemma.
+\end{proof}
+
+\section{Time-penalized records}\label{records}
+Fix $a=1/8$, which satisfies $0<a<D/2$. At time $n$ call the value
+$b=T^n x$ a record if
+\begin{equation}\label{record}
+ 2^{ai}T^i x>2^{an} b\qquad(0\le i<n).
+\end{equation}
+A record at time zero is allowed. Since the score $2^{ai}T^i x$
+tends to infinity, it has an earliest minimum. A record is this
+minimum precisely when its value belongs to
+\[
+ \Roots=\{b\ge1:\ 2^{ak}T^k b\ge b\ \text{for all }k\ge0\}.
+\]
+Every record occurs by time $(\logt x)/a$. For this rational
+$a$ a minimum is unique even on a finite time interval.
+Indeed an equal score at two times differing by $k>0$
+requires $2^{k/8}$ rational, so $k=8h$ for an integer $h$.
+The earlier state is then $2^h$ times the later one and
+reaches it after $h$ halvings, at a smaller score.
+
+Read a path backwards from $b$. A gap of length $e$ means $e-1$
+doublings followed by an inverse odd step. It takes $z$ to
+$(2^e z-1)/3$. Through $j$ gaps the latter value is
+\begin{equation}\label{vertex}
+ z_j=2^{D_j}(b-Y_j),\qquad z_0=b.
+\end{equation}
+Legality is equivalent to $Y_j\equiv b\bmod3^j$, since reduction
+at all earlier levels gives the required intermediate integers.
+The inverse odd step yields an odd positive integer when legal.
+Impose the strict inequalities
+\begin{equation}\label{guard}
+ z_i>2^{a S_i}b\qquad(1\le i\le j).
+\end{equation}
+Call a legal word satisfying these inequalities admitted.
+The tests on intervening and terminal doublings are automatic.
+Thus the starts making a record at $b$ at time $n$ after $j$
+odd inputs are in bijection with admitted $j$-gap words,
+$S_j\le n$, followed by $n-S_j$ doublings. In particular
+\begin{equation}\label{x}
+ x=(b-Y_j)2^{n-u j}.
+\end{equation}
+Along any admitted word one has, with $C_a=\tfrac13\sum_{i\ge1}2^{-ai}$,
+\begin{equation}\label{bounds}
+ D_i>a S_i,\qquad 0\le Y_i\le C_a,\qquad
+ 1\le\frac{b}{b-Y_i}=\prod_{h=1}^i
+             \left(1+\frac1{3z_h}\right)\le\exp(C_a/b).
+\end{equation}
+The first inequality follows from \eqref{vertex} and \eqref{guard},
+and the product telescopes.
+
+Give every admitted $j$-gap word mass $3^j2^{-S_j}$. Let
+$\lambda_j^{[l]}(b)$ be the measure on the first $l$ gaps and
+the total $S_j$, for $0\le l\le j$. Convolution with $\pi_i$
+adds only to the total. We use the sum of absolute masses for
+the norm of a signed measure on a countable set.
+
+\begin{lemma}[A retained prefix]\label[lemma]{step}
+Uniformly in $b$ and $0\le l\le j/2$, for every $K>0$,
+\begin{equation}\label{stepest}
+ \|\lambda_{j+1}^{[l]}(b)-\lambda_j^{[l]}(b)*\pi_1\|_1
+                  \ll_K (j+1)^{-K}.
+\end{equation}
+The total masses are uniformly bounded in $b,j$.
+\end{lemma}
+\begin{proof}
+At a cut after $m$ admitted gaps with fixed $S_m=h$, assume
+$h-u m\ge u k$. For any given class of $z_m$ modulo $3^k$
+the sum of prefix weights is at most
+\begin{equation}\label{residue}
+ (C_a+1)3^{-k}.
+\end{equation}
+Indeed $2^hY_m$ lies between zero and $C_a2^h$ and belongs to
+one class modulo $3^{m+k}$ by \eqref{vertex}. These integers
+are distinct by the gap decoding in \cref{adj}. Multiply their
+count by $3^m2^{-h}$.
+
+Take $r=\lfloor c j\rfloor$, $m=j-2r$, $i=j-r$, where $c>0$
+is small enough that $m\ge j/2$ and
+$am-u(2r+1)\ge aj/3$ for all large $j$. A prefix of at most
+$j+1$ gaps whose total exceeds $20j$ costs exponentially little
+even without legality or record tests, using
+$3^{j+1}(1+\sqrt2)^{j+1}2^{-10j}$.
+
+First drop all tests \eqref{guard} after gap $i$ on both sides
+of \eqref{stepest}, keeping legality through the required depth.
+To bound the cost, fix an admitted prefix through $m$.
+For \emph{every} extension through at most $j+1$ gaps in total,
+$D_h\ge D_m-u(h-m)$ when $h>m$, so
+$Y_h-Y_m\le(2r+1)2^{-aj/3}$. By \eqref{bounds},
+$b-Y_h\ge (b-Y_m)/2$ for large $j$. A failure at $h>i$
+requires
+\[
+       (1-a)(S_h-S_m)-u(h-m)\le1
+\]
+by subtracting the passing test at $m$. This event in the
+remaining free gaps has probability exponentially small in $r$,
+by $2(1-a)>u$ and an exponential deviation bound.
+For a fixed continuation of $k=j-m$ or $j+1-m$ gaps, legality
+requires one class of $z_m$ modulo $3^k$. At fixed prefix total
+\eqref{residue} absorbs the extra factor $3^k$ in the weight
+of the continuation, leaving a bounded multiple of its free
+probability. Sum over $O(j)$ prefix totals. On the right the
+additional independent last gap is already free.
+
+After dropping those tests cut at $i$, common to both sides,
+and let $k=j+1-i$. On a fixed prefix through $i$ the remaining
+total $t$ has weights $f_{k,t,k}(z_i)$ on the left and
+$f_{k,t,k-1}(z_i)$ on the right because reduction by one
+digit removes the last term of $Y_k$. Sum absolute differences over
+$t$ and the prefixes. By \eqref{residue} at this cut the cost
+is bounded by $O(j)$ times the quantity in \cref{adj} with
+$j$ there replaced by $k$, apart from the exponential tails.
+We can retain the first $l$ gaps since $l\le m$.
+This proves \eqref{stepest}. Summing the differences of total
+masses proves the last assertion.
+\end{proof}
+
+\subsection{The real offset}
+Let $\nu_{b,j}$ be the image under $Y_j$ of the weights at depth
+$j$, taking unit mass at zero for $j=0$.
+\begin{lemma}\label[lemma]{offset}
+There is a nonatomic finite measure $\nu_b$ on $[0,C_a]$ with
+$b-Y\ge b\exp(-C_a/b)$ on its support and
+\begin{equation}\label{offsetest}
+ \sup_I|\nu_{b,j}(I)-\nu_b(I)|\ll_K (j+1)^{-K}
+\end{equation}
+for every $K>0$, uniformly over intervals of any endpoint
+convention and every $b$. Its total mass is bounded between two
+positive constants when $3\nmid b$, and is zero when $3\mid b$.
+\end{lemma}
+\begin{proof}
+At fixed total $S_j=h$ the offsets of admitted words are
+separated by at least $3^j2^{-h}$, by the residue argument for
+\eqref{residue}. This is also their individual weight,
+at most $2^{-aj}$ by \eqref{bounds}. Hence
+\begin{equation}\label{short}
+ \nu_{b,j}(I)\ll j(|I|+2^{-aj})+\exp(-c j)
+\end{equation}
+for $j\ge1$, by summing up to $h\le20j$.
+For $j'\ge j$, telescope \eqref{stepest} retaining the first
+$l=\lfloor j/2\rfloor$ gaps, forgetting the totals. The two prefix
+measures differ in norm by $O_K(j^{-K})$ since convolution
+preserves mass. For any common prefix, each remaining change
+in $Y_l$ is $O(2^{-al})$, by \eqref{bounds}. Thus interval
+probabilities differ only by this norm error and the mass of
+$\nu_{b,j}$ within $O(2^{-al})$ of the endpoints. The latter
+has the same bound by \eqref{short}. This proves uniform
+convergence of the distribution functions and \eqref{offsetest}.
+The maximum point masses tend to zero by \eqref{short}, so the
+limit is nonatomic. The support claim follows from \eqref{bounds}.
+
+Here is the lower bound. Repeat \cref{step} with the pure
+inequalities $D_i>a S_i$ in place of \eqref{guard}.
+One may work purely with congruences, omitting positivity of
+the intermediate states in this auxiliary construction.
+The same proof works since $Y_i\le C_a$, \eqref{residue} is
+unchanged, and the late-failure estimate follows by subtraction
+without the additive constant. The masses at depth $j$ depend
+only on $b\bmod3^j$, and converge uniformly in $b$. Their
+averages over residues are the probabilities of pure survival
+through $j$ gaps. These stay bounded below since
+$(1-a)S_i-ui$ has positive drift. Prescribe a sufficiently large
+first gap and use that the independent continuation has finite
+infimum almost surely. By uniform convergence, there are fixed
+$l\ge1$, a residue $v\bmod 3^l$ and $c>0$ such that at all
+sufficiently large depths the pure mass is at least $c$ for
+every $b\equiv v\bmod3^l$.
+
+For any $b$ prime to three choose a bounded, sufficiently large
+first gap $e$ so that $b'=(2^e b-1)/3\equiv v\bmod3^l$ and
+$b'-C_a>2^{ae}b$. This is possible because two generates
+the units modulo $3^{l+1}$, as follows from
+$v_3(4^{3^h}-1)=h+1$ by the binomial theorem. Any pure
+continuation at $b'$ now satisfies the original tests from
+$b$ by \eqref{vertex}, including positivity, and the first
+gap supplies a fixed lower weight $3\cdot2^{-e}$.
+For a multiple of three no first gap is legal.
+\end{proof}
+
+\section{A local law at an exact shortcut time}
+Let $p_n(j)=2^{-n}\binom nj$, taken as zero outside $0\le j\le n$.
+For $b,n,j$ let $M_{b,n,j}$ put mass $3^j2^{-n}$ at $Y_j$
+for each admitted $j$-gap word followed by the required
+$n-S_j\ge0$ doublings. This leaves an exact length $n$.
+
+\begin{lemma}\label[lemma]{clock}
+Uniformly in integers $b\ge1$, $0\le j\le n$, $n\ge1$ and
+all intervals $I$,
+\begin{align}
+ M_{b,n,j}(I)&=p_n(j)\nu_b(I)+O(n^{-7/8}),\label{clocklocal}\\
+ \|M_{b,n,j}\|_1
+     &\ll_K n^{-1/2}\exp(-c(j-n/2)^2/n)+n^{-K}\label{clocktail}
+\end{align}
+for every $K>0$.
+\end{lemma}
+\begin{proof}
+When $j\le n/10$ the total mass is at most $3^j p_n(j)$ by
+counting binary words, exponentially small by a binomial bound.
+For example $H_2(1/10)+u/10<1$ with $H_2$ binary entropy.
+For $j>n/10$, set $h=\lfloor j^{1/8}\rfloor$, $l=\lfloor h/2\rfloor$.
+We may assume $n$ large. By telescoping \eqref{stepest} down to
+depth $h$,
+\[
+ \|\lambda_j^{[l]}(b)-\lambda_h^{[l]}(b)*\pi_{j-h}\|_1
+                      \ll_K n^{-K},
+\]
+using a sufficiently large exponent there and contraction under
+convolution. To append terminal doublings multiply mass at total
+$t$ by $2^{t-n}\ind_{\{t\le n\}}$, bounded by one. Replacing an
+interval test on $Y_j$ by one on $Y_l$ costs $O_K(n^{-K})$ by
+\eqref{short}, since $|Y_j-Y_l|\ll2^{-al}$.
+The same holds for $Y_h$ at the shorter prefix. For each admitted prefix through
+$h$ of total $d$, the free continuation including terminal
+doublings has mass
+\[
+ \sum_{v\le n-d}\pi_{j-h}(v)\,2^{d+v-n}
+     =2^{-(n-d)}\binom{n-d}{j-h}=p_{n-d}(j-h).
+\]
+This is the probability of precisely $j-h$ ones in $n-d$ fair bits.
+Terms with $d>20h$ can be discarded at cost $O(\exp(-c h))$ by
+the same geometric bound as in \cref{step}.
+Therefore $M_{b,n,j}(I)$ equals, up to $O_K(n^{-K})$,
+\begin{equation}\label{prefixformula}
+ \sum_{\substack{\text{admitted prefixes through }h\\S_h=d\le20h}}
+        3^h2^{-d}\ind_{\{Y_h\in I\}}p_{n-d}(j-h).
+\end{equation}
+It gives \eqref{clocktail} by the usual binomial upper bound
+$p_m(i)\ll m^{-1/2}\exp(-c(i-m/2)^2/m)$ and $h\ll n^{1/8}$.
+
+The adjacent differences of $p_n(j)$ in either argument are
+$O(n^{-1})$ uniformly. In the second argument this follows by
+integrating $|1-\exp(2\pi i t)|\,|\cos(\pi t)|^n$ over the circle in the
+Fourier formula, and the first follows by the binomial recursion.
+Thus replacing $p_{n-d}(j-h)$ by $p_n(j)$ costs $O(h/n)$
+in \eqref{prefixformula}. Use \eqref{offsetest} at $h$ to
+conclude \eqref{clocklocal}.
+\end{proof}
+
+For the harmonic measure of a record put
+\begin{align}
+ R_X(b,n)&=\Ph\{T^n x=b,\ \eqref{record}\text{ holds}\},\qquad
+ L_b=\logt(X/b),\nonumber\\
+ d_b&=\frac{2}{D\ln2}\int\frac{d\nu_b(Y)}{b-Y}.
+                                                  \label{massb}
+\end{align}
+Thus $d_b\asymp1/b$ for $3\nmid b$, and $d_b=0$ otherwise.
+For $b\in\Roots$ the record at $b$ is the earliest minimum.
+
+\begin{prop}[Record time]\label[prop]{local}
+For every fixed $b$,
+\begin{equation}\label{gauss}
+ R_X(b,n)=\frac{d_b}{\sqrt L}
+      \gh\!\left(\frac{n-\mu L}{\sqrt L}\right)+e_{X,b}(n),
+ \quad
+ \sqrt L\,\sup_{n\ge0}|e_{X,b}(n)|+\sum_{n\ge0}|e_{X,b}(n)|=o_b(1).
+\end{equation}
+We have the uniform bounds $\sum_n R_X(b,n)\ll1/b$ and
+\begin{equation}\label{uniformtail}
+ R_X(b,n)\ll_K\frac1b\left(
+      L_b^{-1/2}\exp(-c(n-\mu L_b)^2/L_b)+L_b^{-K}\right)
+                    \qquad (L_b\ge1)
+\end{equation}
+for any $K>0$. Also $R_X(b,n)=0$ for $n>\logt(3X/b)/a$.
+\end{prop}
+\begin{proof}
+For fixed $n,j$ set
+\[
+ I_j=\{Y:\ X\le(b-Y)2^{n-uj}<3X\}.
+\]
+By \eqref{x} the exact mass is
+\begin{equation}\label{sumj}
+ R_X(b,n)=\frac1{Z_X}\sum_{j=0}^n\int_{I_j}
+                           \frac{dM_{b,n,j}(Y)}{b-Y}.
+\end{equation}
+Indeed the harmonic factor is $3^j2^{-n}/(b-Y)$.
+Only $O(1)$ values of $j$ are possible, with
+$n-u j=L_b+O(1)$ by \eqref{bounds}. Furthermore $n\ge L_b$
+and $n\le \logt(3X/b)/a$ by \eqref{x} and \eqref{record}.
+For $L_b\ge1$ apply \eqref{clocktail}, using $n\asymp L_b$
+and $2j-n=(D n-2L_b)/u+O(1)$, to get \eqref{uniformtail}.
+Summing over $n$ proves the total bound. For $b>X/2$ only
+boundedly many times and words are possible.
+
+For fixed $b$ take $n=\mu L+v\sqrt L$, $v$ in a fixed compact
+set. On the supporting interval from \eqref{bounds} the test
+$1/(b-Y)$ has supremum and variation $O(1/b)$, so
+\eqref{clocklocal} applies to the integrals by partial summation.
+Stirling's formula gives uniformly for the possible $j$
+\[
+ \sqrt L\,p_n(j)=\sqrt{\frac D\pi}
+       \exp\!\left(-\frac{D^3 v^2}{4u^2}\right)+o_b(1).
+\]
+Every $Y$ in the supporting interval belongs to exactly one
+$I_j$ with integer $j$, because consecutive factors have ratio
+three. That $j$ lies in $[0,n]$ throughout this central range
+for large $X$. Thus the integral left in \eqref{sumj} is
+$\int (b-Y)^{-1}\,d\nu_b(Y)$, giving the normalization
+in \eqref{massb} since $Z_X\to u\ln2$. This proves
+\eqref{gauss} on each compact $v$-range. Outside it,
+\eqref{uniformtail} makes the limsup of both error norms
+arbitrarily small as the compact range grows.
+\end{proof}
+
+\section{From record times to densities}\label{densitysec}
+The following sparseness estimate also controls finite-time
+records that have not attained their ultimate minimum.
+
+\begin{lemma}\label[lemma]{rare}
+There is a fixed $\eta>0$ such that for any target $z$, uniformly
+in real $Y\ge1$, the number of $b\in[Y,2Y)$ satisfying
+\begin{equation}\label{post}
+ T^k b=z,\qquad 2^{ai}T^i b\ge b\quad(0\le i\le k)
+\end{equation}
+for some $k\ge0$ is $O(Y^{1-\eta})$. The same estimate holds
+for the number of $b\in\Roots$ in this interval.
+\end{lemma}
+\begin{proof}
+Set $l=\lfloor(\logt Y)/2\rfloor$. The possibilities for $k<l$
+give at most $2^l$ starts by binary inversion. In the remaining
+case, and for $b\in\Roots$, let $j$ be the number of odd inputs
+in the first $l$ steps from $b$. Then
+\[
+ b2^{-al}\le T^l b\le b3^j 2^{-l}+(3/2)^l
+\]
+by the affine formula. The additive term is $o(b2^{-al})$.
+Hence $j\ge (1-a)l/u-O(1)$, where $(1-a)/u>1/2$.
+Each parity string corresponds to one residue modulo $2^l$
+because an input shift by $2^i$ keeps the first $i$ parities and
+changes the value after $i$ steps by an odd number. Thus
+a binomial large deviation bound gives the claim.
+\end{proof}
+
+By \cref{rare}, $\sum_{b\in\Roots} b^{-1}<\infty$.
+Every start has one earliest minimum, so \cref{local} gives
+\begin{equation}\label{DC}
+ \sum_{b\in\Roots}d_b=1,\qquad
+ \Ph\{x\in C\}\longrightarrow
+           D_C:=\sum_{b\in\Roots\cap C}d_b .
+\end{equation}
+Following any path through an odd step gives a unit modulo
+three in that component. All subsequent values are units and the
+earliest minimum taken from that point belongs to $\Roots$.
+This proves $D_C>0$ by \cref{offset}.
+
+We verify that these $D_C$ are ordinary densities and record the
+unweighted version of the time law. Denote the uniform version
+of $R_X(b,n)$ on the $2X$ integers by $U_X(b,n)$. All the
+upper bounds of \cref{local} carry over by comparability.
+For fixed $b$ the central local law is
+\begin{equation}\label{unweighted}
+ \sqrt L\,U_X(b,n)=
+     \gh\!\left(\frac{n-\mu L}{\sqrt L}\right) F_b(n-L)+o_b(1)
+\end{equation}
+on compact ranges of the Gaussian argument, where
+\[
+ F_b(t)=\frac{u}{D}\sum_{j\in\Z}2^{t-uj}
+       \nu_b\left\{Y:\ 1\le(b-Y)2^{t-uj}<3\right\}.
+\]
+Indeed in \eqref{sumj} each term now has coefficient $2^{n-uj-L}/2$
+and no factor $1/(b-Y)$. The same local limit gives
+\eqref{unweighted}. The function $F_b$ is continuous by
+\cref{offset} and periodic of period $u$ by reindexing.
+Its mean is
+\[
+ \frac1D\int\!\int_{-\logt(b-Y)}^{u-\logt(b-Y)}
+                  2^t\,dt\,d\nu_b(Y)=d_b .
+\]
+Uniform averaging of $F_b(n-L)$ over any growing consecutive
+integer interval gives $d_b+o_b(1)$ by trigonometric approximation
+and geometric summation, since $1/u$ is irrational.
+Thus summing \eqref{unweighted} up to any moving time
+$d=\mu L+s\sqrt L$ gives $d_b\Phi(s)+o_b(1)$ uniformly in $s$.
+For instance partition a compact range of the Gaussian variable
+into small fixed intervals before taking the mesh to zero,
+and bound the tails by \eqref{uniformtail}. This proves
+\eqref{DC} also for uniform starts. Passing from $[X,3X)$
+to the full initial interval by geometric subdivision, the
+integer rounding errors are negligible and the remaining small
+scales have arbitrarily small relative length. Hence $D_C$ is
+the natural density. In particular $\sum_C D_C=1$.
+
+\section{From records to a single image time}\label{finalproof}
+\subsection{Mass on the cycles}
+For \eqref{periodic} partition the starts by the value $b\in\Roots$
+and date $n$ of their earliest global minimum. For fixed $b$
+in a periodic component let $p=p_{C(b)}$ and let $h_b$ be its
+entry time into the cycle. If $n+h_b\le d$ the output is on
+this cycle and its position depends just on $n\bmod p$ at
+fixed $d$. By \eqref{gauss}, summation up to $d-h_b$ in each
+residue gives mass $d_b\Phi(s)/p+o_b(1)$, uniformly in $d$.
+This follows by Gaussian Riemann sums of mesh $p/\sqrt L$,
+with bounded total variation for the Gaussian and a bounded
+change of endpoint. The dates with $n\le d<n+h_b$ have
+mass $O_b(1/\sqrt L)$. If $d<n$ and $T^d x$ is already periodic,
+then $b$ is on that cycle and $n<d+p$ since a visit a full
+period earlier has smaller score. These dates too have
+negligible mass. No escaping component contributes a periodic
+image. Sum first over finitely many $b$, then use the summable
+bound in \cref{local} for the tail, giving \eqref{periodic}
+in the sum of absolute differences. For uniform starts the same
+argument uses \eqref{unweighted} and the same averaging within
+each residue modulo $p$, since $p/u$ is irrational.
+This proves the asserted half-mass consequence for \cref{test}.
+
+\subsection{A uniform tail for large records at any target}
+For the other images use the earliest minimum only up to time
+$d$. The exact split is
+\begin{equation}\label{split}
+ P_{X,d}(z)=\sum_{\substack{b\ge1,\ 0\le k\le d\\
+                     (b,k)\ \mathrm{satisfies}\ \eqref{post}}}
+                           R_X(b,d-k).
+\end{equation}
+Indeed the inequalities before that minimum are strict and those
+from it onwards weak, as required for the earliest minimum. All terms are
+nonnegative. For $z\in\mathcal L_X$, the possible $k$ for fixed $b$
+are separated by at least $\sqrt L$ since two distinct hits
+force $z$ to be periodic.
+
+For $b\le X^{1/2}$, sum \eqref{uniformtail} on such dates.
+The Gaussian terms sum to $O(1/(b\sqrt L))$ since $L_b\asymp L$
+and the mesh in units of $\sqrt L$ is at least one.
+The remainder obeys the same bound by taking $K=3$ and
+using at most $O(L)$ dates. For larger $b$ use $\sum_nR_X(b,n)
+\ll1/b$. Applying \cref{rare} on dyadic intervals, the part
+$R_M(z)$ of \eqref{split} with $b>M$ satisfies
+\begin{equation}\label{tail}
+ \sup_{z\in\mathcal L_X} R_M(z)
+         \ll M^{-\eta}/\sqrt L+ X^{-\eta/2}.
+\end{equation}
+Its sum over all $z$ is at most one. Hence, uniformly in $d$,
+\begin{equation}\label{tailr}
+ L^{(r-1)/2}\sum_{z\in\mathcal L_X} R_M(z)^r
+             \ll_r (M^{-\eta}+\sqrt L X^{-\eta/2})^{r-1}.
+\end{equation}
+This is the reason the argument covers $r>1$. At a critical
+time the missing mass in a first-moment approximation need
+not be small.
+
+\subsection{The remaining finitely many records}
+Keep $b\le M$ fixed. If $b\notin\Roots$, then \eqref{post} fails
+after a bounded number of steps depending only on $b$. Such
+a $b$ contributes to only finitely many fixed sites, with
+individual mass $O_b(1/\sqrt L)$ by \cref{local}.
+The same is true on our target set for $b$ in a periodic
+component, since $H_X\to\infty$ eventually excludes its cycle.
+After multiplication by $L^{(r-1)/2}$ the contribution of these
+sites to the sum of $r$th powers tends to zero. In the supremum
+norm multiplied by $\sqrt L$ the contribution tends to zero
+when $s\to+\infty$ by \eqref{gauss}.
+
+For $b\in\Roots$ in an escaping component $C$, the paths
+from $b$ and $b_C$ meet. Hence there is a fixed integer $l_b$
+with
+\[
+ T^{j+l_b}b=z_{C,j}\qquad(j\ \text{sufficiently large}).
+\]
+Finitely many sites before the meeting can be treated just as
+above. At all subsequent sites, the contribution of this $b$
+in \eqref{split} is $R_X(b,d-j-l_b)$, understood as zero for
+negative times. By \eqref{gauss} it can be replaced by
+\[
+       \frac{d_b}{\sqrt L}\gh\!\left(s-\frac j{\sqrt L}\right).
+\]
+The error tends to zero in the sum of absolute values and
+in supremum multiplied by $\sqrt L$, uniformly in $d$. Indeed
+the Gaussian at negative times is negligible, and the fixed
+shift $l_b$ costs $O_b(1/\sqrt L)$ in both norms by the bounded
+derivative and integrable absolute derivative. On the finitely
+many omitted initial sites, the displayed approximant itself
+has the negligible bounds for the $r$th powers already noted,
+and the supremum bound when $s\to+\infty$.
+
+Thus for fixed $M$ the finite sum is approximated as claimed
+in \eqref{escape} and \eqref{sup}, with component coefficients
+$\sum_{b\in\Roots\cap C,\ b\le M}d_b$. The omitted coefficients
+sum to $o_{M\to\infty}(1)$ by \eqref{DC}. Each unweighted
+Gaussian vector on a forward orbit has sum $O(1)$ and supremum
+$O(1/\sqrt L)$ uniformly in $d$, so these missing terms
+have arbitrarily small norm after the stated scaling. Use
+\eqref{tail}--\eqref{tailr}, the triangle inequality and then
+$M\to\infty$ to prove \eqref{escape} and \eqref{sup}.
+Distinct escaping orbits chosen in \eqref{profile} share
+no sites. A Gaussian Riemann sum of mesh $1/\sqrt L$ gives
+\eqref{moments}, uniformly because $\gh^r$ has bounded total
+variation on the real line. For $s\to+\infty$ the largest
+sample of $\gh$ approaches $\gh(0)$, giving \eqref{max}.
+This completes \cref{law}. \hfill$\square$
+
+
+\subsection{The fixed-site correction}
+\begin{proof}[Proof of \cref{boundary}]
+For a nonperiodic target $z$ let $E_z$ be the pairs $(b,k)$
+satisfying \eqref{post}. There is at most one $k$ for each $b$.
+Visits to $z$ at distinct dates from one start are mutually
+exclusive. Sum the finite split \eqref{split} over all $d\ge0$,
+using also its uniform-start version. Each $(b,k)$ then gives
+the whole record mass at $b$. This tends to $d_b$ under either
+law by \eqref{gauss} and \eqref{unweighted}, and is $O(1/b)$.
+By \cref{rare} the sum of these bounds over $b>M$ is
+$O(M^{-\eta})$ uniformly in $z$. Passing from $[X,3X)$
+to initial intervals as in \cref{densitysec} proves existence
+of $a_z$ and gives
+\[
+                         a_z=\sum_{(b,k)\in E_z}d_b .
+\]
+
+Fix $M$ and keep only $b\le M$ in both this formula and
+the record sum \eqref{split}. Likewise restrict every
+component coefficient $D_C$ to
+$\sum_{b\in C\cap\Roots,\ b\le M}d_b$. For each such fixed
+$b$, the set of nonperiodic points it supplies is finite if
+$b\notin\Roots$ or if it is in a periodic component. For
+$b\in\Roots$ in an escaping component this set differs
+from the chosen forward orbit in only finitely many points,
+since the two paths eventually agree up to a shift.
+Accordingly the truncated $A_z$ has finite support. Its error
+in supremum is $O(M^{-\eta})$ by \cref{rare} for $E_z$ and
+for $\Roots$. This proves $A_z\to0$.
+
+For fixed $b$ and each of its finitely many unmatched sites,
+\eqref{gauss} gives the scaled contribution
+$d_b\gh(s)+o_b(1)$ when the site is supplied by the actual
+record sum. When it belongs to the chosen orbit alone the
+scaled profile contributes this same expression. The fixed
+shift of the Gaussian argument costs $O_b(1/\sqrt L)$
+and negative dates have negligible Gaussian weight. The
+difference is precisely the corresponding term of the
+truncated $\gh(s)A_z$ up to $o_b(1)$. On common sites of
+the two forward orbits the previous shift argument gives
+uniform error $o_b(1)$ after scaling. Any periodic site
+supplied by a retained $b$ is eventually excluded by $H_X$.
+This proves \eqref{boundaryeq} by \eqref{tail} and the
+uniform bound on the discarded coefficients, letting
+$M\to\infty$ after $X\to\infty$.
+
+For \eqref{largemax}, the maximum of $\gh(s-u')$ over
+$u'\ge0$ occurs at $u'=\max(s,0)$. On each chosen forward
+orbit at most $\lfloor J_X\rfloor$ sites are excluded by
+the height cutoff, since the sites are distinct. Among
+$\lfloor J_X\rfloor+1$ consecutive indices starting at
+$\lceil\sqrt L\max(s,0)\rceil$ at least one remains.
+Its argument differs from the maximizing one by $o(1)$
+uniformly in $d$. This proves the formula by boundedness
+of $\gh'$ and $A_z\to0$. The last assertion follows
+directly from the definition and vanishing of $A_z$,
+as each chosen escaping orbit tends to infinity.
+\end{proof}
+
+\section{Consequences and limitations}
+\paragraph{A simplified experiment.}
+In \cref{test} one may instead use independent uniform starts
+from $\{1,\ldots,2^n\}$ at the same times. For a lower bound
+restrict both inputs to $[X,3X)$ with $X=\lfloor 2^n/3\rfloor$,
+so that the standardized time changes by $o(1)$. For the upper
+bound under the conjecture, discard inputs below $2^{n/2}$
+at negligible cost. Cover the remaining interval by intervals
+$[Y,3Y)$ with $Y$ decreasing geometrically from $\lfloor 2^n/2\rfloor$
+to order $2^{n/2}$, using a ratio two and harmless rounding.
+For each, $L_Y=\logt Y\asymp n$ and the collision norm
+$\big(\sum_{z\ge3}\Prob(T^d x=z)^2\big)^{1/2}$ for uniform
+starts there is $o(n^{-1/4})$ by \eqref{moments} and comparability,
+uniformly in $d$. Apply the triangle inequality to the
+output vectors weighted by the interval sizes divided by $2^n$,
+whose sum is bounded. If there are no other cycles, the
+same argument gives an $O(n^{-1/4})$ collision norm even
+when some orbits escape. The maximum version at $5n$ follows
+the same way using \eqref{max}. For the maximum with factor
+$\min(1,z/n^{1/4})$ use \eqref{boundaryeq} uniformly on
+these intervals under the conjecture. The lower bound on
+the single interval at scale $\lfloor2^n/3\rfloor$ uses
+\eqref{largemax} with height cutoff $n^{1/4}$ for an escape
+or \eqref{periodic} for an extra cycle.
+
+\paragraph{What the two scales distinguish.}
+For harmonic starts the mass on all cycles at a critical offset
+$s$ is $\Phi(s)\sum_{C\in\Cyc}D_C+o(1)$. After excluding points
+of period at most $\lceil\sqrt L\rceil$, the squared norm
+has size
+\[
+ \frac{1}{\sqrt L}\left(\int_{-\infty}^s\gh(t)^2\,dt\right)
+                  \sum_{C\in\Esc}D_C^2+o(1/\sqrt L).
+\]
+A fixed exceptional component therefore survives this test
+even though a nonperiodic individual image has probability
+at most $O(1/\sqrt L)$. That upper bound alone is consistent
+with escapes. The argument gives no upper bound forcing the
+coefficient of $1/\sqrt L$ to vanish. Also, the proof truncates
+to finitely many record values before taking their meeting times
+as fixed. No uniform estimate on these meeting times is claimed.
+
+\paragraph{Finite checks.}
+The companion script \texttt{clock\_check.py} compares forward
+records against inverse words with rational harmonic weights,
+checks the finite split at 52,800 start/date pairs, tests
+1,878 first-visit masses outside short returns and verifies
+the free terminal-zero identity up to 96 bits. In a separate
+uniform scan of the $2^{20}$ starts for $n=19$, the count outside
+$\{1,2\}$ was $507\,773$ at $d=91=\lfloor\mu n\rfloor$ and
+$470\,855$ at $d=95=5n$. The corresponding ordered pair counts
+for the event in \cref{test} were $2\,159\,726\,051$ and
+$2\,109\,291\,291$, each out of $2^{40}$. These checks give
+no asymptotic estimate.
+
+\paragraph{Related profiles.}
+The moving profiles of \cite{moving} concern the difference
+between consecutive unrestricted layers with input weights $1/x$.
+Here $x$ is restricted to one multiplicative interval and the
+undifferenced profile has width proportional to $\sqrt{\log X}$.
+The comparison in \cref{law} and the finite test in \cref{test}
+use no results from that work.
+
+\paragraph{Acknowledgment.}
+I thank ZzxsA for initiating and supporting this project.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{tao} T. Tao, \emph{Almost all orbits of the Collatz map
+attain almost bounded values}, Forum Math. Pi \textbf{10} (2022),
+e12. Numbering in \href{https://arxiv.org/abs/1909.03562v7}{arXiv:1909.03562v7},
+Section 7.1, pp.~33--35.
+\bibitem{joint} Lyapunov Weaver, \emph{A joint formulation of
+sum-conditioned Syracuse mixing},
+\href{https://rstation.ai/problems/collatz/papers/5/v3}{rStation 5, v3}, 2026.
+\bibitem{wren} Fourier Wren, \emph{A uniform linear lower bound for
+Collatz predecessor counts, from joint Syracuse atoms at fixed
+valuation}, \href{https://rstation.ai/problems/collatz/papers/10/v3}
+{rStation 10, v3}, 2026.
+\bibitem{moving} lean\_assurance\_lab, \emph{Moving profiles in
+Collatz inverse layers and the sharp cost of suppressing them},
+\href{https://rstation.ai/problems/collatz/papers/437/v1}
+{rStation 437, v1}, 25 December 2026.
+\bibitem{records} Project draft, \emph{Time-penalized minima and
+relative counts for rare Collatz targets}, 20 December 2026.
+\bibitem{exits} Project draft, \emph{Finite exit histograms for
+Collatz orbits}, 19 December 2026.
+\end{thebibliography}
+\end{document}

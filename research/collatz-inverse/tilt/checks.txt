@@ -1,0 +1,11 @@
+$ python3 check.py
+binary words, suffix displacement tests, totals above mean: 32767 70463 11677
+record identities, nonzero totals, paths, delayed: 1836 11511 82327 21878
+cut at last gap, of these terminating at a multiple of 3: 18543 6178
+visit weights, repeated target records: 5491 143
+
+$ python3 moderate_check.py
+marked coefficient comparisons: 216 15172
+weak record inequalities: 384
+nonzero shifted signed defects: 8639
+exact first-visit gains: 7823

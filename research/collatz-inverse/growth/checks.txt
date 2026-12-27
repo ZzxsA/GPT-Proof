@@ -1,0 +1,32 @@
+$ python3 check.py
+density margin 1/50 > 1/100
+density margin 11/20 > 1/1000
+physical clock comparisons 2016 leaves 27403
+pruned depth 1 extrema 1 2 mean 4/3
+pruned depth 2 extrema 1 3 mean 16/9
+pruned depth 3 extrema 1 4 mean 64/27
+pruned depth 4 extrema 2 6 mean 256/81
+pruned depth 5 extrema 2 8 mean 1024/243
+pruned depth 6 extrema 3 10 mean 4096/729
+pruned depth 7 extrema 4 14 mean 16384/2187
+pruned depth 8 extrema 5 18 mean 65536/6561
+pruned depth 9 extrema 6 24 mean 262144/19683
+pruned depth 10 extrema 9 32 mean 1048576/59049
+two-gap completions 774
+marked completions 88560
+affine words 19530 minimum-block groups 130
+All exact checks passed.
+
+$ python3 information.py
+weights (5, 2, 1, 1) h 1.1490597
+increments 0.000000, 0.866085, 0.953994, 0.976415, 0.986064, 0.995760, 1.005263, 1.012976, 1.020050, 1.025602
+projected rows 165888 distinct encodings 512
+KL sums [0.1372043, 0.13805938] bound 0.27001102
+entropy difference upper 1.10228665
+PASS
+weights (20, 2, 1, 1) h 0.623848
+increments 0.000000, 0.477826, 0.563732, 0.589621, 0.595110, 0.601698, 0.606965, 0.610922, 0.614086, 0.616082
+projected rows 165888 distinct encodings 512
+KL sums [0.02183079, 0.02223577] bound 0.04121937
+entropy difference upper 2.15409315
+PASS

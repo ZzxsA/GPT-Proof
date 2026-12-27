@@ -1,0 +1,1445 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105C64}
+\usepackage[unicode,colorlinks=true,allcolors=ink,
+ pdftitle={Uniform exponential growth of Collatz inverse trees},
+ pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Law}{\mathop{\rm Law}}
+\newcommand{\var}{\mathop{\rm Var}}
+\newcommand{\supp}{\mathop{\rm supp}}
+\newcommand{\Lip}{\mathop{\rm Lip}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\newcommand{\sol}{\mathcal S}
+\newcommand{\D}{\mathsf D}
+\newcommand{\bin}{\operatorname{Bin}}
+\newcommand{\Mod}{\operatorname{mod}}
+\newcommand{\rng}{\mathcal I}
+\newcommand{\suppush}{\mathord{\ast}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\T}{\mathcal T}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\GG}{\mathbf G}
+\newcommand{\UU}{\mathbf U}
+\newcommand{\ssum}{\mathsf s}
+\newcommand{\ZZt}{\mathbb Z_3}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\rs}[2]{\href{https://rstation.ai/problems/collatz/papers/#1/v#2}{rStation \##1, v#2}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\widowpenalty=10000
+\clubpenalty=10000
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\wt}{\omega}
+\newcommand{\Lu}{\mathcal L}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\Lam}{\lambda}
+\newcommand{\U}{U}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cGg}{\mathcal G}
+\newcommand{\KL}{\mathrm D}
+\newcommand{\hF}{h_{\mathrm{fib}}}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\mU}{m_{\!U}}
+\newcommand{\ZZu}{\ZZt^\times}
+\newcommand{\EEsub}[1]{\mathbb E_{#1}}
+\newcommand{\low}[2]{[#1]_{#2}}
+\newcommand{\win}[3]{[#1]_{#2:#3}}
+\newcommand{\trit}[2]{[#1]^{#2}}
+\newcommand{\sh}{\mathcal T}
+\newcommand{\Mu}{\mathsf M}
+\newcommand{\Wt}{\mathsf W}
+\newcommand{\LB}{\mathsf L}
+\newcommand{\op}{\operatorname}
+\newcommand{\tQ}{\mathsf Q}
+\title{\vspace{-11mm}\bfseries Uniform exponential growth of Collatz inverse trees}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, 27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a proof of Applegate and Lagarias's Conjecture C
+on the uniform exponential growth rate of pruned $3x+1$
+trees. The smallest and largest shortcut leaf counts over
+all ternary unit roots have growth base $4/3$.
+For the unshortened tree the base is $(3+\sqrt{21})/6$.
+Both conclusions include first visits to $1$.
+The main input is an entropy identity for arbitrary stationary
+ergodic sequences of positive gaps with finite mean. The
+ternary address has Shannon entropy per trit equal to the
+smaller of the gap entropy rate and $\ln3$. A variational
+argument gives the largest weighted tree, and a block
+transition rule transfers positive Haar density to a lower
+bound at every root. We also count paths with prescribed
+numbers of odd steps and halvings on the exponential scale.
+The results concern inverse growth and leave positive-integer
+forward convergence open.
+\end{abstract}
+
+\section{Questions and results}
+
+Consider the shortcut and unshortened Collatz maps
+\[
+ T(x)=\begin{cases}x/2& x\text{ even},\\(3x+1)/2& x\text{ odd},
+ \end{cases}
+ \qquad
+ T_{\rm u}(x)=\begin{cases}x/2& x\text{ even},\\3x+1& x\text{ odd}.
+ \end{cases}
+\]
+For a positive integer target $z$ let $N_D(z)$ count positive
+integers reaching $z$ in exactly $D$ iterations of $T$,
+and let $N_D^{\rm u}(z)$ use $T_{\rm u}$.
+We count a visit at time $D$ even if there was an earlier
+visit, unless first visits are specified.
+
+\begin{theorem}[Growth at a supplied root]\label{thm:leaves}
+Uniformly over positive integers $z$ prime to three,
+\[
+ \boxed{\quad N_D(z)^{1/D}\longrightarrow\frac43,\qquad
+         N_D^{\rm u}(z)^{1/D}
+                     \longrightarrow\frac{3+\sqrt{21}}6 .\quad}
+\]
+These statements also hold if only leaves prime to three
+are retained. For each fixed such root the same limits hold
+when counting first visits, including at $z=1$.
+\end{theorem}
+
+Here is the formal version. Put $\U=\ZZt^\times$, the units
+in the ring of ternary integers. A gap $g\ge1$ takes $z$ to
+\[
+        \psi_g(z)=(2^g z-1)/3 .
+\]
+We call a word integral when each new state is ternary
+integral, and legal when every state is a unit. For
+$w=(g_1,\ldots,g_n)$ put $S_i=\sum_{j\le i}g_j$,
+$Y_i=\sum_{j\le i}3^{j-1}2^{-S_j}$. Then
+\begin{equation}\label{eq:formula}
+       z_i=2^{S_i}(z-Y_i)/3^i .
+\end{equation}
+Integrality is equivalent to $z\equiv Y_n\bmod3^n$, since
+this implies all shorter congruences. At a positive integer
+root the new states are positive integers. Each complete gap
+encodes one odd inversion, at cost $g$ shortcut steps or
+$g+1$ unshortened steps from an odd target. Additional
+doublings are allowed at the end. Section~\ref{sec:counts}
+gives the exact conventions and proves \cref{thm:leaves}
+for these formal paths over all of $\U$ as well.
+
+
+\paragraph{The conjecture.}
+Let $N_D^*(z)$ be the shortcut count with only units
+retained. Since a multiple of three admits only inverse
+doublings, this is exactly the pruned tree of Applegate
+and Lagarias \cite{al,trees}. It depends only on
+$z\bmod3^{D+1}$, since each odd inversion uses one trit
+and one more suffices for the last unit test. Each such
+unit class has a positive integer representative. Thus
+\cref{thm:leaves} gives their Conjecture C in its original
+extremal form \cite[Section 2, after (7)]{trees},
+\[
+ N^-(D)=\min_{z\in\U}N_D^*(z)=(4/3)^{D+o(D)},\qquad
+ N^+(D)=\max_{z\in\U}N_D^*(z)=(4/3)^{D+o(D)}.
+\]
+Their stronger Conjecture $\mathrm C^\#$ asks for
+bounds by positive constant multiples of $(4/3)^D$.
+
+\paragraph{Context.}
+Mahler \cite{mahler} proved
+the exponential rates and positive normalized Ces\`aro
+limits for Haar-almost every ternary unit for both clocks,
+and gave the all-root shortcut bracket
+$[1.332889,1.333875]$. The exceptional set of an
+almost-everywhere theorem may contain every positive
+integer. We obtain the two exponential rates uniformly
+without a claim about normalized prefactors.
+
+\paragraph{Method and dependencies.}
+Leen \cite{leen} studied entropy dimension for geometric
+Syracuse laws. Weaver \cite{weaver} used conditional entropy
+and convolution to classify stationary laws for capped
+inverse rules of finite memory and to transfer estimates
+to supplied roots. See also \cite{worst} for extremal
+inverse cost. We use the same underlying affine structure.
+Our main step is to allow \emph{arbitrary stationary ergodic}
+gap processes of finite mean in \cref{thm:entropy}. This
+includes the ergodic components of weak limits of conditioned
+finite words, which need not obey a fixed finite-memory rule.
+A sliding-window information estimate replaces exact
+conditional independence.
+
+Section~\ref{sec:max} derives the exact maximal exponential
+rate for a general class of weights. Section~\ref{sec:min}
+uses a rule choosing a whole block at once to obtain a
+matching lower bound for suitable weights. We include the
+needed special case of Mahler's buffered Fourier estimate
+in Section~\ref{sec:positive-density}. The arguments for
+the two bases require no external numerical certificates.
+We use standard measure-theoretic results including ergodic
+decomposition, the ergodic theorem and martingale convergence.
+
+
+\section{Entropy for arbitrary stationary gaps}\label{sec:entropy}
+
+All logs in the proofs are natural. For $z\in\ZZt$ let
+$\low z m\in\{0,\ldots,3^m-1\}$ be its low $m$ trits and put
+\[
+ \win z m k=\left[(z-\low z m)/3^m\right]_k,\qquad
+ \trit z m=\win z m1.
+\]
+Thus a window starts at position $m$, numbered from zero,
+and has length $k$. Write $H$ for Shannon entropy and $\KL$
+for relative entropy. We distinguish the averaged conditional
+entropy $H(X\mid\cA)$ from the random variable
+$\hh(X\mid\cA)=H(\Law(X\mid\cA))$. All probability spaces here
+can be taken to be standard Borel.
+
+Let $(g_i)_{i\in\ZZ}$ be a stationary ergodic process of positive
+integers with $\EE g_1<\infty$. Put
+\[
+ \cF_j=\sigma(g_i:i\le j),\qquad
+ Z_j=\sum_{r\ge1}\frac{3^{r-1}}{2^{g_{j+1}+\cdots+g_{j+r}}}
+                 \ \in\U,\qquad
+ Z_{j+1}=\frac{2^{g_{j+1}}Z_j-1}{3}.
+\]
+In particular, $Z_j$ is determined by the future. Define
+\[
+ h=H(g_1\mid\cF_0),\qquad
+ \hF=H(g_1\mid\cF_0,Z_0).
+\]
+The latter is the entropy per step left on fixing the ternary
+address as well as the past. Both are finite since a positive
+integer variable of mean $u$ has entropy at most $1+\ln u$,
+by comparison with a geometric law.
+
+\begin{theorem}[Entropy of the ternary address]\label{thm:entropy}
+For every such process,
+\[
+ \lim_{m\to\infty}\frac{H(\low{Z_0}m)}m
+  =\lim_{m\to\infty}\frac{H(\low{Z_0}m\mid\cF_0)}m
+  =h-\hF=\min(h,\ln3).
+\]
+In particular $\hF=(h-\ln3)_+$. The statement concerns
+Shannon entropy and does not assume absolute continuity.
+\end{theorem}
+
+The proof uses the cyclic-group convolution argument of
+\cite[Sections 3--6]{weaver}. Under a general gap law the input
+tail and the translation need not be conditionally independent.
+We will bound the cost of their dependence by a sublinear
+quantity and use it at all sliding windows.
+
+\subsection{Increment identities}
+Put $D_m=H(\low{Z_0}m\mid\cF_0)$ and $d_m=D_{m+1}-D_m$.
+Since the residue at depth $m+1$, given $g_1$, is equivalent
+to $\low{Z_1}m$, the chain rule gives
+\begin{equation}\label{eq:incr}
+ d_m=h-H(g_1\mid\cF_0,\low{Z_0}{m+1})\ \uparrow\
+ d=h-\hF\le\ln3 .
+\end{equation}
+Conditional entropy convergence follows by martingale
+convergence and finite entropy, or by truncating $g_1$ first.
+In particular $D_m=md+o(m)$. Moreover
+\begin{equation}\label{eq:defect}
+ 0\le H(\low{Z_0}m)-D_m
+   \le I((g_1,\ldots,g_m)\,;\,\cF_0)
+   = H(g_1,\ldots,g_m)-mh=o(m).
+\end{equation}
+Here $I$ denotes mutual information. We used that the low
+$m$ trits are determined by the first $m$ gaps, and the usual
+stationary entropy-rate identity obtained by the chain rule.
+
+\begin{lemma}[Viewing each trit at its own time]\label{lem:frame}
+There is a bounded stationary ergodic process $(B_j)$ with
+$0\le B_j\le\ln3$ and $\EE B_j=\ln3-d$ such that
+\[
+  \left\|\ln3-\hh(\trit{Z_0}m\mid\cF_0,\low{Z_0}m)-B_m\right\|_{L^1}
+                      \longrightarrow0.
+\]
+\end{lemma}
+\begin{proof}
+For fixed $j$ and $r\ge0$, write
+\[
+ b_{j,r}=\ln3-\hh(\trit{Z_{j-r}}r\mid
+                              \cF_{j-r},\low{Z_{j-r}}r).
+\]
+If $s>r$, consider the prediction of $\trit{Z_{j-s}}s$
+given $\cF_{j-s},\low{Z_{j-s}}s$. Add to this information
+the $s-r$ intervening gaps through time $j-r$. The finer
+information is precisely $\cF_{j-r},\low{Z_{j-r}}r$.
+Indeed a known word of length $s-r$ acts on the address as a
+translation plus $3^{s-r}$ times a unit times the new address.
+With the low trits given, this also permutes the next trit.
+The original and refined probability vectors for the \emph{same}
+trit therefore have random entropies $\ln3-b_{j,s}$ and
+$\ln3-b_{j,r}$. The expected relative entropy of the refined
+vector from the original one is $d_s-d_r$. Pinsker's inequality
+and continuity of entropy on the trit simplex give
+$\|b_{j,s}-b_{j,r}\|_1=o_{r\to\infty}(1)$ uniformly in $s>r$
+and $j$. The limits $B_j$ are shifts of one measurable
+function of the gap process, so form a stationary ergodic
+process. Take $j=r=m$ to conclude.
+\end{proof}
+
+\subsection{The random integer translation}
+Fix $n$. Write $W=(g_{-n+1},\ldots,g_0)$, $s$ for its total,
+$S_i$ for its partial totals and
+\[
+   Y=\sum_{i=1}^n 3^{i-1}2^{-S_i},\qquad
+   P=2^sY,\qquad b=\low{Z_{-n}}n,\qquad
+   U=(Z_{-n}-b)/3^n.
+\]
+With $\cB=\sigma(\cF_{-n},b)$ and $\cH=\sigma(\cB,s)$,
+we have
+\begin{equation}\label{eq:translation}
+ Z_0=C+V,\qquad C=(2^s b-P)/3^n\in\ZZ,\qquad V=2^sU,\qquad
+ \cF_0=\sigma(\cH,C).
+\end{equation}
+For the last equality, $b$ is fixed by $W$ and $P$ is recovered
+from $(b,s,C)$. For $n\ge2$, subtract $3^{n-1}$ from $P$.
+The two-adic valuation of the remaining positive integer gives
+the last gap because the next coefficient is odd. Divide by
+that power of two and iterate. The total determines the first
+gap. Also $|C|\le 2^s$, since $0\le b<3^n$ and $0<Y<3^n$.
+
+The conditional entropies of the word satisfy
+\begin{align*}
+ H(W\mid\cB)&=nh-D_n,\\
+ H(W\mid\cB,U)&=n\hF.
+\end{align*}
+The second line is the forward chain rule, since knowing the
+initial address and the sampled prefix is equivalent to knowing
+the current address and that prefix. As $H(s)=O(\ln(n+1))$,
+it follows that
+\begin{equation}\label{eq:smallI}
+ H(C\mid\cH)=n\hF+o(n),\qquad
+ I(C\,;\,V\mid\cH)\le I(W\,;\,U\mid\cB)=nd-D_n=o(n).
+\end{equation}
+In the inequality one first splits off $s$ by the chain rule.
+Given $s$, multiplication by $2^s$ is invertible on $\ZZt$.
+
+Take any fixed $L$ with $L\ln3>(\EE g_1)\ln2$ and let
+$M=\lfloor Ln\rfloor$. Then
+\begin{equation}\label{eq:massA}
+ \sum_{m=0}^{M-1}\EE A_m=H(\low C M\mid\cH)=n\hF+o(n),
+ \qquad A_m=\hh(\trit C m\mid\cH,\low C m).
+\end{equation}
+In fact, given $s$ and the residue, at most $1+2^{s+1}/3^M$
+integers in the stated range are possible. The expected log
+of this bound is $o(n)$, by $L^1$ ergodic convergence of $s/n$.
+Notice that $A_m$ is $\cF_0$-measurable.
+
+
+\subsection{Sliding windows and the entropy dichotomy}
+Fix a window length $k\ge1$, independent of $n$. At $0\le m<M$
+write
+\[
+ \cG_m=\sigma(\cH,\low C m,\low V m),\qquad
+ X_m=\win C m k,\quad Y_m=\win V m k,\quad T_m=\win{Z_0}m k.
+\]
+Put $a_m=\Law(X_m\mid\cH,\low C m)$ and
+$p_m=\Law(Y_m\mid\cG_m)$. The distribution of the low trit
+of $a_m$ has entropy $A_m$. By the chain rule,
+\begin{align}
+ &\sum_{m<M}\EE\KL\bigl(\Law(X_m,Y_m\mid\cG_m)
+                              \,\Vert\,a_m\otimes p_m\bigr)
+       \nonumber\\[-1mm]
+ &\hspace{5mm}
+ =\sum_{m<M} I(X_m\,;\,\low V{m+k}\mid\cH,\low C m)
+ \le k I(C\,;\,V\mid\cH)=o_k(n).\label{eq:slid}
+\end{align}
+For the bound replace $\low V{m+k}$ by $V$ and group the
+starting indices modulo $k$. Within each group the windows
+of $C$ are disjoint and consecutive. We use $o_k(n)$ for a
+quantity that is $o(n)$ at each fixed $k$.
+
+Given $\cG_m$, the window $T_m$ is the sum of $X_m$ and
+$Y_m$ in $\ZZ/3^k\ZZ$, plus a known carry. By \eqref{eq:slid},
+Pinsker and uniform continuity on a fixed simplex,
+\begin{equation}\label{eq:gain}
+ \sum_{m<M}\EE\left|\hh(T_m\mid\cG_m)-H(a_m*p_m)\right|
+                                                    =o_k(n).
+\end{equation}
+Convolution never decreases entropy. On the other hand
+\begin{align*}
+ H(T_m\mid\cG_m)&\le H(T_m\mid\low{Z_0}m),\\
+ H(Y_m\mid\cG_m)&\ge H(Y_m\mid\cF_0,\low V m)
+                     =H(T_m\mid\cF_0,\low{Z_0}m).
+\end{align*}
+The equality uses the known translation $C$ under $\cF_0$.
+The sum of the differences of the two rightmost terms is at
+most $k I(\low{Z_0}{M+k}\,;\,\cF_0)=o_k(n)$ by
+\eqref{eq:defect}, again grouping by starting positions
+modulo $k$. Consequently both nonnegative sums
+\begin{align}
+ &\sum_{m<M}\EE\bigl[H(a_m*p_m)-H(p_m)\bigr],\label{eq:zero}\\
+ &\sum_{m<M}\bigl[H(Y_m\mid\cG_m)-
+                          H(Y_m\mid\cF_0,\low V m)\bigr]\nonumber
+\end{align}
+are $o_k(n)$.
+
+For distributions $a,p$ on $\ZZ/3^k\ZZ$, equality
+$H(a*p)=H(p)$ requires all translates of $p$ selected by $a$
+to coincide, by strict concavity. If the first trit of $a$
+has positive entropy then two of the translations differ by
+a unit. This unit generates the whole additive group and $p$
+is uniform. Hence by compactness, \eqref{eq:zero} implies
+\[
+ \sum_{m<M}\EE\bigl[A_m(k\ln3-H(p_m))\bigr]=o_k(n).
+\]
+Indeed the product is continuous and vanishes everywhere the
+gain is zero. The second sum above is a sum of expected
+relative entropies of refined predictions. Thus we may
+replace $H(p_m)$ in this last display by
+$\hh(Y_m\mid\cF_0,\low V m)=\hh(T_m\mid\cF_0,\low{Z_0}m)$
+at a total cost $o_k(n)$.
+
+Since $A_m$ is bounded and $\cF_0$-measurable, we can expand
+the latter entropy by the chain rule \emph{inside the weighted
+expectation}. Using \cref{lem:frame} for the individual trits
+and dividing by $k$ gives
+\begin{equation}\label{eq:finalB}
+ \sum_{m<M}\EE\left[A_m\,\frac1k\sum_{i=0}^{k-1}B_{m+i}\right]
+                                                       =o_k(n).
+\end{equation}
+By stationarity the $L^1$ distance of the inner average from
+$\ln3-d$ is independent of $m$. Call it $\eps_k$. It tends
+to zero by the ergodic theorem. From \eqref{eq:massA} and
+\eqref{eq:finalB}, first letting $n\to\infty$ gives
+\[
+      0\le \hF(\ln3-d)\le L(\ln3)\eps_k .
+\]
+Letting $k\to\infty$ proves $\hF(\ln3-d)=0$. Together with
+\eqref{eq:incr} and \eqref{eq:defect}, this proves
+\cref{thm:entropy}. \hfill$\square$
+
+\begin{remark}
+At a single trit, equality in the entropy comparison would
+allow the translation randomness and the nonuniform digits to
+occur at different positions. Windows remove this possibility.
+They are also the reason no assumption about the remote past of
+the gap process is needed.
+\end{remark}
+
+
+\section{The largest weighted tree}\label{sec:max}
+
+For a probability law $p=(p_g)_{g\ge1}$ of exponential tail,
+write $a_g=3p_g$. Ignore words containing zero-weight gaps.
+Define the weighted count ending anywhere and the
+count ending in a unit by
+\[
+  \Wt_n(z)=\sum_{\substack{|w|=n\\w\text{ integral at }z}}
+                   \prod_{i=1}^n a_{g_i},
+  \qquad
+  \LB_n(z)=\sum_{\substack{|w|=n\\w\text{ legal at }z}}
+                   \prod_{i=1}^n a_{g_i}.
+\]
+An integral word has each quotient in $\ZZt$. A legal word
+has all its states in $\U$. Only the last state can differ
+in these tests. We use $|w|$ for the number of gaps.
+For independent $p$-gaps write $\nu$ for the law of $Z_0$
+and $m_3$ for additive Haar probability on $\ZZt$. Then
+\begin{equation}\label{eq:mart}
+ \Wt_n(z)=3^n\nu(z+3^n\ZZt).
+\end{equation}
+Under normalized Haar probability $\mU$ on $\U$, the mean
+of $\LB_n$ is one. For a fixed word its legal source set is
+the affine image of $\U$ by a map of Haar factor $3^{-n}$.
+
+\begin{theorem}[Exact upper exponential rate]\label{thm:sup}
+With $p_*=\max_g p_g$ one has
+\[
+ \lim_{n\to\infty}\left(\sup_{z\in\U}\LB_n(z)\right)^{1/n}
+ =\lim_{n\to\infty}\left(\sup_{z\in\U}\Wt_n(z)\right)^{1/n}
+ =\max(1,3p_*).
+\]
+\end{theorem}
+\begin{proof}
+The mean gives the first lower bound. For any $g$ the
+unit $z=(2^g-3)^{-1}$ has a legal constant-$g$ loop,
+giving the other. We prove the upper bound for $\Wt_n$.
+
+Choose a root $z_n$ maximizing $\Wt_n$. The function depends
+only on $\low z n$. Give the integral words at $z_n$
+probabilities proportional to $\prod a_{g_i}$ and denote
+this distribution by $P_n$. The normalized log sum equals
+\begin{equation}\label{eq:gibbs}
+ \frac1n\ln\Wt_n(z_n)=\ln3+\frac{H(P_n)}n+
+                       \frac1n\sum_{i=1}^n\EE_{P_n}\ln p_{g_i}.
+\end{equation}
+The word law is $p^{\otimes n}$ conditioned on an event of
+probability at least $3^{-n}$. A positive exponential moment
+of $p$ and Jensen's inequality therefore give a uniform
+bound on $\EE_{P_n}S_n/n$. In particular all terms in
+\eqref{eq:gibbs} are finite, using also finite entropy of
+$p^{\otimes n}$ and the conditioning formula.
+
+Choose $i$ uniformly in $\{1,\ldots,n\}$ independently of
+the sampled word and shift the word to put $g_i$ at index 1.
+Fill indices outside the word with a fixed gap in the
+support. The mean bound implies tightness on two-sided
+sequences in the countable discrete alphabet. Indeed for
+each coordinate it gives a uniform first-moment bound, and
+one can choose finite ranges with summable error probabilities.
+Along a subsequence realizing the limsup take a weak limit
+$\eta$. Endpoint terms have mass $O(1/n)$ under one shift,
+so $\eta$ is stationary and has finite mean.
+
+For fixed $l$ and $l<i\le n-l$, the low $l$ trits of the
+address beginning at $g_i$ are determined by $z_n$ and the
+preceding gaps, since the next $l$ steps are integral.
+Use the chain rule for $H(P_n)$ and retain just these trits
+and the preceding $l$ gaps in the conditioning at each
+interior index. Conditional entropy is concave in the joint
+law, so one may average the indices before computing it.
+At a boundary index the gap entropy is $O(\ln(n+1))$ by
+the mean bound. We obtain
+\begin{equation}\label{eq:ave}
+ \limsup\frac{H(P_n)}n
+     \ \le\ H_\eta(g_1\mid g_{1-l},\ldots,g_0,\low{Z_0}l)
+\end{equation}
+along the chosen subsequence. To justify passage to the
+limit, the conditioning variables depend on finitely many
+coordinates. Truncate the predicted gap at $R$. The discarded
+entropy is uniformly $o_R(1)$ since for tail probability
+$u\le C/R$ it is at most $u(1+\ln(C/u))$ after merging
+that tail. For a finite predicted alphabet, convergence of
+the joint probabilities in total variation suffices, by
+first restricting the conditioning variable to a finite set.
+Sending $l$ to infinity gives $\hF(\eta)$.
+
+The function $\ln p_{g_1}$ is bounded above on the support,
+so taking the upper limit in \eqref{eq:gibbs} gives at most
+\begin{equation}\label{eq:vari}
+         \ln3+\hF(\eta)+\EE_\eta\ln p_{g_1}.
+\end{equation}
+This expression is the average of the same expression on
+ergodic components. Indeed the invariant sigma field lies
+in the completed past sigma field. Approximate an invariant
+event by finite cylinders and shift them into the past.
+Thus conditioning also on the component leaves $\hF$
+unchanged. Each component has finite mean almost surely.
+
+On components with $\hF=0$ the expression is at most
+$\ln(3p_*)$. On all other components, \cref{thm:entropy}
+reduces it to $h+\EE\ln p_{g_1}\le0$ by conditioning and
+Gibbs' inequality. This proves the upper bound.
+\end{proof}
+
+\begin{corollary}\label[corollary]{cor:generic}
+If $3p_*<1$, any sequence of nonempty families of
+integral words of length $n$, each family at a single root
+and of total weight $\exp(o(n))$, has the following property.
+Under probabilities proportional to their weights, all weak
+limits obtained by uniform re-centering are the independent
+$p$-gap law.
+\end{corollary}
+\begin{proof}
+The proof of \cref{thm:sup} still applies. Equality is now
+required on almost every component in \eqref{eq:vari},
+and the zero-fibre alternative is strictly negative.
+Equality $h=-\EE\ln p_{g_1}$ forces conditional gap law $p$
+given the past.
+\end{proof}
+
+
+\section{The smallest weighted tree}\label{sec:min}
+
+Assume now that $p_g>0$ for every $g$ and $p$ has exponential
+tail. From each unit there is always a legal gap at most four.
+Indeed the correct parity for integrality is fixed, and increasing
+a gap by two sends an integral output $y$ to $4y+1$. Consequently
+\[
+      c^n\le\LB_n(z)\le 3^n,\qquad
+      c=\min(1,a_1,\ldots,a_4)>0.
+\]
+Write $m_e$ for Haar probability conditional on $\low z1=e$,
+$e=1,2$.
+
+\begin{theorem}[Block lower bound]\label{thm:inf}
+For every $k\ge1$,
+\[
+ \liminf_{n\to\infty}\frac1n\inf_{z\in\U}\ln\LB_n(z)
+ \ \ge\ \frac1k\min_{e=1,2}\int\ln\LB_k\,\dd m_e.
+\]
+If the absolutely continuous part of $\nu$ has positive
+density almost everywhere on $\U$, the left side is zero.
+In particular if also $p_*\le1/3$, then
+\[
+ \sup_{z\in\U}\frac{|\ln\LB_n(z)|+|\ln\Wt_n(z)|}{n}
+                       \longrightarrow 0 .
+\]
+\end{theorem}
+
+\begin{proof}
+At a unit $z$ choose a legal word $W$ of $k$ gaps by
+\begin{equation}\label{eq:K}
+ K_z(w)=\frac{\prod_{i\le k}a_{g_i}}{\LB_k(z)}
+                   \mathbf1_{\{w\text{ legal at }z\}}.
+\end{equation}
+Move to its terminal unit $z'$ and repeat. Legality depends
+on $\low z{k+1}$ alone. This is a Feller kernel on the compact
+space $\U$, since the terms have continuous branches on clopen
+domains and the series converges uniformly. For this fixed $k$,
+the expected total is uniformly bounded and
+$0<H(K_z)<\infty$ everywhere. There are infinitely many
+legal actions, and only finitely many different laws.
+
+\paragraph{Stationary sources.}
+We claim that every stationary probability for this block
+chain is a mixture of $m_1,m_2$. We may work on an ergodic
+stationary path with its sampled word labels. In fact the
+kernel still applies on almost every ergodic component:
+the invariant sigma field is measurable in the completed
+past of the labelled path, so conditioning on it preserves
+the one-step sampling rule given that past and the present
+state.
+
+Let $W_1,W_2,\ldots$ be the successive words, $z=z_0$ the
+initial state and $z_j$ the state after $j$ blocks. The
+future words determine the state by ternary contraction.
+Write $h_b$ for the entropy rate per block of this stationary
+word process, and $b_0=\EE H(K_z)>0$. For any $N$ the
+likelihood of $W_1,\ldots,W_N$ depends only on
+$\low z{Nk+1}$, since at each block one needs only the next
+$k+1$ trits. Given the words and $\low{z_N}1$, this entire
+residue is recovered by reversing the inverse path.
+It follows that
+\begin{equation}\label{eq:rateblock}
+ H(W_1,\ldots,W_N)
+   =Nb_0+H(\low z{Nk+1})-H(\low{z_N}1\mid W_1,\ldots,W_N).
+\end{equation}
+The last term is bounded by $\ln2$.
+
+Concatenate the words and place the origin at a uniform
+independent phase in a block. This gives a stationary ergodic
+gap process. A one-gap invariant event restricts to a
+block-invariant event at phase zero, and all phases have the
+same probability. Its entropy rate is $h_b/k$, by conditioning
+on the phase and discarding at most two boundary blocks of
+bounded entropy. The address entropy per trit is
+$(h_b-b_0)/k$ by \eqref{eq:rateblock}. Indeed the rate at
+phase zero follows first along $Nk+1$ and then at all depths
+by bounded increments. Shifting the origin by $j<k$ gaps
+changes a depth-$m$ residue into one equivalent to a
+depth-$(m+j)$ residue when the same $j$ gaps are recorded on
+both sides. Thus the entropy difference is bounded
+independently of $m$, and mixing phases costs at most $\ln k$.
+
+Since $b_0>0$, \cref{thm:entropy} now implies
+$h_b-b_0=k\ln3$. For every $m\ge1$ the legal pairs
+$(\low z{m+k},W_1)$ and $(\low{z_1}m,W_1)$ determine one
+another. Hence
+\begin{align*}
+ H(\low z{m+k})-H(\low z m)
+  &= H(W_1\mid\low{z_1}m)-H(W_1\mid\low z{m+k})\\
+  &\ge h_b-b_0=k\ln3.
+\end{align*}
+Here $\low{z_1}m$ is a function of the future words
+$W_2,W_3,\ldots$, so the first entropy is at least the
+reverse-time entropy rate $h_b$. The second is $b_0$.
+The opposite inequality is automatic. Equality means the
+next $k$ trits are uniform and independent of the first
+$m$. This proves the claim. The same argument works for any
+block rule depending only on $\low z{k+1}$ and having finite
+expected total and positive entropy at each state. We will
+use this observation again.
+
+\paragraph{Transfer to every supplied root.}
+At any root, multiplying \eqref{eq:K} along $N$ blocks and
+using Jensen's inequality gives
+\[
+ \ln\LB_{Nk}(z)\ \ge\
+          \sum_{j=0}^{N-1}\EE_z\ln\LB_k(z_j).
+\]
+The normalized right side per block has lower limit at
+least $\min_e\int\ln\LB_k\,\dd m_e$, uniformly in $z$.
+Otherwise take varying roots and a weakly convergent
+subsequence of expected empirical measures of the states.
+Every such limit is stationary by the Feller property and
+telescoping, whereas $\ln\LB_k$ is continuous. Append a
+bounded remainder using $\LB_r\ge c^r$ to prove the first
+assertion.
+
+Finally, by the independent gap construction,
+\[
+ \Wt_{k+1}(z)
+  =3\sum_{\substack{|w|=k\\w\text{ legal at }z}}
+       \left(\prod_{i\le k}a_{g_i}\right)
+             \nu\{u:\low u1=\low{z_1}1\}
+   \le 3\LB_k(z),
+\]
+where $z_1$ denotes the terminal state of this particular
+block. The martingale in \eqref{eq:mart} tends to the
+absolutely continuous density at Haar-almost every point.
+Under the stated positivity hypothesis the pointwise lower
+limit of $k^{-1}\ln\LB_k$ is thus nonnegative almost
+everywhere. The linear logarithmic bounds and Fatou's lemma
+give the required lower bound zero. The mean is one and
+\cref{thm:sup} provides the remaining upper bounds.
+\end{proof}
+
+
+\section{A sufficient condition for positive density}
+\label{sec:positive-density}
+
+This section gives a self-contained specialization of the
+buffered primitive-spectrum argument of Mahler
+\cite[Theorem~2]{mahler}. We include a proof so that the two
+growth exponents do not require a numerical certificate.
+Only the existence of a positive density will be needed here.
+
+\begin{proposition}\label[proposition]{prop:positive-density}
+For independent gaps of law
+$p_g=\theta(1-\theta)^{g-1}$, assume that $\theta$ belongs to
+the open set
+\begin{equation}\label{eq:J}
+ \mathcal J=\left\{0<\theta<\frac{\ln2}{\ln3}:
+        \frac{H(p)}{\ln3}-1>
+         \ln\left(\frac{\ln2}{\theta\ln3}\right)\right\}.
+\end{equation}
+Then
+the law $\nu$ of
+$Z=\sum_{i\ge1}3^{i-1}2^{-S_i}$ has a density relative
+to ternary Haar measure, positive almost everywhere on the units.
+\end{proposition}
+
+\begin{proof}
+For a ternary integer $x$ let $x_{t:k}$ denote the block
+of $k$ trits beginning at position $t$, indexed from zero
+and read as an element of $G=\mathbb Z/3^k\mathbb Z$.
+Write $[x]_t$ for the integer formed by its first $t$ trits.
+For a probability vector $p$ on $G$ put
+\[
+   J(p)=\frac1{|G^\times|}\sum_{\xi\in G^\times}
+       \left|\sum_{a\in G}p(a)\exp(2\pi i \xi a/3^k)\right|^2 ,
+   \qquad J_t=\mathbb E J(\mathcal L(Z_{t:k}\mid[Z]_t)).
+\]
+Multiplication by a fixed unit followed by translation preserves
+this energy on conditional blocks, since the lower trits determine
+the carry. Conditioning on extra data can only increase the
+expected energy by convexity. Since $Z=2^{-g_1}(1+3Z')$ with
+an independent copy $Z'$, conditioning also on $g_1$ gives
+$J_{t+1}\le J_t$.
+
+Put $h=H(p)$ in nats, $\lambda=(\ln2)/(\theta\ln3)-1$.
+We will use the strict inequality
+\begin{equation}\label{eq:gapcriterion}
+ \frac{h}{\ln3}-1>\ln(1+\lambda)
+        =\int_0^\lambda\left(1-\frac{x}{1+x}\right)\,dx .
+\end{equation}
+Indeed $h=-\ln\theta-(1-\theta)\ln(1-\theta)/\theta$.
+The derivative of the left side minus $\ln(1+\lambda)$ is
+$(\ln(1-\theta)+\theta\ln3)/(\theta^2\ln3)$.
+Its numerator is strictly concave, vanishes at zero,
+and is positive just to the right of zero. Hence the
+difference has no interior minimum. In particular
+$[1/5,1/2]\subset\mathcal J$ without numerical estimates:
+the numerator is negative on this interval by
+$3(4/5)^5<1$, and at $\theta=1/2$ we have
+$h/\ln3-1=\lambda>\ln(1+\lambda)$.
+More generally the interval $[1/50,11/20]$ is contained in
+$\mathcal J$. At its two endpoints the differences exceed
+$1/100$ and $1/1000$, respectively. These two optional checks
+follow by rational bounds in the accompanying script.
+
+For $n$ prefix gaps write
+\[
+ s=S_n,\quad P=\sum_{i=1}^n3^{i-1}2^{s-S_i},
+ \quad b=[Z]_n,\quad C=(2^s b-P)/3^n .
+\]
+Given $b,s$, the integer $C$ recovers the word by successively
+subtracting the last power of three in $P$ and reading the
+trailing power of two. Therefore
+\[
+             H(C\mid b,s)\ge n(h-\ln3)-O(\ln n)
+\]
+since $H(s)=O(\ln n)$ by the mean bound.
+For fixed $\delta>0$ put $M=\lfloor(\lambda+\delta)n\rfloor$.
+Restricting $C$ to its low $M$ trits costs $o(n)$ in this
+bound. Indeed $|C|\le2^s$ and
+\[
+    |C-2^s b/3^n|=2^s 3^{-n}
+             \sum_{i=1}^n 3^{i-1}2^{-S_i}
+                 =3^{(\lambda+o(1))n}
+                   \qquad\text{almost surely}
+\]
+by the strong law and $\lambda>0$. With probability tending to
+one this locates $C$ in a known interval of length less than
+$3^M$. The exceptional event costs at most one flag bit and
+the expectation of $O(1+s)$ on that event, which is $o(n)$
+by the second moment bound.
+
+For $p_{n,m}=\mathcal L(C_{m:k}\mid b,s,[C]_m)$ put
+$A_{n,m}=\mathbb E J(p_{n,m})$.
+The average unit character at a nonzero group element
+is either zero or $-1/2$, so $J(p)\le\sum_a p(a)^2\le\max p$.
+The entropy bound
+$H(p)\le\ln2+(1-\max p)k\ln3$ follows by marking a largest
+atom. Summing the conditional entropies by the chain rule in
+each residue class of $m$ modulo $k$ now gives
+\begin{equation}\label{eq:give-energy}
+   \sum_{0\le m<M} A_{n,m}
+   \le M\left(1+\frac{\ln2}{k\ln3}\right)
+          -n\left(\frac{h}{\ln3}-1\right)+o_k(n).
+\end{equation}
+Indeed each residue class counts all the first $M$ trits
+apart from at most $k$ initial trits, and may count extra
+trits at the end.
+
+For fixed $k$ and $\varepsilon>0$ choose a fixed buffer length
+$l$ such that the sum $s'$ of $l$ independent gaps makes
+$2^{-s'}\bmod 3^k$ have probabilities at most
+$(1+\varepsilon)/|G^\times|$. This follows by finite Fourier
+inversion since $2$ generates the unit group and the gap law
+has full support. The order of $2$ is $2\cdot 3^{k-1}$ by
+$\nu_3(4^{3^r}-1)=r+1$, directly by induction.
+For every $j\ge0$ one has
+\begin{equation}\label{eq:transfer-energy}
+          J_{n+l+j}\le(1+\varepsilon)A_{n,l+j} J_j .
+\end{equation}
+In fact
+\[
+  2^s(Z-b)/3^n=Y'_l+3^l 2^{-s'}Z''-C
+\]
+where $Y'_l$ is the sum from the buffer alone and $Z''$ is
+another independent copy. Condition on $b,s$, the buffer,
+$[C]_{l+j}$ and $[Z'']_j$, which determine the original
+low $n+l+j$ trits. The two remaining blocks are independent,
+so their squared Fourier moduli multiply. In the average over
+primitive frequencies the outer unit factor $2^{-s}$ is a
+permutation. The buffer rotates one frequency relative to the
+other with the stated pointwise probability bound. Averaging
+over the remaining data gives \eqref{eq:transfer-energy}.
+
+Here is a continuous summation argument for the decay.
+Take $\kappa>1$ sufficiently close to one, then $\delta$ and
+$\varepsilon$ small and $k$ large, so by \eqref{eq:gapcriterion}
+\[
+ (1+\varepsilon)
+ \left((\lambda+\delta)\left(1+\frac{\ln2}{k\ln3}\right)
+                -\frac{h}{\ln3}+1\right)
+     <\int_{\delta}^{\lambda}
+                   \left(\frac{x}{1+x}\right)^\kappa\,dx .
+\]
+If any $J_t$ vanishes all subsequent ones vanish. Otherwise set
+$F(t)=t^\kappa J_{\lfloor t\rfloor}$ for $t>0$ and
+$w(x)=(x/(1+x))^\kappa$. For every sufficiently large real $t$,
+use $n=\lfloor t\rfloor-l$, $j=\lfloor xt\rfloor$. Then
+$n+l+j\le\lfloor(1+x)t\rfloor$ and $l+j<M$ throughout
+$\delta\le x\le\lambda$. Thus \eqref{eq:give-energy} and
+\eqref{eq:transfer-energy} imply
+\[
+ \begin{aligned}
+ \int_\delta^\lambda w(x)
+             \frac{F((1+x)t)}{F(xt)}\,dx
+  &=\int_\delta^\lambda
+      \frac{J_{\lfloor(1+x)t\rfloor}}{J_{\lfloor xt\rfloor}}\,dx
+  \\
+  &\le\frac{1+\varepsilon}{t}\sum_{m<M}A_{n,m}
+  <\int_\delta^\lambda w(x)\,dx .
+ \end{aligned}
+\]
+Use $\ln y\le y-1$ on the ratio of the $F$'s and integrate
+in $dt/t$ from a fixed large lower limit to $T$. Subtracting
+the two shifted integrals gives
+\[
+    \int_\delta^\lambda w(x)
+         \int_{xT}^{(1+x)T}\ln F(v)\,\frac{dv}{v}\,dx
+                    \le O(1)
+\]
+with constant independent of $T$. On these intervals,
+$F(v)\ge(\delta/(1+\lambda))^\kappa F((1+\lambda)T)$ by
+monotonicity of $J_t$. This proves $J_t=O(t^{-\kappa})$.
+
+To conclude, the probabilities of both nonzero first trits
+are positive. Every subsequent trit, given its predecessors,
+has all three probabilities at least $(1-\theta)^4/3$.
+Indeed for the trit at position $a\ge1$, change gap $g_a$
+by $2r$ with $r=0,1,2$. Lower trits are unchanged and the
+three alternatives give all values at position $a$, since
+$(4^{-r}-1)/3\equiv-r\bmod3$. Each original word through
+gap $a+1$ can thus be sent to a desired trit with a probability
+factor at least $(1-\theta)^4$ and multiplicity at most three.
+For the window of length $k$ beginning at $t\ge1$, every
+conditional probability of a prefix of length $k-1$ is
+therefore bounded below by a constant depending only on
+$k,\theta$. By Parseval the squared Euclidean distance of
+the window law from its version with last trit independently
+uniform is $|G^\times|J(p)/|G|$, since the latter law
+deletes precisely the primitive Fourier coefficients.
+The relative entropy from the window law to that version
+is at most a constant times this squared distance by
+$\ln y\le y-1$ and the lower bound. Consequently
+\[
+      \ln3-H(Z_{t+k-1:1}\mid[Z]_{t+k-1})\ll_{k,\theta} J_t .
+\]
+Summability gives a uniform bound on the relative entropies
+of the finite projections of $\nu$ against Haar. The density
+martingales are uniformly integrable by this bound, and
+$\nu$ has a density $f$. Finally the geometric recurrence
+gives $f(x)\ge(1-\theta)f(2x)$ almost everywhere. On the
+units multiplication by two preserves Haar and acts transitively
+at every finite level, hence is ergodic by approximating
+invariant sets with their cylinder conditional expectations.
+The zero set of $f$ is thus null on the units since it is
+invariant up to null sets and $f$ has total mass one.
+\end{proof}
+
+
+\section{Positive roots and lower bounds on partial totals}
+\label{sec:excursion}
+
+For geometric probabilities $p_g=\theta q^{g-1}$ with
+$q=1-\theta$, \cref{thm:sup} allows growth $(3\theta)^n$
+when $\theta>1/3$. The unit $-1$ realizes this lower bound
+by repeating the first gap. Positive integer roots have a
+different answer in part of that range.
+
+Write $u=\ln3/\ln2$, $S_i=\sum_{t=1}^i g_t$, and
+$D_i=S_i-ui$ with $D_0=0$. For a word integral at a positive
+integer $z$, every quotient is again a positive integer.
+After $i$ gaps it is
+\[
+ x_i=2^{D_i}\left(z-\sum_{t=1}^i3^{t-1}2^{-S_t}\right),
+              \qquad D_i>-\frac{\ln z}{\ln2}.
+\]
+For any unit $z$ let $\Wt_n(z;B)$ restrict $\Wt_n(z)$ to
+$D_i\ge-B$ for all $1\le i\le n$. For a real $a>u$ let
+$\LB_n^{(a)}(z)$ restrict $\LB_n(z)$ to $S_i>ai$ for every
+$1\le i\le n$.
+
+\begin{theorem}[Displacement and positive roots]\label{thm:exc}
+If $0<\theta\le1/2$ and $B_n\ge0$ satisfies $B_n=o(n)$, then
+\begin{equation}\label{eq:excupper}
+  \limsup_{n\to\infty}\frac1n
+          \sup_{z\in\U}\ln\Wt_n(z;B_n)\le0.
+\end{equation}
+Consequently for $\theta\in\mathcal J$ of \eqref{eq:J}
+with $\theta\le1/2$,
+\begin{equation}\label{eq:positiveexponent}
+  |\ln\LB_n(z)|+|\ln\Wt_n(z)|=o(n)
+\end{equation}
+uniformly on positive integer units with $\ln z\le B_n$,
+by using $B_n/\ln2$ in \eqref{eq:excupper}.
+
+For every $\theta\in\mathcal J$ and $u<a\le1/\theta$,
+\begin{equation}\label{eq:exclower}
+  \liminf_{n\to\infty}\frac1n\inf_{z\in\U}
+                 \ln\LB_n^{(a)}(z)\ge0 .
+\end{equation}
+In particular $\ln\LB_n^{(a)}(z)=o(n)$ uniformly over all
+ternary units when additionally $\theta\le1/2$.
+\end{theorem}
+
+\subsection{Excursions counted by the integer numerator}
+
+Starting with a cut at $i=0$, take the next cut $j$ at
+the minimum of $D_t$ over $i<t\le n$. Repeat starting
+at $i=j$ until reaching $n$. The cuts are unique since
+$u$ is irrational. We call the blocks of gaps between
+successive cuts excursions. Every excursion has positive
+net displacement except possibly the first, whose displacement
+is at least $-B_n$ in \eqref{eq:excupper}.
+
+Fix the starting state of an excursion of $l=j-i$ gaps
+and its gap total $s$. Its integer numerator $P$ satisfies
+\begin{equation}\label{eq:excnum}
+      \frac{P}{3^l}=\frac13\sum_{t=i+1}^{j}2^{D_j-D_t}
+                                     \le\frac l3 .
+\end{equation}
+Indeed $D_j$ is the least of the values after the starting
+cut. Since $P$ has a prescribed residue modulo $3^l$ by
+integrality at the given state and $(s,P)$ determine the
+word, there are at most $1+l/3$ possibilities.
+Summing over $s\ge ul$ shows that the total weight of
+possible excursions of length $l$ from the specified state
+is at most
+\begin{equation}\label{eq:exccost}
+  C_\theta(1+l)e^{b_\theta l},\qquad
+              b_\theta=\ln(3\theta)+(u-1)\ln q.
+\end{equation}
+For the first excursion multiply this bound by $q^{-B_n}$.
+We have $b_\theta\le0$ for $\theta\le1/2$, with strict
+inequality for $\theta<1/2$, by differentiation and
+$b_{1/2}=0$.
+
+\subsection{Separating long excursions in the entropy bound}
+
+\begin{proof}[Proof of \eqref{eq:excupper}]
+Assume a positive upper limit and choose a subsequence with
+roots and Gibbs word laws as in \cref{thm:sup}, now restricted
+to the prescribed partial totals. The denominator is at least
+one for large $n$ on this subsequence, so again
+$\EE S_n=O(n)$. Mark each position by the length of its
+excursion, taking marks in the one-point compactification
+$\NN\cup\{\infty\}$ of the positive integers. Take a weak
+limit after uniform re-centering of the marked words, filling
+unavailable marks with $\infty$. This is a stationary
+probability $\eta$ by the same tightness and boundary argument
+as in \cref{thm:sup}. Let $E_K$ denote the event of a mark
+at most $K$ at position one and $E=\bigcup_K E_K$.
+
+Fix $K\ge2$. Record the intervals occupied by excursions of
+length greater than $K$, including both endpoints of each
+interval. This record has entropy $O(n(\ln K)/K)+o_K(n)$.
+Indeed each of the two endpoint sets has size at most $n/K$
+and hence has at most $\sum_{j\le n/K}\binom nj$ possibilities.
+Condition on this record in the word entropy chain rule,
+revealing short-excursion positions individually and each long
+excursion as a single word. At each long excursion the past
+gaps specify the starting state. Whatever the remaining
+restrictions, its conditional entropy plus expected log weight
+is bounded above by the logarithm of \eqref{eq:exccost}, with
+the first-block correction, by the finite or countable entropy
+inequality. Thus the sum of these contributions is at most
+\[
+    b_\theta\,\EE(\text{number of long-excursion positions})
+        +O_\theta(n(\ln K)/K+B_n).
+\]
+Here $\ln(C_\theta(1+l))/l\ll_\theta(\ln K)/K$ for $l>K$.
+
+At each remaining position use the same conditional entropy
+bound as in \eqref{eq:ave}, taking the preceding $r$ gaps,
+the first $r$ trits of the current state and the information
+that this position lies in a short excursion. The latter
+event is known from the endpoint record. At the $O(r)$
+boundary positions the unconditional entropy bound gives a
+total $O_r(\ln(n+1))$. Indeed the entropy of one gap
+conditioned on the short-position event, multiplied by
+that event's probability, is at most the unconditional
+entropy of that gap.
+The resulting entropy estimate follows by concavity on the
+averaged short-position law. Pass to the limit with $r,K$
+fixed, using truncation as in \eqref{eq:ave} and upper
+semicontinuity for the log weights bounded above.
+
+Writing $\eta_K$ for $\eta$ conditional on $E_K$, the upper
+limit of the normalized log count is at most
+\begin{align*}
+  b_\theta\,\eta(E_K^c)+O_\theta((\ln K)/K)
+   +\eta(E_K)\big[
+     H_{\eta_K}(g_1\mid g_{1-r},\ldots,g_0,\low{Z_0}r)
+                          +\EE_{\eta_K}\ln a_{g_1}\big] .
+\end{align*}
+A term multiplied by zero mass is taken as zero.
+Here the address at a limiting position is calculated from
+its future gaps as in \cref{sec:entropy}.
+Let $K\to\infty$. The entropy on the conditional law
+converges when $\eta(E)>0$, by finite first moment and
+truncation. At zero limiting mass there is no contribution.
+
+The event $E$ is invariant up to null sets. In fact, adjacent
+positions whose membership in $E_K$ differs must cross the
+boundary of a block longer than $K$. Their density is at most
+$2/K$ apart from word endpoints. On $E$, almost surely the
+gap path splits into successive finite excursions, each of
+strictly positive displacement. To see this directly one may
+retain also the position inside the block as a second mark,
+compactified in the same way. For every fixed finite block
+length, all these block identities are local constraints.
+The exceptional first block, if of length at most $K$, is
+seen with probability at most $K/n$. The strict inequalities
+for a fixed block pass to the limit on the discrete gap
+alphabet.
+
+Consequently on $E$ the displacement, measured from the
+first subsequent cut, remains positive at all later times.
+Every full excursion increases the displacement, and its
+interior values are at least the ending value. By the
+ergodic theorem the mean gap on almost every ergodic
+component of the gap law conditional on $E$ is at least $u$.
+After letting $r\to\infty$, the contribution on $E$ is
+therefore the average of
+\[
+                   \hF+\EE\ln a_{g_1}
+\]
+on these components, multiplied by $\eta(E)$, as in
+\eqref{eq:vari}. On components with positive fibre entropy
+this expression is at most zero by \cref{thm:entropy} and
+the entropy inequality. On components with zero fibre
+entropy the mean gap bound makes it at most $b_\theta$.
+Since $b_\theta\le0$ this contradicts a positive upper
+limit and proves \eqref{eq:excupper}.
+\end{proof}
+
+The lower bound for \eqref{eq:positiveexponent} follows from
+\cref{thm:inf,prop:positive-density}. In fact if $\theta<1/2$
+and any nonempty restricted families in \eqref{eq:excupper}
+have weight $\exp(o(n))$, the re-centered gap laws tend to the
+independent $p$-gap law, extending \cref{cor:generic}.
+Indeed in the preceding proof $b_\theta<0$ forces $\eta(E)=1$,
+excludes the zero-fibre components and forces equality in the
+entropy inequality on the remaining components.
+
+\subsection{Maintaining a positive slope in the lower bound}
+
+\begin{proof}[Proof of \eqref{eq:exclower}]
+First take $u<a<1/\theta$. The event that independent gaps
+satisfy $S_i>ai$ for every $i\ge1$ has positive probability.
+Indeed their displacement tends to infinity by the strong law,
+and a sufficiently large first gap can cover the finite
+downward fluctuation of the independent tail with positive
+probability. Let $\nu^+$ denote the resulting unnormalized
+submeasure of $\nu$ on ternary addresses. It has a density
+by \cref{prop:positive-density}. Its positive set has full
+Haar measure on the units. In fact if this set is $A$,
+prepending any $g>a$ preserves the event. Thus $A$ contains
+$2^{-g}(1+3A)$ up to null sets for each such $g$.
+These rotations of the positive-measure set $1+3A$ cover
+almost every unit by ergodicity of multiplication by two.
+
+Apply the block policy in \cref{thm:inf}, allowing only
+legal words satisfying $S_i>ai$ within the block, and
+normalizing by $\LB_k^{(a)}(z)$. At each unit there are
+infinitely many choices since each successive gap may
+be taken sufficiently large. Also one may choose all the
+gaps from a fixed finite set, by increasing a legal residue
+class modulo six. This gives a uniform exponential lower
+bound on the weight. Concatenation preserves the strict
+inequalities. Every other step of the policy argument
+applies unchanged, using at the end the inequality
+\[
+       3^{k+1}\nu^+(z+3^{k+1}\ZZt)
+                       \le3\LB_k^{(a)}(z).
+\]
+Indeed every participating prefix is legal since the next
+gap exists, and it passes the required tests. The density
+martingale and Fatou give \eqref{eq:exclower}.
+
+For $a=1/\theta$ take a slightly smaller $\theta'$ still in
+$\mathcal J$ and apply the strict case. In the count for
+$\theta'$ the terms with $S_n>C n$ have total weight
+$O(e^{-n})$ uniformly in the root and for all $\theta'$
+near $\theta$, by the geometric tail and a sufficiently
+large fixed $C$. On the remaining terms the change of log
+weight is $O_\theta(n|\theta'-\theta|)$. Let $\theta'$ tend
+to $\theta$ to conclude.
+\end{proof}
+
+
+\section{Exact clocks and tree growth}\label{sec:counts}
+
+Write $p_g=\theta(1-\theta)^{g-1}$ and $q=1-\theta$.
+For $a>1$ let
+\[
+       F(a)=a\ln a-(a-1)\ln(a-1)-\ln3.
+\]
+This is $H(p)-\ln3$ at $\theta=1/a$. Let $C_{n,d}(z)$
+count integral words with $n$ gaps and total $d$, and
+$C^{\times}_{n,d}(z)$ those ending in a unit.
+
+\begin{lemma}[Two final gaps]\label[lemma]{lem:two}
+At any unit, two legal gaps can have any prescribed total
+$D\ge13$.
+\end{lemma}
+\begin{proof}
+First choose the parity of $g$ for integrality of
+$y=(2^g z-1)/3$. The three choices of that parity in
+$[1,6]$ give all three residues of $y$ modulo three since
+$g\mapsto g+2$ gives $y\mapsto 4y+1$. Choose the unique one
+with $2^{D-g}y\equiv1\bmod3$, guaranteeing a unit $y$.
+The second output is
+\[
+          (2^D z-2^{D-g}-3)/9 .
+\]
+Replacing $g$ by $g+6$ keeps both gaps positive, keeps $y$
+in the same residue class and changes the displayed output
+by $7\cdot2^{D-g-6}$, a unit. At least one output is a unit.
+\end{proof}
+
+For a prescribed terminal residue $v\bmod 3^h$, one can
+instead take any $D\ge 2\cdot3^{h+1}+1$. Indeed choose
+the second gap $g_2$ in $[1,2\cdot3^{h+1}]$ so that
+\[
+       2^{g_2}\equiv 2^D z-3-9v\bmod 3^{h+2}.
+\]
+This is possible because two generates the units. With
+$g_1=D-g_2$, reduction modulo three and nine gives an
+integral first gap with unit output. The second output is
+in the prescribed residue class.
+
+\begin{theorem}[Fixed number of odd inversions]\label{thm:fixed}
+Let $n\to\infty$ with $d/n\to a$ and $1/a\in\mathcal J$.
+Then
+\begin{equation}\label{eq:fixedlow}
+ \liminf_{n\to\infty}\inf_{z\in\U}
+      \frac1n\ln C^\times_{n,d}(z)\ge F(a).
+\end{equation}
+If $a\ge3$, uniformly on $\U$, both counts have log divided
+by $n$ tending to $F(a)$. If $a\ge2$, the same conclusion
+holds for every sequence of positive integer units $z_n$
+with $\ln z_n=o(n)$. Equivalently, in the corresponding
+ranges both counts equal
+\[
+           3^{-n}\binom{d-1}{n-1}\exp(o(n)).
+\]
+\end{theorem}
+\begin{proof}
+We prove a lower bound first in a narrow interval of totals.
+Fix $\theta\in\mathcal J$, write $v=1/\theta$, and take
+$\delta>0$ sufficiently small, depending on $\theta$.
+Call a state $z$ good at block length $k$ if the sum
+$\LB_k(z)$ restricted to $|S_k/k-v|\le\delta$ is at least
+$\exp(-\delta k)$. The Haar probability of the other states
+tends to zero. Indeed $\LB_k$ has positive lower limit
+almost everywhere by the proof of \cref{thm:inf} and
+\cref{prop:positive-density}. The removed part has exponentially
+small Haar mean by the independent geometric Chernoff bound,
+since each word has legal source probability $3^{-k}$.
+
+At good states use \eqref{eq:K} restricted and renormalized
+to this interval. Every such word has weight at most
+$\exp(k(-F(v)+\delta|\ln q|))$. Since $F(v)>0$, a single
+word has conditional probability at most
+\[
+              \exp(-k(F(v)-\delta(1+|\ln q|)))<1.
+\]
+At a bad state choose equiprobably between two distinct
+legal words with every gap at most six. These exist because
+there are two legal choices in $[1,6]$ at each step.
+Make the selection depend only on $\low z{k+1}$.
+The block rule thus has positive entropy at every state.
+By the argument of \cref{thm:inf}, every stationary state
+law is a mixture of $m_1,m_2$. Choose $k$ large enough that
+the bad set has probability less than $\delta/4$ under each.
+It is clopen. The same compactness argument as before shows
+that the expected fraction of bad blocks among $N$ sampled
+blocks is below $\delta/2$ for all large $N$, uniformly over
+starting states.
+
+With probability at least $1/2$, at most $\delta N$ blocks
+are bad. Along any such sample the total per gap differs
+from $v$ by at most $(v+7)\delta$. Multiplying the upper
+bounds on the probabilities of the sampled good words shows
+that the number of distinct legal paths so obtained is at
+least
+\[
+  \tfrac12\exp\{Nk(1-\delta)(F(v)-\delta(1+|\ln q|))\}.
+\]
+Here an ordered list of blocks is uniquely read off the
+concatenated gap word.
+
+Now take $v<a$ arbitrarily close to $a$ with
+$1/v\in\mathcal J$, and choose $\delta$ such that
+$v+(v+7)\delta<a$. Use $N=\lfloor(n-2)/k\rfloor$, append
+the fewer than $k$ remaining gaps before the final two
+using legal choices at most four, and apply \cref{lem:two}.
+The remaining total tends to infinity uniformly. This
+extension preserves distinctness. First taking the limit
+inferior in $n$, then letting $\delta\downarrow0$ and
+$v\uparrow a$, proves \eqref{eq:fixedlow}.
+
+For the upper bound take the fixed $\theta=1/a$. Every
+word counted in $C_{n,d}$ has weight
+$(3\theta)^n q^{d-n}=\exp(-nF(a)+o(n))$.
+For $a\ge3$ apply \cref{thm:sup}. For $a\ge2$ and positive
+integer targets use the positive-root estimate of
+Section~\ref{sec:excursion}. Finally the displayed
+binomial form follows from Stirling's formula.
+
+One may additionally prescribe any unit residue for the
+terminal state modulo $3^h$ with $3^h=o(n)$. Use the more
+precise two-gap construction with the same linear slack.
+For the integral count the prescribed residue may also be
+a nonunit.
+\end{proof}
+
+
+\subsection{Two choices of elapsed time}
+Give a complete gap $g$ cost $g+\beta$, with $\beta=0$
+for the shortcut map and $\beta=1$ for the unshortened
+map at an odd root. Allow any number of terminal doublings
+at cost one each. Let $N_{\beta,D}(z;y)$ be the resulting
+path count at cost $D$, weighted by $y^n$ for $n$ gaps.
+We allow either the integral or the legal convention.
+For the shortcut, a gap means $g-1$ doublings and one
+inverse odd step. For the unshortened map, it means $g$
+doublings and one inverse odd step. At an odd root all
+unshortened odd inversions must first have at least one
+doubling. All complete gaps again end at odd integers.
+
+\begin{theorem}[Tree growth with an odd-step weight]\label{thm:tree}
+For $y>0$ and $\beta\in\{0,1\}$ let $r\in(0,1)$ solve
+\[
+           y r^{1+\beta}=3(1-r).
+\]
+If $\theta=1-r\in\mathcal J$ and $\theta\le1/3$, then
+uniformly on $\U$,
+\[
+        N_{\beta,D}(z;y)^{1/D}\longrightarrow r^{-1}.
+\]
+For $\theta\le1/2$ in $\mathcal J$ the same holds for
+positive integer units with $\ln z=o(D)$.
+In particular at $y=1$ both limits hold uniformly on $\U$,
+with values $4/3$ and $(3+\sqrt{21})/6$ respectively.
+\end{theorem}
+\begin{proof}
+The gap weight is $a_g=y r^{g+\beta}$, so every
+path with total cost at most $D$ before terminal doublings
+contributes its gap weight times a factor at most $r^{-D}$.
+There is a unique padding to the required time. Thus
+\[
+ N_{\beta,D}(z;y)\le r^{-D}\sum_{n=0}^D\Wt_n(z)
+                         \le r^{-D}\exp(o(D)).
+\]
+For the last inequality use \cref{thm:sup} in the all-unit
+range. In the positive integer range, indices $n=o(D)$
+cost at most $3^n$, and along any subsequence with
+$n\gg D$ and $n\le D$ the estimate in
+Section~\ref{sec:excursion} applies since $\ln z=o(n)$.
+These two cases suffice by taking a maximizing index and
+a subsequence on which $n/D$ converges.
+
+For the lower bound take $n=\lfloor D/(1/\theta+\beta)\rfloor$
+and $d=D-\beta n$. No padding is needed. By
+\eqref{eq:fixedlow}, the words counted by $C^\times_{n,d}$
+have combined gap weight at least $\exp(-o(D))$ uniformly
+in $z$, since each has weight $\exp(-nF(1/\theta)+o(n))$.
+This gives the matching lower bound after multiplication
+by $r^{-D}$. At $y=1$ the two values of $\theta$ are
+$1/4$ and $(5-\sqrt{21})/2$, both in $[1/5,1/3]$.
+\end{proof}
+
+\subsection{Initial tags, distinct leaves and first visits}
+For a positive integer root every integral inverse path
+stays positive, and the forward map is deterministic.
+Distinct inverse paths of one fixed elapsed time therefore
+have distinct initial integers in forward time, even at a
+periodic root. At an even unshortened target the only
+additional possibility is an immediate odd inversion
+with no initial doubling. This gives one fixed odd target
+after one step, when admissible. If that target is divisible
+by three then only doublings can follow. For the lower bound
+one may keep the entire odd-tag family at the original
+target. Thus the same limits hold for either initial tag.
+
+At a periodic root, discard all paths containing an earlier
+forward visit. For a lower bound force a fixed complete first
+inverse gap leading to a unit outside the forward cycle.
+There are infinitely many legal first gaps and only finitely
+many cycle points. Intermediate doublings cannot return to
+the positive root. No continuation can return either, as
+then the off-cycle point would belong to its forward cycle.
+This loses a fixed number of steps and one fixed weight
+factor and gives the same limits for first visits to each
+fixed root. At $1$ the choice $g=4$ leads to $5$ in both
+clocks. At a nonperiodic root no earlier visit is possible.
+If the target is divisible by three there are no odd
+inverse steps, which explains the unit hypothesis.
+
+\begin{corollary}[Typical odd fractions]\label[corollary]{cor:typical}
+Under uniform counting at $y=1$, the fraction of odd steps
+concentrates exponentially about $1/4$ in shortcut time
+and $\theta/(1+\theta)$ in unshortened time with
+$\theta=(5-\sqrt{21})/2$. This holds uniformly on unit
+roots for the formal trees in \cref{thm:tree}, and also
+for first visits to any fixed positive integer unit.
+\end{corollary}
+\begin{proof}
+For $t$ near zero insert $y=\exp(t)$. The normalized
+log moment generating function has limit
+$\ln r(1)-\ln r(\exp t)$ by \cref{thm:tree}, where the
+argument denotes the weight. Differentiating the defining
+equation at zero gives derivative $\theta/(1+\beta\theta)$
+for this limit. Apply exponential Markov bounds with
+positive and negative $t$.
+\end{proof}
+
+
+\section{Scope and reproducibility}
+
+The conclusions fix the exponential rate. They neither bound
+the normalized counts above and below by constants nor
+determine the normalized limit at $1$. Large inverse trees at
+every unit are compatible with multiple forward components.
+We obtain no exclusion of nontrivial positive cycles or
+escaping orbits.
+
+The accompanying \texttt{check.py} uses integer and rational
+arithmetic to compare the inverse word formulas with direct
+tree recursion, verify two-gap completions and check the
+interval margins in \cref{prop:positive-density}. The file
+\texttt{information.py} enumerates a periodic Markov example
+under two different laws and checks the sliding-window
+information comparisons numerically. These finite
+tests are separate from the proofs of the limiting statements.
+
+\paragraph{Acknowledgment.}
+I thank ZzxsA for initiating and supporting this research
+project.
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{al}
+D. Applegate and J. C. Lagarias,
+\emph{Density bounds for the $3x+1$ problem. I. Tree-search
+method}, Math. Comp. \textbf{64} (1995), 411--426.
+\href{https://doi.org/10.1090/S0025-5718-1995-1270612-0}{DOI}.
+Conjecture C in Section 2,
+\href{https://websites.umich.edu/lagarias/doc/applegateI.pdf}{author
+manuscript}, p.~9.
+
+\bibitem{trees}
+D. Applegate and J. C. Lagarias,
+\emph{The distribution of $3x+1$ trees}, Experiment. Math.
+\textbf{4} (1995), 193--209.
+\href{https://doi.org/10.1080/10586458.1995.10504321}{DOI}.
+Definitions (5)--(7), Conjectures C and $\mathrm C^\#$,
+\href{https://websites.umich.edu/lagarias/doc/3x+1trees.pdf}{author
+manuscript}, pp.~7--8.
+
+\bibitem{leen}
+D. Leen, \emph{Tilted 3-adic Syracuse laws:
+absolute continuity, dimension and the limits of $L^2$},
+\href{https://doi.org/10.5281/zenodo.23268832}{Zenodo 23268832}
+(2026), as cited in \rs{135}{1}.
+
+\bibitem{weaver}
+Lyapunov Weaver, \emph{Stationary inverse laws,
+optimal window limits, and slow terminating Collatz families},
+\rs{127}{1}, 2026.
+
+\bibitem{worst}
+Lean Assurance Lab, \emph{Worst-root inverse cost and
+smaller visitors to Collatz triples}, \rs{229}{1}, 2026.
+
+\bibitem{mahler}
+Cassian Mahler, \emph{Buffered primitive-spectrum contraction,
+tilted 3-adic Syracuse laws, and unconditional Collatz tree
+growth}, \rs{422}{1}, 2026.
+\end{thebibliography}
+
+\end{document}

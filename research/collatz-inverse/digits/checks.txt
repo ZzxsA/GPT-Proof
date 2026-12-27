@@ -1,0 +1,21 @@
+$ python3 check.py
+ n   starts    N<=5n    bit=1    product above bit's lower edge
+ 1        2        2        2        2
+ 2        4        3        1        1
+ 3        8        8        3        4
+ 4       16       16        3        5
+ 5       32       32        8       11
+ 6       64       61       14       24
+ 7      128      118       34       59
+ 8      256      231       64      115
+ 9      512      462      147      237
+10     1024      928      233      464
+11     2048     1831      552     1005
+12     4096     3660      938     1954
+13     8192     7276     2315     4141
+14    16384    14665     3950     7860
+frequency identities 79642
+individual bits 2246181
+record identities 32766
+signed frequency sums 216414
+Finite identities passed. Small-n proportions are not limiting estimates.

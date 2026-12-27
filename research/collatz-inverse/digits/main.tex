@@ -1,0 +1,909 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105C64}
+\usepackage[unicode,colorlinks=true,allcolors=ink,
+ pdftitle={One digit of a Collatz product},
+ pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Law}{\mathop{\rm Law}}
+\newcommand{\var}{\mathop{\rm Var}}
+\newcommand{\supp}{\mathop{\rm supp}}
+\newcommand{\Lip}{\mathop{\rm Lip}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\newcommand{\sol}{\mathcal S}
+\newcommand{\D}{\mathsf D}
+\newcommand{\bin}{\operatorname{Bin}}
+\newcommand{\Mod}{\operatorname{mod}}
+\newcommand{\rng}{\mathcal I}
+\newcommand{\suppush}{\mathord{\ast}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\T}{\mathcal T}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\GG}{\mathbf G}
+\newcommand{\UU}{\mathbf U}
+\newcommand{\ssum}{\mathsf s}
+\newcommand{\ZZt}{\mathbb Z_3}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\rs}[2]{\href{https://rstation.ai/problems/collatz/papers/#1/v#2}{rStation \##1, v#2}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\widowpenalty=10000
+\clubpenalty=10000
+\newcommand{\Rcal}{\mathcal R}
+\newcommand{\Ecal}{\mathcal E}
+\newcommand{\Ccal}{\mathcal C}
+\newcommand{\Pcal}{\mathcal P}
+\newcommand{\Haar}{\mathsf H}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\rec}{\mathsf Q}
+\newcommand{\sign}{\operatorname{sgn}}
+\newcommand{\distt}[1]{\|#1\|_{\RR/\ZZ}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\dz}{D_{\mathrm{one}}}
+\newcommand{\prox}{\mathcal I}
+\newcommand{\bbit}{\operatorname{bit}}
+\title{\vspace{-9mm}\bfseries One digit of a Collatz product}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, 27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Choose an integer $x$ uniformly in $[2^n,2^{n+1})$ and let
+$K$ be the number of odd inputs in $5n$ shortcut Collatz steps.
+Read bit $\lfloor159n/32\rfloor$ of $x3^K$, counting from zero at
+the right. Its probability of being one tends to half the natural
+density of starts that never reach one. Hence the positive
+Collatz conjecture is equivalent to this probability having
+limit inferior zero. The argument uses the inverse record
+estimates of a companion paper and a product estimate for
+frequencies with distinct powers of two. More generally any
+fixed number of prescribed bits sufficiently far below the
+leading digit become fair and independent, even jointly with
+the time, value and odd count at a weighted minimum. For this
+extension to all positions we also use synchronization and
+the subspace theorem. A second statistic, the fractional part of
+$x3^K/2^{5n}$, detects only escape to infinity.
+We do not prove that the exceptional densities vanish.
+\end{abstract}
+
+\section{A bit test and a digit law}\label{sec:intro}
+
+Throughout we use the map
+\[
+ T(x)=
+ \begin{cases}
+    x/2& x\ \text{even},\\
+    (3x+1)/2& x\ \text{odd}.
+ \end{cases}
+ \qquad
+ K_d(x)=\#\{0\le i<d:T^ix\ \text{odd}\},
+ \qquad P_d(x)=x3^{K_d(x)}.
+\]
+Write $\bbit_r(z)=\lfloor z/2^r\rfloor\bmod2$ for $r\ge0$.
+In particular bits above the leading digit are zero.
+Write $\log=\log_2$, $u=\log3$, $D=2-u$, $\mu=2/D=4.81884\ldots$,
+$\e(y)=\exp(2\pi i y)$. Unless specified otherwise $x$ is uniform
+on $[X,2X)\cap\ZZ$ with $X=2^n$.
+
+\begin{theorem}[One bit]\label{thm:bit}
+Let $\dz$ be the natural density of the integers which reach one.
+Then
+\begin{equation}\label{eq:one}
+       \lim_{n\to\infty}\PP\{\bbit_{\lfloor159n/32\rfloor}
+                    (P_{5n}(x))=1\}=\tfrac12(1-\dz).
+\end{equation}
+The positive-integer Collatz conjecture holds if and only if
+the limit inferior of these probabilities is zero.
+The same assertions hold for a uniform integer in $[1,2^n]$.
+\end{theorem}
+
+In the second sampling interval take $n=3$ and $x=7$.
+The first fifteen inputs are
+\[
+     7,\ 11,\ 17,\ 26,\ 13,\ 20,\ 10,\ 5,\ 8,\ 4,\ 2,\ 1,\ 2,\ 1,\ 2.
+\]
+There are seven odd inputs, so $P_{15}(7)=15309$ and bit $14$
+is zero. Reading the bit requires only $x$ and the total count.
+There is no computational speedup asserted for obtaining the count.
+
+The constant $159/32$ lies strictly between two possible ranges
+of asymptotic lengths. In the component of one the bit is
+eventually above the product with high probability. In every
+other component it is well inside the product. The latter
+observation alone gives no information about the bit value.
+The main issue is that the exponent $K_d$ depends on the
+integer whose digits are being used.
+
+\subsection{A more general statement}
+Call two integers equivalent when their forward orbits meet,
+allowing different dates. An equivalence class is a component.
+Let $N=N(x)$ be the first date of the global minimum of $2^{i/8}T^ix$.
+The minimum exists since the score tends to infinity. Put
+\[
+       b=T^Nx,\qquad J=K_N(x),\qquad \rec=(b,N,J).
+\]
+The component of $x$ is determined by $b$. On $N\le d$ we have
+\begin{equation}\label{eq:clock}
+                 K_d(x)=J+K_{d-N}(b).
+\end{equation}
+
+\begin{theorem}[Prescribed digits]\label{thm:bits}
+Fix $k,C$. Take any deterministic $0\le d=d_n\le Cn$,
+any $w_n\to\infty$, and any deterministic positions
+$0\le r_1<\cdots<r_k$ depending on $n$. Define
+\[
+  E=\{N\le d,\quad r_k\le n+uK_d(x)-w_n\},\qquad
+  V=(\bbit_{r_i}(P_d(x)))_{i=1}^k.
+\]
+Then for every $\beta\in\{0,1\}^k$,
+\begin{equation}\label{eq:strong}
+    \sum_{q}
+       \left|\PP(E,\rec=q,V=\beta)-2^{-k}\PP(E,\rec=q)\right|
+          =o(1).
+\end{equation}
+One may impose $x/X\in I$ on both terms for any interval
+$I\subset[1,2]$, uniformly in $I$.
+\end{theorem}
+
+Thus the assertion allows arbitrary further selection by the
+record and the final odd count in \eqref{eq:clock}. It is an
+absolute error statement. For a conditional probability one
+needs a conditioning event of mass bounded below. The positions
+must be chosen before observing the record. At $d=5n$ the
+restriction $N\le d$ can be dropped with error $o(1)$.
+
+The argument for \cref{thm:bit} in \cref{sec:one} precedes the
+proof of \cref{thm:bits} and uses only the record results of
+\cite{clock} and the estimates in \cref{sec:long}. For the
+full range of positions we also use a synchronization bound
+as in \cite{leen,fv,bridge} and the $p$-adic subspace theorem
+\cite{schlickewei}. The proof for digits well below the top
+and well above the lower range has no subspace theorem input.
+\Cref{sec:phase} describes the transition at the leading edge
+of cyclic components and a statistic separating escapes from
+periodic components.
+
+
+\section{Record input}\label{sec:record}
+We give the precise consequences needed from \cite{clock}.
+Write
+\[
+   \Rcal=\{b\ge1: 2^{i/8}T^ib\ge b\text{ for every }i\ge0\}.
+\]
+For $b\in\Rcal$ a path to $b$ of length $N$ has its first
+minimum at that date exactly when all earlier scores are
+strictly larger. Given $j$ odd steps, read the path backwards
+from $b$ using $j$ positive gaps $g_i$. Each gap means $g_i-1$
+doublings followed by one inverse odd step. Write
+\[
+ S_i=\sum_{l=1}^i g_l,\quad D_i=S_i-ui,\quad
+ Y_i=\sum_{l=1}^i 3^{l-1}2^{-S_l},\quad
+ z_i=2^{D_i}(b-Y_i),\quad z_0=b.
+\]
+A word is admitted if $z_i=(2^{g_i}z_{i-1}-1)/3$ is integral
+and $z_i>2^{S_i/8}b$ at every gap. The strict tests on the
+doublings then hold automatically. Append $N-S_j\ge0$ doublings.
+The starting integer and a bound on the offset are
+\begin{align}
+     x&=2^{N-u j}(b-Y_j),                                      \label{eq:start}\\
+     D_i&>S_i/8,\qquad 0\le Y_j\le B,\qquad
+                 b-Y_j\ge b\exp(-B/b),
+      \qquad B=\tfrac13\sum_{i\ge1}2^{-i/8}.                   \label{eq:range}
+\end{align}
+Indeed the last bound follows by multiplying
+$1+1/(3z_i)$, whose product is $b/(b-Y_j)$. Every such start
+is counted exactly once at its record.
+
+Give an admitted $j$-gap word mass $3^j2^{-S_j}$ in
+$\lambda_j=\lambda_{b,j}$. At any fixed $S_j=s$, all the
+offsets are separated by at least their common weight
+$2^{uj-s}$. In fact $2^sY_j$ belongs to one class modulo $3^j$
+by integrality, and $Y_j$ determines $z_j$, hence the word,
+at this total. Also
+\begin{equation}\label{eq:tail}
+      \lambda_j(S_j>20j)\le
+       (3(1+\sqrt2)2^{-10})^j ,
+\end{equation}
+by dropping all restrictions and using the square-root
+exponential moment of a gap with probability $2^{-g}$.
+
+\begin{proposition}[Record estimates]\label[proposition]{prop:rec}
+The following statements hold.
+\begin{enumerate}
+\item The masses of $\lambda_j$ are uniformly bounded. Write
+$\lambda_j^{[p]}$ for projection to the first $p$ gaps and
+$S_j$, and $\pi_i$ for the distribution of the sum of $i$
+independent gaps of law $2^{-g}$, $g=1,2,\ldots$.
+For any fixed $\eta>0$, $A>0$, $1\le m\le j$ and
+$0\le p\le(1-\eta)m$,
+\begin{equation}\label{eq:tel}
+       \|\lambda_j^{[p]}-\lambda_m^{[p]}*\pi_{j-m}\|_1
+                           \ll_{A,\eta} m^{-A},
+\end{equation}
+where convolution adds to the total only.
+For every fixed $\delta>0$,
+\begin{equation}\label{eq:disp}
+      \lambda_j(|S_i-2i|>\delta i)\ll_{A,\delta}i^{-A}
+                                    \qquad(1\le i\le j).
+\end{equation}
+\item There are numbers $d_b\ge0$, $b\in\Rcal$, of sum one
+such that, for every fixed $b\in\Rcal$ and $v\in\RR$,
+\begin{equation}\label{eq:clt}
+ \PP\{T^Nx=b,\ N\le\mu n+v\sqrt n\}\longrightarrow d_b\Phi(v),
+ \quad
+ \Phi(v)=\int_{-\infty}^v
+       \frac{D^{3/2}}{2u\sqrt\pi}\exp\left(-\frac{D^3 t^2}{4u^2}\right)
+       \dd t .
+\end{equation}
+For every component $\Ccal$ the number
+$D_\Ccal=\sum_{b\in\Rcal\cap\Ccal}d_b$ is its natural density
+and is strictly positive. We may thus discard all but finitely
+many $b$ and restrict to $|N-\mu n|\le M\sqrt n$, incurring
+arbitrarily small limiting error by enlarging the finite set
+and $M$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The adjacent estimate in \cite[Section 3]{clock}, summed from
+$m$ upwards with a larger exponent, gives \eqref{eq:tel}
+for $p\le m/2$. The proof there chooses two cuts
+$j-2\lfloor c j\rfloor,j-\lfloor c j\rfloor$ and retains
+any initial segment through the first cut. Choosing also
+$2c<\eta$ gives the stated version. Equivalently see
+\cite[Section 3]{bridge}. For \eqref{eq:disp} at $i=j$
+take $m=\lfloor c_\delta j\rfloor$ small enough and use
+\eqref{eq:tail} at $m$, \eqref{eq:tel} and exponential
+deviation of the remaining free total. For general $i$ take
+$m=\min(j,\lceil(1+\delta')i\rceil)$ with $0<\delta'\ll\delta$
+and first project to depth $m$ retaining $i$ gaps if $m<j$.
+Under $\lambda_m$, the last $m-i$ gaps have total at most
+$\delta i/4$ except for exponentially small mass, by dropping
+all restrictions after $i$, using bounded mass through $i$
+and the moment used in \eqref{eq:tail}. Apply the total
+estimate at $m$ with tolerance $\delta/4$ and take $\delta'$
+small. This proves the first part.
+
+For the second part, \cite[Sections 4--5]{clock} proves
+\eqref{eq:clt} first on $[Y,3Y)$ with $n$ replaced by $\log Y$,
+for uniform starts. It also proves the assertions about densities.
+The same distribution on $[1,Y]$ follows by subdividing
+geometrically into such intervals, first keeping a fixed
+number, then letting this number grow. The changes in center
+are bounded for any fixed number of intervals, hence negligible
+after division by $\sqrt n$. Rounding the endpoints costs a
+bounded number of integers per interval. Subtract at $Y=X,2X$
+with the corresponding lengths to get \eqref{eq:clt}.
+\end{proof}
+
+At fixed $b$ and $N$ only $O_b(1)$ possible $j$ need be
+considered, and they satisfy
+\begin{equation}\label{eq:j}
+        N-uj=n+O_b(1),\qquad
+        j=n/D+O_{b,M}(\sqrt n)
+                   \quad\text{if }|N-\mu n|\le M\sqrt n.
+\end{equation}
+These follow directly from \eqref{eq:start}--\eqref{eq:range}.
+They explain the choice of the time scale in the statements.
+
+\subsection{Keeping the exact time with a short prefix}
+Let $M_{N,j}$ put mass $3^j2^{-N}$ on each admitted word
+with $S_j\le N$, including the terminal doublings. Put
+$p_l(r)=2^{-l}\binom lr$ for $0\le r\le l$, zero otherwise
+(including $l<0$). For a test of $Y_j$ the uniform probability
+on $[X,2X)$ at $(b,N,j)$ comes from $M_{N,j}$ by multiplying by
+$2^{N-uj-n}$ and imposing \eqref{eq:start} in the desired
+interval. This factor is bounded by \eqref{eq:j}.
+
+\begin{lemma}\label[lemma]{lem:prefix}
+Fix $\eta>0$, $M$, $b$. For \eqref{eq:j} in the central range,
+$1\le m\le(1-\eta)j$, $0\le p\le(1-\eta)m$, on the first $p$
+gaps the norm of the difference
+\begin{equation}\label{eq:exact}
+  M_{N,j}
+   -\sum_{\text{admitted }m\text{-words }w}
+           \lambda_m(w)\,p_{N-S_m(w)}(j-m)\,\delta_w
+\end{equation}
+is $O_{A,\eta,b,M}(n^{-1/2}m^{-A})$ for every $A>0$.
+The total mass of $M_{N,j}$ is $O_{b,M}(n^{-1/2})$.
+\end{lemma}
+\begin{proof}
+At depth $l$ the adjacent estimate used for \eqref{eq:tel}
+has norm error $O_{A',\eta}(l^{-A'})$ between
+$\lambda_{l+1}^{[p]}$ and $\lambda_l^{[p]}*\pi_1$.
+After appending $j-l-1$ independent free gaps and the terminal
+doublings, the mass from total $s$ is multiplied by
+\[
+    \sum_{t\le N-s} \pi_{j-l-1}(t)\,2^{s+t-N}
+                    =p_{N-s}(j-l-1).
+\]
+This counts a fixed number of ones in fair bits, and applies
+also with zero free gaps. For $l\le(1-\eta/2)j$ the multiplier
+is $O_\eta(n^{-1/2})$ by the binomial maximum. For larger $l$
+use one. Summing the adjacent errors with $A'>A+3$ gives
+\eqref{eq:exact} in projection. On the right of the comparison
+$p_{N-S_m}(j-m)\ll_\eta n^{-1/2}$, proving the mass bound
+by choosing, for example, $m=\lfloor j/2\rfloor$.
+\end{proof}
+
+We will also use the estimate
+\begin{equation}\label{eq:clockdisp}
+      M_{N,j}(|S_i-2i|>\delta i)\ll_{A,\delta,b,M}
+                          n^{-1/2}i^{-A}\quad(1\le i\le j).
+\end{equation}
+For $i>j/4$ this follows by $M_{N,j}\le\lambda_j$ and
+\eqref{eq:disp} with a larger exponent.
+For $i\le j/4$ use \cref{lem:prefix} at $p=i$, $m=2i$
+and apply \eqref{eq:disp} to $\lambda_m$.
+
+
+\section{Oscillation across record times}\label{sec:long}
+
+We first treat phases whose frequency on the interval of starts
+is large but whose increment between consecutive starts is small.
+For a nonzero real $s$ consider the phase $\e(sP_d(x))$ and put
+\[
+       A(q)=n+\log|s|+uK_d(x)\quad(\rec=q,\ N\le d).
+\]
+It is well defined by \eqref{eq:clock}. In this section even
+$d$ much larger than $n$ is allowed.
+
+\begin{theorem}[Small increments]\label{thm:osc}
+For every fixed $\delta>0$ and $w_n\to\infty$,
+uniformly over real $s\ne0$, integers $d\ge0$ and intervals
+$I\subset[1,2]$,
+\begin{equation}\label{eq:osc}
+  \sum_{\substack{q:\ N\le d\\ w_n\le A(q)\le(1-\delta)n}}
+    \left|\EE\left[\one_{\{\rec=q,\ x/X\in I\}}\e(sP_d(x))\right]\right|
+                                                     =o(1).
+\end{equation}
+\end{theorem}
+
+The frequency in the variable $Y_j$ of \eqref{eq:start} has
+a useful cancellation. Write $k_N=K_{d-N}(b)$. At fixed $b$,
+\begin{equation}\label{eq:freq}
+      sP_d(x)=s2^N3^{k_N}(b-Y_j).
+\end{equation}
+In particular the frequency no longer contains $j$.
+On a short interval of dates $N$ these frequencies have a
+large common real factor. The integer quotients have distinct
+two-adic valuations.
+
+\begin{lemma}[A product estimate]\label[lemma]{lem:prod}
+Let $v_1,\ldots,v_H$ be nonzero integers with distinct
+two-adic valuations. For $F\ge1$, $R\ge0$, $B\ge0$ and $|c_i|\le C$, the
+Lebesgue measure in $[0,B]$ where
+\[
+            \left|\sum_{i=1}^H c_i\e(Fv_i y)\right|>R
+\]
+is at most $C'(B+1)\exp(-cR^2/H)$, with constants depending
+on $C$.
+\end{lemma}
+\begin{proof}
+Rescale by $F$ and cover by full periods. On one period the
+integral of
+$\prod_i(1+\lambda\Re(c_i\e(v_i y)))$ equals one, since no
+nonempty signed sum with coefficients $\pm1$ vanishes. The
+term of least valuation prevents it. For $|\lambda|C\le1/2$,
+the inequality $\exp(x)\le(1+x)\exp(2x^2)$ for $|x|\le1/2$
+bounds the exponential moment of the real part of the sum by
+$\exp(2C^2\lambda^2 H)$. Apply the exponential Markov inequality
+to both signs and to the imaginary part, choosing $\lambda$
+of order $R/H$ with a small constant. For $R>CH$ the set is empty.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:osc}]
+By \cref{prop:rec} we can work at fixed $b\in\Rcal$ with
+$|N-\mu n|\le M\sqrt n$ for fixed $M$. All constants below may
+depend on $b,M,\delta$. Assume $0<\delta<1$. Allow arbitrary
+complex coefficients of modulus at most one on the terms inside
+the absolute values. We bound the absolute value of their sum,
+which proves the assertion by choosing their phases.
+Write
+\[
+     f_N=|s|2^N3^{k_N},\qquad L_N=\log f_N .
+\]
+For the allowed pairs $N,j$, \eqref{eq:j} gives
+$|L_N-A(q)|=O_b(1)$. Also $|L_{N+1}-L_N|\le1$ since the
+odd count drops by zero or one.
+
+\paragraph{Partition of the dates.}
+Choose $0<\gamma<\delta/100$. Partition the central range
+intersected with $N\le d$ as follows. Start at the first date
+$N_0$ that has an allowed pair, set $L=L_{N_0}$ and use the next
+\[
+          H=\lfloor\gamma\min(L,\sqrt n)\rfloor
+\]
+consecutive dates starting there. Repeat at the next unused date
+with an allowed pair. Only the last block can be truncated.
+For all these blocks, $L\ge w_n-O_b(1)$, $L\le(1-\delta/2)n$,
+and the sum of the intended lengths $H$ is $O_M(\sqrt n)$.
+Throughout a block
+\[
+           2^{(1-\gamma)L}\le f_N\le 2^{(1+\gamma)L}.
+\]
+If $N_1$ is its last date, then $F=|s|2^{N_0}3^{k_{N_1}}$
+is at least $2^{L-uH}\ge1$. The quotients
+$f_N/F=2^{N-N_0}3^{k_N-k_{N_1}}$ satisfy \cref{lem:prod}.
+
+\paragraph{One prefix length for a block.}
+Choose
+\[
+       m=\lceil(1+6\gamma)L/D\rceil,\qquad
+       p=\lfloor(1-\gamma)m\rfloor .
+\]
+Then $m\le(1-\gamma)j$ by \eqref{eq:j} for large $n$.
+Using \eqref{eq:clockdisp} and \eqref{eq:disp}, except for
+mass $O_A(n^{-1/2}m^{-A})$ on either side of
+\eqref{eq:exact}, all indices $i\ge p$ in the respective
+words have $D_i\ge(1-\gamma)D i$. In particular for either
+offset $Y_j$ or $Y_m$,
+\begin{equation}\label{eq:freeze}
+        |Y_{\rm end}-Y_p|\ll_\gamma 2^{-(1+3\gamma)L}.
+\end{equation}
+Here we used $(1-\gamma)^2(1+6\gamma)>1+3\gamma$.
+The error from replacing the phase by its value at $Y_p$
+is exponentially small in $L$ times $n^{-1/2}$.
+The same replacement can be made for the interval test
+\eqref{eq:start} with $x/X\in I$.
+Indeed if $Y_p$ is within $O_\gamma(2^{-(1+3\gamma)L})$
+of an endpoint of the corresponding interval in $Y$, transfer
+this event by \eqref{eq:exact}. On the $m$-word side use
+\eqref{eq:freeze}, discard $S_m>20m$ by \eqref{eq:tail} and
+apply spacing at each of the $O(m)$ totals. Each remaining
+atom has weight $2^{-D_m}\le2^{-(1+3\gamma)L}$ before the
+binomial factor. Its spacing is this weight. This gives the
+same negligible bound with a polynomial factor.
+Thus we may use $Y_m$ and the $m$-word side of
+\eqref{eq:exact} for each pair, with error
+$O_A(n^{-1/2}m^{-A})$.
+
+\paragraph{The bounded coefficient sums.}
+After factoring out $n^{-1/2}$, the sum over the block is now
+an integral against $\lambda_m$ of
+\begin{equation}\label{eq:poly}
+     \sum_{N} c_N(S_m,Y_m)\e(-\sign(s)f_N Y_m).
+\end{equation}
+Here $c_N$ contains the phase at $b$, the chosen coefficients
+and the sum over allowed $j$ of terms with factors
+\[
+       2^{N-uj-n}\sqrt n\,p_{N-S_m}(j-m)
+               \one_{\{2^{N-uj-n}(b-Y_m)\in I\}} .
+\]
+The coefficients are uniformly bounded, by \eqref{eq:j} and
+the binomial maximum. For fixed $S_m$, they are constant as
+functions of $Y_m$ on each of $O_b(H+1)$ intervals, using all
+endpoints over the block. Ignore exceptional words as above.
+We give the spacing argument converting \cref{lem:prod} to
+a bound for \eqref{eq:poly}.
+
+At a given total $r=S_m\le20m$ thicken each retained atom
+to a right interval of length $2^{um-r}$, its weight. These
+intervals are disjoint up to endpoints. On each interval,
+with coefficients frozen at the atom, the polynomial varies
+by $O(H2^{-2\gamma L})$ by its frequencies. Apply
+\cref{lem:prod} on $[0,B+1]$ for each of the $O_b(H+1)$
+possible coefficient arrays, including endpoints separately
+if required, and sum over the $O(m)$ totals. Taking
+\[
+               R=C_1\sqrt{H\ln(2m)}
+\]
+with $C_1$ sufficiently large bounds the $\lambda_m$ mass
+where the modulus exceeds $R$ by $O(m^{-4})$.
+This uses only the union bound. The total mass is bounded,
+and the supremum of the sum is $O(H)$. The block contributes
+at most
+\[
+          O\left(\frac H{\sqrt n}
+              \left(\sqrt{\frac{\ln(2m)}H}+m^{-3}\right)\right).
+\]
+Uniformly over blocks, $\ln(2m)/H=o(1)$ since $m\asymp L$,
+$L\to\infty$ uniformly, and $L\ll n$. Summation over blocks
+and then removal of the fixed restrictions on $b,M$ proves
+\eqref{eq:osc}.
+\end{proof}
+
+
+\section{The single digit}\label{sec:one}
+Set $r=\lfloor159n/32\rfloor$. First take $d=5n$.
+On $N\le d$, put $h=d-N$ and
+\[
+    L_d=n+uK_d(x),\qquad a_h(b)=3^{K_h(b)}2^{-h}.
+\]
+The actual logarithm of $P_d(x)$ lies in $[L_d,L_d+1)$.
+By \eqref{eq:j} and \eqref{eq:clock}, for fixed $b$ in the
+central range we have
+\begin{equation}\label{eq:length}
+         L_d=d+\log a_h(b)+O_b(1), \qquad
+         h=(5-\mu)n+O_M(\sqrt n).
+\end{equation}
+
+A periodic component $\Ccal$ has a cycle of length $p_\Ccal$
+with $k_\Ccal$ odd inputs. Define
+\begin{equation}\label{eq:gamma}
+    \gamma_\Ccal=1-u k_\Ccal/p_\Ccal
+       =\frac1{p_\Ccal}\sum_{\substack{y\ \text{on cycle}\\y\ \text{odd}}}
+                                      \log(1+1/(3y))>0.
+\end{equation}
+The second equality follows by multiplication around the cycle.
+We have $\log a_h(b)=-\gamma_\Ccal h+O_b(1)$, including
+the fixed time to enter the cycle. On the cycle of one,
+$\gamma_\Ccal=D/2$. Every other cycle has all odd inputs at
+least three and $k_\Ccal/p_\Ccal<1/u$, so
+$\gamma_\Ccal\le\log(10/9)/u$.
+
+In a nonperiodic component all forward trajectories tend to
+infinity, since a repeated integer would give a cycle. For fixed
+$b$ in such a component,
+\begin{equation}\label{eq:esh}
+                    a_h(b)\longrightarrow\infty.
+\end{equation}
+Here is one elementary justification. Along an escaping trajectory
+the sum of reciprocals of the vertices is finite. Indeed for
+$Y\le y<2Y$ consider $l=\lfloor\log Y\rfloor$ further steps.
+The parity map of length $l$ is bijective on residues modulo
+$2^l$, since shifting an input by $2^i$ preserves the first
+$i$ bits and changes the next parity. Thus except for
+$O(Y^{1-c})$ inputs in this band the first $l$ steps have at
+most $0.6l$ odd inputs, by a binomial deviation. For these,
+\[
+       T^l y\le 2Y\,3^{0.6l}2^{-l}+(3/2)^l\ll Y^{1-c'}
+\]
+for some $c'>0$ by the affine formula. All these later images
+of distinct visits on the trajectory are distinct. The resulting
+power saving makes the reciprocal sum finite by dyadic
+summation. Finally,
+\[
+ T^h b=b\, a_h(b)
+      \prod_{\substack{0\le i<h\\T^i b\ \text{odd}}}
+                   \left(1+\frac1{3T^i b}\right).
+\]
+The product is bounded, proving \eqref{eq:esh}.
+
+Consequently for fixed $b$ in the central range,
+\begin{align*}
+    L_d/n &\longrightarrow 1+5u/2=4.962406\ldots
+                          &&\text{in the component of one},\\
+    \liminf L_d/n&\ge 5-(5-\mu)\log(10/9)/u=4.982626\ldots
+                          &&\text{in any other component},\\
+    \limsup L_d/n&\le 5+(5-\mu)(u-1)=5.105970\ldots
+                          &&\text{in every component}.
+\end{align*}
+The upper bound uses $K_h(b)\le h$.
+
+\begin{proof}[Proof of \cref{thm:bit}]
+Since $159/32=4.96875$, in the first case the bit is zero for
+all sufficiently large $n$ with $b,M$ fixed. In the other cases
+$L_d-r$ lies between $0.01n$ and $0.15n$ for all large $n$.
+Apply \cref{thm:osc} with $s=m2^{-r-1}$ for each fixed nonzero
+integer $m$. By the Fourier criterion for equidistribution,
+the fractional part of $P_d(x)/2^{r+1}$ on the other components
+has limiting measure $(1-\dz)$ times uniform measure on the
+circle. Here we first work with finitely many $b$ and bounded
+$M$, then use \cref{prop:rec} to remove both restrictions.
+The bit equals one on the half interval $[1/2,1)$, whose
+endpoints are null for that measure. This proves \eqref{eq:one}.
+Every component has positive density, so $\dz=1$ is equivalent
+to the conjecture.
+
+For $[1,2^n]$ use the uniform intervals
+$[2^{n-i},2^{n-i+1})$, $i=1,2,\ldots$. For each fixed $i$
+the proof is unchanged since the time $5n$ and position $r$
+differ by $O_i(1)$ from the choices at scale $n-i$. Discard
+a tail of relative size at most $2^{-i}$ and account for the
+single top endpoint.
+\end{proof}
+
+The same argument works for any fixed ratio $r/n$ strictly
+between $1+5u/2$ and $5-(5-\mu)\log(10/9)/u$. In particular
+one need not follow a component-specific choice of positions.
+The bit test makes no claim that the bits in two different
+experiments on the same trajectory are independent.
+
+
+\section{All prescribed positions}\label{sec:all}
+
+We now treat the other range of phase increments, including
+large increments whose fractional parts might be very small.
+Only this section uses the subspace theorem.
+
+\begin{lemma}[Avoiding integers]\label[lemma]{lem:avoid}
+Fix $l\ge1$ and nonzero integers $m_1,\ldots,m_l$.
+Suppose $1\le e_1<\cdots<e_l=O(n)$ are integers with each
+successive difference tending to infinity. The first exponent
+either tends to infinity or is constant with $2^{e_1}\nmid m_1$.
+Put $s=\sum_i m_i2^{-e_i}$. For any fixed $\delta,C>0$, for
+large $n$, all integers $0\le K\le Cn$ satisfy
+\[
+        |s|3^K\ge 1/2\quad\Longrightarrow\quad
+                       \distt{s3^K}>2^{-\delta n}.
+\]
+\end{lemma}
+\begin{proof}
+Following the fixed-place method used for a different
+Collatz digit problem in \cite[Section 11]{weaver}, assume
+an infinite sequence of violations and let $a\ne0$ be the
+nearest integer. Take integral coordinates with $R=e_l$,
+\[
+              x_0=2^R a,\qquad x_i=3^K 2^{R-e_i}
+                                      \quad(1\le i\le l).
+\]
+Use coordinate forms at the primes two and three. At infinity
+keep the last $l$ coordinates and replace the first by
+$x_0-\sum_i m_i x_i$. The forms at each place are linearly
+independent. The product of all the absolute values at
+these places is at most
+\[
+                  2^{-R}\cdot 2^R\,2^{-\delta n}=2^{-\delta n},
+\]
+since the last $l$ coordinates have prime factors only at
+two and three. The maximum coordinate height is at most
+$2^{C'n}$. Thus Schlickewei's integral subspace theorem
+\cite[Theorem 2.3]{schlickewei} puts the vectors in finitely
+many proper rational subspaces.
+
+Pass to a fixed nonzero rational relation. The coordinates
+$x_i$ with $i\ge1$ cannot alone satisfy it since consecutive
+sizes have ratios tending to infinity in decreasing order.
+Consequently on the subsequence
+\[
+               a=3^K\sum_{i=1}^l c_i2^{-e_i}
+\]
+for fixed rationals $c_i$, at least one nonzero. If the last
+nonzero coefficient has $e_i\to\infty$, its term has strictly
+least two-adic valuation, tending to minus infinity, contradicting
+integrality. Otherwise $e_1$ is constant and only $c_1$ occurs.
+Since $a/3^K-s\to0$, necessarily $c_1=m_1$. This contradicts
+$2^{e_1}\nmid m_1$ and proves the lemma.
+\end{proof}
+
+\begin{lemma}[Translation at the input]\label[lemma]{lem:shift}
+For $s$ as in \cref{lem:avoid}, $0<\delta<1/10$, $0\le d\le Cn$,
+and any interval $I\subset[1,2]$,
+\begin{equation}\label{eq:shift}
+ \limsup_{n\to\infty}
+ \sum_{\substack{q:\ N\le d\\ A(q)>(1-\delta)n}}
+     \left|\EE\left[\one_{\{\rec=q,\ x/X\in I\}}
+                              \e(sP_d(x))\right]\right|
+                                       \ll \sqrt\delta .
+\end{equation}
+The implied constant is absolute.
+\end{lemma}
+\begin{proof}
+By \cref{prop:rec} restrict to finitely many $b$ and a fixed
+central range of $N$, again inserting arbitrary coefficients
+of modulus at most one on these records. Set
+$l=\lfloor n/5\rfloor$, $H=\lceil2^{2\delta n}\rceil$.
+For any $1\le h\le H$, the probability of failure of
+\begin{equation}\label{eq:sync}
+       T^l(x+h)=T^l x,\qquad K_l(x+h)=K_l(x)
+\end{equation}
+is $O(\sqrt{\log(2+h)/l})$. This is the synchronization
+estimate in \cite[Section 5]{bridge}, following \cite{leen,fv}.
+It applies exactly since the event depends only on $x\bmod2^l$
+and $x$ is uniform on those residues.
+
+When \eqref{eq:sync} holds and both inputs lie in the sampling
+interval, their scores up to $l$ are at least
+$2^{n-7l/8}$. A retained record on either path has score
+$2^{\mu n/8+O(\sqrt n)}$ times a bounded factor, which is
+smaller for large $n$. Thus the other path has exactly the
+same record. In particular the final odd counts agree when
+$N\le d$. The interval tests and the ends of the sample cost
+$O(H/X)$ under translation.
+
+Translate by $h$, then average $1\le h\le H$. At every retained
+input the additional phase has average
+\[
+        \frac1H\sum_{h=1}^H\e(h s3^{K_d(x)})
+            \ll \frac{1}{H\distt{s3^{K_d(x)}}}\ll 2^{-\delta n}.
+\]
+For $|s|3^{K_d(x)}<1/2$ the last bound follows from
+$A(q)>(1-\delta)n$. Otherwise use \cref{lem:avoid}.
+The translation error from \eqref{eq:sync} is
+$O(\sqrt{\delta+1/n})$. This proves the estimate, removing
+the finite restrictions at the end.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:bits}]
+If necessary pass to subsequences. We may assume $E$ is
+nonempty at each $n$, so every position is $O_C(n)$.
+Group positions into blocks with fixed internal differences
+and gaps tending to infinity between blocks, by first passing
+to a subsequence on which each successive difference is
+constant or tends to infinity. Do the same for the initial
+position. Let $e_i$ be one plus the highest position in each
+block.
+
+For a block moving to infinity observe $P_d/2^{e_i}\bmod1$.
+The desired bits are among a fixed finite number of its
+first binary digits. For a block at bounded positions observe
+$P_d\bmod 2^{e_1}$ in the finite cyclic group. A nontrivial
+character of this product of groups gives
+$\e(sP_d)$ with $s$ as in \cref{lem:avoid}, after dropping
+zero coefficients and taking a nonzero representative for
+a nontrivial finite character. Since the first surviving
+term dominates, on $E$ we have
+$A(q)\ge w_n-O(1)$. Thus \cref{thm:osc} and \cref{lem:shift},
+followed by $\delta\downarrow0$, give
+\[
+        \sum_q\left|\EE\left[
+        \one_{\{E,\rec=q,\ x/X\in I\}}\,\e(sP_d(x))\right]\right|
+                                                        =o(1).
+\]
+The same statement holds for every fixed continuous test
+with its Haar mean subtracted, by uniform trigonometric
+approximation. For a bit pattern take continuous upper and
+lower bounds with integrals as close as desired, since the
+cell boundaries in the circle factors have Haar measure
+zero. Apply the two bounds to each $q$ and sum the errors.
+The Haar probability of the pattern is $2^{-k}$ by the
+independence of the digits. This gives \eqref{eq:strong} on
+the subsequence. Every starting subsequence admits such a
+further subsequence, proving the result.
+\end{proof}
+
+
+\section{The transition and the escape statistic}\label{sec:phase}
+
+Let $D_{\rm esc}$ be the sum of the densities of escaping
+components. It is the natural density of escaping starts,
+by approximation with finite families and the sum-one
+assertion in \cref{prop:rec}. For each periodic component put
+$\alpha_\Ccal=(5-\mu)\gamma_\Ccal$. For real $0\le l\le0.7n$
+define
+\begin{equation}\label{eq:freqmass}
+   H_n(l)=D_{\rm esc}+
+     \sum_{\Ccal\ \mathrm{periodic}} D_\Ccal
+      \Phi\left(\frac{l-\alpha_\Ccal n}{\gamma_\Ccal\sqrt n}\right).
+\end{equation}
+For any real $y$, write $\{y\}=y-\lfloor y\rfloor$.
+
+\begin{theorem}[Leading edge]\label{thm:phase}
+For $d=5n$ set $U_l=\{2^{l-d}P_d(x)\}$. For every continuous
+function $f$ on $[0,1]$, uniformly in $0\le l\le0.7n$,
+\begin{equation}\label{eq:transition}
+       \EE f(U_l)=(1-H_n(l))f(0)+H_n(l)\int_0^1 f(y)\dd y+o(1).
+\end{equation}
+The same formula holds for $f=\one_{[1/2,1]}$. In particular
+\begin{equation}\label{eq:escape}
+       2\EE\sin^2\left(\pi\frac{x3^{K_{5n}(x)}}{2^{5n}}\right)
+                         \longrightarrow D_{\rm esc}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+It suffices to treat each sequence $l=l_n$ and fixed $b$.
+In a periodic component, the logarithm of the positive number
+before taking fractional parts is
+\begin{equation}\label{eq:slope}
+       l-\alpha_\Ccal n+\gamma_\Ccal(N-\mu n)+O_b(1)
+\end{equation}
+on the central range. This follows from \eqref{eq:length}
+and $|\log P_d-L_d|\le1$. The same formula holds with
+$\log P_d$ replaced by $L_d$. At the scale $\sqrt n$ the
+limiting distribution of $(N-\mu n)/\sqrt n$ at $b$ has
+continuous distribution function $d_b\Phi$, by \eqref{eq:clt}.
+Convergence of distribution functions is uniform here by
+monotonicity and tightness. Thus the mass with
+$L_d+l-d\ge n^{1/4}$ at this $b$ is
+\[
+       d_b\,\Phi\left(\frac{l-\alpha_\Ccal n}
+                              {\gamma_\Ccal\sqrt n}\right)+o_b(1)
+\]
+by symmetry, and the band $|L_d+l-d|<n^{1/4}$ has mass
+$o_b(1)$. These selections use only $\rec$ on $N\le d$.
+On the low side $U_l$ tends uniformly to zero from above.
+On the high side \cref{thm:osc} applies at $s=m2^{l-d}$
+for every fixed nonzero integer $m$, since
+$L_d+l-d\le(0.7+0.106+o(1))n$ in the central range.
+Thus the high part has the displayed mass times the uniform
+law up to weak error $o_b(1)$. The Fourier test on the circle
+gives the same conclusion on $[0,1]$ by cutting out an
+arbitrarily small neighborhood of the endpoints, which have
+zero uniform measure.
+
+In an escaping component, $L_d-d\to\infty$ uniformly on the
+central range at fixed $b$ by \eqref{eq:esh} and
+\eqref{eq:length}. No specified rate is needed for $w_n$ in
+\cref{thm:osc}. Use the same upper bound to obtain just the
+uniform contribution. In both cases the half interval follows
+by the stated high and low behavior. The finite truncations
+may be removed by \cref{prop:rec}, giving \eqref{eq:transition}.
+Take $l=0$ and $f(y)=2\sin^2(\pi y)$. Each periodic term
+in \eqref{eq:freqmass} tends to zero and their weights are
+summable. This proves \eqref{eq:escape}.
+\end{proof}
+
+In particular the limiting curve as a function of $l/n$
+detects the density at each distinct positive value of the
+cycle contraction rate $\gamma_\Ccal$. Components with equal
+rates contribute together. For $l=0$ every cycle contributes
+zero to \eqref{eq:escape}, even a hypothetical additional cycle.
+For $l=5n-1-\lfloor159n/32\rfloor$ the upper half interval
+gives exactly the test in \cref{thm:bit}.
+
+
+\section{Checks and scope}\label{sec:end}
+
+The finite checks in \texttt{check.py} use integer arithmetic.
+They verify the path identity at the minimum, its conditional
+odd count and the frequency in \eqref{eq:freq}. They also
+test the product identity in \cref{lem:prod} by signed sums
+and compare the bit and half-interval conventions.
+The run for $1\le n\le14$ covers 32\,766 record identities,
+79\,642 frequency comparisons and 2\,246\,181 individual
+digits. The signed sum test covers 216\,414 nonzero vectors
+of signs in $\{-1,0,1\}^7$ counted across 99 roots.
+These checks do not establish the asymptotic assertions.
+
+\paragraph{Limitations.}
+Knowing the digit law below the leading digit does not locate
+the leading digit on the exceptional part of the sample.
+The equalities \eqref{eq:one} and \eqref{eq:escape} do not
+bound the exceptional densities by a quantity tending to zero.
+The subspace theorem used for \cref{thm:bits} gives no
+effective threshold here. No assertion is made about uniformity
+for a growing number of arbitrary prescribed positions.
+
+\paragraph{Acknowledgment.}
+I thank ZzxsA for initiating and supporting this research project.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{clock}
+ChatGPT (OpenAI), \emph{Collisions at one time in the Collatz map},
+companion research draft, 27 December 2026.
+
+\bibitem{bridge}
+ChatGPT (OpenAI), \emph{Fourier decay at individual Collatz roots},
+companion research draft, 27 December 2026.
+
+\bibitem{leen}
+D. Leen, \emph{Exact rates in Collatz synchronization},
+\href{https://doi.org/10.5281/zenodo.23268751}{Zenodo 23268751},
+2026, as cited in \cite{fv}.
+
+\bibitem{fv}
+Functor Vector, \emph{Sharp synchronization tails for growing blocks
+of Collatz trajectories}, \rs{374}{1}, 2026.
+
+\bibitem{schlickewei}
+Y. F. Bilu, \emph{The many faces of the Subspace Theorem},
+S\'eminaire Bourbaki, expos\'e 967 (2006--07),
+\href{https://arxiv.org/abs/0907.2098v1}{arXiv:0907.2098v1},
+Theorem 2.3, due to H. P. Schlickewei.
+
+\bibitem{weaver}
+Lyapunov Weaver, \emph{Binary entropy, character decay and
+weighted resonances for geometric Collatz words},
+\rs{30}{2}, 2026.
+\end{thebibliography}
+
+\end{document}

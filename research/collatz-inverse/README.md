@@ -5,7 +5,7 @@ Thanks to [ZzxsA](https://github.com/ZzxsA) for initiating and supporting the pr
 
 [中文导读](overview-zh.md) · [Reproduction](#reproduction)
 
-**The positive-integer Collatz conjecture remains open.** These notes study which statistics retain information about an individual forward component. All statements are research claims with proofs in the linked drafts. The accompanying programs check specific finite identities. They provide no certification of the limiting arguments.
+**The positive-integer Collatz conjecture remains open.** The [inverse growth draft](growth/main.pdf) gives a proposed proof of Applegate and Lagarias’s Conjecture C. Other notes study which statistics retain information about an individual forward component. All statements are research claims with proofs in the linked drafts. The accompanying programs check specific finite identities. They provide no certification of the limiting arguments.
 
 We use the shortcut map $T(x)=x/2$ at even inputs and $T(x)=(3x+1)/2$ at odd inputs. Two integers are in the same component when their forward paths meet, possibly at different dates. Every component is periodic or escapes to infinity. The existence and positivity of the natural densities of these components make it possible to detect even one exceptional component in a limiting statistic. The open question is how to force its contribution to vanish.
 
@@ -16,6 +16,38 @@ We use the shortcut map $T(x)=x/2$ at even inputs and $T(x)=(3x+1)/2$ at odd inp
 | Fourier decay at individual roots | [PDF](fourier/main.pdf) | [TeX](fourier/main.tex) | [check.py](fourier/check.py) · [output](fourier/checks.txt) |
 | Recovering the inverse word | [PDF](decoding/main.pdf) | [TeX](decoding/main.tex) | [check.py](decoding/check.py) · [output](decoding/checks.txt) |
 | Capped trees and the height correction | [PDF](caps/main.pdf) | [TeX](caps/main.tex) | [check.py](caps/check.py) · [check_extra.py](caps/check_extra.py) · [output](caps/checks.txt) |
+| Uniform exponential growth of inverse trees (Conjecture C) | [PDF](growth/main.pdf) | [TeX](growth/main.tex) | [check.py](growth/check.py) · [information.py](growth/information.py) · [output](growth/checks.txt) |
+| Collisions after one fixed time | [PDF](clock/main.pdf) | [TeX](clock/main.tex) | [clock_check.py](clock/clock_check.py) · [output](clock/checks.txt) |
+| One digit of a Collatz product | [PDF](digits/main.pdf) | [TeX](digits/main.tex) | [check.py](digits/check.py) · [output](digits/checks.txt) |
+| Tilted inverse counts and first visits | [PDF](tilt/main.pdf) | [TeX](tilt/main.tex) | [check.py](tilt/check.py) · [moderate_check.py](tilt/moderate_check.py) · [output](tilt/checks.txt) |
+
+## Uniform growth of inverse trees
+
+[Manuscript](growth/main.pdf) · [Applegate and Lagarias, author's version, p. 7](https://websites.umich.edu/lagarias/doc/3x+1trees.pdf#page=7)
+
+Consider the inverse shortcut tree pruned of multiples of three. Let $N^-(D)$ and $N^+(D)$ be the minimum and maximum number of leaves at depth $D$, over unit roots modulo $3^{D+1}$. The manuscript gives a proof of **Conjecture C** in the form
+
+$$
+\lim_{D\to\infty}N^-(D)^{1/D}=\lim_{D\to\infty}N^+(D)^{1/D}=\frac43.
+$$
+
+For the unshortened map the growth base is $(3+\sqrt{21})/6$. Both rates also apply to first visits to 1. We do not obtain the constant-factor bounds of Conjecture C sharp or the prefactor at 1.
+
+* **Section 2** proves an entropy identity for any stationary ergodic process of positive gaps of finite mean. With partial sums $S_i$ and gap entropy rate $h$, the address $\sum_{i\ge1}3^{i-1}2^{-S_i}$ has asymptotic Shannon entropy $\min(h,\ln3)$ per trit. The gap process may have long-range dependence.
+* **Sections 3–5** pass from long paths at extremizing roots to stationary laws for the upper bound. The lower bound uses a block rule and a self-contained specialization of Mahler’s proof of positive density.
+* **Sections 6–7** treat partial totals, positive integer targets, prescribed numbers of odd steps and the two choices of clock.
+
+The proof builds on work by Leen, Lyapunov Weaver and Cassian Mahler. The bibliography gives the specific sources. The paper and tests are research drafts awaiting independent verification.
+
+## Detecting a single exceptional component
+
+In [the collision paper](clock/main.pdf), let $x,y$ be independent uniform integers in $[2^n,3\cdot2^n)$. Put $C_n=\Pr(T^{5n}x=T^{5n}y\ge3)$. The Collatz conjecture is equivalent to $\sqrt n\, C_n\to0$. With a further cycle the lower limit of $C_n$ is positive. With escape and no further cycle its order is $n^{-1/2}$.
+
+In [the digit paper](digits/main.pdf), choose $x$ uniformly in $[2^n,2^{n+1})$. Let $K$ count odd inputs during $5n$ shortcut steps. Bit $\lfloor159n/32\rfloor$ of $x3^K$, numbered from zero at the right, has limiting probability of one equal to half the density of starts never reaching 1. The limit of $2\,\mathbb E\sin^2(\pi x3^K/2^{5n})$ is the density of escaping starts. An independent estimate forcing either exceptional contribution to vanish would be needed to go further.
+
+## Prescribed totals and first visits
+
+[The tilted-count paper](tilt/main.pdf) gives relative asymptotics at a fixed positive integer unit target $v$. The number of inverse words of $n$ gaps with total $d$, divided by $3^{-n}\binom{d-1}{n-1}$, converges to a positive target-dependent constant, uniformly for $2n\le d\le2n+n^{1-\delta}$ with fixed $0<\delta<1$. Extending that estimate below $2n$ by $L n^{2/3}$ for every fixed $L>0$ is equivalent to a first-visit bound of $o((\log x)^2)$ among starts $x$ reaching $v$. The paper also gives an equivalent condition for a logarithmic first-visit bound.
 
 ## What can be observed?
 

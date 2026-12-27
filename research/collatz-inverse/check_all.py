@@ -20,7 +20,7 @@ def finite_tests(directory):
                                 cwd=directory, capture_output=True, text=True)
         if result.returncode:
             raise RuntimeError(result.stdout + result.stderr)
-        observed += ["$ python3 " + name, *result.stdout.strip().splitlines(), ""]
+        observed += ["$ python3 " + name, *result.stdout.rstrip("\n").splitlines(), ""]
     observed.pop()
     if observed == expected:
         return

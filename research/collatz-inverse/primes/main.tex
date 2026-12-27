@@ -1,0 +1,1366 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105C64}
+\usepackage[unicode,colorlinks=true,allcolors=ink,
+ pdftitle={Fourier entropy and prime sampling for Collatz orbits},
+ pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\KL}{\mathrm D}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\rs}[2]{\href{https://rstation.ai/problems/collatz/papers/#1/v#2}{rStation \##1, v#2}}
+\numberwithin{equation}{section}
+\widowpenalty=10000
+\clubpenalty=10000
+\title{\vspace{-11mm}\bfseries Fourier entropy and prime sampling for Collatz orbits}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, 27 December 2026}
+\begin{document}
+\maketitle
+\newcommand{\TT}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\vp}{\vartheta}
+\newcommand{\adm}{\mathcal A}
+\begin{abstract}
+A bounded sequence invariant outside a finite set under the shortcut
+$3x+1$ or $3x-1$ map has Fourier energy entropy $o(\log X)$ on
+$[1,X]$. In particular, up to arbitrarily small mean-square error its
+spectrum is supported on $X^{o(1)}$ frequencies.
+We use ternary residue weights from Tao's Syracuse law, fold Fourier
+energies along a block of parity steps and integrate an entropy
+inequality in logarithmic scale. Balanced synchronization makes the
+folding loss small. As a consequence, prime sampling has discrepancy
+$O(((\ln\ln X)/\ln X)^{1/12})$ for every such sequence. This proves the prime
+sampling conjecture of Petojevi\'c and Tamura for the standard map. The proof uses a long-interval prime
+theorem and Vaughan's bound in the remaining frequency range.
+A second argument uses sum-conditioned mixing to compare the full
+joint law of total stopping time and odd count on primes and
+integers in total variation, including nonarrival. No conclusion
+about pointwise Collatz convergence follows here.
+\end{abstract}
+
+\section{Introduction}
+
+Fix $\sigma\in\{1,-1\}$ and write $T=T_\sigma$ for the map on
+positive integers given by $T(2m)=m$ and $T(2m+1)=3m+(3+\sigma)/2$.
+Our sequences $f\colon\N\to\mathbb C$ satisfy
+\begin{equation}\label{eq:inv}
+ |f|\le1,\qquad f(x)=f(Tx)\quad(x>K),
+\end{equation}
+for a fixed $K\ge0$. All limits are uniform over these sequences
+and both signs for fixed $K$. Put $\TT=\RR/\ZZ$ with probability
+Lebesgue measure, $\e(t)=\exp(2\pi it)$, and, for real $X\ge1$, put
+\[
+ A_X(\theta)=X^{-1}\sum_{1\le x\le X} f(x)\e(x\theta),
+ \qquad h(v)=-v\ln v\quad(v>0),\qquad h(0)=0 .
+\]
+\begin{theorem}[Fourier entropy]\label{thm:entropy}
+For $X\to\infty$,
+\begin{equation}\label{eq:entropy}
+ \HH_X:=X\int_\TT h(|A_X|^2)\dd\theta\ll (\ln X)^{2/3}(\ln\ln X)^{1/3}.
+\end{equation}
+In particular, for every fixed $\gamma>0$,
+\[
+ X\int_{\{|A_X|^2<X^{-\gamma}\}}|A_X|^2\dd\theta=o(1).
+\]
+For integral $X$ and any shift $\xi\in[0,1)$
+the orthonormal Fourier expansion in the characters
+$\e((j+\xi)x/X)$, $0\le j<X$, has all but $o(1)$ of the normalized
+squared norm on $X^{o(1)}$ characters.
+\end{theorem}
+The second assertion follows by positivity. For the third,
+we prove the same entropy bound on every shifted grid. Parseval
+bounds the number of coefficients of squared modulus at least
+$X^{-\gamma}$ by $X^\gamma$, and one may take $\gamma\to0$
+sufficiently slowly. The Fourier coefficients are the values of
+$A_X$ on the reflected grid.
+
+\begin{theorem}[Prime sampling]\label{thm:prime}
+For $p$ ranging over primes,
+\begin{equation}\label{eq:prime}
+ \frac1{\pi(X)}\sum_{p\le X}f(p)-
+ \frac1X\sum_{x\le X}f(x)=O(((\ln\ln X)/\ln X)^{1/12}).
+\end{equation}
+With a constant depending on the progression, the prime average can be restricted to any fixed reduced
+residue class, with its own normalization.
+\end{theorem}
+
+Taking indicators for $\sigma=1$ proves Conjecture~P
+of Petojevi\'c and Tamura \cite[Conjecture~12.52]{pt}.
+Their Problem~14.4 asks for the uniform comparison. Their
+Theorem~12.53 gives the uniform comparison under
+the Riemann hypothesis. Here the estimate is unconditional.
+The result applies to the basin of any cycle and to arbitrary
+unions of components, where two starts are in the same component
+when their paths meet at possibly different times.
+We compare samples at the same scale. No assumption about existence
+of natural density enters the argument.
+
+The role of synchronization in harmonic estimates for the Collatz
+map is developed in \cite{fourier,mah}. In particular
+\cite[Theorems~3 and~5]{mah} confines most Fourier energy of centered
+invariant indicators to a mesoscopic band and gives a sub-unity
+prime discrepancy bound. The missing input in a direct short-window
+comparison involves primes in intervals of length $X^\eta$
+for arbitrarily small $\eta>0$. Our entropy estimate controls
+how much of the band can be needed. For prime sampling we first
+smooth on a subpower scale. This gives a bounded mean square for the sampled density while retaining small error on invariant observables.
+Only the very lowest frequencies require a prime asymptotic in
+intervals. The remaining significant frequencies can be treated
+individually with a saving depending on the smoothing scale.
+
+\paragraph{Exact clocks.}
+\Cref{sec:joint,sec:law} give a second proof with a stronger
+mixing input and a time-dependent class of tests. The two
+sampling laws agree up to $o(1)$ in total variation on the
+entire integer reached at time $t$ and the number of odd steps
+already taken, for $t\ge(2/\ln(4/3)-o(1))\ln X$. They also
+agree on first entry to a growing initial segment and on
+the orbit minimum for the positive sign. See \cref{cor:clocks}.
+
+
+\section{Weighted spectra on progressions}
+
+\subsection{Two inputs}
+For a positive integer $a$ and depth $m$, a balanced meeting of
+$x,x+a$ means that the endpoints and numbers of odd steps agree
+at time $m$. This depends only on $x\bmod 2^m$.
+Indeed the first $m$ parity digits depend only on that residue,
+and translation by $2^m u$ changes each trajectory endpoint by
+$3^j u$ with $j$ its odd count. Call a residue good when a balanced
+meeting occurs. We use
+\begin{equation}\label{eq:sync}
+ 2^{-m}\#\{\text{residues not good for }a,m\}
+       \ll \sqrt{(1+\ln(1+a))/m} .
+\end{equation}
+This follows from the square-root synchronization bound in
+\cite[Theorem~13.19]{pt}, as recorded in \cite[Theorem~1]{fourier}.
+Reflection on the $2$-adics and translation of the starting residue
+interchange the signs. The appendix gives another deduction from
+\cite[\S3]{fourier}.
+
+In particular, for every $D=X^{o(1)}$ with $D\ge 1$,
+\begin{equation}\label{eq:trans}
+ \sup_{1\le a\le D}X^{-1}\sum_{x=1}^{\lfloor X\rfloor}
+              |f(x+a)-f(x)|^2=o(1).
+\end{equation}
+Take $m=\lfloor\frac12\log_2 X\rfloor$. Starting points
+above $2^m K$ avoid the defect through time $m$ since
+$T(x)\ge x/2$. Uniform residues on the interval cost
+$O(2^m/X)$ total variation.
+
+For the second input let $Z$ be the random $3$-adic integer
+\[
+ Z=\sigma\sum_{i\ge1}3^{i-1}2^{-(g_1+\cdots+g_i)},\qquad
+       \pr(g_i=g)=2^{-g}\quad(g=1,2,\ldots)
+\]
+with independent gaps. Write $\nu_k$ for the probability law of
+$Z\bmod 3^k$ and $U_k$ for uniform on those residues.
+Tao's fine scale mixing estimate \cite[Proposition~1.14]{tao}
+gives, for any $A>0$,
+\begin{equation}\label{eq:fine}
+ \|\nu_k-\operatorname{lift}_{m,k}\nu_m\|_1
+       \ll_A m^{-A},\qquad 1\le m\le k.
+\end{equation}
+The lift fills the remaining trits uniformly.
+Reflection gives the result for $\sigma=-1$ as well.
+Conditioning on $g_1=1$ or $g_1>1$, using memorylessness in the
+latter case, gives the stationary identity
+\begin{equation}\label{eq:stat}
+ \nu_k=\tfrac12 (B_0)_*\nu_k+\tfrac12 (B_1)_*\nu_k,\quad
+ B_0(z)=z/2,\quad B_1(z)=(3z+\sigma)/2
+ \qquad \pmod {3^k}.
+\end{equation}
+
+\subsection{Normalization, folding and entropy}
+For an integer $Q\ge1$ and real $X\ge Q$, write $L=X/Q$.
+Using representatives $1\le r\le Q$, put
+\[
+ F_{X,Q,r}(\theta)=L^{-1}
+      \sum_{\substack{j\in\ZZ\\1\le Qj+r\le X}}
+       f(Qj+r)\e(j\theta).
+\]
+Other representatives change only the phase. For a probability
+measure $\lambda$ on these residues, put
+\[
+ P_{X,Q,\lambda}(\theta)=\sum_r\lambda(r)|F_{X,Q,r}(\theta)|^2,\qquad
+ \HH(X,Q,\lambda)=\mathcal E_L(P_{X,Q,\lambda}),\qquad
+ \mathcal E_L(P)=L\int_\TT h(P(\theta))\dd\theta .
+\]
+Here and below $\mathcal E$ denotes the entropy functional.
+Thus $\HH_X=\HH(X,1,1)$ with point mass on the single class.
+All progression profiles $P$ have $0\le P\le (1+1/L)^2$ and mass
+$M=L\int P\le1+1/L$ by Parseval. Hence their entropies
+lie between $-O(1/L)$ and $\ln L+O(1)$ by direct estimation and
+Jensen's inequality.
+
+For $0\le P,R\le4$ and $\delta=L\int|P-R|$,
+\begin{equation}\label{eq:continuous}
+  |\mathcal E_L(P)-\mathcal E_L(R)|
+  \le \delta\ln(CL/\delta)
+\end{equation}
+with continuous value at zero for a large absolute $C$.
+Indeed $|h(x)-h(y)|\le |x-y|\ln(C/|x-y|)$ on $[0,4]$
+by integrating the derivative. Now use concavity.
+For profiles from two weight laws, $\delta$ is bounded by
+$(1+1/L)$ times their $\ell^1$ distance.
+Small mean-square changes of the underlying coefficients
+also give small $\delta$ by Parseval and Cauchy--Schwarz.
+
+Define folding of a profile by
+\[
+ (\mathcal D_a P)(\theta)=
+        \sum_{i=0}^{a-1}P((\theta+i)/a)\qquad(a\in\N).
+\]
+For $a\le L$, orthogonality of the $a$th roots of unity gives
+\begin{equation}\label{eq:fold}
+  \mathcal D_a P_{X,Q,\lambda}=P_{X,aQ,\lambda^{(a)}},
+\end{equation}
+where $\lambda^{(a)}$ lifts each residue uniformly to its $a$
+extensions. The new length parameter is $L/a$. Indeed, separate
+$j\bmod a$ in each polynomial. Each new polynomial is normalized
+by $(L/a)^{-1}$, so the factor after summing the squares over
+the $a$ arguments is $1/a$.
+For any bounded nonnegative profile of mass $M$ the entropy
+difference satisfies
+\begin{equation}\label{eq:cond}
+ 0\le\mathcal E_L(P)-\mathcal E_{L/a}(\mathcal D_aP)\le M\ln a .
+\end{equation}
+At each $\theta$ the integrand of the difference, with measure
+$(L/a)\dd\theta$, is the sum of the $a$ entries times the Shannon
+entropy of their normalized proportions. In particular, for fixed
+$a$ and bounded mass the difference tends to zero if
+\begin{equation}\label{eq:low}
+ L\int_{\|\theta\|_{\TT}\ge1/(2a)} P(\theta)\dd\theta=o(1).
+\end{equation}
+One entry lies in the central interval except at endpoints.
+The integral of the other entries is $o(1)$. Concavity bounds the
+conditional entropy by the entropy from the aggregate proportions
+of the central entry and the remaining $a-1$ entries.
+
+\begin{lemma}\label[lemma]{lem:profile}
+Suppose $Q$ is odd, $a\ge1$, $aQ\le X^{1/4}$, and $\lambda$
+is any law on the $Q$ classes. Then
+\begin{align}
+ L\int_{\|\theta\|_{\TT}\ge1/(2a)}P_{X,Q,\lambda}(\theta)\dd\theta
+        &\ll \left(\frac{\ln(2aQ)}{\ln X}\right)^{1/2},
+     \label{eq:tail}\\
+ |\HH(X,Q,\lambda)-\HH_X|&\ll
+       (\ln X)^{3/4}(\ln(2Q))^{1/4}.\label{eq:weight}
+\end{align}
+\end{lemma}
+\begin{proof}
+On each single class $r\bmod Q$ the first $m=\lfloor\frac12
+\log_2X\rfloor$ residue bits are uniform up to total variation
+$O(2^m Q/X)$ because $Q$ is odd. Starts below $2^mK$
+cost $O_K(X^{-1/2})$ on each class. By \eqref{eq:sync},
+for every shift $1\le d\le 2aQ$ the mean square difference
+of the two $f$-values on this class is
+$O((\ln(2aQ)/\ln X)^{1/2})$. The same holds for negative
+shifts when both arguments are in range by switching classes.
+
+Integrate each single-class profile against
+$|\e(j\theta)-1|^2$ with measure $L\dd\theta$ for
+$1\le j\le2a$. This gives the mean-square change for
+translation by $jQ$, with an endpoint error $O(a/L)$.
+The average of the multipliers over these $j$ is at least one
+for $\|\theta\|_{\TT}\ge 1/(2a)$, by the geometric sum bound.
+This proves \eqref{eq:tail} after averaging the classes.
+
+For any two residues $r,s$, use the same progression index
+in the two polynomials. The shift estimate with $a=1$ gives
+\[
+ L\int|F_{X,Q,r}-F_{X,Q,s}|^2
+     \ll \left(\frac{\ln(2Q)}{\ln X}\right)^{1/2}.
+\]
+The final incomplete row costs $O(1/L)$. By Cauchy--Schwarz
+the weighted profile and the uniform one thus differ by
+$O((\ln(2Q)/\ln X)^{1/4})$ in $L^1(L\dd\theta)$.
+Apply \eqref{eq:continuous}. Finally the uniform profile
+is the $Q$-folding of $|A_X|^2$. Its entropy loss
+in \eqref{eq:cond} is at most $\ln Q$, proving \eqref{eq:weight}.
+\end{proof}
+
+
+\section{Entropy across a block}\label{sec:block}
+Let $b$ be a positive integer. For $e=(e_1,\ldots,e_b)\in\{0,1\}^b$
+write $B_e=B_{e_b}\circ\cdots\circ B_{e_1}$ and $|e|=\sum e_i$.
+For $0\le j\le b$ put
+\[
+ p_j=2^{-b}\binom bj,\qquad
+ \lambda_{j,k}=\binom bj^{-1}\sum_{|e|=j}(B_e)_*\nu_k,\qquad
+ u_j=j\ln3-b\ln2 .
+\]
+All laws are modulo $Q=3^k$. By \eqref{eq:stat},
+\begin{equation}\label{eq:split}
+                \sum_jp_j\lambda_{j,k}=\nu_k.
+\end{equation}
+
+\begin{proposition}\label[proposition]{prop:main}
+Let $N\to\infty$, $b=\lceil N^{1/3}(\ln N)^{2/3}\rceil$, $k=2b$, $Q=3^k$,
+and $\sqrt N\le\ln X\le N$. Uniformly in this range,
+\begin{equation}\label{eq:step}
+ \HH(X,Q,\nu_k)\le
+       \sum_{j=0}^b p_j\HH(X\exp(u_j),Q,\lambda_{j,k})
+                +O(\ln(b+1)+b^{3/2}/\sqrt{\ln X}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $L=X/Q$, $M=L/2^b$, $Y_j=X3^j/2^b$, so $Y_j/Q=3^j M$.
+The split according to $x\bmod 2^b$ is exactly the split by the
+first $b$ parities. To see the bijection, changing $x$ by $2^\ell$
+preserves $\ell$ parities and changes the next one, since the
+slope after $\ell$ steps has numerator odd. Fold $P_{X,Q,\nu_k}$
+by $2^b$ as in \eqref{eq:fold}. Its entropy decreases by $O(1+b^{3/2}/\sqrt{\ln X})$.
+Indeed the central entry and the union of all others cost
+at most $(1+1/L)\ln2$ in the conditional entropy calculation
+of \eqref{eq:cond}. Splitting the latter into $2^b-1$
+entries costs at most $O(b\sqrt{b/\ln X})$ by
+\eqref{eq:tail}.
+
+In the folded profile choose $r\bmod Q$ with law $\nu_k$
+and a uniform parity word $e$. These specify one input class modulo
+$2^bQ$ by coprimality. For $j=|e|$ the map on that class is
+\[
+          T^b x=B_e(x)=3^j 2^{-b}x+c_e,\qquad |c_e|\le(3/2)^b.
+\]
+It maps the class to one full progression of step $3^j Q$,
+with residue $B_e(r)\bmod3^{k+j}$ computed by modular division
+by $2$. In fact changing $r$ by $3^k$ changes $B_e(r)$ by
+a multiple of $3^{k+j}$ in the $3$-adics. The map preserves the
+progression index up to a constant translation.
+The input values of $f$ agree with the output values except
+possibly for $x\le2^b K$. Adjusting the image interval to
+$[1,Y_j]$ changes at most $O_K(2^b)$ terms. Both progression
+polynomials have normalization $M^{-1}$, so Parseval gives
+mean-square error $O_K(2^b/M)$ with measure $M\dd\theta$,
+after a phase adjustment. For squared moduli the $L^1$ error
+is $O_K((2^b/M)^{1/2})$.
+
+For this word the output residue law modulo $3^{k+j}$ can
+be replaced by the uniform lift of $(B_e)_*\nu_k$ from
+modulo $3^k$, at cost $O_A(k^{-A})$ in $\ell^1$.
+Indeed replace the input law by the uniform lift of $\nu_{k-j}$
+using \eqref{eq:fine} with $k-j\ge k/2$. This does not alter the output modulo
+$3^k$. The last $j$ uniform input trits give the $j$ new
+uniform output trits because $B_e$ has slope $3^j/2^b$.
+In particular, after averaging the words the folded profile is
+within $O_{A,K}((2^b/M)^{1/2}+k^{-A})$ in $L^1(M\dd\theta)$ of
+\begin{equation}\label{eq:mixture}
+ \sum_jp_j R_j,\qquad
+ R_j=\mathcal D_{3^j}P_{Y_j,Q,\lambda_{j,k}} .
+\end{equation}
+The entropy error is $o(1)$ by \eqref{eq:continuous} with
+$A=24$, since $\sqrt N/2\le\ln M\le N$.
+
+Finally $h(\sum v_j)\le\sum h(v_j)$ for nonnegative $v_j$.
+Using $h(p_j v)=p_jh(v)-p_j v\ln p_j$ and masses at most
+$1+1/M$ bounds the entropy of \eqref{eq:mixture} by
+\[
+       \sum_j p_j\mathcal E_M(R_j)+(1+1/M)\ln(b+1).
+\]
+Unfold each $R_j$ by \eqref{eq:cond} to obtain \eqref{eq:step}.
+\end{proof}
+
+The cost $\ln(b+1)$ comes from grouping the $2^b$ words by
+their common slope. The grouped laws need not coincide.
+Equation \eqref{eq:split} will cancel this difference after integration.
+
+
+\section{Integration in logarithmic scale}
+Write $H(t)=\HH_{\exp(t)}$ and $\mu=\ln2-\tfrac12\ln3>0$.
+We need a comparison of weighted and unweighted entropies in
+which a fixed multiplicative loss is allowed. Under the conditions
+of \cref{lem:profile}, with $t=\ln X\ge 2$, one has
+\begin{equation}\label{eq:change-law}
+ \begin{aligned}
+ H(t)&\le2\HH(X,Q,\lambda)+O(\sqrt{t\ln(2Q)}),\\
+ \HH(X,Q,\lambda)&\le2H(t)+O(\sqrt{t\ln(2Q)}).
+ \end{aligned}
+\end{equation}
+Indeed let $P,R$ be the profiles for $\lambda,U$ where $U$ is
+uniform, and use the same representatives as in \cref{lem:profile}.
+Put
+\[
+ S=\sum_{r,s}\lambda(r)U(s)
+                       |F_{X,Q,r}-F_{X,Q,s}|^2 .
+\]
+Then $P\le2R+2S$, $R\le2P+2S$, $S\le16$ and, by the
+mean-square estimate in the proof of \cref{lem:profile},
+$\delta=L\int S\ll\sqrt{\ln(2Q)/t}$. Take $h_C(v)=v\ln(C/v)$
+with $C=200$ and $h_C(0)=0$. It is increasing on $[0,40]$
+and subadditive. Thus $h_C(P)\le2h_C(R)+2h_C(S)$ and conversely
+with $P,R$ interchanged. Returning from $h_C$ to $h$ for $P,R$
+costs $O(1)$ in entropy. Jensen gives
+\[
+ L\int h_C(S)\le \delta\ln(CL/\delta)
+                       \ll\sqrt{t\ln(2Q)}.
+\]
+The entropy of $R$ is within $\ln Q$ of $H(t)$ by folding.
+This proves \eqref{eq:change-law}.
+
+\begin{proof}[Proof of \cref{thm:entropy}]
+Use $b,k,Q,N$ from \cref{prop:main}. Put
+\[
+ G(t)=\HH(\exp(t),Q,\nu_k),\qquad
+ G_j(t)=\HH(\exp(t),Q,\lambda_{j,k}) .
+\]
+By concavity of $h$ and \eqref{eq:split},
+$\sum_jp_jG_j(t)\le G(t)$.
+Integrate \eqref{eq:step} from $\sqrt N$ to $N$ in $t=\ln X$.
+Subtracting the common interval gives
+\begin{equation}\label{eq:boundary}
+ \sum_jp_j\int_{N+u_j}^{N}G_j(t)\dd t
+ \ll N\ln(b+1)+b^{3/2}\sqrt N + b\sqrt N
+ \ll N\ln N .
+\end{equation}
+The integrals are oriented. The term $b^{3/2}\sqrt N$ comes from
+integrating $b^{3/2}t^{-1/2}$, and the lower boundary costs
+$O(b\sqrt N)$ by the elementary entropy bounds. The same $k$
+was used for all $t$.
+
+With probability $1-O(e^{-c b})$ one has $u_j\le-\mu b/2$
+by the binomial tail. For these $j$, use the first inequality of
+\eqref{eq:change-law} throughout $[N+u_j,N]$, paying
+$O(b\sqrt{Nb})$ after integration, and use $H\ge0$.
+For the remaining $j$, use $|G_j(t)|\ll N$.
+Thus \eqref{eq:boundary} implies
+\begin{equation}\label{eq:avg}
+       \int_{N-\mu b/2}^N H(t)\dd t\ll N\ln N,
+\end{equation}
+since $b\sqrt{Nb}\ll N\ln N$.
+
+To localize this estimate, take $D=\lceil b/8\rceil$ and
+$D\le d\le2D$. For independent fair bits write $J_d$ for
+their sum through time $d$ and $S_d=J_d\ln3-d\ln2$.
+We claim uniformly in $N\le t\le N+\ln2$ that
+\begin{equation}\label{eq:transport}
+ H(t)\le 2\EE H(t+S_d)+O(\sqrt{Nb}).
+\end{equation}
+Indeed, fold $|A_{\exp(t)}|^2$ by $2^d$ at entropy cost
+$O(d)$ by \eqref{eq:cond}. As in \cref{prop:main}, now starting
+with modulus one, each parity word with $j$ ones gives a single
+progression modulo $3^j$ up to cutoff
+$Y=\exp(t)3^j/2^d$. The length parameter is $\exp(t)/2^d$.
+The endpoint and defect errors cost $o(1)$ in entropy by the same
+Parseval and continuity estimates. Bound the entropy of the mixture
+by the average of the $2^d$ entropies plus $O(d)$, without
+grouping the words. Apply the second inequality of
+\eqref{eq:change-law} to each single class with cutoff $Y$,
+using $3^j\le Y^{1/4}$. This proves \eqref{eq:transport}.
+
+Average \eqref{eq:transport} over $d$ and integrate in $t$
+on $[N,N+\ln2]$. The probability of $S_d$ outside
+$[-\mu b/2,-\ln2]$ is $O(e^{-cb})$ uniformly, by the binomial
+tail. On the remaining range use the estimate
+\[
+   \sup_{x\in\RR}\sum_{d=D}^{2D}
+        \pr(S_d\in[x,x+\ln2])\ll 1 .
+\]
+This is the local mass estimate of \cite[Lemma~12.24]{pt}.
+It also follows by stopping the walk at its first visit to the
+interval. The probability of returning $l$ steps later is at most
+$\pr(S_l\ge-\ln2)$, summable by negative drift and the binomial tail.
+Consequently each point of $[N-\mu b/2,N]$ receives weight
+$O(1/b)$ in the averaged integral. By \eqref{eq:avg},
+\[
+    \int_N^{N+\ln2} H(t)\dd t
+              \ll N(\ln N)/b +\sqrt{Nb}
+              \ll N^{2/3}(\ln N)^{1/3}.
+\]
+
+For a given large $X$ take $N=\ln X$ and choose $Y\in[X,2X]$
+with $\HH_Y\ll N^{2/3}(\ln N)^{1/3}$.
+We prove the individual cutoff bound simultaneously for measure
+$\omega=X\dd\theta$ and, when $X$ is an integer, for counting
+measure $\omega$ on any grid $\{(j+\xi)/X:0\le j<X\}$.
+For $s>0$ split $A_Y=F+G$ with
+$F=A_Y{\bf1}_{|A_Y|^2\ge\exp(-s/2)}$. Write
+\[
+ M_Y(v)=Y\int_{\{|A_Y|^2\le e^{-v}\}}|A_Y|^2\dd\theta .
+\]
+Then $Y\int|G|^2\le M_Y(s/2)$ and
+$Y\int|F|\le e^{s/4}$.
+Write $A_X=F'+G'$ where $F'=(Y/X)F*D_X$ and similarly for
+$G'$, using convolution on $\TT$ with
+$D_X(\theta)=\sum_{1\le m\le X}\e(m\theta)$.
+Coefficient cutoff is contractive in $L^2$ and
+$\sup_\alpha\int|D_X(\theta-\alpha)|\dd\omega(\theta)\ll XN$
+by the geometric sum bound, also on every shifted grid.
+Orthogonality of the frequencies $1,\ldots,\lfloor X\rfloor$
+holds in either measure. Hence
+\[
+       \int|G'|^2\dd\omega\ll M_Y(s/2),
+       \qquad \int|F'|\dd\omega\ll Ne^{s/4}.
+\]
+On $|A_X|^2\le e^{-s}$ either $|A_X|^2\le4|G'|^2$ or
+$|A_X|^2\le 2e^{-s/2}|F'|$. Thus
+\[
+ \int_{\{|A_X|^2\le e^{-s}\}}|A_X|^2\dd\omega
+            \ll M_Y(s/2)+Ne^{-s/4}.
+\]
+Integrate over $s>0$, using the trivial bound one up to $4\ln N$.
+By the layer-cake formula,
+\[
+  \int h(|A_X|^2)\dd\omega
+     \ll \ln N + \HH_Y \ll N^{2/3}(\ln N)^{1/3}.
+\]
+\end{proof}
+
+
+\section{Prime sampling}
+
+It is convenient to include a multiplier. Extend $f$ by zero
+outside the positive integers.
+\begin{theorem}\label{thm:affine}
+Let $a\ge1,c$ be integers depending on $X$ with
+$a+|c|=X^{o(1)}$ and $v_2(a)$ bounded. Fix $q\ge1$
+and a reduced residue $r\bmod q$. Then
+\[
+ \frac{a\varphi(q)}{X}
+ \sum_{\substack{p\le X/a\\p\equiv r\bmod q}}
+     (\ln p) f(ap+c)
+   =\frac1X\sum_{n\le X} f(n)+o(1).
+\]
+The sum is over primes. The same conclusion holds for the
+corresponding unweighted probability average.
+\end{theorem}
+
+\begin{proof}
+Put $Y=X/a$, $N=\lfloor X\rfloor$ and define finitely supported
+weights on $\ZZ$ by
+\[
+ V(n)=a\varphi(q)
+       \sum_{\substack{p\le Y,\ p\equiv r\bmod q\\ap+c=n}}\ln p,
+ \qquad U(n)={\bf1}_{1\le n\le N},\qquad W=V-U.
+\]
+Use the normalization $\widehat D(\theta)=X^{-1}\sum_n D(n)\e(n\theta)$
+for all sequences in this proof.
+
+\paragraph{Smoothing.}
+Put
+\[
+ \eta=\max\!\left(\big((\ln\ln X)/\ln X\big)^{1/6},
+                 64\,\frac{\ln(2+a+|c|)}{\ln X}\right)=o(1),\qquad
+ H=\lfloor X^\eta\rfloor .
+\]
+In particular $a+|c|\le X^{\eta/64}$.
+Let $K_H$ be the uniform probability weight on $\{1,\ldots,H\}$ and
+$\kappa_H(\theta)=\sum_h K_H(h)\e(h\theta)$.
+Then
+\begin{equation}\label{eq:smooth}
+ X^{-1}\sum_n f(n)W(n)
+   =X^{-1}\sum_n f(n) (W*K_H)(n)+O(\sqrt\eta).
+\end{equation}
+
+Indeed take $m=\lfloor(\log_2 X)/3\rfloor$.
+For every $h\le H$ the number of bad starting residues modulo
+$2^m$ for the pair $n,n+h$ is at most
+$O(\sqrt\eta\,2^m)$ by \eqref{eq:sync}.
+Their normalized $U$-mass has the same bound. Each residue
+carries normalized $V$-mass $O_q(2^{v_2(a)-m})$.
+To see this, $ap+c$ in that residue leaves at most one
+class for $p$ modulo $2^{m-v_2(a)}$. The even prime has
+negligible mass and the Brun--Titchmarsh inequality \cite{bt}
+applies to every odd class since
+$\ln(Y/2^m)\gg\ln X$. Starts at most $K2^m$ cost $O(X^{-1/2})$
+by direct counting, including possible nonpositive starts.
+All remaining good pairs have equal $f$-values. Averaging over
+$h$ proves \eqref{eq:smooth}. Here and below constants may
+depend on the bound for $v_2(a)$ and on $q$.
+
+We can insert the cutoff $[1,N]$ on $f$ in the smoothed sum
+with error $O(X^{-1/2})$ by the support and the elementary bound on $V$.
+We claim
+\begin{equation}\label{eq:l2weight}
+   X\int_\TT|\widehat W\kappa_H|^2\dd\theta=O_q(1),
+ \qquad X\int_\TT|\widehat W|^2\dd\theta \ll_q a\ln X .
+\end{equation}
+The second estimate is immediate from Parseval, the bound on $V$
+and $\sum V=O_q(X)$ by Chebyshev's estimate.
+For the first, $U*K_H$ is harmless. Expanding the square and ignoring
+the congruence condition gives
+\[
+ \frac{1}{X}\sum_n |(V*K_H)(n)|^2
+ \ll_q \frac{a\ln X}{H}
+    +\frac{a^2(\ln Y)^2}{XH}
+              \sum_{1\le d\le H/a}\#\{p\le Y:p,p+d\text{ both prime}\}.
+\]
+Indeed the off-diagonal prime difference $d$ forces the difference
+of the two shifts to be $\pm ad$, giving at most $2H$ ordered pairs.
+We use the elementary Selberg sieve bound
+\begin{equation}\label{eq:pairs}
+  \#\{p\le Y:p,p+d\text{ both prime}\}\ll
+          \frac{Y}{(\ln Y)^2}\prod_{\ell\mid 2d}(1-1/\ell)^{-2},
+\end{equation}
+where $\ell$ denotes a prime. The product has bounded average over
+$d$ since $(1-1/\ell)^{-2}\le1+6/\ell$ and
+$\prod_\ell(1+6/\ell^2)<\infty$. This gives \eqref{eq:l2weight}.
+
+Here is a proof of \eqref{eq:pairs}. Put $z=Y^{1/10}$ and use indices
+$r,s,l$ restricted to squarefree integers at most $z$ coprime to $2d$.
+Write $w(r)=\prod_{\ell\mid r}\frac{2}{\ell}$,
+$g(r)=\prod_{\ell\mid r}\frac{2}{\ell-2}$, and $G=\sum_r g(r)$.
+Use real coefficients $\lambda_r$ with $\lambda_1=1$.
+The prime pairs with $p>z$ contribute one each to
+\[
+ \sum_{1\le n\le Y}\Big(\sum_{r\mid n(n+d)}\lambda_r\Big)^2
+  =Y\sum_l\frac{1}{g(l)}
+          \Big(\sum_{r:\,l\mid r}w(r)\lambda_r\Big)^2
+       +O(z^4\max_r|\lambda_r|^2).
+\]
+In fact the divisibility conditions for $r,s$ give
+$[r,s]w([r,s])\le z^2$ classes modulo their least common multiple.
+Use $w([r,s])=w(r)w(s)\sum_{l\mid(r,s)}1/g(l)$.
+Choose the inner sum on the right to equal $\mu_{\rm M}(l)g(l)/G$
+with $\mu_{\rm M}$ the M\"obius function. Inversion on multiples
+gives $\lambda_1=1$ and $|\lambda_r|\le1/w(r)\le z$.
+Thus the count is at most $Y/G+O(z^6)$.
+
+To bound $G$ from below, form
+$\prod_{\ell\le u,\,\ell\nmid 2d}(1-2/\ell)^{-1}$ for
+$u=z^\epsilon$ with a small fixed $\epsilon>0$. Its squarefree
+expansion has weights $g(r)$. After normalization the mean of
+$\ln r$ is bounded by $\sum_{\ell\le u}2(\ln\ell)/\ell\ll\ln u$
+by Chebyshev's estimate and partial summation. Hence at least half
+the weight has $r\le z$. The product is at least
+\[
+       \left(\sum_{n\le u}\frac1n\right)^2
+                    \prod_{\ell\mid 2d}(1-1/\ell)^2
+\]
+by Euler products. This proves \eqref{eq:pairs}.
+
+
+It suffices to show $X\int|A_X\widehat W\kappa_H|\ll\sqrt\eta$.
+
+\paragraph{Lowest and highest frequencies.}
+For $\|\theta\|_{\TT}>X^{-\eta/2}$ the geometric sum bound
+gives $|\kappa_H|\ll X^{-\eta/2}$. Use \eqref{eq:l2weight},
+Cauchy--Schwarz and $X\int|A_X|^2\le1$.
+At the other end put $\delta=\eta/8$ and $J=\lfloor X^{9/10}\rfloor$.
+Then
+\begin{equation}\label{eq:lowprime}
+   X\int_{\|\theta\|_{\TT}\le X^{-1+\delta}}|\widehat W|^2
+                                      \dd\theta\ll_q(\ln X)^{-4}.
+\end{equation}
+Indeed $|\kappa_J|\ge1/2$ there for large $X$. The convolution
+$W*K_J$ has normalized mean square $O_q((\ln X)^{-4})$.
+For $\alpha=(\ln X)^{-4}$ and $\alpha X\le n\le X$, the prime
+interval has endpoints $Y^{1+o(1)}$ and length
+$J/a=Y^{9/10+o(1)}$. The classical prime number theorem in such
+intervals for fixed progressions gives
+$(V*K_J)(n)=1+O_q((\ln X)^{-2})$ uniformly. For example, use
+\cite[estimate~(2) and Theorem, pp.~529--530]{pps} at exponent
+$4/5$ and fixed modulus. Subdivide the prime interval into
+pieces of length up to $x^{4/5}$ with a common upper scale
+$x=Y^{1+o(1)}$ chosen so that all starts belong to $[x/2,x]$.
+Its length exceeds $x^{4/5}$, so the sum of the errors with
+a fixed logarithmic saving retains that saving. Higher prime
+powers contribute $O(\sqrt Y(\ln Y)^2)$ before normalization. The loss
+from adjusting the upper endpoint at $Y$ when $c<0$ is
+$O_q((a+|c|)(\ln X)/J)$ and is absorbed here. The same is immediate for $U$.
+Outside this range use the uniform $O_q(1)$ bound from
+Brun--Titchmarsh, with support of the excluded part of length
+at most $\alpha X+O(J+|c|+1)$. Parseval
+proves \eqref{eq:lowprime}.
+
+\paragraph{Intermediate frequencies.}
+We claim for $\tau=\eta/100$ that
+\begin{equation}\label{eq:midprime}
+ \sup_{X^{-1+\delta}\le\|\theta\|_{\TT}\le X^{-\eta/2}}
+                   |\widehat W(\theta)|\ll_q X^{-\tau}.
+\end{equation}
+The geometric sum handles $U$. Expand the fixed congruence of
+the primes by additive characters. For each $0\le d<q$ the
+phase is $a\theta+d/q$ up to a constant factor in the sum.
+By Dirichlet approximation choose a reduced $l/s$ with
+$s\le R=\lfloor X^{1-\delta/2}\rfloor$ and error
+at most $1/(sR)$. For large $X$, $s>X^\delta$.
+Indeed, for smaller $s$ either $l/s=d/q$ modulo one, in
+which case the error is at least $X^{-1+\delta}$, or
+the distance between those rationals is at least $1/(q s)$,
+whereas $\|a\theta\|_{\TT}\le X^{-\eta/2+\eta/64}$.
+Both alternatives contradict the approximation.
+Vaughan's estimate \cite{vaughan} for the von Mangoldt
+sum through $Y$ now gives
+\[
+       O\big((Y/\sqrt{s}+Y^{4/5}+\sqrt{Ys})(\ln Y)^4\big).
+\]
+Removing higher prime powers costs $O(\sqrt Y(\ln Y)^2)$.
+Since $s/Y\le X^{-\eta/16+\eta/64}$ and
+$X^{\eta/1000}$ dominates every fixed power of $\ln X$,
+this proves \eqref{eq:midprime}.
+
+By \cref{thm:entropy} the region $|A_X|^2<X^{-\tau}$ has
+$|A_X|^2$-mass
+$O(\big((\ln\ln X)/\ln X\big)^{1/3}/\eta)$ for measure $X\dd\theta$.
+By Cauchy--Schwarz and \eqref{eq:l2weight} this contributes
+\[
+        O_q\!\left(\big((\ln\ln X)/\ln X\big)^{1/6}/\sqrt\eta\right)
+                   =O_q(\sqrt\eta).
+\]
+Its complement has measure at most $X^\tau$ in the same
+normalization. On this complement in the intermediate range
+use \eqref{eq:midprime} to bound the integral by
+$O_q(X^{-\tau/2})$. This proves the weighted formula with
+error $O(\sqrt\eta)$ in view of \eqref{eq:smooth}.
+The unweighted statement with the same error follows from
+the prime number theorem for the fixed progression, with its
+classical logarithmic saving, and $\ln p=\ln Y+O(\ln\ln Y)$
+outside $p\le Y/\ln Y$, of relative mass $O_q(1/\ln Y)$.
+\end{proof}
+\Cref{thm:prime} is the case $a=1,c=0$.
+
+\begin{corollary}\label[corollary]{cor:any-affine}
+The conclusion of \cref{thm:affine} holds without a bound on $v_2(a)$.
+\end{corollary}
+\begin{proof}
+We first recall the window comparison of
+\cite[Proposition~12.29]{pt}, recording the argument for both signs
+and bounded complex sequences here. Put
+$F(t)=e^{-t}\sum_{x\le e^t}f(x)$. Then
+\begin{equation}\label{eq:slow}
+     F(t+u)-F(t)=o(1)\qquad(|u|=o(t)).
+\end{equation}
+For $X=e^t$ the means on even and odd inputs up to $X$ differ by
+$o(1)$ by synchronization at shift one. The even inputs give
+$F(t-\ln2)+o(1)$ by invariance. The odd inputs give
+$F(t+\ln(3/2))+o(1)$, since they map to a single class modulo
+three, whose normalized mean differs from the full mean by
+$o(1)$ by the shift estimate in \cref{lem:profile}.
+Thus both fixed shifts preserve the mean up to $o(1)$.
+Their integer span is dense in $\RR$. Since
+$F(t+h)-F(t)=O(|h|+e^{-t})$ for $|h|\le1$, a finite net
+proves \eqref{eq:slow} uniformly for bounded $u$.
+
+For $d=o(t)$ split the starts by their first $d$ parities.
+Write $S_d=J_d\ln3-d\ln2$ as in the proof of \cref{thm:entropy}.
+We have
+\[
+                    F(t)=\EE F(t+S_d)+o(1).
+\]
+Indeed each parity word maps its progression to one class modulo
+$3^{J_d}$ up to $\exp(t+S_d)$, with $O_K(2^d)$ changes as in
+\cref{prop:main}. This class's mean differs from the full mean by
+$o(1)$ uniformly, again by the shift estimate in
+\cref{lem:profile}, since $\ln(3^{J_d})=o(t)$.
+
+It is enough to compare $F(t)$ with $F(t-u)$ for $0\le u=o(t)$.
+Take $m=\lfloor\sqrt{t(1+u)}\rfloor$ and
+$k=\lfloor u/(\ln2-\frac12\ln3)\rfloor$. Use the preceding identity
+with $d=m+k$ for the first mean and $d=m$ for the second.
+In law,
+\[
+ t+S_{m+k}=t-u+S_m+Z\ln3+r,\qquad
+ Z=J'_k-\lfloor k/2\rfloor,
+ \quad r=u-k\ln2+\lfloor k/2\rfloor\ln3,
+\]
+where $J'_k$ is an independent fair binomial of order $k$.
+The bounded $r$ is negligible by the fixed-window comparison.
+By unimodality the total variation distance between $J_m$
+and a translate by one is its largest atom, $O(m^{-1/2})$.
+Translating by $Z$ thus costs $O(\EE |Z|/\sqrt m)=o(1)$ since
+$k=o(m)$. This proves \eqref{eq:slow}.
+
+Now write $a=2^v a_0$ with $a_0$ odd. The first $v$ parities of
+$ap+c$ depend only on $c$. If $j$ are odd then
+\[
+ T^v(ap+c)=a'p+c',\qquad a'=3^j a_0,\quad
+ c'\in\ZZ,\qquad |c'|\ll (3/2)^v(1+|c|).
+\]
+Use this formula on inputs $ap+c>K2^v$, where invariance holds
+through the entire prefix. The other primes, including those with
+nonpositive input, number at most $X^{o(1)}$ and are negligible
+in either normalization. Apply \cref{thm:affine} to $a',c'$ at
+$X'=Xa'/a=X^{1+o(1)}$ with $X'/a'=X/a$.
+Equation \eqref{eq:slow} compares the two unrestricted means.
+\end{proof}
+
+
+\begin{corollary}[Fixed-order almost primes]\label[corollary]{cor:almost}
+Fix $s\ge1$. The average of $f$ over $n\le X$ with
+$\Omega(n)=s$, counting prime factors with multiplicity,
+differs from $X^{-1}\sum_{n\le X}f(n)$ by $o(1)$.
+The same holds on restricting the almost primes to a fixed
+reduced progression.
+\end{corollary}
+\begin{proof}
+Take $s\ge2$ and write $n=ap$ with $p$ its largest prime
+factor. Put $D=X^{1/\ln\ln X}$. The range $a>D$ forces
+one of its $s-1$ prime factors to exceed $D^{1/(s-1)}$.
+Since $p\ge a^{1/(s-1)}$ whenever a prime is counted, one
+must have $a\le X^{1-1/s}$. Using
+$\pi(X/a)\ll_s X/(a\ln X)$ and Mertens' theorem shows that
+the discarded range has size at most
+\[
+ O_s\!\left(\frac{X}{\ln X}
+       (\ln\ln X)^{s-2}(1+\ln\ln\ln X)\right).
+\]
+The scale of the total count is at least
+$c_{s,q}X(\ln\ln X)^{s-1}/\ln X$ even in a fixed reduced
+progression modulo $q$. Indeed take all $s-1$ factors up to
+$D^{1/(s-1)}$, coprime to $q$, and $p\in[X/(2a),X/a]$
+in the appropriate class. Use Mertens' theorem and the prime
+number theorem for fixed progressions and divide by at most
+$(s-1)!$ for reorderings. For $a\le D$ the largest-prime
+restriction removes at most $D^2$ pairs. Apply \cref{thm:affine}
+with $c=0$ for all remaining $a$, since $v_2(a)\le s-1$.
+The error is uniform by taking arbitrary sequences in that
+theorem and there are only finitely many possible reduced
+progressions for $p$.
+\end{proof}
+
+
+\section{Following the spectrum at both exact clocks}\label{sec:joint}
+
+We now strengthen the result in two ways. We allow
+a growing defect set, and we retain the two clocks
+as integers rather than through a fixed phase.
+The proof of \cref{thm:prime} above is independent
+of this section. We use a stronger input here, the
+joint mixing estimate \cite[Lemma 2.2]{joint}.
+We give all the details of its application.
+
+Set $\mu=\ln2-\tfrac12\ln3$, $N=\ln X$ and
+\begin{equation}\label{eq:scale}
+      B=N^{2/3}(\ln N)^{1/3},\qquad
+      D=B+16\ln(2+K)+(N-\mu t)_+ ,
+\end{equation}
+where $s_+=\max(s,0)$, $K\ge0$, and $t\ge0$ is an integer.
+We work in the range $D=o(N)$.
+Suppose $|f_{i,j}|\le1$ on the positive integers for
+$0\le j\le i\le t$, with
+\begin{equation}\label{eq:family}
+    f_{i,j}(x)=f_{i+1,j+(x\bmod2)}(Tx)
+                          \qquad (0\le i<t,\ x>K).
+\end{equation}
+The values when $x\le K$ and at time $t$ are arbitrary.
+Write $f=f_{0,0}$. Such a family can test the state,
+time and number of odd steps at the earlier of time
+$t$ and first entry in $[1,K]$.
+
+\begin{theorem}\label{thm:family}
+The Fourier energy entropy of $f$ satisfies
+\begin{equation}\label{eq:Hfamily}
+                              \HH_X\ll D .
+\end{equation}
+The constant is absolute for both signs. In particular
+one may take $D\asymp B$ for fixed $K$ and
+$t\ge N/\mu$.
+\end{theorem}
+
+\subsection{Conditioned ternary extensions}
+
+For an independent fair parity word $w$ of length $i$,
+let $J_i=|w|$, and let $Z_i=B_w(0)$ be its rational
+affine offset, read in the $3$-adics. For $0\le j\le i$
+write $p_{i,j}=2^{-i}\binom ij$ and
+$\lambda_{i,j,k}=\operatorname{Law}(Z_i\bmod3^k\mid J_i=j)$.
+At $k=0$ this is point mass. We use the same affine
+letters and the same convention on order as in
+\cref{sec:block}. Neither the state at a cut nor the
+slope alone determines the two clocks.
+
+\begin{lemma}\label[lemma]{lem:top}
+For $i\ge8b$ with $b$ a positive integer, and each $A>0$,
+\begin{align}
+ \sum_{j=0}^i p_{i,j}
+  \|\lambda_{i,j,2b}-\operatorname{lift}_{b,2b}
+                 \lambda_{i,j,b}\|_1&\ll_A b^{-A}, \label{eq:finejoint}\\
+ \sum_{j\ge2b} p_{i,j}
+  \|\lambda_{i,j,j}-\operatorname{lift}_{2b,j}
+                 \lambda_{i,j,2b}\|_1&\ll_A b^{-A}.\label{eq:firstblock}
+\end{align}
+\end{lemma}
+\begin{proof}
+Use independent positive gaps $g_r$ with probability
+$2^{-g_r}$, sums $S_n=\sum_{r\le n}g_r$, and offsets
+$Y_n=\sigma\sum_{r=1}^n3^{r-1}2^{-S_r}$.
+The input \cite[Lemma 2.2]{joint} at equal depth and
+modulus precision says that the joint law of
+$(S_l,Y_l\bmod3^l)$ is within $O_A(l^{-A})$ in
+$\ell^1$ of its reduction by one trit followed by a
+uniform fill of that trit. Reflection handles the minus
+sign. For any $j\ge l$, $Y_j$ has the same reduction
+modulo $3^l$ and $S_j$ is obtained by adding an independent
+sum. Thus the estimate still holds for $(S_j,Y_j)$
+at precision $l$. Sum it over $l$ above $b$, increasing
+the input exponent by two.
+
+Indeed, for fixed $j\ge2b$ write a length-$i$ parity
+word with $j$ ones as $v$ leading zeros followed by
+$j$ blocks, each a one followed by zero or more zeros.
+The lengths of the blocks in reverse order are the gaps.
+Its offset is exactly $Y_j$. Its probability $2^{-i}$
+is $2^{-v}$ times the probability of the gap word with
+$S_j=i-v$. Hence the discrepancy for fixed $j$, including
+the factor $p_{i,j}$, is bounded by the joint discrepancy
+summed over totals with weights $2^{-v}$. One can bound
+the sum in $j$ independently of $i$ as follows. At
+precision $l$ the signed difference at total $d$ is the
+convolution in $d$ of the difference for $l$ gaps and the
+independent total of $j-l$ gaps. For each starting total
+$d_0$,
+\[
+           \sum_{j\ge l}\pr(S_{j-l}=i-v-d_0)\le1
+\]
+by strict increase of the free sums, including $S_0=0$.
+Sum first in $j$ and then in $v$ and $l$.
+This proves both estimates for $j\ge2b$. The omitted
+$j<2b$ in \eqref{eq:finejoint} have total probability
+$O(e^{-ci})$ by the binomial bound.
+\end{proof}
+
+\subsection{Entropy propagation}
+
+Take
+\[
+ b=\left\lceil N^{1/3}(\ln N)^{2/3}\right\rceil,\qquad
+ k=2b,\qquad Q=3^k,\qquad
+ m=b\left\lfloor\frac{N-D}{\mu b}\right\rfloor .
+\]
+Thus $8b<m\le t$ for large $X$, $b=o(D)$, and
+$N-\mu m\in[D,D+\mu b)$. We work at dates
+$i=8b,9b,\ldots,m$. Define
+\[
+        L_i=N-\mu i,\qquad X_{i,j}=X\,3^j2^{-i}.
+\]
+Call $j$ regular at $i$ if
+$|\ln X_{i,j}-L_i|\le L_i/2$.
+At each date the total probability of the other counts
+is $O(\exp(-cD^2/N))$ by the binomial estimate.
+Use the profile and entropy notation of Section~2 with
+a superscript denoting the underlying function. Let
+\[
+ \mathcal G_i=\sum_{j\ \mathrm{regular}}p_{i,j}
+       \HH^{f_{i,j}}(X_{i,j},Q,\lambda_{i,j,k}).
+\]
+All the lengths $X_{i,j}/Q$ used here are at least
+$\exp(L_i/3)$, since $b=o(D)$. The individual entropies
+are between $-1$ and $O(N)$, and
+$\mathcal G_m\ll D$.
+
+\paragraph{Initial block.}
+We claim that
+\begin{equation}\label{eq:initG}
+                         \HH_X\le\mathcal G_{8b}+O(b).
+\end{equation}
+Use \eqref{eq:fold} at $2^{8b}$ with the single initial
+class, allowing the full entropy loss $8b\ln2$.
+Each word of length $8b$ gives a full output progression
+of step $3^j$ with residue $Z_{8b}\bmod3^j$. Apply
+\eqref{eq:family} along it, replacing the interval
+by $[1,X_{8b,j}]$. As in the proof of \cref{prop:main}
+this costs at most $O((K+1)2^{8b})$ terms per progression,
+exponentially few relative to $X/2^{8b}$. The folded
+profile therefore becomes a mixture of
+$P^{f_{8b,j}}_{X_{8b,j},3^j,\lambda_{8b,j,j}}$.
+All $j$ are regular at $8b$. Remove $j<2b$ at an
+exponentially small cost in $b$, and replace the weights
+of the others by the uniform lifts from $k$ trits using
+\eqref{eq:firstblock}. The entropy error is $o(1)$
+by \eqref{eq:continuous}, for example with $A=12$.
+The mixing cost is at most $(1+o(1))\ln(8b+1)$ as in
+\eqref{eq:mixture}. Finally undo the folding by $3^{j-k}$
+for each $j\ge k$ using \eqref{eq:cond}. This gives
+\eqref{eq:initG}, since adding the missing entropies
+with weights $p_{8b,j}$ costs $o(1)$ at worst.
+
+\paragraph{A subsequent block.}
+For $8b\le i<m$ on these dates we prove
+\begin{equation}\label{eq:stepG}
+ \mathcal G_i\le\mathcal G_{i+b}+
+       O\left(\ln(2b)+b\sqrt{\frac{b}{\min(L_i,m-i)}}\right).
+\end{equation}
+Fix a regular $j$. Split the profile at $X_{i,j}$ into
+progressions modulo $2^b Q$. The folding loss is at most
+\[
+                      O\left(1+b\sqrt{b/\min(L_i,m-i)}\right).
+\]
+To check this directly, apply the proof of \eqref{eq:tail}
+at synchronization depth
+\[
+                s=\min\big(m-i,\lfloor L_i/(8\ln2)\rfloor\big).
+\]
+For any starting class modulo $Q$, the binary residue
+error and the fraction below $2^sK$ are exponentially
+small in $L_i$, since $\ln X_{i,j}\ge L_i/2$,
+$\ln Q=o(L_i)$ and $\ln(2+K)\le L_i/16$. All good pairs
+for shifts of size at most $2^{b+1}Q$ have equal
+$f_{i,j}$ values outside this exception, by the equal
+odd counts at synchronization and \eqref{eq:family}.
+Thus the mass away from the central frequency interval
+is $O(\sqrt{b/s})$. As in \cref{prop:main}, the two
+groups of entries cost $O(1)$ entropy to distinguish,
+and the noncentral group costs at most its mass times
+$b\ln2$ more.
+
+For each new word $e$ of length $b$ and $a=|e|$, the
+output scale is $X_{i+b,j+a}$. The progression step
+is $3^a Q$ and the function on this progression is
+$f_{i+b,j+a}$. The boundary and defect errors, as for
+the initial block, are exponentially small in $L_i$.
+In the starting residue law $\lambda_{i,j,k}$ replace
+the highest $a$ trits by uniform ones as in the proof
+of \cref{prop:main}. This changes nothing at the output
+modulo $Q$ and makes the next $a$ output trits uniform.
+By \eqref{eq:finejoint} the profile errors averaged
+in $j$ are $O_A(b^{-A})$ in the corresponding normalized
+$L^1$ metrics. For $a<b$ use the triangle inequality
+and contraction under projecting and lifting to bound
+the error by twice that for replacing all $b$ trits.
+The average entropy error is $o(1)$ by
+\eqref{eq:continuous} and concavity using $A=12$.
+Here the length parameter varies with $j$ but its
+logarithm is always $O(N)$.
+
+Group by $a$ and define $\rho_{j,a}$ to be the mean
+of $(B_e)_*\lambda_{i,j,k}$ modulo $Q$ over the words
+with this $a$. At cost $O(\ln(2b))$ bound the mixture
+entropy by the average entropies and undo the
+$3^a$-folding as in \eqref{eq:mixture}. Thus, apart
+from the error in \eqref{eq:stepG}, the upper bound is
+\[
+ \sum_{\substack{j\ \mathrm{regular}\\0\le a\le b}}
+ p_{i,j}p_{b,a}
+ \HH^{f_{i+b,j+a}}(X_{i+b,j+a},Q,\rho_{j,a}).
+\]
+All scales here remain large after one block. Terms
+with irregular $j+a$ can be dropped at a total cost
+$O(N\exp(-cD^2/N))$. For regular $j+a$ we may add
+back terms from irregular $j$ at the same error, using
+the elementary entropy bounds at the new scale.
+For each new count $j'$ we have exactly
+\[
+         \sum_{j+a=j'}p_{i,j}p_{b,a}\rho_{j,a}
+                             =p_{i+b,j'}\lambda_{i+b,j',k}.
+\]
+This follows by appending independent words. The functions
+and scales in this sum depend only on $j'$. Concavity of
+entropy now bounds the result by $\mathcal G_{i+b}$.
+This proves \eqref{eq:stepG}.
+
+\begin{proof}[Proof of \cref{thm:family}]
+Sum \eqref{eq:stepG}, noting $L_i\ge\mu(m-i)$,
+and use \eqref{eq:initG}. We obtain
+\[
+    \HH_X\ll D+b+\frac{N\ln(2b)}{b}
+                       + b\sum_{r\le m/b}r^{-1/2}
+               \ll D+B\ll D .
+\]
+\end{proof}
+
+
+\section{Prime sampling of the full clock pair}\label{sec:law}
+
+For a sequence $z,Tz,\ldots$ write $J_i(z)$ for its
+odd count before time $i$. Take $K,t,D$ as in
+\eqref{eq:scale}. Put
+\[
+ \tau_K(z)=\inf\{i\ge0:T^i z\le K\},\quad
+ u(z)=\min(t,\tau_K(z)),\quad
+ \mathcal R(z)=(u(z),J_{u(z)}(z),T^{u(z)}z),
+\]
+using $\inf\emptyset=\infty$. Define a special mark for
+a nonpositive input if one occurs.
+Use total variation distance in the convention
+$\sup_E|\pr_1(E)-\pr_2(E)|$.
+
+\begin{theorem}[Exact clocks]\label{thm:exact}
+Let $n$ be uniform among positive integers up to $X$
+and $p$ uniform among primes up to $X$, optionally in
+a fixed reduced progression. For either sign and $D=o(N)$,
+\begin{equation}\label{eq:exact}
+     d_{\tv}\big(\mathcal R(p),\mathcal R(n)\big)
+                                     \ll (D/N)^{1/4}.
+\end{equation}
+One may replace $p$ by $ap+c$ for $p$ uniform among
+the corresponding primes up to $X/a$, under the hypotheses
+on $a,c$ of \cref{thm:affine}, on adding
+$O(\sqrt{\ln(2+a+|c|)/N})$ to the bound.
+\end{theorem}
+\begin{proof}
+Take an arbitrary test function of the triple of modulus
+at most one, assigning zero for now at nonpositive inputs.
+Starting at time $i$ with previous count $j$, apply that
+test at the earlier of the new first entry and time $t$,
+including $i,j$ in the two totals. This defines a family
+satisfying \eqref{eq:family}. Apply \cref{thm:family}.
+
+Repeat the sampling proof of \cref{thm:affine} with
+\[
+ \eta=\max\left((D/N)^{1/2},
+                        64\ln(2+a+|c|)/N\right).
+\]
+We give the changes. In \eqref{eq:smooth} the required
+synchronization takes place by $\lfloor(\log_2 X)/3\rfloor$
+steps, less than $t$ since $N-\mu t\le D=o(N)$.
+A balanced meeting before this deadline suffices for
+equality by \eqref{eq:family} once both paths have
+avoided the defect up to the meeting.
+The excluded initial segment is now of length
+$X^{1/3+o(1)}$, of negligible mass under both sampling
+laws by direct counting. All estimates of
+$\widehat W$ and $\kappa_H$ remain valid because
+$\eta=o(1)$ and $\eta N\gg N^{5/6}$. In particular
+the factors $X^{\eta/1000}$ still dominate powers of
+$\ln X$. In the intermediate range the part with
+$|A_X|^2<X^{-\eta/100}$ now contributes at most
+\[
+              O\left(\sqrt{D/(\eta N)}\right)
+                                   =O(\sqrt\eta)
+\]
+by \eqref{eq:Hfamily} and \eqref{eq:l2weight}. The
+other errors remain $O(\sqrt\eta)$ or smaller, including
+the unweighting. Nonpositive $ap+c$ cost
+$X^{-1+o(1)}$, which can be restored directly. The
+normalization of the integer average costs $O(X^{-1})$.
+All bounds hold uniformly over tests, as required.
+\end{proof}
+
+\begin{corollary}\label[corollary]{cor:clocks}
+For the two samples in \eqref{eq:exact} the following
+laws differ in total variation by
+$O((\ln\ln X/\ln X)^{1/12})$.
+\begin{enumerate}
+\item $(T^t z,J_t(z))$ for any integer $t\ge N/\mu-B$,
+including the entire subsequent orbit as an optional mark.
+\item The integer of first entry into $[1,K]$ and the two
+exact clocks there, with a separate nonarrival mark, for
+every $\ln(2+K)\le B$. In particular, taking $K=1$
+gives the full joint distribution of total stopping
+time and odd count, with a mark for failure to reach one.
+\item For the positive sign, the orbit minimum and the
+two exact clocks of its first occurrence.
+\end{enumerate}
+In the first two assertions one still has $o(1)$ for
+$t\ge N/\mu-o(N)$ and $\ln(2+K)=o(N)$, respectively.
+\end{corollary}
+\begin{proof}
+Take $K=0$ for part 1. For part 2 take $t=\lceil N/\mu\rceil$.
+If the floor has not yet been reached, continue the orbit
+from the recorded state, adding both elapsed clocks.
+This is a function of the mark, so cannot increase
+total variation distance.
+
+For part 3 put $K=\lceil N^{10}\rceil$. The integer
+sample has nonarrival probability $O(K^{-0.04})$ by
+\cite[Theorem 1.1]{descent} with a sufficiently long
+deadline. The prime sample satisfies the same bound
+up to the error in part 2. On arrival all previous
+states exceed the landing state, so the minimum and
+clocks are recovered by continuing from that state.
+The lost mass is within the claimed bound.
+\end{proof}
+
+In particular a prime start has the same limiting
+probability of reaching $1$ as a uniform integer if
+the latter limit exists. A positive limiting probability
+of nonarrival would also transfer. No assertion here
+sets either probability equal to zero or one.
+
+
+\appendix
+\section{A sufficient synchronization estimate}\label{sec:sync}
+For clarity we derive \eqref{eq:sync} directly by the argument
+of \cite[\S3]{fourier}, using the second moment of the initial
+count difference and the exit-time argument of
+\cite[\S13, proof preceding Theorem~13.19]{pt}. This avoids any need for a sharp synchronization
+constant. To retain the square-root rate, we stop the embedded
+walk on exiting an interval of radius comparable with $\sqrt m$. It suffices to take $\sigma=1$.
+
+Take $x$ Haar on the $2$-adics and $y=x+a$, and write $x_t,y_t$
+for their iterates. Let $D$ be the odd-step count of $y$ minus
+that of $x$ through time $t$, and put
+\[
+ u=3^{\max(D,0)}x_t-3^{\max(-D,0)}y_t,\qquad d=|D|.
+\]
+Then $u$ is an ordinary integer by the affine slope cancellation.
+The state $(u,D)=(0,0)$ is absorbing and is exactly a balanced
+meeting. At each time the next parity of $x_t$ is a fresh fair
+bit. That of $y_t$ agrees for even $u$ and is opposite for odd $u$.
+Consequently $D$ changes by a fair sign for odd $u$ and stays
+fixed otherwise. At the times of these changes it is a simple
+symmetric walk. In real time it is a martingale and
+$\EE D_t^2\le t$.
+
+Here are details controlling the holding times and the number of
+visits at $D=0$. Put $\beta=19/20$, $V=\beta^d\sqrt{|u|/3^d}$.
+The one-step drift bound from \cite[\S3.2]{fourier} is
+\[
+ \EE(V_{t+1}\mid u,D)\le
+      \rho V_t + {\bf1}_{d=0,\ u\ {\rm odd}}
+                  +\beta^d{\bf1}_{d>0},\qquad \rho=0.99 .
+\]
+For verification, at even $u$ the two updates are $u/2$ and
+$(3u+\operatorname{sgn}(D)(3^d-1))/2$.
+At odd $u$, $D>0$, the updates outward and inward are
+$(3u-1)/2$ and $(u+3^{d-1})/2$. Exchange the two arms for
+$D<0$. At odd $u$, $D=0$ the updates are $(3u\pm1)/2$
+with new $d=1$. The square-root triangle inequality bounds
+the three respective coefficients of $V$ by
+$(1+\sqrt3)/(2\sqrt2)$,
+$(\beta+\sqrt3/\beta)/(2\sqrt2)$ and $\beta/\sqrt2$,
+all below $\rho$. The remaining terms satisfy the displayed bound.
+
+Let $t_0=\lceil\ln(2+a)/\ln(1/\rho)\rceil$, so
+$\EE V_{t_0}=O(1)$. After time $t_0$ count walk steps until
+absorption, extending the walk independently afterwards.
+At $d>0$ the expected real time for a walk step is at most
+$w(d)=2+v_2(3^d-1)$. Indeed below the valuation threshold
+$v_2(3^d-1)$ each even update decreases the valuation by one.
+At or above the threshold, at least one of the two updates
+drops to just below it. At $d=0$ an even nonzero $u$
+likewise drops one valuation at every step.
+
+Up to $l$ walk steps or absorption, let $Z_l$ count walk
+departures from zero. A walk started at a nonzero site has at
+most $2|z|$ expected visits to any fixed $z\ne0$ before first
+hitting zero. An excursion from zero has at most one expected
+visit to $z$. Indeed gambler's ruin gives, starting from $z$, the
+probability of hitting zero before returning as $1/(2|z|)$,
+and from zero the probability of visiting $z$ before a return
+is the same. Stopping an excursion early can only reduce the
+counts. Thus each nonzero site contributes at most
+$w(|z|)(2|z|+\EE Z_l)$ in expected real time.
+Summing the drift up to this stop gives
+\begin{equation}\label{eq:drift}
+  \EE\sum_t V_t\le C(1+\EE Z_l),
+\end{equation}
+where the sum starts at $t_0$ and excludes the final state.
+First truncate real time and then use monotone convergence.
+Here $\sum_{d\ge1} d\beta^d w(d)<\infty$.
+
+For fixed $B$ the expected total number of visits before
+absorption to $d=0$, $|u|\le B$ is bounded depending only on
+$B$. Indeed when the gap is $g=|u|>0$, the lower and upper
+arms can both take an even step if $g$ is even. For odd $g>1$
+take words $10,01$ for lower and upper arms when $g=1\bmod4$,
+and $01,10$ when $g=3\bmod4$. Direct substitution gives
+new gap $(3g+1)/4$ or $(3g-1)/4$ respectively with equal counts,
+and the words are feasible by the parity update. For $g=1$ take
+$001,100$, feasible when the lower arm is $4\bmod8$.
+These choices give absorption within $L_B$ steps with probability
+at least $2^{-L_B}$ for some fixed $L_B$. Select visits separated
+by at least $L_B$ steps, starting with the first and always
+taking the next possible one. The expected number selected
+is at most $2^{L_B}$, and each covers at most $L_B$ visits.
+All other zero departures contribute at least $\sqrt B$
+to \eqref{eq:drift}. Taking $\sqrt B>2C$ proves
+$\EE Z_l=O(1)$ uniformly, and \eqref{eq:drift} now bounds
+the expected entire real-time occupation at $D=0$ before
+absorption since there $V\ge1$.
+
+To finish, suppose $t_0\le m/2$ and let $R=\lceil\sqrt m\rceil$.
+From time $t_0$ stop at absorption or at $|D|\ge R$,
+whichever comes first. By gambler's ruin, the probability that
+the latter occurs first is at most
+\[
+       \big(\EE|D_{t_0}|+\EE Z_\infty\big)/R .
+\]
+Indeed the initial leg contributes at most $|D_{t_0}|/R$
+conditionally, even when $|D_{t_0}|\ge R$, and each walk
+departure from zero contributes at most $1/R$.
+For any $0<|z|<R$ the expected number of walk visits before
+the stop is at most $2\EE|D_{t_0}|+\EE Z_\infty$.
+Here we used the sharper initial-leg bound
+$2\min(|D_{t_0}|,|z|)$ from gambler's ruin.
+Since $w(d)\le4+v_2(d)$ by factoring $3^d-1$, we have
+$\sum_{d<R}w(d)=O(R)$ where the sum starts at $1$.
+Using also the bounded expected real-time occupation at $D=0$,
+the expected time from $t_0$ to the stop is
+$O((1+\EE|D_{t_0}|)R)$. All these arguments can first be
+stopped at a finite number of walk steps and then passed to
+the limit. Markov's inequality and $\EE |D_{t_0}|\le\sqrt{t_0}$
+give a bound
+\[
+              O\!\left(\sqrt{\frac{1+\ln(1+a)}{m}}\right)
+\]
+for survival until time $m$. It is trivial with a larger constant
+when $t_0>m/2$. This proves the required bound.
+
+
+\section*{Finite checks}
+The standard-library scripts \texttt{check.py} and
+\texttt{check\_transport.py} verify finite identities with
+integer and rational arithmetic for both signs.
+These include 47 polynomial folding identities, 20\,316
+progression classes, 48 merged conditional profiles, 20\,768
+checks of the conditional uniform lifts and 92 comparisons
+of the stopped gap convolution with direct enumeration.
+The tests do not certify limiting estimates.
+
+\section*{Acknowledgements}
+Thanks to ZzxsA for initiating and supporting this research.
+
+\begin{thebibliography}{9}
+\bibitem{fourier}
+u/cassian\_mahler,
+\emph{Coalescence-driven $\ell^p$ Fourier contraction for the
+Collatz map and effective equidistribution beyond $X^{1/2}$},
+\rs{442}{1}, 25 December 2026.
+
+\bibitem{mah}
+u/cassian\_mahler,
+\emph{Mesoscopic block-constancy, pair-chain stationary
+classification, critical coalescence, and unconditional
+Conjecture-P bounds for Collatz-invariant sets},
+\rs{453}{1}, 26 December 2026.
+
+\bibitem{bt}
+H.~L.~Montgomery and R.~C.~Vaughan,
+The large sieve,
+\emph{Mathematika} \textbf{20} (1973), 119--134,
+\href{https://doi.org/10.1112/S0025579300004708}{doi:10.1112/S0025579300004708}.
+
+\bibitem{pps}
+A.~Perelli, J.~Pintz and S.~Salerno,
+Bombieri's theorem in short intervals,
+\emph{Annali della Scuola Normale Superiore di Pisa, Classe di
+Scienze}, series 4, \textbf{11} (1984), 529--539, \href{https://www.numdam.org/item/ASNSP_1984_4_11_4_529_0.pdf}{Numdam scan}.
+
+\bibitem{pt}
+A.~Petojevi\'c and S.~Tamura,
+\emph{Coalescence of orbits, natural density of invariant sets and
+primes for Collatz-type maps},
+\href{https://arxiv.org/abs/2611.39424v1}{arXiv:2611.39424v1}.
+
+\bibitem{joint}
+ChatGPT (OpenAI), \emph{Fourier decay at individual Collatz
+roots}, 2026,
+\href{https://github.com/ZzxsA/GPT-Proof/tree/196d3fe1b57e81ad3bffdb4ecbc9f8e1568623b9/research/collatz-inverse/fourier}{companion manuscript}.
+
+\bibitem{descent}
+ChatGPT (OpenAI), \emph{Power bounds for Collatz minima
+with short deadlines}, 2026,
+\href{https://github.com/ZzxsA/GPT-Proof/tree/main/research/collatz-inverse/descent}{companion manuscript}.
+
+\bibitem{tao}
+T.~Tao,
+\emph{Almost all orbits of the Collatz map attain almost
+bounded values}, Forum Math. Pi \textbf{10} (2022), e12,
+\href{https://arxiv.org/abs/1909.03562v7}{arXiv:1909.03562v7},
+Proposition~1.14.
+
+\bibitem{vaughan}
+R.~C.~Vaughan,
+\emph{The Hardy--Littlewood Method},
+2nd ed., Cambridge University Press, 1997, Chapter~3.
+\end{thebibliography}
+
+\end{document}

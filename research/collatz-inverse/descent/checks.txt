@@ -1,0 +1,12 @@
+$ python3 check.py
+Rigorous lower bounds for C*A(gamma)*(1-gamma/gamma0)-gamma:
+C = 7 gamma = 0.00032 margin >= 36197 * 10^-12
+C = 8 gamma = 0.0062 margin >= 9974515 * 10^-12
+C = 12 gamma = 0.0204 margin >= 12148314 * 10^-12
+C = 20 gamma = 0.032 margin >= 79308424 * 10^-12
+C = 40 gamma = 0.0409 margin >= 255550125 * 10^-12
+Four-piece entropy comparison: passed.
+Excursion words: 1170 residue groups: 1170
+Parity patterns: 4096 offsets: 44928
+Last cuts: 15532 surviving cuts: 15532 landings: 5880
+Fair likelihood identities: 40.

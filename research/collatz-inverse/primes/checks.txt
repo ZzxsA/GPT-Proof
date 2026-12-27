@@ -1,0 +1,12 @@
+$ python3 check.py
+    47  Fourier folding polynomial identities
+    28  grouped stationary identities
+ 20316  parity and trit classes
+    10  stationary layers
+   164  uniform-lift identities
+
+$ python3 check_transport.py
+Merged conditional profiles: 48
+Uniform high-trit lifts: 20768
+Stopped prefix / signed convolution tests: 92
+Full word / gap identities: 126948

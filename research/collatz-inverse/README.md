@@ -5,7 +5,7 @@ Thanks to [ZzxsA](https://github.com/ZzxsA) for initiating and supporting the pr
 
 [中文导读](overview-zh.md) · [Reproduction](#reproduction)
 
-**The positive-integer Collatz conjecture remains open.** The [inverse growth draft](growth/main.pdf) gives a proposed proof of Applegate and Lagarias’s Conjecture C. The [entropy threshold draft](threshold/main.pdf) gives the lower direction of the scaled stopping constant conjecture. Other notes study which statistics retain information about an individual forward component. All statements are research claims with proofs in the linked drafts. The accompanying programs check specific finite identities. They provide no certification of the limiting arguments.
+**The positive-integer Collatz conjecture remains open.** The [inverse growth draft](growth/main.pdf) gives a proposed proof of Applegate and Lagarias’s Conjecture C. The [entropy threshold draft](threshold/main.pdf) gives the lower direction of the scaled stopping constant conjecture. The [prime sampling draft](primes/main.pdf) gives an unconditional argument for Petojević and Tamura’s Conjecture P. Other notes study which statistics retain information about an individual forward component. All statements are research claims with proofs in the linked drafts. The accompanying programs check specific finite identities. They provide no certification of the limiting arguments.
 
 We use the shortcut map $T(x)=x/2$ at even inputs and $T(x)=(3x+1)/2$ at odd inputs. Two integers are in the same component when their forward paths meet, possibly at different dates. Every component is periodic or escapes to infinity. The existence and positivity of the natural densities of these components make it possible to detect even one exceptional component in a limiting statistic. The open question is how to force its contribution to vanish.
 
@@ -23,6 +23,22 @@ We use the shortcut map $T(x)=x/2$ at even inputs and $T(x)=(3x+1)/2$ at odd inp
 | Entropy threshold and the lower bound on the scaled stopping constant | [PDF](threshold/main.pdf) | [TeX](threshold/main.tex) | [control_check.py](threshold/control_check.py) · [leen_check.py](threshold/leen_check.py) · [output](threshold/checks.txt) |
 | Inverse paths and forward laws in arithmetic progressions | [PDF](progressions/main.pdf) | [TeX](progressions/main.tex) | [check.py](progressions/check.py) · [extra.py](progressions/extra.py) · [output](progressions/checks.txt) |
 | Early maximum excursions on terminating paths | [PDF](excursions/main.pdf) | [TeX](excursions/main.tex) | [peak_check.py](excursions/peak_check.py) · [peak_glide_check.py](excursions/peak_glide_check.py) · [triple_check.py](excursions/triple_check.py) · [output](excursions/checks.txt) |
+| Fourier entropy and prime sampling (Conjecture P) | [PDF](primes/main.pdf) | [TeX](primes/main.tex) | [check.py](primes/check.py) · [check_transport.py](primes/check_transport.py) · [output](primes/checks.txt) |
+| Power bounds for minima with short deadlines | [PDF](descent/main.pdf) | [TeX](descent/main.tex) | [check.py](descent/check.py) · [output](descent/checks.txt) |
+
+## Prime sampling and exact clocks
+
+[Fourier entropy and prime sampling](primes/main.pdf) gives a proposed unconditional proof of Petojević and Tamura's [Conjecture 12.52 and Problem 14.4](https://arxiv.org/pdf/2611.39424v1). Theorem 1.2 compares the prime and integer averages through $X$ of any $|f|\le1$ satisfying $f(x)=f(Tx)$ for $x>K$, with error $O_K((\ln\ln X/\ln X)^{1/12})$. The comparison is uniform in $f$. It does not assume existence of a density. It also holds with the negative sign in the odd branch, and for prime samples restricted to a fixed reduced progression.
+
+The main input proved in the paper is a bound of $O((\ln X)^{2/3}(\ln\ln X)^{1/3})$ on the entropy of the Fourier energy. Grouping binary words by slope and controlling the cost of folding frequencies leave only $X^{o(1)}$ frequencies needed for approximation in mean square.
+
+Sections 6 and 7 use an additional joint mixing estimate from [the Fourier paper](fourier/main.pdf). Corollary 7.2 compares total stopping time and odd count as a pair of integers, marking nonarrival separately. The same total variation estimate holds for first entry into a growing initial segment and for the minimum of the positive-sign orbit together with both clocks of its first occurrence. The result also compares the entire state and odd count at every specified time $t\ge 2\ln X/\ln(4/3)$.
+
+## Short deadlines and first landing
+
+[Power bounds for minima](descent/main.pdf) shows that for every $C>2/\ln(4/3)$ the proportion of starts through $X$ remaining above $R$ until $C\ln X$ is $O(R^{-\gamma})$ for some $\gamma>0$. The exponents include $0.00032$ at $C=7$ and $0.0204$ at $C=12$, also in each class modulo $M\le X^\eta$ on $[X,2X)$ for sufficiently small fixed $\eta>0$.
+
+For any subset of $[1,R]$ of relative size $a$, the probability of first landing there or never reaching $[1,R]$ is $O_\gamma(R^{-\gamma}+a\ln^2(e^2/a))$ for $X\ge R\ge2$ and $0<\gamma<0.05004447\ldots$. The second term is zero for the empty set. A separate extension to $\gamma<0.066556$ relies on an additional four-piece estimate of Avitia. The short-deadline table is independent of that extension.
 
 ## Excursions of terminating positive integers
 

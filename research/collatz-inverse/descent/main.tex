@@ -1,0 +1,1453 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105C64}
+\usepackage[unicode,colorlinks=true,allcolors=ink,
+ pdftitle={Power bounds for Collatz minima with short deadlines},
+ pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Law}{\mathop{\rm Law}}
+\newcommand{\var}{\mathop{\rm Var}}
+\newcommand{\supp}{\mathop{\rm supp}}
+\newcommand{\Lip}{\mathop{\rm Lip}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\newcommand{\sol}{\mathcal S}
+\newcommand{\D}{\mathsf D}
+\newcommand{\bin}{\operatorname{Bin}}
+\newcommand{\Mod}{\operatorname{mod}}
+\newcommand{\rng}{\mathcal I}
+\newcommand{\suppush}{\mathord{\ast}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\T}{\mathcal T}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\GG}{\mathbf G}
+\newcommand{\UU}{\mathbf U}
+\newcommand{\ssum}{\mathsf s}
+\newcommand{\ZZt}{\mathbb Z_3}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\rs}[2]{\href{https://rstation.ai/problems/collatz/papers/#1/v#2}{rStation \##1, v#2}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\widowpenalty=10000
+\clubpenalty=10000
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\wt}{\omega}
+\newcommand{\Lu}{\mathcal L}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\Lam}{\lambda}
+\newcommand{\U}{U}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cGg}{\mathcal G}
+\newcommand{\KL}{\mathrm D}
+\newcommand{\hF}{h_{\mathrm{fib}}}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\mU}{m_{\!U}}
+\newcommand{\ZZu}{\ZZt^\times}
+\newcommand{\EEsub}[1]{\mathbb E_{#1}}
+\newcommand{\low}[2]{[#1]_{#2}}
+\newcommand{\win}[3]{[#1]_{#2:#3}}
+\newcommand{\trit}[2]{[#1]^{#2}}
+\newcommand{\sh}{\mathcal T}
+\newcommand{\Mu}{\mathsf M}
+\newcommand{\Wt}{\mathsf W}
+\newcommand{\LB}{\mathsf L}
+\newcommand{\op}{\operatorname}
+\newcommand{\tQ}{\mathsf Q}
+\newcommand{\HH}{\mathcal H}
+\title{\vspace{-10mm}\bfseries Power bounds for Collatz minima\\ with short deadlines}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, 27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the shortcut Collatz map, every deadline $C\ln X$
+with $C>2/\ln(4/3)$ permits a power bound $O(R^{-\gamma})$
+for the fraction of starts up to $X$ that stay above
+$R$ through the deadline. We give a tradeoff between
+$C$ and $\gamma$, including $\gamma=0.00032$ at $C=7$
+and $\gamma=0.0204$ at $C=12$. The estimates hold on
+arbitrary progressions with a sufficiently small power
+of $X$ as modulus. The proof penalizes nearly level
+stretches in a weighted inverse-tree estimate, uses an
+interval discrepancy bound to control the remaining
+states, and stops an auxiliary random walk with negative
+drift. The result gives uniform moment bounds for the
+minimum. We also estimate the distribution of the first
+landing at or below $R$. Up to an exceptional mass
+$O(R^{-\gamma})$, $\gamma<0.05004$, target sets of
+relative size $a$ receive mass at most a constant times
+$a\ln^2(e^2/a)$. The positive-integer conjecture remains open.
+\end{abstract}
+
+\section{The time allowed for descent}
+
+Let $T(x)=x/2$ on even integers and $T(x)=(3x+1)/2$ on
+odd integers. All logarithms without a base are natural.
+Write $H(p)=-p\ln p-(1-p)\ln(1-p)$ with $0\ln0=0$.
+Set
+\begin{align*}
+ p_0&=\ln2/\ln3,\quad I_0=\ln2-H(p_0),\quad
+ \gamma_0=I_0/\ln2=0.05004447\ldots,\\
+ A(s)&=-\ln\!\left(\frac{2^{-s}+(3/2)^s}2\right),
+      \qquad \mu=A'(0)=\tfrac12\ln(4/3).
+\end{align*}
+The reference time per unit of logarithmic descent is
+$1/\mu=6.95211899\ldots$. It is the reciprocal of the
+mean of the two displacements $\ln2$ and $\ln(2/3)$
+for fair bits. For $N\ge0$, $R\ge1$ put
+\[
+   f_N(x)=\one_{\{\min_{0\le i\le N}T^i(x)>R\}},
+          \qquad S_N(Z)=\sum_{1\le x\le Z}f_N(x).
+\]
+We prove the estimates for integer times. Rounding a
+nonintegral time down changes the exponential bound by a
+constant factor. In the condition on the binary part of
+a modulus one can halve the permitted exponent first.
+
+\begin{theorem}[Time and height]\label{thm:min-tail}
+Let $0<\gamma<\gamma_0$, $0<s<1$ and
+\begin{equation}\label{eq:rates}
+                 0<\lambda<A(s)(1-\gamma/\gamma_0).
+\end{equation}
+Define $E_N(Z)=R^{-\gamma}+(Z/R)^s e^{-\lambda N}$.
+Then for $Z\ge1$ and $N\ge0$,
+\begin{equation}\label{eq:main}
+                 S_N(Z)\ll Z E_N(Z).
+\end{equation}
+There exists $\eta>0$ such that for $X\ge2$, $M\le X^\eta$
+and $v=\nu_2(M)\le\eta N$, uniformly over $b\bmod M$,
+\begin{equation}\label{eq:ap}
+       \sum_{\substack{X\le x<2X\\x\equiv b\bmod M}}f_N(x)
+                                 \ll\frac{X}{M}E_N(X).
+\end{equation}
+The constants can depend on $\gamma,s,\lambda$.
+\end{theorem}
+
+\begin{corollary}[Logarithmic deadlines]\label[corollary]{cor:deadline}
+For each $C>1/\mu$, take any $0<\gamma<\gamma_0$ satisfying
+\begin{equation}\label{eq:admit}
+                   C A(\gamma)(1-\gamma/\gamma_0)>\gamma .
+\end{equation}
+For some $\eta>0$, all $M\le X^\eta$ and all classes
+modulo $M$, we have
+\[
+   \#\left\{X\le x<2X:x\equiv b\bmod M,\
+          \min_{0\le j\le C\ln X}T^j x>R\right\}
+                        \ll_{C,\gamma}\frac XM R^{-\gamma}.
+\]
+The same bound with $M=1$ holds through $X$.
+Every smaller positive moment of the minimum is bounded
+uniformly under the corresponding uniform sampling law.
+\end{corollary}
+\begin{proof}
+Take $s=\gamma$ and $\lambda>\gamma/C$ in
+\cref{thm:min-tail}, decreasing $\eta$ if necessary.
+Integrate the tail for the moment statement. Small enough
+$\gamma>0$ always work since $A'(0)=\mu$.
+\end{proof}
+
+Here are some admissible exponents, rounded down.
+\[
+\begin{array}{c|ccccc}
+ C      & 7 &8 &12&20&40\\ \hline
+ \gamma &0.00032&0.0062&0.0204&0.032&0.0409
+\end{array}
+\]
+The clock condition on the even part in \eqref{eq:ap}
+matters at small $N$. For instance, all $x\equiv-1\bmod
+2^N$ have only odd inputs in these $N$ steps. For $R=X/2$,
+$N\to\infty$ and $N=o(\ln X)$ their survival probability
+is one while $E_N(X)\to0$.
+
+\paragraph{Context.}
+Tao \cite{tao} proved almost boundedness in logarithmic
+density. For natural density see Allikvere \cite{allikvere}
+and Wren \cite{renewal}. Avitia \cite[Theorem B]{fourpiece}
+gives a stronger power of the floor at a longer deadline,
+including a saving $0.066554$ by $160\lceil\log_2 X\rceil$
+steps. That result uses additional arithmetic separation.
+The main point here is the power bound with the deadline
+arbitrarily close to $(\ln X)/\mu$, and a quantitative
+tradeoff at short deadlines. The proof of
+\cref{thm:min-tail} uses only the stationary entropy and
+interval equidistribution results in the companion
+papers \cite{growth,progressions} as non-elementary inputs.
+
+\paragraph{Method.}
+An inverse path with many nearly level steps can be much
+more numerous relative to its predicted scale than one
+would estimate by independent bits. We charge for the
+locations of these steps in \cref{sec:pressure}. The charge
+has an exponential upper tail in the initial binary
+information. A cut in \cref{sec:cut} then allows the
+survival clock to be moved back without increasing the
+error. A one-step averaging inequality completes the proof.
+No effective constant in the final power bound is claimed.
+
+
+\section{Penalizing nearly level segments in inverse paths}
+\label{sec:pressure}
+
+A positive gap $g$ is an inverse step
+$z\mapsto (2^gz-1)/3$, consisting of $g-1$ doublings
+and one odd inverse shortcut. For a word $w$ of $n$ gaps
+write $S_i=\sum_{h=1}^i g_h$, $d=S_n$ and
+\[
+ D_i=S_i\ln2-i\ln3,\qquad D=D_n,\qquad
+ Y_i=\sum_{h=1}^i3^{h-1}2^{-S_h}.
+\]
+Call the word integral at a ternary unit $z\in\ZZ_3^\times$
+when $Y_n\equiv z\bmod3^n$. This is equivalent to
+integrality after each gap. The state after $i$ gaps is
+$e^{D_i}(z-Y_i)$, interpreting the factor as a rational
+number. At a positive integer $z$ all these states are
+positive. Reading backwards gives the forward parity
+word, with each gap $g$ represented by a one and then
+$g-1$ zeros, in reverse order of the gaps.
+
+For any binary string of length $l$ with $h$ ones call
+$t=l\ln2-h\ln3$ its displacement. Define its score by
+\[
+       I_0 l-\alpha t,\qquad
+       \alpha=\frac{\ln(p_0/(1-p_0))}{\ln3}.
+\]
+This is its log likelihood ratio for independent bits
+of probability $p_0$ against fair bits. Indeed the two
+sides are affine in $h$ with the same slope, and agree
+at $h=p_0l$. In particular the exponential of the score
+on any fixed union of sites has fair expectation one.
+
+For $\delta>0$ let $J_\delta(w)$ be the maximum sum of
+scores over at most $\lfloor\delta d\rfloor$ disjoint
+intervals of the parity word, allowing the empty family.
+Intervals are contiguous strings of bits. Any interval
+of successive complete gaps gives such an interval,
+and disjoint selections stay disjoint. This allows us
+to use $J_\delta$ without knowing any inverse path in
+advance.
+
+\begin{theorem}[An inverse estimate with a score penalty]
+\label{thm:penalty}
+Fix $0<s<1$, $\delta>0$, $c>0$ and $B_d=o(d)$, $B_d\ge0$.
+Put $A=A(s)$ and $b=A/I_0$. Uniformly for $n\ge cd$
+and all unit roots $z$, as $d\to\infty$,
+\begin{equation}\label{eq:penalty}
+ \sum_w\exp\big(-(1+s)D+Ad-bJ_\delta(w)\big)
+                                      \le\exp(o(d)),
+\end{equation}
+where we sum over the integral words of $n$ gaps at $z$
+of total $d$ satisfying $D_i\ge-B_d$ for $1\le i\le n$.
+\end{theorem}
+
+We have $0<A\le I_0$ and $0<\alpha<1$. In fact
+$A$ is strictly concave with zeros at $0,1$ and maximum
+$I_0$ at $\alpha$ by differentiation. Consequently
+\begin{equation}\label{eq:strict}
+        1+s-b\alpha>0,\qquad A<(1+s)\ln2 .
+\end{equation}
+
+\paragraph{Entropy input.}
+We use the stationary address theorem
+\cite[Theorem 2.1]{growth}. For a stationary ergodic
+process of positive gaps of finite mean, let $h$ be its
+entropy rate, namely the entropy of the next gap given
+the whole past. Let $h_F$ be the same entropy after also
+giving the past observer the ternary address of the future
+$Z=\sum_{i\ge1}3^{i-1}2^{-S_i}$ in $\ZZ_3$. Then
+\begin{equation}\label{eq:fibre}
+                   h_F=(h-\ln3)_+ .
+\end{equation}
+The proof below adapts the excursion separation of
+\cite[Section 6]{growth}. At the present slope the cost
+of an excursion of nearly zero displacement would be too
+large without its score.
+
+\begin{proof}[Proof of \cref{thm:penalty}]
+Suppose there is a counterexample sequence with the
+logarithm of the sum at least $\epsilon n$ for some
+$\epsilon>0$. Give each word probability proportional
+to its summand and denote the resulting law by $P$.
+Thus
+\begin{equation}\label{eq:gibbs}
+   \epsilon n\le H(P)
+         +\EE_P\big[-(1+s)D+Ad-bJ_\delta(w)\big].
+\end{equation}
+Set $D_0=0$. Starting at a cut $i=0$, make the next cut
+at the minimum $j$ of $D_t$ over $i<t\le n$, and repeat
+from $j$ until reaching $n$. Distinctness follows from
+irrationality of $\ln3/\ln2$. We call each such segment
+an excursion. Its displacement is positive except
+possibly for the first, where it is at least $-B_d$.
+
+For an excursion of $l=j-i$ gaps and time $u=S_j-S_i$
+the local integer numerator
+$P'=2^u\sum_{h=1}^l 3^{h-1}2^{-(S_{i+h}-S_i)}$ satisfies
+\[
+          P'/3^l=\tfrac13\sum_{t=i+1}^j e^{D_j-D_t}
+                                      \le l/3 .
+\]
+At a specified incoming state its residue modulo $3^l$
+is fixed by integrality. The pair $(P',u)$ determines
+the gap word, since subtracting $3^{l-1}$ and taking
+the two-adic valuation recovers the last gap for $l>1$.
+Divide out this power of two and repeat, recovering the
+first gap from the total. Thus at most $1+l/3$ words are
+possible for each $u$.
+
+\paragraph{Long excursions and local scores.}
+Take integers $K,L>4/\delta$. An excursion is long if
+it has more than $K$ gaps, short otherwise. Within the
+short positions use also the score
+\[
+          V_L=\big(I_0 S_L-\alpha D_L\big)_+
+\]
+of a window of $L$ gaps, using local sums and displacement.
+Write $V_{L,i}$ for this quantity starting at gap $i$.
+The following lower bound is pointwise:
+\begin{equation}\label{eq:scores}
+ J_\delta(w)\ge
+   \sum_{\text{long }(i,j]} (I_0(S_j-S_i)-\alpha(D_j-D_i))
+        +\frac1L\sum_{\substack{i:\,[i,i+L-1]\\
+                             \text{all short}}} V_{L,i}.
+\end{equation}
+Indeed select all the long excursions and the positive
+short-window scores at any one starting index modulo $L$.
+These intervals are disjoint and their number is at most
+$n/K+n/L+1\le\delta d$ for large $d$. Average over the
+$L$ choices. The $V_{L,i}$ are bounded for fixed $L$,
+since $I_0-\alpha\ln2<0$ by the single-bit likelihood
+ratio for a zero.
+
+
+Record the endpoints of all long excursions. The record
+costs $O(n(\ln K)/K)+o_K(n)$ in entropy, by the binomial
+bound on two subsets of size at most $n/K$. Conditioned
+on the record, apply the entropy chain rule from left to
+right, revealing long excursions as individual words and
+each short gap separately. By \eqref{eq:scores}, the
+weight contribution on a long excursion of displacement
+$D'$ is at most $-(1+s-b\alpha)D'$ on the log scale.
+Its initial state is known from the preceding gaps.
+Adding its conditional entropy costs at most the log
+of the sum of the corresponding exponentials, by the
+entropy inequality. By the numerator bound this sum
+for $l$ gaps is at most
+\[
+       (1+l/3)
+       \sum_{u:\,u\ln2-l\ln3\ge0}
+              e^{-(1+s-b\alpha)(u\ln2-l\ln3)}
+                  \ll_s 1+l
+\]
+except for a factor $O_s(\exp((1+s-b\alpha)B_d))$
+on the possible first excursion. This follows by geometric
+summation using \eqref{eq:strict}. Thus the long excursions
+and the record together contribute at most
+$O_s(n(\ln K)/K)+o_K(n)$ to \eqref{eq:gibbs}.
+
+\paragraph{Short positions in a stationary limit.}
+Mark every gap with the length of its excursion and its
+position in that excursion. Center the word at a uniform
+gap, putting it at coordinate one, and extend to a
+two-sided sequence by gaps one with both marks infinite.
+Use the one-point compactification of the positive integers
+for the marks. The mean gap at any fixed coordinate is
+bounded by $1+1/c$, so the laws are tight. Take a
+subsequential weak limit $\zeta$ independently of $K,L$.
+It is stationary by uniform centering, with finite mean gap.
+Use $E_K$ for the event of a length mark at most $K$ at
+coordinate one, and $E=\bigcup_K E_K$.
+
+Let $\zeta_K$ be the law conditional on $E_K$. Terms
+multiplied by zero probability are omitted. Define
+\[
+       U(g)=-(1+s)(g\ln2-\ln3)+Ag .
+\]
+For a fixed $r$ the conditional entropy of a short gap
+away from the ends can be bounded using just the preceding
+$r$ gaps, the first $r$ trits of the address at that
+position and the fact that it is short. The trits are
+known to the observer with the earlier gaps, since the
+word is integral there through the next $r$ gaps.
+Average by concavity of conditional entropy using the
+uniformly centered law conditional on $E_K$. The at most
+$2r$ boundary positions have total entropy
+$O_r(\ln(d+1))$. Consequently, writing $[Z]_r$ for the
+residue modulo $3^r$, we have
+\begin{align}
+ \epsilon\le{}& O_s((\ln K)/K)+
+    \zeta(E_K)\left(
+       H_{\zeta_K}(g_1\mid g_{1-r},\ldots,g_0,[Z]_r)
+                          +\EE_{\zeta_K} U(g_1)\right)
+      \notag\\
+   &\quad -\frac bL\EE_\zeta
+        \big[V_L\one_{\{\text{positions }1,\ldots,L
+                                  \text{ have length mark }\le K\}}\big].
+                                      \label{eq:lim}
+\end{align}
+The entropy passes to the limit by the uniform mean
+bound. Indeed truncating a predicted positive integer of
+mean at most $M$ at a tail of probability $u$ loses at most
+$u(1+\ln(M/u))$ in conditional entropy by the geometric
+entropy bound. The finite prediction after truncation
+uses joint probabilities on a countable discrete alphabet,
+which converge in total variation. If the short mass tends
+to zero use the same estimate on the whole short part.
+The function $U$ is bounded above by \eqref{eq:strict}, so
+upper semicontinuity suffices for its expectation. The
+window term is bounded and local at fixed $L,K$.
+
+
+The event $E$ is invariant modulo null sets. A difference
+between the finite-length tests $E_K$ at neighboring
+positions requires an endpoint of an excursion longer
+than $K$, of frequency at most $2/K$ in the limit.
+On $E$, the marked gaps split into consecutive finite
+excursions with strictly positive displacement. For
+each fixed length these are local identities. The first
+excursion, when of bounded length, disappears upon
+centering. Starting from the next cut, all subsequent
+partial displacements are positive, since the final
+value of each excursion is its smallest after the cut.
+By the ergodic theorem on almost every ergodic component
+of the gap law conditioned on $E$, the mean gap $m$
+satisfies $D_m'=m\ln2-\ln3\ge0$.
+
+Let $K\to\infty$ in \eqref{eq:lim}, then $r\to\infty$.
+At fixed $r$ the same continuity bounds apply and $U$
+is integrable under $\zeta$. For $r\to\infty$ use
+conditional entropy convergence. The resulting fibre
+entropy is the average on ergodic components, since
+the invariant information of the stationary gap law is
+contained in the completed past. Indeed approximate
+an invariant event by finite cylinders and translate
+them sufficiently far into the past. Finally let
+$L\to\infty$. Under the law conditional on $E$, the
+ergodic theorem and the uniform bound on $V_L/L$ give
+the component value $(I_0m-\alpha D_m')_+$ for the
+normalized window term. Thus the right hand side of
+\eqref{eq:lim} in this limit is $\zeta(E)$ times the
+average of
+\[
+        h_F-(1+s)D_m'+Am-b(I_0m-\alpha D_m')_+ .
+\]
+If $h_F=0$, the expression is at most
+$-(1+s-b\alpha)D_m'\le0$. Otherwise use
+\eqref{eq:fibre} and $h\le mH(1/m)$, the geometric
+entropy bound. After division by $m$ and dropping
+the window penalty the expression is at most
+\[
+    H(1/m)-\ln2-s(\ln2-m^{-1}\ln3)+A\le0 .
+\]
+The last inequality is the elementary variational formula
+for the two-point exponential moment defining $A$.
+This contradicts $\epsilon>0$ and proves the theorem.
+\end{proof}
+
+
+\section{A last cut before a descent}\label{sec:cut}
+
+We prove \cref{thm:min-tail}. Use the notation
+\[
+ \mathcal D_R=\sup_{\substack{Z\ge1\\N\ge0}}
+                       \frac{S_N(Z)}{Z E_N(Z)} .
+\]
+This is finite, at most $R^\gamma$. We will bound it
+independently of $R$.
+
+We recall the interval estimate
+\cite[Theorem 1.1]{progressions}. At a positive integer
+unit $z$, consider the integral words of $n$ gaps with
+total $j$ and final integer in any interval of length
+at most $L$. Let $C$ be their number and $C_{m,h}$ the
+count in a specified class modulo an odd $m$. For every
+$P>0$, if $t$ is a positive integer with
+\begin{equation}\label{eq:budget}
+          t\le n,\quad t\ln(ej/t)\le10\ln L,\quad
+                            \ln m\le c_Pt ,
+\end{equation}
+then $|m C_{m,h}-C|\ll_P L t^{-P}$, with some $c_P>0$.
+We use it without other restrictions on a word, and hence
+must arrange that the cut condition itself gives an interval.
+
+\begin{lemma}[Discrepancy of survival]\label[lemma]{lem:survival-cut}
+For every $B'>0$ there are $\epsilon,\eta>0$ such that for
+large $X$, $N\ge K=\lfloor(1-\epsilon)\log_2 X\rfloor$,
+odd $m\le X^\eta$, $b\bmod m$ and $I=[X,2X)$,
+uniformly in $R$,
+\begin{equation}\label{eq:surv-prog}
+ \left|m\sum_{\substack{x\in I\\x\equiv b\bmod m}} f_N(x)
+                  -\sum_{x\in I} f_N(x)\right|
+       \ll X(\ln X)^{-B'}\mathcal D_R E_N(X)+X^{1-\gamma}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We can take $R<2X$. Choose $\gamma<\gamma'<\gamma_0$ with
+$\lambda<A(s)(1-\gamma'/\gamma_0)$ and take $\epsilon$
+so small that $\gamma<(1-\epsilon)\gamma'$. Each of the
+$2^K$ binary parity words of length $K$ gives one residue
+modulo $2^K$. Indeed adding $2^i$ to the start preserves
+its first $i$ parities and changes $T^i x$ by an odd integer.
+Thus a parity event costs $O(X)$ times its fair probability
+in both counts of \eqref{eq:surv-prog}, including the
+factor $m$, by the Chinese remainder theorem for
+$\eta<\epsilon/2$.
+
+Write $v=\nu_2(x)$ and discard $v>K/2$, at cost
+$O(X^{1-\gamma})$. With $x'=x/2^v$ and $U=K-v$ write
+\[
+    n_j=\#\{0\le i<j:T^i x'\text{ odd}\},\quad
+    D_j'=j\ln2-n_j\ln3,\quad z_j=T^j x',\quad
+    Y'_j=z_j-e^{-D_j'}x'.
+\]
+These are forward variables. By iterating the map,
+\begin{equation}\label{eq:forwardY}
+       Y'_j=\tfrac12\sum_{\substack{1\le i\le j\\
+                 T^{i-1}x'\ {\rm odd}}} e^{D_i'-D_j'}.
+\end{equation}
+In particular $Y'_j\le U$ at a running maximum of $D_j'$.
+Put
+\[
+ R_*=\max(R,X^{0.051}),\qquad
+ B=\ln(X/R_*)-v\ln2-3\ln K .
+\]
+As in \cite[Section 7]{progressions}, choose the largest
+$j\le U$ satisfying
+\begin{equation}\label{eq:above-cut}
+     aU\le D_j'\le B,\qquad n_j\ge a'U,\qquad Y'_j\le U ,
+\end{equation}
+where $a,a'>0$ are sufficiently small constants. The
+upper restriction on $D'_j$ here ensures the path stays
+above the threshold before the cut. Indeed
+$e^{-D'_j}x'\ge R_*K^3$ and
+\[
+                   \max_{0\le i\le j}(D_i'-D_j')
+                            \le \ln(4U).
+\]
+For an odd departure at $i<j$, use the term
+$\tfrac12 e^{D_{i+1}'-D_j'}$ in \eqref{eq:forwardY}
+and $D_{i+1}'=D_i'-\ln(3/2)$. Otherwise follow the
+even departures, which increase displacement, to the
+next odd one or to $j$. It follows that $z_i>R$ up
+to the cut, and the initial even steps also stay
+above $R$. Thus
+\begin{equation}\label{eq:after}
+                    f_N(x)=f_{N-v-j}(z_j).
+\end{equation}
+
+\paragraph{Missing and early cuts.}
+On survivors, up to $O(X^{1-\gamma})$ exceptions,
+all states through $K$ exceed $R_*$. Indeed if $R<R_*$
+a drop to $X^{0.051}$ requires a time
+$i\ge0.949\log_2 X$ with odd fraction at most $0.04$,
+since $T^i x\ge 3^{n_i(x)}2^{-i}x$, using $n_i(x)$
+for counts at $x$. The binomial tail summed over $i\le K$
+suffices. At a maximizer of $D_i'$ the offset is at most
+$U$, so on the remaining survivors
+\begin{equation}\label{eq:max}
+                 D_*=\max_{0\le i\le U}D'_i
+                              \le B+3\ln K+O(1).
+\end{equation}
+If $B<aU+\ln2$ or $D_*<aU$, we have
+$D_U'\le aU+O(\ln K)$. Choose $a$ so small that
+$1-H((\ln2-a)/\ln3)/\ln2>\gamma'$ and
+$(\ln2-a)/\ln3>1/2$. This event costs
+$O(2^{-\gamma'U})$ in fair bits at fixed $v$, including
+a factor two for conditioning on an odd first input.
+In the other cases take a maximizer $j$ if $D_*\le B$,
+or the first $j$ reaching $B-\ln2$ otherwise. This
+running maximum has $D_j'\in[aU,B]$. For a cut to be
+missing requires at this $j$
+\[
+      j\ge aU/\ln2,\qquad n_j<a'U,\qquad
+                 D_U'-D_j'\le3\ln K+O(1).
+\]
+For each fixed such $j$ the low odd count costs at most
+$2^{-j/2}$ in unrestricted fair bits for sufficiently
+small $a'$. The remaining bits have score at least
+$I_0(U-j)-O(\ln K)$, so cost at most
+$K^{O(1)} e^{-I_0(U-j)}$. Multiply the bounds and sum
+in $j$, and in both cases sum in $v$ with probabilities
+$2^{-v-1}$. This proves that survivors missing a cut
+cost $O(X^{1-\gamma})$.
+
+At the selected cut of any remaining survivor,
+\begin{equation}\label{eq:late}
+                         D_U'-D_j'\le O(\ln K).
+\end{equation}
+Indeed the running maximum through $j$ is at most
+$D'_j+\ln(4U)$. If the global maximum exceeds this and
+is at most $B$, it gives a later cut, since the odd
+count can only increase. If it also exceeds $B$, a
+first later crossing of $B-\ln2$ from below supplies
+a cut unless the previous maximum already reaches
+$B-\ln2$. In the latter case use \eqref{eq:max}.
+
+
+\paragraph{Counting the ordinary cuts.}
+Fix $v,j,n=n_j$ and put
+\[
+       L=e^{D'_j},\qquad Q=2^v L,\qquad h=v+j .
+\]
+For fixed $z=z_j$ a successful cut gives $x=Q(z-Y_j')$.
+In particular $X/Q\ge R_*K^3$ and $z\le3X/Q$.
+The possible odd inputs $x'$ are exactly the endpoints
+of integral words of $n$ gaps and total $j$ at $z$ in a
+single interval of length at most $UL$. Indeed, reading
+the parities backwards from $z$ gives complete gaps since
+$x'$ is odd. Conversely the inverse endpoints are odd and
+have the specified parities and total. Start with
+$2^{-v}I\cap[L(z-U),Lz]$. The odd counts and displacements
+at all later dates $j+i$ are fixed by $z,j,n$. For each
+later date meeting the first two tests of
+\eqref{eq:above-cut} impose
+\[
+                      T^i z-e^{-D'_{j+i}} x'>U .
+\]
+These are half-line conditions. The condition of being
+the last cut gives no other tests. The state $z$ is a
+unit since an odd departure has occurred.
+
+When $s\ln Q\ge\lambda h$, use \eqref{eq:budget} on
+$O(K)$ intervals of length at most $L$ at each fixed $z$.
+Since $n\ge a'U$ and $\ln L\ge aU$, a sufficiently
+small fixed positive multiple of $K$ rounded down serves
+as $t$ in that estimate. Choose $P>B'+5$ and decrease
+$\eta$ to meet its modulus bound. Congruence on $x$
+requires just one class of $x'$ since $m$ is odd.
+The discrepancy at $z$, including the factor $m$,
+is $O(L K^{1-P})$. It is multiplied by $f_{N-h}(z)$
+by \eqref{eq:after}. The sum of these weights is at most
+\begin{equation}\label{eq:payment}
+    S_{N-h}(3X/Q)
+        \le (3X/Q)\mathcal D_R E_{N-h}(3X/Q),
+\end{equation}
+where
+\[
+     E_{N-h}(3X/Q)\ll
+          R^{-\gamma}+(X/R)^s e^{-\lambda N}
+                              \exp(\lambda h-s\ln Q).
+\]
+Here the last exponential is at most one, as needed.
+We kept all cuts of this type in the count, including
+the exceptional paths used only for upper bounds above.
+
+\paragraph{Cuts with small displacement per step.}
+Now suppose $s\ln Q<\lambda h$. We bound the two counts
+separately. For a small fixed $\delta>0$ discard parity
+strings of length $K$ with
+\[
+                J_{2\delta}>\gamma' K\ln2 .
+\]
+There are at most $\exp(o_{\delta\to0}(1)K+o_K(K))$
+possible interval selections, by choosing at most
+$4\delta K$ endpoints among $K+1$ boundaries
+after merging touching intervals. For each
+selection the exponential of the score has fair
+expectation one. Thus the discarded cost is
+$O(X^{1-\gamma})$ for small enough $\delta$.
+Also omit the earlier exceptional survivors in this
+part of the proof.
+
+For the word $w$ of the $j$ steps after the initial
+$v$ even steps, any selection for $J_\delta(w)$ can be
+combined with the final $U-j$ bits. The latter have
+score at least $I_0(U-j)-O(\ln K)$ by \eqref{eq:late}.
+It follows that
+\[
+       J_\delta(w)
+       \le\gamma' K\ln2-I_0(K-h)+O(\ln K)
+       \le\gamma' h\ln2+O(\ln K).
+\]
+Every inverse partial displacement is at least
+$-\ln(4U)$, since after $i$ inverse gaps it is
+$D'_j-D'_{j-S_i}$. We can therefore apply
+\cref{thm:penalty} at the fixed state $z$, using
+$j,n\gg K$. The number of remaining words is at most
+\[
+ \exp\left((1+s)\ln L-A(s)j+
+             A(s)(\gamma'/\gamma_0)h+o(K)\right)
+       \le L\exp\left(s\ln Q-\lambda h-cK\right)
+\]
+for some $c>0$. Here $A(s)<s\ln2$ pays for the $v$
+initial steps, and
+$\lambda<A(s)(1-\gamma'/\gamma_0)$ gives strict slack.
+Take $\eta$ small enough that $m\le e^{cK/2}$.
+Multiplying by $1+m$ and using \eqref{eq:payment}
+now absorbs the factor $\exp(\lambda h-s\ln Q)$, while
+$\exp(s\ln Q-\lambda h)<1$ on the first term of the
+bound for $E_{N-h}$. Consequently the two counts together
+cost $O(X\mathcal D_R E_N(X)e^{-cK/2})$ per triple.
+
+Sum both estimates over $O(K^3)$ triples $v,j,n$ and
+add the global exceptional terms. This proves
+\eqref{eq:surv-prog}.
+\end{proof}
+
+
+\section{Stopping the comparison walk}\label{sec:walk}
+We complete the proof of \cref{thm:min-tail}.
+Take $\epsilon,\eta$ from \cref{lem:survival-cut} at
+$B'=3$, decreasing $\eta$ when needed. Put
+\[
+          W_N(Z)=(Z/R)^s e^{-\lambda N}.
+\]
+
+\paragraph{Short times.}
+When $0\le N\le(1-\epsilon/2)\log_2 Z$ and $R<2Z$,
+\begin{equation}\label{eq:short}
+            S_N(Z)/Z\ll W_N(Z).
+\end{equation}
+This holds as well for the average on any class modulo
+an odd $m\le Z^\eta$ in $[Z,2Z)$. The fair-bit
+domination from the previous section applies at this
+length, also through $Z$. If $R<Z^{0.051}$ the bound is
+trivial since $\lambda/s<\mu$ by strict concavity of $A$.
+Otherwise, at a time of maximum displacement through $N$
+the offset is at most $N$ by \eqref{eq:forwardY}, now
+applied to $x$ itself. Thus on a survivor, writing
+$J_N$ here for the number of odd inputs, we have
+\[
+          N\ln2-J_N\ln3\le \ln(4Z/R)
+\]
+for sufficiently large $Z$. By Markov's inequality with
+the negative exponential of this displacement the fair
+probability is at most $(4Z/R)^s e^{-A(s)N}$. This proves
+\eqref{eq:short} and its progression version.
+
+\paragraph{Recursion at larger times.}
+Take $R$ sufficiently large. For $Z>R$ and
+$N>(1-\epsilon/2)\log_2 Z$ we have
+$N-1\ge(1-\epsilon)\log_2(2Z)$. Sum the discrepancy of
+\cref{lem:survival-cut} for $f_{N-1}$ over dyadic intervals
+ending at $3Z/2$, stopping when their upper endpoint is
+at most $R$. All lower endpoints used are at least $R/2$.
+With $m=3$ this gives
+\[
+ \left|3\sum_{\substack{x\le3Z/2\\x\equiv2\bmod3}} f_{N-1}(x)
+                   -S_{N-1}(3Z/2)\right|
+       \ll Z\left(\mathcal D_R E_N(Z)(\ln Z)^{-3}
+                                +Z^{-\gamma}\right).
+\]
+Here $E_{N-1}(X)\ll E_N(Z)$ for $X\le2Z$.
+For the logarithmic factor split the geometric summation
+at $\sqrt Z$. Bounded endpoint errors are harmless.
+Even inputs through $Z$ map bijectively onto all positive
+integers through $Z/2$, and odd inputs onto the class
+$2\bmod3$ through $(3Z+1)/2$. Since
+$f_N(x)\le f_{N-1}(Tx)$, it follows that for
+$F_N(t)=e^{-t}S_N(e^t)$,
+\begin{equation}\label{eq:step}
+ F_N(t)\le \EE F_{N-1}(t+\xi)
+       +C_1\left(\mathcal D_R t^{-3} E_N(e^t)+e^{-\gamma t}\right),
+\end{equation}
+where $t=\ln Z$ and
+$\PP(\xi=-\ln2)=\PP(\xi=\ln(3/2))=1/2$.
+
+Let $t_j=t+\xi_1+\cdots+\xi_j$ with independent such
+increments, $t_0=t$. The expected number of visits to
+any interval of length one is bounded by an absolute
+constant independent of the starting point. Indeed,
+following its first visit another visit $k$ steps later
+requires a sum of $k$ increments at least $-1$, of
+probability $O(e^{-c k})$ by the negative drift.
+Also $W_j'=W_{N-j}(e^{t_j})$ satisfies
+\[
+       \EE(W_{j+1}'\mid t_0,\ldots,t_j)
+              = e^{\lambda-A(s)}W_j',\qquad
+                         e^{\lambda-A(s)}<1 .
+\]
+Iterate \eqref{eq:step} up to the first time $\tau\le N$
+at which $t_j\le\ln R$ or
+$N-j\le(1-\epsilon/2)t_j/\ln2$. At this bounded stopping
+time $F_{N-\tau}(t_\tau)\ll W_\tau'$ by the zero boundary
+or \eqref{eq:short}. Optional stopping gives
+$\EE W_\tau'\le W_0'$. For the errors $e^{-\gamma t_j}$
+and $R^{-\gamma} t_j^{-3}$ sum the visit bound over
+unit intervals above $\ln R$. For $W_j't_j^{-3}$
+use $\sum_{j<N}\EE W_j'\ll W_0'$. Thus
+\[
+ F_N(t)\ll W_0'+R^{-\gamma}
+    +\mathcal D_R\left(R^{-\gamma}(\ln R)^{-2}
+                                +W_0'(\ln R)^{-3}\right).
+\]
+Divide by $E_N(e^t)$, take the supremum and absorb
+the last term for large $R$. For bounded $R$ the defining
+supremum was already bounded. This proves \eqref{eq:main}.
+
+\paragraph{Progressions.}
+For odd moduli use \eqref{eq:short} at short times and
+\cref{lem:survival-cut} at all other times. The error
+$X^{-\gamma}$ after normalization is absorbed by
+$R^{-\gamma}$ in the nonempty case. For bounded $R$
+one can also use the trivial bound.
+
+To pass to $M=2^v m$ with $m$ odd, choose
+$\lambda'>\lambda$ still satisfying \eqref{eq:rates}.
+The first $v$ parities are specified. With $r$ their
+odd count, the affine map
+$T^v x=(3^rx+B)/2^v$ has $0\le B/2^v\le3^r$.
+It sends the class bijectively onto one class modulo
+$3^r m$ within the image interval, of length $X'=3^rX/2^v$
+and left endpoint $X'+B/2^v$. For small enough $\eta$,
+cover by the two intervals at scales $X'$ and $2X'$.
+Each survivor maps into a survivor with time $N-v$.
+Since $\ln(3^r m)\le(\log_2 3)\ln M$, the odd result
+at $\lambda'$ applies at both scales. Take $\eta$ small
+enough also that $v\le\eta N$ gives
+\[
+          s v\ln(3/2)+\lambda' v\le(\lambda'-\lambda)N .
+\]
+Then at both scales the exponential term in the odd result
+is $O(W_N(X))$. Since $X'/(3^r m)=X/M$ this proves
+\eqref{eq:ap} and completes the proof.\qed
+
+
+\subsection{Choosing the speed and the minimum exponent independently}
+
+\begin{corollary}\label[corollary]{cor:budget}
+Fix independently $0<\gamma<\gamma_0$ and $0<b<\mu$.
+There exist $s,\eta>0$ such that
+\[
+                 S_N(X)/X\ll R^{-\gamma}+
+                         \exp(s(\ln(X/R)-bN)).
+\]
+The same bound holds for the average of $f_N$ in every
+class modulo $M\le X^\eta$ on $[X,2X)$ provided
+$\nu_2(M)\le\eta N$.
+\end{corollary}
+\begin{proof}
+By \cref{cor:deadline} there exists a fixed $C_0$ such
+that for $N\ge C_0\ln X$ the required bounds follow from
+$R^{-\gamma}$ alone. Choose $b<b'<\mu$, and then
+$0<\gamma'<\gamma$ so small that
+$b'<\mu(1-\gamma'/\gamma_0)$. Take $0<s<1$ small enough
+that
+\[
+         \lambda=b's<A(s)(1-\gamma'/\gamma_0),
+                    \qquad C_0\lambda<\gamma'.
+\]
+Use $E_N(Z)=R^{-\gamma}+W_N(Z)$ with
+$W_N(Z)=(Z/R)^s e^{-\lambda N}$ and define
+$\mathcal D_R$ with this weight.
+
+We specify the changes to \cref{sec:cut,sec:walk}.
+In \cref{lem:survival-cut} use $\gamma'$ as exceptional
+exponent in place of $\gamma$ and choose a further
+exponent strictly between $\gamma'$ and $\gamma_0$
+in its proof, preserving the strict rate inequality.
+The result is \eqref{eq:surv-prog} with the new weight
+and absolute term $X^{1-\gamma'}$. Indeed in
+\eqref{eq:payment} the constant part $R^{-\gamma}$
+is unchanged by the cut, and only the exponential
+part uses the rate condition. No other use is made
+there of the size of the constant part.
+
+For $Z>R$ and $N<C_0\ln Z$, the absolute error
+$Z^{-\gamma'}$ after the dyadic summation in
+\eqref{eq:step} is now $O((\ln Z)^{-3} W_N(Z))$
+since $W_N(Z)\ge Z^{-C_0\lambda}$. Thus the new
+recursion, where applicable, has error
+$O((1+\mathcal D_R)t^{-3}E_N(e^t))$. The short-time
+estimate \eqref{eq:short} is unchanged. Stop also on
+entering the region $N-j\ge C_0 t_j$ where the
+$R^{-\gamma}$ bound is already known. The same
+summations and stopping argument give
+\[
+      F_N(t)\ll E_N(e^t)
+                \left(1+(1+\mathcal D_R)(\ln R)^{-2}\right)
+\]
+for large $R$. Absorb as before. For the odd classes
+use the same three time ranges and absorb the absolute
+error at $R<2X$ using $W_N(X)\ge2^{-s}X^{-C_0\lambda}$
+in the middle range. Finally apply the binary prefix
+argument at the end of \cref{sec:walk}, using the slack
+between $b'$ and $b$.
+\end{proof}
+
+
+\section{A larger exponent from a four-piece estimate}\label{sec:fourpiece}
+
+We give an optional refinement conditional on
+Avitia's four-piece estimate \cite[Theorem 5.1, (27)--(28)]{fourpiece}.
+Its proof invokes an effective $abc$ estimate. We do not
+verify that external input here. The argument below applies to the absolute and relative estimates
+of \cite{progressions}. We use its notation, with
+$\gamma_0=1-H_2(\ln2/\ln3)$, where $H_2=H/\ln2$ is binary entropy in bits. Write $J_i(x)$ for the odd count in the first $i$ steps from $x$.
+
+\begin{corollary}\label[corollary]{cor:relative-four}
+Put $\gamma_4=0.066556$. Then
+\cite[Theorem 7.1 and Corollary 7.2]{progressions} hold with
+$\gamma_4$ in place of $\gamma_0$, allowing failures
+of invariance up to $X^{0.0667}$. The same improvement of the
+target range to $y\le X^\theta$ for any fixed $\theta<\gamma_4$
+holds in \cite[Theorem 8.1]{progressions}, with its original
+condition on the clock and interval exponents.
+\end{corollary}
+\begin{proof}
+Here is the precise consequence needed. Write
+$\Delta_i(x)=i\ln2-J_i(x)\ln3$.
+For $H$ sufficiently large set $k=\lfloor(\log_2 H)/3\rfloor$.
+On an interval of $O(H)$ consecutive positive integers,
+the number with
+\begin{equation}\label{eq:fourpiece}
+    \max_{0\le i\le4k} \Delta_i(x)\le B
+\end{equation}
+is $O(H^{1-\gamma_4}e^{3B/4})$ for
+$0\le B\le (k\ln2)/3$. Indeed in the cited notation
+$\Delta_i^{\mathrm{Avitia}}=-\Delta_i(x)/\ln2$. Use the integer
+$D=\lceil B/\ln2\rceil$ and $z=-D$. The restriction
+$D\le\lfloor(1-10^{-5})k\rfloor/2$ holds for large $k$,
+the factor $1+O(H)2^{-3k}$ is bounded, and the
+deficit penalty is at most $2^{3D/4}$.
+
+Fix $\gamma<\gamma'<\gamma_4$. Repeat the cut proof of
+\cite[Theorem 7.1]{progressions} with
+\[
+       K=4\lceil(\log_2 X)/3\rceil,\qquad
+                          \beta=0.0667.
+\]
+For $x=2^v x'$ with $x'$ odd, set $U=K-v$, $n_i=J_i(x')$ and
+$D_i=\Delta_i(x')$. The cut in \cite[(7.2)]{progressions}
+takes the largest $j\le U$ with displacement $D_j\ge aU$,
+odd count $n_j\ge a'U$ and offset
+$Y'_j=T^j(x')-e^{-D_j}x'\le U$. At a maximum of
+$D_i$ the offset bound is automatic by expansion of the
+affine map. In the exceptional counts ignore the residue restriction
+and pay the factor $m\le X^\eta$, choosing $\eta$ sufficiently
+small. The count with $v>K/2$ is $O(1+X2^{-K/2})$.
+A drop below or to $2X^\beta$ by time $K$ requires at
+some $i\le K$
+\[
+ i\ge(1-\beta)\log_2 X-1,\qquad
+ J_i(x)\le (i-(1-\beta)\log_2 X+1)/\log_2 3 .
+\]
+For $i\le\log_2 X$ the usual parity count gives
+$O(X^{1/2})$ per date, since the odd fraction
+is at most $0.05$. For larger $i$ each prefix has
+$O(1)$ representatives. The allowed odd fraction
+increases with $i$ to at most
+$p_1+o(1)$ with $p_1=(1/3+\beta)3/(4\log_2 3)$.
+The number of possible prefixes is therefore
+$X^{(4/3)H_2(p_1)+o(1)}$ per date, and
+\[
+                  (4/3)H_2(p_1)<0.93334<1-\gamma_4 .
+\]
+
+It remains to bound failure of the cut. For each
+$v\le K/2$ let $U=K-v$ and
+$D_*=\max_{0\le i\le U}D_i$ starting at $x'=x/2^v$.
+If $D_*<aU$, put $H=X2^{-v}$.
+Then $H\gg X^{1/3}$ and $4\lfloor(\log_2 H)/3\rfloor\le U$.
+By \eqref{eq:fourpiece} at $B=aU$ the count is at most
+\[
+                       O(H^{1-\gamma_4}e^{3aU/4}).
+\]
+Take $a>0$ sufficiently small. The size condition on
+$B$ holds and summing over $v$ costs $O(X^{1-\gamma'})$.
+
+Otherwise a maximizing $j$ gives the required offset
+bound, so failure requires $j\ge aU/\ln2$ and
+$n_j<a'U$. Moreover $D_{j+i}-D_j\le0$ for all
+$0\le i\le U-j$. Take $a'>0$ so small that
+$n_j\log_2 3\le j/10$ and at most $2^{j/4}$
+parity prefixes of length $j$ need be considered.
+For $v+j>K/2$, each prefix has at most
+$1+O(X2^{-v-j})$ representatives, which after
+multiplying by $2^{j/4}$ is $O(X^{2/3})$.
+For $v+j\le K/2$, fix the prefix. The values
+$T^j(x')$ are in a progression of step $3^{n_j}$ on an
+interval of length $O(H)$, where now
+\[
+               H=X2^{-v-j}3^{n_j}\gg X^{1/3}.
+\]
+They are distinct at that prefix. Discard the progression
+restriction. The remaining time suffices, since
+\[
+       (4/3)\log_2 H\le K-v-j=U-j
+\]
+by $4n_j\log_2 3\le v+j$. Apply \eqref{eq:fourpiece}
+with $B=0$. After summing over prefixes this costs
+\[
+            O(2^{j/4}H^{1-\gamma_4})
+           \ll X^{1-\gamma_4}2^{-(v+j)/2}.
+\]
+The estimates still work with $O(\ln K)$ added to
+either the allowance $aU$ or the zero suffix allowance.
+Only polynomial factors in $K$ are lost.
+
+At a retained state $z=T^j(x')>2X^\beta$ put
+$Q=2^v e^{D_j}$. Then we have $X/Q=(z-Y'_j)X/x\gg X^\beta$
+since $z>2X^\beta$ and $Y'_j\le K$. This replaces the
+earlier crude lower bound for $X/Q$. No later argument
+relies on $2^K<X$. This proves the discrepancy assertion, including
+the two-clock version by the same comparison as before.
+The proof of \cite[Theorem 8.1]{progressions} uses this
+discrepancy with a nonnegative envelope. It applies verbatim
+on replacing $0.051$ by $0.0667$ there and taking
+$\theta<\theta'<\gamma<\gamma_4$ and
+$\theta'/0.0667<\rho<1$.
+\end{proof}
+
+
+\section{First landing in an arbitrary set}\label{sec:landing}
+
+For $R\ge2$ put $H_R(x)=\inf\{i\ge0:T^i(x)\le R\}$,
+with value $\infty$ if the set is empty. For a set
+$E\subset[1,R]\cap\NN$ let
+\[
+       f(x)={\bf1}_{\{H_R(x)=\infty\ \text{or}\
+                  (H_R(x)<\infty,\ T^{H_R(x)}x\in E)\}} .
+\]
+We include nonarrival in the upper bound. Write
+$\gamma_*=\gamma_0$ for the unconditional statement,
+or $\gamma_*=\gamma_4$ assuming \eqref{eq:fourpiece}.
+
+\begin{theorem}\label{thm:landing}
+For every $0<\gamma<\gamma_*$, uniformly in $Z\ge R$ and $E$,
+\begin{equation}\label{eq:landing}
+ \frac1Z\sum_{x\le Z} f(x)\ll_\gamma
+          R^{-\gamma}+\frac{|E|}{R}\ln^2(2R).
+\end{equation}
+Given any $\epsilon>0$, there is $\eta>0$ such that the
+same bound holds for the average of $f$ in every class
+modulo $M\le X^\eta$ on every $[X,2X)$ with
+$X\ge R^{1+\epsilon}$, with constants also depending on
+$\epsilon$.
+\end{theorem}
+
+For comparison, \cite[Theorem B]{fourpiece} gives a
+cardinality term with a factor
+\[\exp\big(O(\sqrt{\ln R}\ln\ln\ln R/\sqrt{\ln\ln R})\big)\]
+on dyadic octaves, together with a deadline estimate.
+Our point here is the squared logarithm, as well as
+uniformity in the congruence classes at separated scales.
+In \eqref{eq:landing}, a deadline event
+$H_R>C\ln Z$ may be included whenever one has the same
+$R^{-\gamma}$ bound for that event separately, simply by
+the union bound.
+
+\begin{proof}
+We may take $R$ sufficiently large. Write
+\[
+ S(Z)=\sum_{x\le Z} f(x),\qquad
+ D=\sup_{Z\ge R} S(Z)/Z,\qquad
+ P=R^{-\gamma}+\frac{|E|}{R}\ln^2(2R).
+\]
+Fix $\gamma<\gamma'<\gamma_*$. Choose a sufficiently
+small constant $\delta>0$ depending on these parameters,
+also taking $4\delta<\epsilon$ for the progression result.
+Throughout, on a shell $[X,2X)$ use the cut horizon
+$K=\lfloor (1-\kappa)\log_2 X\rfloor$, with
+$\kappa>0$ small enough in terms of $\gamma'$, or
+$K=4\lceil(\log_2 X)/3\rceil$ for the optional statement.
+
+\paragraph{Sources near the threshold.}
+We have
+\begin{equation}\label{eq:near}
+                        S(Z)\ll ZP
+                  \qquad(R\le Z\le R^{1+2\delta}).
+\end{equation}
+Indeed, $S(R)=|E|$. On a shell of scale
+$R\le X\le R^{1+2\delta}$, a path avoiding $[1,R]$
+through time $K$ satisfies
+\[
+ \max_{0\le i\le K}\Delta_i(x)
+               \le \ln(2X/R)+K/(3R).
+\]
+Here $\Delta_i=i\ln2-J_i(x)\ln3$, and the correction
+is bounded using the product of $1+1/(3T^h x)$ over odd
+departures $h<i$. Such paths cost $O(X^{1-\gamma'})$.
+In the ordinary case it suffices to bound the final
+displacement using fair bits, since each length-$K$
+pattern has at most $1+X2^{-K}$ representatives.
+The odd fraction required is at least
+$\ln2/\ln3-O(\delta)-o(1)$, so the count follows by
+binary entropy, choosing $\kappa$ and then $\delta$
+sufficiently small. In the optional case apply
+\eqref{eq:fourpiece} with $H=X$ and
+$B=\ln(2X/R)+K/(3R)$, again taking $\delta$ sufficiently
+small.
+
+For first arrival at $y\in E$ at time $1\le d\le K$,
+necessarily $R/2<y\le R$. Put $n=J_d(x)$ and
+$Q=2^d3^{-n}$. The product bound up to this first visit
+gives
+\[
+              Qy e^{-d/(3R)}\le x\le Qy .
+\]
+Hence $Q\asymp X/R$ and only $O(1)$ choices of $n$ occur
+for each $d$. The displayed interval contains
+$O(1+dX/R)$ integers. Summing over all $d,y$ gives a
+bound $O(X|E|\ln^2(2R)/R)$. Sum over dyadic shells,
+including the possible time-zero contribution, to prove
+\eqref{eq:near}.
+
+\paragraph{A discrepancy estimate farther away.}
+For any fixed $A>0$ and all $X\ge R^{1+\delta}$ we claim,
+for odd $m\le X^\eta$ and $b\bmod m$, after taking $\eta$
+sufficiently small, that
+\begin{equation}\label{eq:landing-cut}
+ \left|m\sum_{\substack{X\le x<2X\\x\equiv b\bmod m}} f(x)
+                   -\sum_{X\le x<2X} f(x)\right|
+       \ll_A X\big(D(\ln X)^{-A}+X^{-\gamma'}\big).
+\end{equation}
+This requires care because a path may have arrived in $E$
+well before time $K$.
+
+Use $x=2^v x'$, $U=K-v$, $D_i=\Delta_i(x')$,
+$n_i=J_i(x')$, $z_i=T^i(x')$, $Y'_i=z_i-e^{-D_i}x'$
+as in \cite[Section 7]{progressions}. Discard $v>K/2$
+at the indicated absolute cost. Put
+\[
+             B=\ln(X/R)-v\ln2-3\ln K.
+\]
+Take the largest $j\le U$ satisfying
+\begin{equation}\label{eq:landing-tests}
+        aU\le D_j\le B,\qquad n_j\ge a'U,\qquad Y'_j\le U
+\end{equation}
+with $a,a'>0$ chosen sufficiently small, in this order.
+At a successful cut $e^{-D_j}x'\ge RK^3$. Also
+$\max_{0\le i\le j}D_i\le D_j+\ln(4U)$. Indeed, at
+an odd departure $i<j$ the offset $Y'_j$ contains
+$\tfrac12 e^{D_{i+1}-D_j}$, and $D_i-D_{i+1}=\ln(3/2)$.
+Even departures increase displacement.
+Thus every state through the cut is above $R$ and
+$f(x)=f(z_j)$.
+
+Fix $v,j,n_j$, and put $L=e^{D_j}$, $Q=2^v L$.
+At a fixed selected state $z=z_j$, the allowed starting
+values $x'$ form an interval test of length at most $UL$
+on the integral words at that root. Indeed they must lie in
+$[L(z-U),Lz]$ and in $2^{-v}[X,2X)$. Each later date
+has known counts and displacement given $z,j,n_j$,
+so excluding a later successful cut requires only
+half-line restrictions on $x'$ from the offset test.
+This is the last-cut construction of
+\cite[proof of Theorem 7.1]{progressions}.
+Split into $O(K)$ intervals of length at most $L$ and
+apply \cite[Theorem 1.1]{progressions} with its parameter
+$t$ a sufficiently small fixed fraction of $K$. The
+budget holds since $\ln L\ge aU$, $n_j\ge a'U$ and
+$j\le K$. Hence for any fixed $A'>0$ this state costs
+$O_{A'}(L K^{1-A'})$ in discrepancy after multiplication
+by $m$, decreasing $\eta$ if necessary.
+All such states are below $3X/Q$ and $X/Q\ge RK^3$,
+so their total weight is at most $3(X/Q)D$. Summing
+over $O(K^3)$ triples and taking $A'>A+5$ suffices.
+
+\paragraph{Failures of the cut.}
+First suppose $B<aU+\ln2$. Since $\ln(X/R)\gg_\delta\ln X$,
+we have $v\gg_\delta\ln X$ by taking $a$ small.
+If $x'>R$ then $f(x)=f(x')$, so the count for this $v$
+is at most $2X2^{-v}D$, using the definition of $D$ only
+if $2X2^{-v}\ge R$. Otherwise $x'\le R$ and the first
+arrival is by even steps alone. For each $y\in E$ there
+is at most one $2^i y$ in $[X,2X)$, so the total
+contribution in this case is at most $|E|\le RD$.
+All these terms give power savings against $XD$, even
+after multiplication by $m$ for sufficiently small $\eta$.
+
+Now assume $B\ge aU+\ln2$. Let
+$D_*=\max_{0\le i\le U}D_i$. When $D_*<aU$ the cost is
+$O(X^{1-\gamma'})$. When $aU\le D_*\le B$, a maximizing
+$j$ satisfies the offset test by the running maximum
+property, so failure forces $n_j<a'U$ and all suffix
+displacements $D_{j+i}-D_j\le0$. These cases together
+have cost $O(X^{1-\gamma'})$ including the progression
+factor by \cite[proof of Theorem 7.1]{progressions}
+or, in the optional version, the proof of \cref{cor:relative-four}.
+Here and below we take $\eta$ small enough to use the
+strict margin in $\gamma'$.
+
+Finally, when $D_*>B$, take the first $j$ with
+$D_j\ge B-\ln2$. This is a running maximum and
+$D_j\le B$. Again failure forces $n_j<a'U$. Although
+we have no control on subsequent displacement, the path
+up to this $j$ stays above $R$ by the same argument as
+for successful cuts. Also
+\[
+                 RK^3\le z_j\le 4RK^3+K .
+\]
+For each fixed $v,j$ and parity prefix of $x'$ through
+$j$ steps, the map $x\mapsto z_j$ is injective.
+The number of these low-count prefixes is at most
+$\sum_{i\le a'K}\binom Ki$, which is bounded by
+$2^{H_2(a')K}$. Thus for the given dates the count
+is at most
+\[
+                 O\big(2^{H_2(a')K} RK^3 D\big).
+\]
+As $R\le X^{1/(1+\delta)}$, this still saves a power
+against $XD$ after summing the dates and multiplying by
+$m$, taking $a'$ and $\eta$ sufficiently small. This
+proves \eqref{eq:landing-cut}.
+
+\paragraph{Returning to the near range.}
+For $Z\ge R^{1+2\delta}$ apply \eqref{eq:landing-cut}
+with $A=3$ and $m=3$ on dyadic intervals ending at
+$3Z/2$ down to scale $R^{1+\delta}$. The omitted initial
+segment costs $O(D R^{1+\delta})$, since $S$ is
+nondecreasing. This is $O(DZ(\ln Z)^{-3})$, since
+$R^{1+\delta}\le Z^{(1+\delta)/(1+2\delta)}$.
+Sum geometrically to get
+\[
+ 3\sum_{\substack{x\le3Z/2\\x\equiv2\bmod3}}f(x)
+               = S(3Z/2)+O\big(Z(D(\ln Z)^{-3}+Z^{-\gamma'})\big).
+\]
+At $x>R$ we have $f(x)=f(Tx)$, and smaller inputs
+contribute at most $|E|$. Separating even and odd inputs
+therefore gives
+\[
+ S(Z)\le S(Z/2)+\tfrac13 S(3Z/2)
+            + O\big(Z(D(\ln Z)^{-3}+Z^{-\gamma'})+|E|\big).
+\]
+
+Divide by $Z$ and write $F(t)=e^{-t}S(e^t)$.
+The inequality bounds $F(t)$ by its average after a
+random step of size $-\ln2$ or $\ln(3/2)$ with equal
+probabilities, plus
+$O(D t^{-3}+e^{-\gamma't}+|E|e^{-t})$.
+Iterate with independent steps until reaching
+$t\le(1+2\delta)\ln R$. The walk has negative drift,
+hence this time is finite almost surely. First stopping
+also at a deterministic time and then using $0\le F\le1$
+justifies the limiting iteration. The final state still
+has $e^t\ge R$ and costs $O(P)$ by \eqref{eq:near}.
+The expected number of visits to any interval of length
+one is bounded by an absolute constant. Indeed, after a
+first visit, a visit $n$ steps later requires a sum of
+$n$ increments at least $-1$, of probability $O(e^{-cn})$.
+Sum the errors over unit intervals to obtain
+\[
+                        D\ll P+D(\ln R)^{-2}.
+\]
+Absorb the last term, proving \eqref{eq:landing}.
+
+For odd moduli the progression bound follows directly
+from \eqref{eq:landing-cut}. For $M=2^v m$, $m$ odd,
+the class prescribes $v$ parity bits with some number
+$r$ of odd departures. All states through this prefix
+exceed $R$ since $X/2^v\ge R^{1+2\delta}$ on decreasing
+$\eta$. The image forms one class modulo $3^r m$ on
+an interval of length $X'=3^r X/2^v$ translated from
+$[X',2X')$ by at most $3^r$, by
+\cite[(6.2)]{progressions}. Apply the odd-modulus
+estimate at scales $X'$ and $2X'$, permissible for
+small enough $\eta$. Since $X'/(3^r m)=X/M$ this
+gives the result.
+\end{proof}
+
+
+\subsection{A logarithmic bound in terms of the target proportion}
+\label{sec:landing-orlicz}
+
+Put $a=|E|/R$ and
+$\Phi(a)=a\ln^2(e^2/a)$, with $\Phi(0)=0$.
+
+\begin{corollary}\label[corollary]{cor:landing-moments}
+For any $0<\gamma<\gamma_*$ we have
+\begin{equation}\label{eq:landing-orlicz}
+    \frac1Z\sum_{x\le Z} f(x)\ll_\gamma R^{-\gamma}+\Phi(a)
+                           \qquad(Z\ge R).
+\end{equation}
+The same bound holds for the average over every class on
+$[X,2X)$ modulo $M\le(X/R)^\eta$ for some $\eta>0$,
+uniformly for $X\ge R$. The original bound in
+\eqref{eq:landing} holds whenever
+$M\le\min(X^\eta,X/R)$.
+
+For the law of the first landing in each of the first
+two assertions, including an atom for nonarrival, one
+can remove mass $O_\gamma(R^{-\gamma})$ to obtain a
+subprobability measure on $[1,R]\cap\NN$ whose density
+$h$ against counting measure divided by $R$ satisfies
+\[
+     \frac1R\sum_{y\le R}\exp(c_\gamma\sqrt{h(y)})
+                                              \ll_\gamma1
+\]
+for some $c_\gamma>0$.
+\end{corollary}
+\begin{proof}
+For the original bound with $M\le\min(X^\eta,X/R)$
+use the near argument above for $X\le R^{1+\delta}$
+and the far result otherwise. Indeed the nonarrival
+cost $O(X^{1-\gamma'})$ before the near deadline is
+acceptable even after multiplication by $M$, decreasing
+$\eta$ below $\gamma'-\gamma$. At fixed $y,d,n$ the
+interval for $x$ contains at most
+$1+O(dX/(MR))=O((1+d)X/(MR))$ representatives.
+This includes any time-zero contribution by the same bound.
+
+Thus $a\le R^{-\epsilon}$ for any fixed $\epsilon>0$
+is already covered in all claims about the counts, with
+constants allowed to depend on $\epsilon$. We prove the
+new bound for $a>R^{-\epsilon}$, choosing $\epsilon$
+small enough below. Retain $S,D$ as in the proof of
+\cref{thm:landing}.
+
+\paragraph{A cut on a shorter horizon.}
+For $B=\ln(X/R)$ sufficiently large, the discrepancy for
+an odd modulus $m\le e^{\eta B}$ satisfies
+\begin{equation}\label{eq:ratio-cut}
+ \left|m\sum_{\substack{X\le x<2X\\x\equiv b\bmod m}} f(x)
+                   -\sum_{X\le x<2X} f(x)\right|
+       \ll X(D B^{-3}+e^{-cB})
+\end{equation}
+for some absolute $c,\eta>0$. Use
+$K=\lfloor B/(2\ln2)\rfloor$. Every state through time
+$K$ exceeds $R$ since $X2^{-K}\ge R e^{B/2}$.
+The first $K$ parities in either count are dominated
+up to a constant by fair bits, since $m2^K\le X$.
+
+Discard $v>K/2$. Use the last cut
+\eqref{eq:landing-tests} with the upper bound on
+displacement omitted and small fixed positive thresholds,
+denoted here by $a_0,a_1$ in place of $a,a'$.
+Failure costs $O(X e^{-cB})$. Indeed, apart from an
+exponentially small probability in $U=K-v$, we have
+$D_U\ge a_0 U$ by positive fair drift. A maximizing
+date $j$ then meets the offset test and satisfies
+$j\ge a_0 U/\ln2$. The chance of $n_j<a_1 U$ at any
+such date is exponentially small for small $a_1$ by
+the binomial tail. Conditioning on the first odd
+bit costs at most a factor two. At a selected state
+apply the same fixed-clock estimate as for
+\eqref{eq:landing-cut}, using $X/Q\ge R e^{B/2}$ since
+$Q\le2^K$, and $K\asymp B$. This proves
+\eqref{eq:ratio-cut}.
+
+\paragraph{A boundary depending on $a$.}
+Let $B_0=C\ln(e^2/a)$ for a sufficiently large absolute
+constant $C$. We may assume $R$ sufficiently large
+and take $\epsilon$ small in terms of $C$.
+On shells $0\le B\le 2B_0$ use $K=\lceil100B_0\rceil$,
+so $m2^K\le X$ for $m\le e^{\eta B}$. The fair-bit bound
+shows that paths not arriving by $K$ cost $O(Xa)$ after
+multiplication by $m$. Indeed the final displacement
+is at most $2B_0+\ln2+K/(3R)$ instead of the fair
+mean $\mu K$, so the probability is $O(e^{-c'B_0})$
+for some absolute $c'>0$. For arrivals use the
+interval count of the first paragraph with $d\le K$.
+This proves the bound $O(\Phi(a))$ for shell averages,
+including odd classes, and for $S(Z)/Z$ when
+$R\le Z\le R e^{2B_0}$ by summing shells.
+
+For $t=\ln(Z/R)\ge2B_0$ sum \eqref{eq:ratio-cut} with
+$m=3$ on dyadic shells ending at $3Z/2$ down to scale
+$R e^{t/2}$. The omitted part costs $O(Z D e^{-t/2})$.
+The recurrence in the proof of \cref{thm:landing} now
+applies to $F(t)=S(Re^t)/(Re^t)$, with error
+\[
+                  O(D t^{-3}+e^{-c''t}+a e^{-t})
+\]
+for some absolute $c''>0$, allowing bounded endpoint
+errors as well. Stop the same negative-drift walk at
+$t\le2B_0$. The boundary and visit estimates give
+\[
+       D\ll \Phi(a)+D B_0^{-2}+e^{-c''B_0}.
+\]
+The constants before these terms are independent of $C$.
+Choose $C$ sufficiently large to absorb the middle term
+and bound the last by $a$. For odd classes outside
+the boundary range apply \eqref{eq:ratio-cut} directly.
+
+Finally take $M=2^v m\le e^{\eta B}$, shrinking $\eta$
+again. For $B>0$ the first $v$ steps stay above $R$.
+Apply the odd result to the image progression at scales
+$X'=3^r X/2^v$ and $2X'$ as in \cref{thm:landing}.
+Here $\ln(X'/R)\ge(1-\eta)B$ and
+$\ln(3^r m)\le(\log_2 3)\eta B$, so this is permissible.
+For $B=0$ only $M=1$ occurs.
+
+\paragraph{Trimming the distribution.}
+Remove the nonarrival atom and the
+$\lceil R^{1-\gamma}/\ln^2(2R)\rceil$ largest landing
+atoms. Their total mass is $O_\gamma(R^{-\gamma})$
+by the count estimate. Apply it again to the first
+$i$ landing atoms in decreasing order of the original
+masses. At every retained rank $i$ we obtain
+\[
+             h_i\ll_\gamma \ln^2(e^2R/i),
+\]
+since $R^{-\gamma}\ll_\gamma\Phi(i/R)$ at these
+ranks by monotonicity of $\Phi$. For small enough
+$c_\gamma$ the summand in the claim is therefore at
+most $e(R/i)^{1/2}$. Summing proves the assertion.
+\end{proof}
+
+
+\paragraph{Finite verification.}
+The script \texttt{check.py} uses rational outer bounds for
+the logarithm and exponential to certify all five strict
+inequalities in the deadline table and the entropy comparison
+in \cref{sec:fourpiece}. It checks 1170 excursion words,
+4096 parity patterns, 44\,928 offset identities, 15\,532
+selected cuts and 5880 first landings. The finite tests
+do not certify the asymptotic estimates.
+
+
+\paragraph{Acknowledgment.}
+I thank ZzxsA for initiating and supporting this research.
+
+\begin{thebibliography}{99}
+\bibitem{allikvere}
+J. Allikvere, \emph{Almost all Collatz orbits attain almost
+bounded values in natural density}, Zenodo, v2 (2026),
+\href{https://doi.org/10.5281/zenodo.21499244}{doi:10.5281/zenodo.21499244}.
+
+\bibitem{fourpiece}
+J. Avitia, \emph{Effective abc and four-piece separation
+for Collatz trajectories}, \rs{448}{1}, 2026.
+
+\bibitem{growth}
+ChatGPT (OpenAI), \emph{Uniform exponential growth of Collatz
+inverse trees}, research manuscript,
+\href{https://github.com/ZzxsA/GPT-Proof/tree/be1d1016116830b1fe0e1236bfb0e466daee5b7e/research/collatz-inverse/growth}{companion paper}, 2026.
+
+\bibitem{progressions}
+ChatGPT (OpenAI), \emph{Equidistribution in arithmetic
+progressions at fixed Collatz clocks}, research manuscript,
+\href{https://github.com/ZzxsA/GPT-Proof/tree/6fb0408564f9d16bdc4d662082936ded50ccaa03/research/collatz-inverse/progressions}{companion paper}, 2026.
+
+\bibitem{tao}
+T. Tao, \emph{Almost all orbits of the Collatz map attain
+almost bounded values}, Forum Math. Pi \textbf{10} (2022),
+e12, \href{https://doi.org/10.1017/fmp.2022.8}{doi:10.1017/fmp.2022.8}.
+
+\bibitem{renewal}
+fourier\_wren, \emph{Natural-density almost boundedness of
+Collatz orbits via the renewal theorem}, \rs{6}{3}, 2026.
+\end{thebibliography}
+
+\end{document}

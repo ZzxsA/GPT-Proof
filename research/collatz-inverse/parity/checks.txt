@@ -15,3 +15,6 @@ Rearrangement and Gaussian quadrature size: 65536
 
 $ python3 check_grid.py
 Rational grid check passed. Cycle length 29, odd count 17, minimum 103.
+
+$ python3 check_early.py
+Gaussian variance, phase, location and 84 mixture sums passed.

@@ -1144,6 +1144,191 @@ cycle through one and the same finite parity laws would not
 suffice for such a bound.
 
 
+\section{Relative precision before the central window}
+\label{sec:early-parity}
+
+The one-bit test still detects an exceptional component on
+dates when the relevant Gaussian tail is as small as any
+prescribed negative power of $\ln X$.
+
+\begin{theorem}\label{thm:early-parity}
+For integer sampling alone, allow $0\le\lambda\le C\sqrt{\ln L}$
+with any fixed $C>0$, keeping $t,Q$ as in \cref{thm:main}.
+All lower and upper bounds there hold in the following relative
+sense. Subtract $1/2$ from each probability and divide by $Q$
+before taking lower and upper limits, making the same
+normalization on the bounds. In particular
+\[
+    \liminf_{X\to\infty}\frac{A_X-1/2}{Q}\le0
+\]
+is equivalent to convergence of every positive integer to one,
+also along any prescribed unbounded sequence of $X$.
+\end{theorem}
+
+For instance take any $D>0$ and
+$\lambda=\sigma\sqrt{2D\ln L}$. Then
+$Q\sim L^{-D}/\sqrt{4\pi D\ln L}$. The absolute
+probability tends to $1/2$ here in either case.
+
+\begin{proof}
+We use \cite[Theorem 5.1]{progressions}. For a uniform integer
+in an interval of length $H$, restricting to $2\bmod3$
+changes the law of its iterate after $v$ steps by
+$O_A(\min(v,\ln H)^{-A})$ in total variation for every $A>0$
+as the minimum grows.
+
+\paragraph{Replacing a prefix by fair bits.}
+Write $N=\ln Y$ for a general starting scale.
+Consider either uniform or harmonic integer sampling
+with scale $Y$ in place of $X$. Suppose $k=O(N)$,
+$N-\mu k\ge N^{1/2+\epsilon}$, and the observation date
+$v\ge k+N^\epsilon$, for fixed $0<\epsilon<1/4$.
+One may replace the first $k$ parities by fair independent
+bits, use their count $r$ of ones, then sample a new integer
+by the same law at scale $Y3^r/2^k$ and run it for
+$v-k$ steps. The error in the law of the observed state
+is $O_{A,\epsilon}(N^{-A})$ for every $A>0$.
+An empty interval can give output one.
+
+Indeed first treat a uniform interval of length
+$H\ge YN^{-A-2}$. Compare experiments replacing
+$s=0,1,\ldots,k$ bits in this way, scaling the interval itself.
+With fair cumulative counts $r_s$,
+\[
+    \ln H-sa+br_s\ge\tfrac12 N^{1/2+\epsilon}
+                \qquad (0\le s\le k)
+\]
+except with probability $O(\exp(-cN^{2\epsilon}))$
+by the binomial bound. For each allowed prefix the next bit
+is fair up to exponentially small error. The even branch
+halves the interval. The odd branch gives the class $2\bmod3$
+on the interval scaled by $3/2$ and shifted by $1/2$.
+Remove the class by the cited estimate with the remaining
+$v-s-1\ge N^\epsilon$ steps, then remove the bounded shift
+at exponentially small cost. Sum the errors, using a sufficiently
+large exponent. For harmonic sampling partition $[Y,3Y)$
+into $\lceil N^{A+1}\rceil$ equal intervals. The weight $1/x$
+changes by a relative $O(N^{-A-1})$ on each piece. The piece
+probabilities agree with the normalized logarithmic lengths
+up to exponentially small total error both before and after
+the common scaling for each allowed fair prefix.
+
+In particular if $N-\mu v\ge N^{1/2+\epsilon}$ then
+the parity at date $v$ is fair to error $O_{A,\epsilon}(N^{-A})$.
+Leave $\lceil N^\epsilon\rceil$ steps unprocessed, or all
+steps if fewer. On each allowed remaining interval all those steps
+and the observed bit are fair to exponentially small error,
+by counting residues modulo $2^{\lceil N^\epsilon\rceil+1}$.
+Use the same partition and weight approximation for harmonic sampling.
+
+\paragraph{Paying the kernel error only on a tail.}
+Return to scale $X$ and choose
+\[
+ k=\left\lfloor(L-L^{4/5})/\mu\right\rfloor,\quad
+ u=t-k,\quad N_*=L-\mu k,\quad r\sim\operatorname{Bin}(k,1/2).
+\]
+The new logarithmic scale is $N_r=N_*+b(r-k/2)$. Put
+\[
+  R_r=u-N_r/\mu=t-L/\mu-(b/\mu)(r-k/2),
+                  \qquad B=L^{9/20}.
+\]
+The replacement error is $o(Q)$ since
+$Q\gg_C L^{-C^2/(2\sigma^2)}/(1+\sqrt{\ln L})$
+and the exponent $A$ can be chosen after $C$.
+Restrict to $|r-k/2|\le\sqrt k\ln L$, at cost $o(Q)$.
+There $N_r\sim L^{4/5}$ uniformly.
+We have
+\begin{equation}\label{eq:early-split}
+  \PP(|R_r|\le B)=o(Q),\qquad \PP(R_r>B)=(1+o(1))Q .
+\end{equation}
+Indeed Stirling's formula gives relative error $o(1)$
+for the normal mass approximation throughout this range.
+For $R_r$ the standard deviation is
+$\sigma\sqrt{L-N_*}$ and the mean is $t-L/\mu$.
+Changing this deviation to $\sigma\sqrt L$, shifting a
+boundary by $B+O(1)$, and rounding to a lattice each
+change the tail by $o(Q)$. This follows from
+$\Phi'(z)/\Phi(-z)\ll 1+z$ for $z\ge0$, since
+$(1+\lambda)^2 N_*/L+(1+\lambda)B/\sqrt L=o(1)$.
+
+For $R_r<-B$ the early-date estimate with $\epsilon=1/40$
+applies at the new scale to $u$ and $u+1$, because
+$N_r^{1/2+1/40}=O(L^{21/50})=o(B)$.
+The total error is $o(Q)$. For $R_r>B$ apply
+\cref{prop:kernel} at the new scale. The date $u$ lies
+after the cut throughout each fixed central window for that
+cut, since $B/\sqrt{N_r}\to\infty$. At every fixed $y$ let
+$i$ be $u$ minus the cut date. For $W=F,F_2,1$ respectively
+the model observable is
+\[
+     V_y(i)=f_y(i)\EE_y W\big(L-\ln y-ta+ia+E\big).
+\]
+Indeed $N_r-ua=L-ta+br$, giving the same phase.
+For the pair of observations shift the Gaussian by one place
+as in the proof of \cref{thm:main}. Put
+$g_V(z)=(2\pi V)^{-1/2}\exp(-z^2/(2V))$.
+Conditional on such an $r$ the expectation is
+\[
+  \sum_{y:w_y>0}w_y \sum_{i\ge0}g_{\sigma^2 N_r}(i-R_r)
+                       V_y(i)+o(1)
+\]
+uniformly in the retained range. Indeed first fix finite
+sets of $y,v$ and a fixed central window in
+\cref{prop:kernel}, where $v$ there denotes the initial
+halvings. Its error tends to zero uniformly as the smallest
+scale tends to infinity, for every bounded test of the recorded
+data. Use the exhaustion after that proposition on both sides,
+and then enlarge the finite sets and window. By
+\eqref{eq:early-split} this $o(1)$ costs only $o(Q)$.
+
+\paragraph{Combining the two fluctuations.}
+In the sum over $r$ the resulting weights of $i\ge0$
+are $G_L(t-i)$ up to $o(Q)$ in the sum of absolute errors.
+Replace $N_r$ in the variance by $N_*$ with $o(1)$ error
+for each retained $r$ in the sum over $i$, by
+$N_r/N_*\to1$ uniformly and normal tail bounds.
+Then replace the binomial masses by
+$g_{k/4}(r-k/2)$ at relative error $o(1)$. Extend the
+sum to every integer $r$. The excluded range $|R_r|\le B$
+costs $o(Q)$ by the same normal estimate as
+\eqref{eq:early-split}. For $R_r<-B$ the sum over $i\ge0$
+is $O(\exp(-cB^2/N_*))$, and the outer normal tails
+also cost $o(Q)$.
+
+For each $i$, replace this full sum by the integral in $r$.
+The relative error is $O(N_*^{-1/2})$ uniformly in $i$.
+In fact the product of the two normal densities as a function
+of $r$ is a constant times a normal density of variance
+\[
+   \left(4/k+(b/\mu)^2/(\sigma^2 N_*)\right)^{-1}
+                                           \asymp N_* .
+\]
+The difference between its sum and integral is bounded by
+twice its maximum. The integral gives exactly $G_L(t-i)$
+since $\sigma^2 N_*+(b/\mu)^2 k/4=\sigma^2 L$.
+Its sum over $i\ge0$ is $(1+o(1))Q$ by the same normal
+tail estimate.
+
+Thus each of the three probabilities equals
+\[
+ \frac{1-Q}{2}
+ +\sum_{y:w_y>0}w_y\sum_{i\ge0}G_L(t-i)V_y(i)+o(Q).
+\]
+The decreasing weights $G_L(t-i)/Q$ have maximum
+$O((1+\lambda)/\sqrt L)=o(1)$ and total mass tending to one.
+Summation by parts against \cref{lem:after} now gives exactly
+the claimed relative bounds.
+\end{proof}
+
+A smaller tail does not yield the reverse inequality. After
+division by $Q$ the post-cut weights still have mass tending
+to one. Their observables involve the true future of each
+fixed $y$ and any exceptional component still contributes.
+For $\lambda/\sqrt{\ln L}\to\infty$ even the first replacement
+error, bounded here by arbitrary fixed negative powers, need
+not be negligible relative to $Q$ on the evidence of this argument.
+
+
 \paragraph{Finite diagnostics.}
 The standard-library script \texttt{check.py} recovers
 262\,833 inverse gaps from 16\,384 finite paths, checks the
@@ -1154,7 +1339,10 @@ checks binary words of length up to fifteen for returns to each
 cycle state and tests the bounds for the residue criterion by
 numerical quadrature. The finite cycle calculation on
 the grid of denominator $53$ is reproduced in
-\texttt{check\_grid.py}. These checks do not verify limiting statements.
+\texttt{check\_grid.py}. Finally, \texttt{check\_early.py}
+verifies the variance and phase relations and checks 84 discrete
+Gaussian convolution sums. These checks do not verify limiting
+statements.
 
 \paragraph{Acknowledgment.}
 I thank ZzxsA for initiating and supporting this research.

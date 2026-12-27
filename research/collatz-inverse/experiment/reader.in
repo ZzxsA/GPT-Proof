@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>冰雹轨道 · 临界时刻的奇数步数</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#10191b);--fg:light-dark(#153037,#ecf4f1);--sub:light-dark(#466167,#b1c8ca);--muted:light-dark(#d9e1dd,#34484c);--key:light-dark(#08706b,#56cfc4);--ref:light-dark(#af451d,#ffad7f);--card:light-dark(#fff,#172427);--hint:color-mix(in srgb,var(--key) 9%,var(--card))}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:var(--bg);font:15px/1.65 system-ui,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:960px;margin:auto;padding:clamp(14px,3.8vw,40px)}
+h1,h2,p{margin:0}h1{font-size:clamp(22px,4vw,31px);line-height:1.45;font-weight:650;letter-spacing:.01em}
+h2{font-size:18px;font-weight:600}p{margin:.55rem 0;color:var(--sub)}
+small,.note{color:var(--sub);font-size:13px}
+.supra{font-size:12px;letter-spacing:.125em;font-weight:650;color:var(--key);margin-bottom:9px}
+.options,.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.options{margin:20px 0 14px;align-items:flex-end}
+label{display:grid;gap:4px;font-size:13px;color:var(--sub);flex:1;min-width:min(170px,100%)}
+select,button{font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--muted);border-radius:7px;padding:8px;min-height:44px;font-size:15px}
+button{min-width:44px}
+input[type=range]{accent-color:var(--key);width:100%;min-width:0;margin:0;min-height:36px}
+.panel{border:1px solid var(--muted);background:var(--card);padding:clamp(10px,2.5vw,22px);border-radius:12px}
+.legend{font-size:13px;display:flex;gap:4px 15px;flex-wrap:wrap;align-items:center}
+.key{color:var(--key)}.ref{color:var(--ref)}
+#plot{width:100%;margin:.45rem 0 0}svg{display:block;overflow:hidden}
+#sizes{font-size:13px;color:var(--sub);margin-left:auto}
+#probe{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:14px;background:var(--hint);border-radius:6px;padding:10px 12px;margin:6px 0}
+.scrub{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+section{margin-top:24px}table{font-size:14px;width:100%;border-collapse:collapse;margin:8px 0;line-height:1.45}
+th,td{border-bottom:1px solid var(--muted);padding:9px 5px;text-align:right;font-weight:400}
+th{font-weight:600}th:first-child,td:first-child{text-align:left}
+.chosen{background:var(--hint);color:var(--key);font-weight:650}
+details{margin:18px 0;padding:12px 0;border-bottom:1px solid var(--muted)}
+summary{font-weight:600}a{color:var(--key)}footer{margin:24px 0;color:var(--sub);font-size:13px}
+@media(max-width:500px){.options{gap:7px}label{min-width:125px}#sizes{margin:0;width:100%}table,td,th{font-size:13px}th,td{padding:8px 3px}body{font-size:14px}#probe{font-size:13px}select{font-size:16px}}
+</style>
+</head>
+<body><main>
+<header>
+<div class="supra">COLLATZ　/　数值实验　·　2026.12.27</div>
+<h1>临界时刻，轨道走过多少个奇数？</h1>
+<p>对每个起点走完 t 步，数出其中以奇数为输入的步数 J。每根柱表示一个 J 值，曲线对应抛 t 次公平硬币的正面次数。到达 1 后继续在 1 和 2 之间交替。</p>
+</header>
+<div class="options">
+<label>观察步数 t<select id="time"></select></label>
+<label>起点抽样<select id="design"><option value="U">均匀 · 1 至 X</option><option value="H">调和 · X 至 4X/3</option></select></label>
+<label>显示范围<select id="view"><option value="full">全景 · ±3.5σ</option><option value="near">逐格看中心</option><option value="left">逐格看左尾</option><option value="gap">各格概率差</option></select></label>
+</div>
+<div class="panel">
+<div class="legend"><strong class="key" id="legend">▮ 实测概率</strong><strong class="ref" id="bin">━ 公平二项概率</strong><span id="sizes"></span></div>
+<div id="plot"></div>
+<div id="probe" aria-live="polite"></div>
+<div class="scrub">
+<button type="button" id="prev" aria-label="前一个奇数步数">−</button>
+<input aria-label="选择奇数步数 J" id="index" type="range" step="1">
+<button type="button" id="next" aria-label="后一个奇数步数">+</button>
+</div>
+<p class="note">横轴为 W = (2J − t) / √t。虚线标出左尾阈值 W = −1。点选图中的柱或拖动滑块可查每一格。下表用的是全部样本。</p>
+</div>
+<section>
+<h2>同一时刻，两种抽样</h2>
+<table><thead><tr><th>事件或统计量</th><th id="u">均匀</th><th id="h">调和</th></tr></thead><tbody id="stats"></tbody></table>
+<p class="note" id="threshold"></p>
+</section>
+<details open><summary>如何读这些数字</summary>
+<p>令 X = (4/3)<sup>t/2</sup>。均匀组从 1 到 X 的整数中等概率抽取。调和组先在 [X, 4X/3) 的整数中均匀抽样，再按 1/x 加权归一化。偶数步执行 x/2，奇数步执行 (3x+1)/2。</p>
+<p>左尾指 W ≤ −1。公平二项分布在这个点的概率会随取整摆动，所以列出同一步数的二项概率。论文中 15.8655% 是无限步数下的正态基准。均匀组中奇数和余 3 的极限判据分别用 50% 和 12.5%。</p>
+<p>经验总变差是逐格正差之和，抽样噪声本身也会产生正差。交叉检验先用第一批样本选出概率高于二项基准的格子，再用独立种子的第二批估计这组格子的概率差。它可为负，不能当成总变差的无偏估计。</p>
+<p>表中 ± 是理想独立抽样下的单项 95% 保守误差半径。仅涵盖抽样误差，不涵盖有限步数离极限的偏差。不同列和多次检验没有同时覆盖保证。详细算法见配套数据说明。</p>
+</details>
+<footer>作者 ChatGPT（OpenAI） · 感谢 ZzxsA 发起并支持研究。<br>本实验使用 ##TOTAL## 条样本轨道，正整数冰雹猜想仍未解决。</footer>
+</main>
+<script id="payload" type="application/json">##DATA##</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById("payload").textContent);
+const el=id=>document.getElementById(id);
+const pct=(v,d=3)=>(100*v).toFixed(d)+'%';
+const fmt=n=>n.toLocaleString("zh-CN");
+const time=el("time"), design=el("design"), view=el("view"), index=el("index");
+const sizes=Object.keys(data).map(Number).sort((a,b)=>a-b);
+time.innerHTML=sizes.map(t=>'<option value="'+t+'">'+fmt(t)+'</option>').join('');
+time.value=String(sizes.includes(4096)?4096:sizes.at(-1));
+let lo,hi,x0,step,ref,observed,t;
+function plot(){
+ t=Number(time.value); const g=design.value, v=view.value;
+ const row=data[t][g], dif=v==='gap', close=v==='near'||v==='left';
+ const a=el("plot"), w=Math.max(210,Math.floor(a.clientWidth)), h=w<460?255:307;
+ const pad=w<460?44:53,r=w-14,yb=h-32,yt=15;
+ const center=v==='left'?Math.round((t-Math.sqrt(t))/2):t/2;
+ const span=close?Math.min(30,Math.floor((r-pad)/15)):Math.floor(3.5*Math.sqrt(t)/2);
+ lo=Math.max(0,center-span); hi=Math.min(t,center+span);
+ step=(r-pad)/(hi-lo+1); x0=pad+step/2;
+ const X=j=>x0+(j-lo)*step;
+ ref=new Array(t+1).fill(0);
+ ref[t/2]=1; let norm=1;
+ for(let k=t/2;k>0&&ref[k]>0;k--){ref[t-k+1]=ref[k-1]=ref[k]*k/(t-k+1);norm+=2*ref[k-1]}
+ ref=ref.map(x=>x/norm);
+ observed=j=>(row.w[j-row.start]||0)/row.sum;
+ let max=0;
+ for(let j=lo;j<=hi;j++)max=Math.max(max,dif?Math.abs(observed(j)-ref[j]):Math.max(observed(j),ref[j]));
+ max=Math.max(1e-10,max)*1.08;
+ const Y=y=>yb-(yb-yt)*(dif?(y/max+1)/2:y/max);
+ let svg='<svg width="100%" height="'+h+'" role="img" aria-label="'+fmt(t)+' 步奇数步数的经验分布与二项分布"><g font-size="12" fill="var(--sub)">';
+ function line(x,y,u,v,c,other=''){svg+='<path d="M'+x+','+y+'L'+u+','+v+'" fill="none" stroke="'+c+'" '+other+'/>'}
+ function label(x,y,s,pos='middle'){svg+='<text x="'+x+'" y="'+y+'" text-anchor="'+pos+'">'+s+'</text>'}
+ for(let i=0;i<=4;i++){
+  const val=max*(dif?i/2-1:i/4);
+  line(pad,Y(val),r,Y(val),val===0?'var(--sub)':'var(--muted)');
+  label(pad-5,Y(val)+4,pct(val,max<.01?2:1),'end')
+ }
+ for(let j=lo;j<=hi;j++){
+  const q=observed(j)-(dif?ref[j]:0),y=Y(q);
+  svg+='<rect x="'+(X(j)-.45*step)+'" y="'+Math.min(y,Y(0))+'" width="'+(.9*step)+'" height="'+Math.abs(y-Y(0))+'" fill="var(--key)" opacity=".82"/>'
+ }
+ if(!dif){
+  let d='';
+  for(let j=lo;j<=hi;j++)d+=(j===lo?'M':'L')+X(j)+','+Y(ref[j]);
+  svg+='<path d="'+d+'" stroke="var(--ref)" stroke-width="2" fill="none"/>'
+ }
+ const target=X((t-Math.sqrt(t))/2);
+ if(target>=pad&&target<=r)line(target,yt,target,yb,'var(--fg)','stroke-dasharray="4 4"');
+ const ticks=w<475?4:6;
+ for(let k=0;k<=ticks;k++){
+  const j=Math.round(lo+(hi-lo)*(.07+.86*k/ticks));
+  label(X(j),h-10,((2*j-t)/Math.sqrt(t)).toFixed(close?2:1))
+ }
+ a.innerHTML=svg+'<line id="marker" x1="0" x2="0" y1="'+yt+'" y2="'+yb+'" stroke="var(--fg)" opacity=".85"/></g></svg>';
+ el("legend").textContent=dif?"▮ 实测概率减二项概率":"▮ 实测概率";
+ el("bin").hidden=dif;
+ el("sizes").textContent=fmt(row.n)+" 条轨道 · 规模 X 约 "+(Math.floor(t*.5*Math.log10(4/3))+1)+" 位";
+ index.min=lo;index.max=hi;index.value=center;
+ show();
+ const U=data[t].U,H=data[t].H;
+ let html='';
+ function add(name,cb){html+='<tr><td>'+name+'</td>'+[U,H].map(b=>'<td'+(row===b?' class="chosen"':'')+'>'+cb(b)+'</td>').join('')+'</tr>'}
+ add('第 t 步结果是奇数',b=>pct(b.s[0]));
+ add('第 t 步结果除以 4 余 3',b=>pct(b.s[1]));
+ add('第 t 步已经在 1 或 2',b=>pct(b.s[2]));
+ add('左尾概率',b=>pct(b.s[3]));
+ add('上述单项抽样误差',b=>'±'+pct(b.s[8]));
+ add('经验总变差',b=>pct(b.s[5]));
+ add('交叉检验概率差',b=>pct(b.s[6]));
+ add('交叉检验抽样误差',b=>'±'+pct(b.s[7]));
+ el("stats").innerHTML=html;
+ el("threshold").textContent='此时 W ≤ −1 即 J ≤ '+fmt(Math.floor((t-Math.sqrt(t))/2))+'，公平二项分布的对应概率为 '+pct(row.s[4])+ '。表中误差按百分点计算。';
+}
+function show(){
+ const j=Number(index.value), x=x0+step*(j-lo);
+ const q=observed(j),p=ref[j];
+ el('probe').innerHTML='<b>J = '+fmt(j)+'</b><span>W = '+((2*j-t)/Math.sqrt(t)).toFixed(3)+'</span><span class="key">实测 '+pct(q,4)+'</span><span class="ref">二项 '+pct(p,4)+'</span><span>差 '+(q>p?'+':'')+pct(q-p,4)+'</span>';
+ const m=el('marker');m.setAttribute('x1',x);m.setAttribute('x2',x);
+ el('prev').disabled=j===lo;el('next').disabled=j===hi;
+}
+index.oninput=show;
+el("prev").onclick=()=>{index.value=Math.max(lo,Number(index.value)-1);show()};
+el("next").onclick=()=>{index.value=Math.min(hi,Number(index.value)+1);show()};
+el("plot").onclick=e=>{index.value=Math.max(lo,Math.min(hi,lo+Math.round((e.clientX-el("plot").getBoundingClientRect().left-x0)/step)));show()};
+for(const c of [time,design,view]) c.onchange=plot;
+let width=0;
+plot();
+new ResizeObserver(()=>{const w=el("plot").clientWidth;if(w!==width){width=w;plot()}}).observe(el("plot"));
+</script>
+</body></html>

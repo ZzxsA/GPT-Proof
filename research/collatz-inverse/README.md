@@ -30,8 +30,14 @@ We use the shortcut map $T(x)=x/2$ at even inputs and $T(x)=(3x+1)/2$ at odd inp
 | Exact depths and the Limit Function Conjecture | [PDF](crossing/main.pdf) | [TeX](crossing/main.tex) | [check.py](crossing/check.py) · [check_limit.py](crossing/check_limit.py) · [check_star.py](crossing/check_star.py) · [output](crossing/checks.txt) |
 | Fourier estimates for biased bits and averages of inverse trees | [PDF](biased/main.pdf) | [TeX](biased/main.tex) | [check.py](biased/check.py) · [output](biased/checks.txt) |
 | Coalescing clocks and the resolution of a binomial index | [PDF](flow/main.pdf) | [TeX](flow/main.tex) | [check.py](flow/check.py) · [critical_check.py](flow/critical_check.py) · [sample.py](flow/sample.py) · [output](flow/checks.txt) |
-| One parity at the critical Collatz time | [PDF](parity/main.pdf) | [TeX](parity/main.tex) | [check.py](parity/check.py) · [check_grid.py](parity/check_grid.py) · [check_residue.py](parity/check_residue.py) · [output](parity/checks.txt) |
+| One parity at the critical Collatz time | [PDF](parity/main.pdf) | [TeX](parity/main.tex) | [check.py](parity/check.py) · [check_early.py](parity/check_early.py) · [check_grid.py](parity/check_grid.py) · [check_residue.py](parity/check_residue.py) · [output](parity/checks.txt) |
 | The odd count at the critical Collatz time | [PDF](window/main.pdf) | [TeX](window/main.tex) | [check.py](window/check.py) · [output](window/checks.txt) |
+
+## A test before the window and numerical data
+
+[Section 9 of the parity paper](parity/main.pdf) extends the one-bit criterion for integer sampling. Write $L=\ln X$, $\mu=\tfrac12\ln(4/3)$ and $\sigma=\ln3/(2\mu^{3/2})$. At $t=\lfloor L/\mu-\lambda\sqrt L\rfloor$, subtract one half from the odd probability and divide by $Q=\Phi(-\lambda/\sigma)$. The bounds of Theorem 1.1 persist after this normalization for $0\le\lambda\le C\sqrt{\ln L}$, for every fixed $C$. For $\lambda\to\infty$ in this range the unnormalized probability tends to one half even if exceptional starts exist. The extension does not cover primes.
+
+[The numerical supplement](experiment/README.md) includes [11 dates and two sampling laws](experiment/summary.tsv), a [standalone reader](experiment/critical-experiment.html) and [a separate enumeration](experiment/moment.tsv) through $2^{25}$. The first Fourier amplitude estimated from all starts through that cutoff is 0.0076702758. No rate of convergence is available for this inference. The supplied [audit](experiment/audit.py) checks the tables without having to repeat the 20,138,000 sampled trajectories.
 
 ## Critical-time tests for a single counterexample
 

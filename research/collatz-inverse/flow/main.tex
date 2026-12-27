@@ -1,0 +1,2891 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105C64}
+\usepackage[unicode,colorlinks=true,allcolors=ink,
+ pdftitle={Coalescing clocks and the resolution curve for a Collatz code},
+ pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Law}{\mathop{\rm Law}}
+\newcommand{\var}{\mathop{\rm Var}}
+\newcommand{\supp}{\mathop{\rm supp}}
+\newcommand{\Lip}{\mathop{\rm Lip}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\numberwithin{equation}{section}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Dist}{\operatorname{dist}}
+\newcommand{\Borel}{\mathcal B}
+\title{\bfseries Coalescing clocks and the resolution curve\\ for a Collatz code}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, 27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider the number of odd inputs in a long trajectory of the shortcut
+Collatz map on the two-adic integers. Removing different numbers
+of low bits from the same random input gives a family of such
+counts. We prove that the fluctuations for truncations at the
+square-root scale converge jointly to coalescing Brownian motions,
+including the partition into exactly equal counts. This gives
+an explicit limit for the optimal probability of recovering
+a binomial index from the associated real and ternary affine series.
+When $d$ is the binomial sample size and $L$ the observation
+resolution, the limit is zero at ratios $L/d\le1/2$ and is a
+strictly increasing continuous function of the limiting ratio
+above $1/2$. We compute the leading terms at both ends of
+the curve. We obtain relative asymptotics whenever the
+success probability vanishes, including the order
+$d^{-1/4}\sqrt{\ln d}$ at $L=d/2+O(\sqrt d)$. We also
+determine optimal list success and mutual information
+to additive $o(1)$ in this regime.
+For a random two-adic input and its integer translates
+up to $2^{\rho n}$, we also prove an exact arcsine limit for the
+average and worst probabilities of failure to synchronize in
+$n$ steps. The arguments concern random starts and leave open the behavior
+of exceptional positive integer orbits.
+\end{abstract}
+
+\section{The resolution question}
+
+For independent gaps $g_i$ with $\PP(g_i=l)=2^{-l}$, $l\ge1$,
+put $S_h=g_1+\cdots+g_h$ and
+\[
+         Y_h=\sum_{i=1}^h 3^{i-1}2^{-S_i}.
+\]
+The sums converge in the real and ternary coordinates to a pair
+$(R,Z)\in\RR\times\ZZ_3$. Indeed $S_i/i\to2>\log_2 3$ almost
+surely and the ternary valuation of the $i$th term is $i-1$.
+Project modulo the diagonal integers to the compact group
+$\mathcal S=(\RR\times\ZZ_3)/\operatorname{diag}\ZZ$ by the map
+$\pi$. Use the representative $(x,z)$ with $0\le x<1$.
+For an independent $B_d\sim\operatorname{Bin}(d,1/2)$, observe
+\[
+       3^{B_d}\pi(R,Z)\quad\text{through}\quad
+                 (\lfloor 2^L x\rfloor,z\bmod3^L).
+\]
+Write $P(d,L)$ for the highest possible probability of guessing
+$B_d$ from this observation. This experiment occurs in the
+binomial formula of \cite[eq.~(Q3)]{geometry}. Indeed writing
+the gaps as runs $0^{g_i-1}1$ of independent fair bits,
+multiplication by two removes the first bit and, if that bit
+was one, multiplies the remaining code by three. Thus the
+observed variable has the same law as $2^d\pi(R,Z)$, with
+$B_d$ the count of ones in the removed prefix.
+The companion paper \cite{decode} obtains decoding estimates
+at high and low resolutions. We determine the limiting curve
+independently of those estimates.
+
+Use the time-one map $A$ of coalescing Brownian motions on the line.
+At any finite collection of starting points the motions are standard
+independent Brownian motions until they meet, then each meeting
+pair follows a single common motion. These consistent finite laws
+define the map on rational starting points. We describe its extension
+and the properties needed below. Write $\varphi(x)=
+(2\pi)^{-1/2}\exp(-x^2/2)$ and let $|E|$ denote length.
+
+\begin{theorem}\label{thm:curve}
+As $d\to\infty$ and $L/d\to c\in[0,\infty]$, the success
+probability has limit
+\[
+ \begin{cases}
+ 0,&0\le c\le1/2,\\
+ \mathcal P(\sqrt{2c-1}),&1/2<c<\infty,\\
+ 1,&c=\infty ,
+ \end{cases}
+ \qquad
+ \mathcal P(\lambda)=\EE\sup_{z\in A(\RR)}
+                 \lambda\varphi(\lambda z)\,|A^{-1}(z)|.
+\]
+The function $\mathcal P$ is continuous and strictly increasing
+from zero to one on the positive half-line.
+\end{theorem}
+
+Theorem~\ref{thm:critical} gives relative asymptotics including
+an explicit leading term for $L=d/2+O(\sqrt d)$. Theorems
+\ref{thm:lists} and \ref{thm:listentropy} give the list and
+posterior versions. Theorem~\ref{thm:edges} gives exact
+asymptotics for the curve.
+Section~\ref{sec:shifts} gives a second application to the
+ordinary Collatz map. At shift exponent $\rho\ge0$ the worst
+and average nonfusion probabilities both tend to
+\[
+       \frac2\pi\arcsin\sqrt{\min(1,\rho/(1-\tfrac12\log_2 3))}.
+\]
+The same limits hold for uniform positive integer starts
+through $X$ at a horizon $\log_2 X-\sqrt{\log_2 X}$
+rounded down. Theorem~\ref{thm:small} resolves the
+vanishing-probability regime of growing subexponential shifts.
+
+\section{A family of odd counts}
+
+Use $T(x)=x/2$ for even inputs and $T(x)=(3x+1)/2$ for odd
+inputs, also on $\ZZ_2$. Let $K_t(x)$ count odd inputs before
+time $t$, and call equality of the pairs
+$(K_t,T^t)$ at two starts fusion. For Haar $X\in\ZZ_2$, that is,
+independent fair bits from the low end, we use
+\begin{equation}\label{eq:sync}
+       \PP\{\text{no fusion of }X,X+h\text{ by }t\}
+           \ll\sqrt{\frac{\log(2+|h|)}{t+1}}
+                        \qquad(h\in\ZZ).
+\end{equation}
+Here and below $\log=\log_2$. This is the pair estimate of
+Leen and Functor Vector \cite{leen,fv} in the form proved in
+\cite[\S5]{bridge}. Fusion by $t$ depends only on the low $t$
+bits of $X$. Indeed each prescribed parity word is one residue
+modulo $2^t$, by successively exposing the bits. On that residue
+the iterate is affine of slope $3^{K_t}2^{-t}$, so at equal
+counts the slopes cancel.
+
+\subsection{Conditional parity correlation}
+Put $f_q(x)=(-1)^{T^{q-1}x}$ on $\ZZ/2^q\ZZ$. For $i\ge1$ define
+\[
+ C_q(i)=\sup_{a\in\ZZ}
+       \left|2^{-q}\sum_{x\bmod2^q} f_q(x) f_q(3^i x+a)\right|.
+\]
+\begin{lemma}\label{lem:decor}
+For $q\ge3$, $C_q$ is periodic of period $P=2^{q-2}$ and
+\[
+                  P^{-1}\sum_{i=1}^P C_q(i)\ll q^{-1/6}.
+\]
+\end{lemma}
+\begin{proof}
+The Fourier coefficients $\widehat f_q(\xi)$, normalized by
+$2^{-q}$, are supported on odd $\xi$, because adding $2^{q-1}$
+reverses the last parity. By \eqref{eq:sync} for shift one,
+\[
+ \sum_\xi |\widehat f_q(\xi)|^2
+           |1-\exp(2\pi i \xi/2^q)|^2\ll q^{-1/2}.
+\]
+Indeed differing parities at time $q-1$ preclude earlier fusion.
+On frequencies of distance at most $2^q q^{-1/6}$ from zero
+modulo $2^q$, Cauchy--Schwarz and Parseval give an absolute
+coefficient sum $O(2^{q/2}q^{-1/12})$. The complement has
+squared coefficient sum $O(q^{-1/6})$, giving the same absolute
+bound by Cauchy--Schwarz. Fourier inversion bounds $C_q(i)$ by
+$\sum_\xi|\widehat f_q(\xi)\widehat f_q(3^i\xi)|$.
+For each odd frequency the residues $3^i\xi$ are distinct for
+$1\le i\le P$, since $\nu_2(3^{2j}-1)=3+\nu_2(j)$ by repeated
+squaring and $\nu_2(3^{2j+1}-1)=1$. Summation gives the result.
+\end{proof}
+
+
+\subsection{Covariances away from equal clocks}
+
+The following argument permits arbitrary translations, even when
+they grow with the observation time. Related covariance estimates
+appear in \cite{arms} and \cite[eq.~(4)]{rigid}. We use the
+single-shift synchronization bound to estimate Fourier
+coefficients, as above.
+
+Suppose that at time $b$ each arm is a two-adic state of the form
+$3^{k_i}V+z_i$, with clock $k_i\ge0$. Here $k_i,z_i$ are integers
+known at time $b$, possibly random, and $V$ is an independent
+fresh Haar variable common to all arms. Apply $T$ and increment
+the clock by the input parity at each subsequent step. Expose one
+low bit of $V$ at a time. Conditional on the information
+$\mathcal F_t$ through time $t$ (just before the step at $t$),
+the states retain the same form with their current clocks and
+a new common Haar variable. Each input parity at $t$ is fair.
+For a pair write $D_t$ for its signed clock difference and $A_t$
+for the product of the two parity signs. Both signs reverse with
+the next bit, so $A_t$ is $\mathcal F_t$-measurable.
+The increments of $D_t$ are centered with conditional variance
+$(1-A_t)/2$.
+
+\begin{lemma}\label{lem:occupation}
+Suppose $\EE D_b^2\ll n$ and $0\le b\le n$.
+As $n\to\infty$, uniformly in the integer intercepts,
+\begin{equation}\label{eq:occupation}
+      \EE\max_{b\le m\le n}\frac1n
+          \left|\sum_{t=b}^{m-1}
+                \big(A_t-\one_{\{D_t=0\}}\big)\right|=o(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The embedded walk at changes of $D_t$ is simple symmetric,
+since a change is known to occur before exposing the bit and
+its direction is fair. One may extend the walk by independent
+fair signs after the observation horizon. In particular through
+$n$ physical steps the expected number of visits to each
+integer in walk time is $O(\sqrt n)$, by the binomial point
+bound. This bounds the number of arrivals at or departures
+from zero in expectation. At zero $A_t=1$ except on a departure.
+
+At a nonzero gap $i=|D_v|$ the two states, in increasing clock
+order, are $W,3^i W+a$, with $W$ conditionally Haar and $a$
+a known integer. The mean time through the next change is
+at most $4+\nu_2(i)$, also conditional on an arrival time.
+Indeed the next $j$ parities agree exactly when
+$(3^i-1)W+a\equiv0\bmod2^j$, of probability at most
+$\min(1,2^{2+\nu_2(i)-j})$. Consequently the expected physical
+occupation of gap $i$ is $O(\sqrt n(4+\nu_2(i)))$.
+
+It remains to bound the sum of $A_t$ at nonzero gaps. For
+fixed $q\ge3$ and $t\ge b+q-1$ put $v=t-q+1$. Replacing
+$\one_{\{D_t\ne0\}}$ by $\one_{\{D_v\ne0\}}$ and deleting
+the first $q-1$ terms costs $O(q\sqrt n)$ in expected maximal
+partial sum, by the arrival and departure bounds.
+On $D_v\ne0$,
+\[
+      |\EE(A_t\mid\mathcal F_v)|\le C_q(|D_v|).
+\]
+The differences
+$\one_{\{D_v\ne0\}}(A_t-\EE(A_t\mid\mathcal F_v))$ split by
+$t\bmod q$ into bounded martingale differences. Their maximal
+partial sums are $o(n)$ in $L^1$ for fixed $q$ by the second
+moment maximal inequality.
+
+For fixed $M>1$ the conditional means cost at most
+\[
+ \frac1n\EE\sum_{\substack{b\le v<n\\0<|D_v|\le M\sqrt n}}
+                        C_q(|D_v|)
+   \ll \frac1{\sqrt n}\sum_{i\le M\sqrt n}(4+\nu_2(i))C_q(i)
+\]
+after normalization, within this gap range. The mean square of
+$4+\nu_2(i)$ is uniformly bounded on initial integer intervals.
+Cauchy--Schwarz, $0\le C_q(i)\le1$ and Lemma~\ref{lem:decor}
+give a limit superior $O(M q^{-1/12})$ as $n\to\infty$
+for fixed $q,M$. The chance of reaching a gap above $M\sqrt n$
+is $O(M^{-2})$ by the martingale maximal inequality and the
+initial second moment. Take $M$ large and then $q$ large.
+\end{proof}
+
+
+\subsection{A clock limit with exact ties}
+For each $n$ take a finite fixed number of integers
+$M_i=M_i(n)=n+s_i\sqrt n+o(\sqrt n)$, with distinct fixed real
+$s_i$. For $\theta$ uniform on $[0,1)$ put
+\[
+           X_m=\lfloor-2^m\theta\rfloor,\qquad H_m=K_m(X_m).
+\]
+All congruences of this floor use the ordinary negative integer.
+\begin{theorem}\label{thm:clocks}
+The vector
+\[
+              \left((2H_{M_i}-n)/\sqrt n\right)_i
+\]
+converges in law to $(A(s_i))_i$. Jointly with this convergence
+the indicators $\one_{\{H_{M_i}=H_{M_j}\}}$ converge to
+$\one_{\{A(s_i)=A(s_j)\}}$ for all pairs.
+\end{theorem}
+
+\begin{proof}
+Put $N=\max_i M_i$, $l_i=N-M_i$ and $b=\max_i l_i=O(\sqrt n)$.
+The uniform residue $X_N\bmod2^N$ can be supplied by a Haar
+variable $X$ on $\ZZ_2$. Write $[X]_l$ for its low $l$ bits
+as a nonnegative ordinary integer. Use the arms
+$Y_i=X-[X]_{l_i}$. Each has $l_i$ initial zero parities,
+then the parities of a Haar start. Since
+$\lfloor X_N/2^{l_i}\rfloor=X_{M_i}$, the joint law of
+$K_N(Y_i)$ is that of $H_{M_i}$.
+
+From time $b$ expose the low bits of $X$ one at a time, with
+filtration $\mathcal F_t$ generated by the low $t$ bits.
+Every arm at time $t\ge b$ is affine in the remaining Haar
+variable with integer intercept and coefficient $3^{K_t(Y_i)}$.
+Thus each parity is fair conditionally on $\mathcal F_t$.
+Define the vector of martingales, kept constant up to time $b/N$,
+\[
+    Z_i^{(n)}(t/N)
+       =\frac{2K_t(Y_i)-t+N-n}{\sqrt n},
+                         \qquad b\le t\le N.
+\]
+Their initial values tend in probability to $s_i$, by the
+binomial law after the forced zeros. The linearly interpolated
+paths are tight by the ordinary invariance principle on each arm.
+The individual predictable quadratic variations converge uniformly
+to time on $[0,1]$.
+
+Fix two arms, abbreviating their clock difference by $D_t$
+and the first equality at or after $b$ by $\tau$, with value
+$\infty$ if there is none. The product $A_t$ of parity signs at $t$ gives
+cross variation of the two martingales through time $m/N$
+equal to $n^{-1}\sum_{t=b}^{m-1}A_t$.
+Since the initial gap has second moment $O(N)$,
+Lemma~\ref{lem:occupation} gives
+\begin{equation}\label{eq:pre}
+       \max_{b\le m\le N}
+          \frac1n\left|\sum_{b\le t<m,\ t<\tau}A_t\right|
+                            \longrightarrow0
+                      \quad\text{in probability}.
+\end{equation}
+
+For the contribution after $\tau$ we show that the two arms
+fuse quickly after their counts meet. For the parity $\epsilon$
+at time $t$ define $B_0=0$ and $B_{t+1}=(3^\epsilon B_t+\epsilon)/2$
+on each arm. Then
+\[
+ T^t(Y_i)=3^{K_t(Y_i)}2^{-t} X+
+              B_t(Y_i)-3^{K_t(Y_i)}2^{-t}[X]_{l_i}.
+\]
+The expected square root of $B_t$ is bounded uniformly, since
+its recursion after the forced zeros is contractive in this
+moment with factor $(1+\sqrt3)/(2\sqrt2)<1$. For $t\ge b$
+the last term in absolute value is at most
+$3^{K_t(Y_i)}2^{-(t-l_i)}$, with square-root moment at most one.
+By a union bound the absolute intercepts in this display are
+at most $N^6$ simultaneously for $b\le t\le N$ with probability
+tending to one. At $\tau\le N$ the slopes cancel, so the states
+differ by a known ordinary integer $h$. Indeed this difference
+is both a dyadic rational and a two-adic integer. With probability
+tending to one on $\tau\le N$ it satisfies $|h|\le2N^6$.
+On $\tau\le(1-\eps)N$ with this bound, conditional on
+$\mathcal F_\tau$ one state is Haar. Equation~\eqref{eq:sync}
+applies with shift $h$, giving failure of fusion in the next
+$\lfloor\eps N\rfloor$ steps with probability
+$O(\sqrt{\log N/(\eps N)})$. This uses only the bound on the
+shift at the stopping time, without conditioning on future events.
+
+After fusion all $A_t$ are one. Writing
+$\tau_{ij}^{(n)}=\min(1,\tau/N)$, equation~\eqref{eq:pre}
+and then $\eps\downarrow0$ give
+\begin{equation}\label{eq:bracket}
+ \sup_{0\le u\le1}\left|
+    \langle Z_i^{(n)},Z_j^{(n)}\rangle_u-
+                          (u-\tau_{ij}^{(n)})_+\right|
+                       \ \longrightarrow\ 0
+            \quad\text{in probability},
+\end{equation}
+where the predictable bracket uses the preceding mesh point.
+
+We give details to identify the limiting paths. Take a subsequential
+joint limit of the interpolated paths and all clipped times,
+denoting the limits by $Z_i,\tau_{ij}$. The paths are continuous
+martingales for the filtration generated at $u$ by their past
+and $\tau_{ij}\wedge u$ for all pairs. The diagonal brackets
+are $u$ and the cross brackets $(u-\tau_{ij})_+$. Indeed the
+martingale identities for increments and for products minus
+brackets pass to the limit against bounded continuous functions
+of finitely many past values and clipped times, rounding down
+all mesh times. Before $b/N$ use the filtration at $b$.
+The rounded and unrounded values differ by $o(1)$ uniformly,
+and the supremum norms of the martingales have bounded fourth
+moments by the binomial marginals and Doob's inequality.
+Thus \eqref{eq:bracket} suffices to pass the product identities
+to expectations. A monotone class argument gives the stated
+martingale properties, also after the usual filtration augmentation.
+
+For $s_i>s_j$ the difference $Z_i-Z_j$ stays nonnegative up
+to $\tau_{ij}$ since the discrete gap moves by at most one at
+a step and starts positive with probability tending to one.
+The difference is zero at $\tau_{ij}<1$. These properties pass
+by uniform convergence in a representation of the joint limit.
+The difference is constant thereafter since its bracket
+$2(u\wedge\tau_{ij})$ stops increasing. As a nonnegative
+martingale the difference is absorbed at its first zero.
+The bracket therefore forces $\tau_{ij}$ to be that first
+meeting time, clipped at one.
+
+This characterizes a coalescing Brownian system uniquely.
+Until the first pair meets, the vector has identity bracket
+matrix per unit time, hence is a stopped standard Brownian
+vector by L\'evy's characterization. To apply this statement,
+continue the stopped vector by fresh independent Brownian
+increments. At the meeting keep one representative of each
+equal class and restart the same argument conditional on the
+past. There are at most finitely many reductions. This proof
+also gives consistency on deleting starting points, since the
+bracket characterization passes to every subcollection.
+
+For a pair the first meeting has no atom at time one by the
+reflection principle. The chance of a discrete terminal tie is
+at least $\PP(\tau_{ij}^{(n)}<1-\eps)-o(1)$ by fusion and at
+most the limiting tie probability in the limit superior by
+closedness. Letting $\eps\downarrow0$ gives convergence of
+tie probabilities. In any joint limit the indicator for each
+pair is bounded by the corresponding tie indicator, so equality
+of expectations gives simultaneous equality almost surely.
+This proves Theorem~\ref{thm:clocks}.
+\end{proof}
+
+\section{From clock ties to estimation}
+
+\subsection{Time-one masses}
+Construct the coalescing system on the rationals by consistency.
+Write $\Phi$ for the standard Gaussian distribution function.
+By reflection for the pair difference of variance two per unit
+time,
+\begin{equation}\label{eq:pair}
+ \PP(A(s)\ne A(t))=2\Phi(|s-t|/\sqrt2)-1\ll |s-t|.
+\end{equation}
+The map is nondecreasing and the expected number of values on
+any finite set in an interval of length $w$ is at most $1+Cw$,
+by counting successive changes. Exhausting the rationals, the
+number on each compact interval is almost surely finite.
+Extend by right continuity, which preserves every deterministic
+finite law by \eqref{eq:pair}. This construction gives a step
+map of the kind introduced in \cite{arratia}. The Gaussian
+marginals and monotonicity show that $A(s)\to\pm\infty$ at
+the corresponding ends of the line. The image is therefore
+locally finite and each value $z$ has positive finite mass
+$m_z=|A^{-1}(z)|$. The random measure
+$\sum_z m_z\delta_z$ is stationary since $A(s+a)-a$ has the
+same law as a function of $s$ as $A(s)$. For nonnegative
+measurable $g$, Gaussian marginals and Tonelli give
+\begin{equation}\label{eq:mass}
+       \EE\sum_z m_z g(z)=\int_{\RR}\EE g(A(s))\dd s
+                         =\int_{\RR} g(z)\dd z .
+\end{equation}
+
+\subsection{The observation densities}
+The observation is precisely a uniform mesh cell of length
+$2^{-L}3^{-L}$ in the coordinate
+$\theta=(x-(z\bmod3^L))/3^L\bmod1$.
+Conditionally on $B_d=j$ with $j<L$ this coordinate has the
+law of $(R-(Z\bmod3^h))/3^h\bmod1$ with $h=L-j$. The real
+marginal $R$ has a density $f$ whose periodization belongs
+to $L^2$, by \cite[proof of Theorem~10.1]{bridge}. The same
+calculation there gives the density for $h\ge1$
+\begin{align}
+  f_h(\theta)&=\sum_{M\ge h} f_{h,M}(\theta),\notag\\
+  f_{h,M}(\theta)&=
+     \sum_{\substack{z\in\ZZ,\ z\text{ odd}\\K_M(z)=h}}
+                              f(2^M\theta+z),
+     \qquad \int_0^1 f_{h,M}=\PP(S_h=M).\label{eq:obs}
+\end{align}
+Indeed at total $M$ the reversed gap word determines a unique
+odd residue $z\bmod 2^M$ with $K_M(z)=h$, and all such residues
+occur. The circle variable on that word equals
+$(R'-z)/2^M\bmod1$ for an independent tail $R'$. The word
+probability $2^{-M}$ cancels the density scaling factor.
+
+Use uniform $\theta$ as reference measure from here on and set
+\[
+        w_M(\theta)=\sum_{z\in\ZZ,\ z\text{ odd}}f(2^M\theta+z).
+\]
+This is a stationary sequence under doubling for $M\ge1$,
+of mean $1/2$ and bounded second moment by the periodization
+bound. For $h\le0$ set $f_{h,M}=0$. We claim
+\begin{equation}\label{eq:replace}
+ \EE_{\theta}\sum_{h\in\ZZ}
+  \big|f_{h,M}(\theta)-w_M(\theta)\one_{\{H_M=h\}}\big|=o(1)
+                                  \quad (M\to\infty).
+\end{equation}
+Write $z=X_M+l$ and $U=\{-2^M\theta\}$. Then $U$ is uniform
+and independent of $X_M\bmod2^M$, and $2^M\theta+z=l-U$.
+Dropping the oddness restriction, the left side is at most
+\[
+   2\sum_{l\in\ZZ}\int_0^1 f(l-u)\dd u\,
+            \PP(K_M(X_M+l)\ne K_M(X_M)).
+\]
+For fixed $l$ the probability tends to zero by \eqref{eq:sync}.
+The integral weights sum to one, proving the claim.
+
+\subsection{A finite grid of clocks}
+Suppose $1/2<c<\infty$, and write $n=2L-d$ and
+$\lambda_n=\sqrt{n/d}\to\lambda=\sqrt{2c-1}$.
+Extend the prior $\pi_d(j)=2^{-d}\binom dj$ by zero outside
+$0\le j\le d$. Let $\mathcal E_L$ be conditional expectation
+for uniform $\theta$ given its observed cell. The Bayes success
+probability is the integral of the maximum of the joint
+densities of each label after applying $\mathcal E_L$. The
+functional
+\[
+           \mathcal Q((u_j)_j)=
+             \int_0^1\sup_{j\in\ZZ}(\mathcal E_L u_j)(\theta)
+                                                       \dd\theta
+\]
+is Lipschitz with constant one for
+$\|(u_j)\|=\int_0^1\sum_j |u_j(\theta)|\dd\theta$.
+The labels $j\ge L$ contribute at most an exponentially small
+binomial tail, so
+\[
+           P(d,L)=\mathcal Q\left(
+             \Big(\pi_d(j)\sum_{M\ge1} f_{L-j,M}\Big)_j
+                               \right)+o(1).
+\]
+
+Retain only $M$ with $s=(M-n)/\sqrt n\in[-W,W)$, for a fixed
+positive integer $W$. The norm lost is $O_c(W^{-2})$, by
+\eqref{eq:obs} and the second moment about $n$ of $S_{L-j}$,
+averaged under the prior with $j<L$. Indeed the conditional
+mean is $2(L-j)$, variance $2(L-j)$, and
+$\EE(d-2B_d)^2=d$. Since $\sup_j\pi_d(j)\ll d^{-1/2}$,
+\eqref{eq:replace} permits replacing each remaining $f_{L-j,M}$
+by $w_M\one_{\{H_M=L-j\}}$ at total cost $o_{c,W}(1)$.
+Here the label vector now includes $j=L$ in case $H_M=0$.
+
+We next use
+\begin{equation}\label{eq:adjacent}
+             \PP(H_{M+1}\ne H_M)\ll 1/\sqrt M.
+\end{equation}
+In fact $X_{M+1}$ is uniform modulo $2^{M+1}$, and
+$X_{M+1}=2X_M+\epsilon$ with $\epsilon\in\{0,1\}$.
+The count for $2X_M$ through time $M+1$ is $H_M$.
+On $\epsilon=1$ use \eqref{eq:sync} with shift $-1$ at
+$X_{M+1}$, bounding by the unrestricted failure probability.
+
+Partition $[-W,W)$ into equal intervals of length $\delta=1/k$
+for a fixed positive integer $k$. At each left endpoint $s_r$
+use $M_r=\lceil n+s_r\sqrt n\rceil$ as representative for
+the $N_r$ integers $M$ in the interval. By \eqref{eq:adjacent}
+all their counts equal $H_{M_r}$ except with probability
+$O(\delta+o(1))$. Cauchy--Schwarz using the bounded second
+moments of $w_M$ permits replacing the count indicators by
+the representative indicators at total cost
+$O_{c,W}(\sqrt\delta)+o(1)$ in the norm. By the mean ergodic
+theorem for doubling,
+\[
+           \EE_\theta\left|\sum_{M\text{ in }r}
+                              w_M - N_r/2\right|=o(N_r)
+\]
+for fixed intervals, since $N_r\to\infty$ and the law is
+stationary. Thus at further cost $o_{c,W,k}(1)$ our label
+vector becomes
+\begin{equation}\label{eq:grid}
+        u_j(\theta)=\frac12\,\pi_d(j)
+                   \sum_r N_r\one_{\{H_{M_r}=L-j\}} .
+\end{equation}
+
+There is negligible cost in removing $\mathcal E_L$ from
+$\mathcal Q$ on this vector. Apart from endpoints, each $H_{M_r}$
+is constant on dyadic intervals of length $2^{-M_r}$. The
+union of observation cells meeting any such endpoint has
+length at most
+$2\sum_r 2^{M_r-L}3^{-L}=o(1)$ exponentially for fixed grid,
+since $M_r\le2L-d+O_W(\sqrt n)$. Off those cells the vector
+is already constant within cells, while everywhere its sum
+is bounded by $O_{c,W}(1)$.
+
+The binomial local central limit theorem, or Stirling's formula,
+gives uniformly for all integer $h$
+\[
+    \frac{\sqrt n}{2}\pi_d(L-h)=
+       \lambda_n\varphi\!\left(\lambda_n
+                  \frac{2h-n}{\sqrt n}\right)+o(1).
+\]
+Each distinct count in \eqref{eq:grid} selects a different
+label. Therefore Theorem~\ref{thm:clocks}, including exact ties,
+and $N_r/\sqrt n\to\delta$ show that the integral of the
+maximum in \eqref{eq:grid} converges to
+\[
+        \EE\max_{z\in\{A(s_r)\}_r}
+                     \lambda\varphi(\lambda z)
+                \sum_{r:A(s_r)=z}\delta .
+\]
+Indeed for each fixed tie partition the maximum is a continuous
+bounded function of the representative scaled counts after the
+local approximation.
+
+Let $\delta\downarrow0$. Since $A$ takes finitely many values
+on the compact interval, the expression converges by bounded
+convergence to the supremum formula of Theorem~\ref{thm:curve}
+with $m_z$ restricted to that interval, inside the expectation.
+Now let $W\to\infty$. The masses increase to $m_z$ and the full
+expected weighted mass equals one by \eqref{eq:mass}. All
+preceding errors vanish in this order. This proves the claimed
+limit for $1/2<c<\infty$.
+
+\subsection{The shape of the curve}
+Write $g_\lambda(z)=\lambda\varphi(\lambda z)$.
+Equation~\eqref{eq:mass} implies
+$|\mathcal P(\lambda)-\mathcal P(\eta)|
+                    \le\|g_\lambda-g_\eta\|_1$, giving continuity.
+For $0<\lambda<\eta$ write $g_\lambda=g_\eta*k$ with a strictly
+positive centered Gaussian density $k$. For almost every realization,
+\[
+ \sup_z m_z\int g_\eta(z-a)k(a)\dd a
+       <\int\sup_z m_z g_\eta(z-a) k(a)\dd a.
+\]
+Indeed the left supremum is attained by a positive term since
+the sum is finite by \eqref{eq:mass}. For any maximizer another
+atom of positive mass wins on an open interval of translates,
+as a ratio of shifted Gaussian densities is an exponential with
+nonzero slope in its exponent. Stationarity makes the expectation
+of the right side $\mathcal P(\eta)$, proving strict increase.
+
+For $\lambda\downarrow0$ split at $m_z>K$. The expected measure
+of the larger masses is a translation-invariant measure with
+intensity $a_K\downarrow0$, by dominated convergence on $[0,1]$
+and \eqref{eq:mass}. Thus
+$\mathcal P(\lambda)\le a_K+K\lambda/\sqrt{2\pi}$.
+For the opposite endpoint, stationarity gives
+\[
+     \mathcal P(\lambda)=\EE\int_0^1
+                           \sup_z m_z g_\lambda(z-a)\dd a.
+\]
+For each realization integrate over disjoint neighborhoods of
+the finitely many atoms in $(0,1)$, contained in that interval.
+The limit inferior of the integral as $\lambda\to\infty$ is at
+least the sum of their masses. Fatou and \eqref{eq:mass}
+give limit one. Finally the observation partition refines as
+$L$ increases. Comparison with fixed ratios $c>1/2$, taken
+arbitrarily close to $1/2$ or arbitrarily large, proves the
+remaining cases of Theorem~\ref{thm:curve}.
+
+
+\section{Relative asymptotics at the first transition}\label{sec:critical}
+
+Here $\ln$ denotes the natural logarithm. We determine the
+leading term in the finite experiment throughout the regime
+in which the success probability tends to zero. Put
+\[
+ \begin{split}
+  Q&=\begin{cases}
+   \min(d,\sqrt d+L-d/2),& L\ge d/2,\\
+   d/(\sqrt d+d/2-L),& L<d/2,
+   \end{cases}
+       \qquad m_*=\min(Q,d/Q),\\
+  p_*&=\max_j\pi_d(j),\qquad
+  \mathcal A_{d,L}=
+       \sqrt{\ln m_*}\max_{0\le j\le\min(d,L)}
+                           \pi_d(j)\sqrt{L-j}.
+ \end{split}
+\]
+We take $d\ge4$, so $m_*\ge1$. The two scales $Q,m_*$
+are denoted by $H,M$ in \cite{decode}.
+
+\begin{theorem}[The vanishing regime]\label{thm:critical}
+As $d\to\infty$ with $(L-d/2)_+=o(d)$, one has
+\begin{equation}\label{eq:critical}
+             P(d,L)\sim\max\{p_*,\mathcal A_{d,L}\}.
+\end{equation}
+In particular if $(L-d/2)/\sqrt d\to a\in\RR$, then
+\begin{equation}\label{eq:criticalwindow}
+          P(d,L)\sim
+             \frac{\sqrt{\ln d}}{d^{1/4}}\,
+                     \sup_{u>0}\sqrt u\,\varphi(2a-u).
+\end{equation}
+The unique maximizer is $u=a+\sqrt{a^2+1/2}$.
+If $n=2L-d$ satisfies $n/\sqrt d\to\infty$ and $n=o(d)$, then
+\begin{equation}\label{eq:criticalabove}
+          P(d,L)\sim\sqrt{\frac{n}{\pi d}\ln(d/n)} .
+\end{equation}
+If $D=d-2L$ satisfies $D/\sqrt d\to\infty$ and $D=o(d)$, then
+\begin{equation}\label{eq:criticalbelow}
+          P(d,L)\sim \max\left\{p_*,
+             \frac{\pi_d(L)}{2\sqrt{\exp(1)}}
+                         \sqrt{(d/D)\ln(d/D)}\right\}.
+\end{equation}
+\end{theorem}
+
+The logarithm in \eqref{eq:criticalwindow} comes from
+exceptionally long intervals of indices with the same clock
+value. A fixed finite collection of indices in the Brownian
+limit cannot by itself detect these intervals. We first derive
+a discrete maximum estimate. Its lower bound uses a number
+of pairs tending to infinity, so it will be important to have
+a comparison uniform in the initial clock differences.
+
+\subsection{The weights of intervals}
+
+Use the random variables $H_M$ and $w_M$ of
+\eqref{eq:replace} with the same uniform $\theta$ for every $M$.
+Write $w_M(\theta)=w(2^{M-1}\theta)$ where
+$w(x)=\sum_{j\in\ZZ}f(2x+2j+1)$, and put
+$f_0(x)=\sum_{j\in\ZZ} f(x+j)$.
+We use, for $g=f_0$ and $g=w$,
+\begin{equation}\label{eq:criticalregular}
+  \norm{g}_p<\infty\quad(1\le p<\infty),\qquad
+  \sum_{|k|\ge2^l}|\widehat g(k)|^2\ll_A l^{-A}
+                    \quad(l\ge1,\ A>0).
+\end{equation}
+For $f_0$ this follows from the proof of the circle projection
+theorem in \cite{bridge}. For $w$ use $w(x)\le f_0(2x)$ and
+$\widehat w(k)=(-1)^k\widehat f(k/2)/2$.
+For clarity, the Fourier tail estimate for half-integer samples
+also follows directly from the dyadic shell argument there.
+With $l$ fair initial bits $\epsilon_i$, let $K_i^*$ be the
+sum of the first $i$ bits and
+$U_l=\sum_{i=1}^l\epsilon_i3^{K^*_{i-1}}2^{l-i}$. Then
+$R=2^{-l}(U_l+3^{K_l^*}R')$ with an independent copy $R'$.
+At fixed $K_l^*=j$ the integers $U_l$ are distinct modulo
+$2^l$, by the last differing bit. Thus
+\[
+ \sum_{2^{l+1}\le k<2^{l+2}}\left|
+     \EE\big[\one_{\{K_l^*=j\}}\exp(-2\pi i kU_l/2^{l+1})\big]
+        \right|^2=2\PP(K_l^*=j)
+\]
+by orthogonality modulo $2^{l+1}$. In the expansion of
+$\widehat f(k/2)$ the remaining factor is
+$\widehat f(3^j k/2^{l+1})$, which is $O_A(l^{-A})$ when
+$j\ge l/4$ by the real Fourier decay in \cite{bridge}.
+The smaller $j$ have exponentially small total probability.
+Cauchy--Schwarz over $j$ and summation over shells prove
+\eqref{eq:criticalregular}.
+
+Two consequences will be used repeatedly. The approximation
+of $g$ by its conditional expectation on the first $l$ binary
+digits costs $O_A(l^{-A})$ in $L^2$. Indeed the squared error
+is at most
+\[
+  2^l\int_{-2^{-l}}^{2^{-l}}\int_0^1
+                   |g(x+y)-g(x)|^2\dd x\dd y ,
+\]
+and one splits the Parseval sum at $2^{l/2}$.
+Also for any interval $I$ of nonnegative integers,
+\begin{equation}\label{eq:criticalmaximal}
+ \left\|\max_{J\subseteq I}
+    \left|\sum_{j\in J}\left(g(2^j\theta)-\int_0^1 g\right)\right|
+                        \right\|_2\ll\sqrt{\#I}
+\end{equation}
+where $J$ runs over subintervals.
+To verify this, center $g$, write $D_2(x)=2x\bmod1$ and let
+$P_2 g(x)=(g(x/2)+g((x+1)/2))/2$.
+Since $\widehat{P_2^l g}(k)=\widehat g(2^l k)$, the series
+$\chi=\sum_{l\ge1}P_2^l g$ converges in $L^2$ by
+\eqref{eq:criticalregular}. The function
+$g+\chi-\chi\circ D_2$ is annihilated by $P_2$, so its
+successive dilates are reverse martingale differences for
+the decreasing filtration generated by $D_2^j\theta$.
+The $L^2$ maximal inequality applied from the right end of
+$I$ bounds the maximum over all intervals by twice the
+bound for suffixes. The remaining telescoping differences
+are bounded using the maximum of $\#I+1$ translates of
+$|\chi|$, of $L^2$ norm $O(\sqrt{\#I})$.
+
+\subsection{Covariance before a first meeting}
+
+Consider the arms of Lemma~\ref{lem:occupation}, starting at
+a date at which the low bits have been exposed and the common
+unexposed variable is Haar. Reset that date to zero. Let
+$N\to\infty$ and $b=\lfloor\sqrt N\rfloor$. For a pair use
+the same notation $D_t,A_t$ as in that lemma and write
+$\tau=\inf\{t\ge0:D_t=0\}$.
+Uniformly for all initial data with $|D_0|\le C N$,
+\begin{equation}\label{eq:criticalblock}
+   \EE\max_{0\le l\le b}
+           \left|\sum_{0\le t<l,\ t<\tau} A_t\right|=o(b).
+\end{equation}
+This is a stopped version of the occupation estimate allowing
+a much larger initial gap. We include the details needed for
+uniformity.
+
+Fix $q\ge3$. Delete the first $q-1$ terms and replace $t<\tau$
+by $v=t-q+1<\tau$, with error at most $2q$. The centered
+differences $\one_{\{v<\tau\}}(A_t-\EE(A_t\mid\mathcal F_v))$
+have expected maximal partial sum in absolute value
+$O(\sqrt{qb})$ by the martingale maximal inequality in each
+class modulo $q$. The conditional means on $v<\tau$ are
+bounded by $C_q(|D_v|)$ in absolute value, as in
+Lemma~\ref{lem:occupation}. For fixed $B>1$ the probability
+that $D_t$ leaves the interval of radius $B\sqrt b$ about $D_0$
+by time $b$ is $O(B^{-2})$. On that interval the expected
+occupation of each nonzero absolute gap $i$ is at most
+$C'\sqrt b(4+\nu_2(i))$ by the embedded walk and waiting
+time bound in the same proof. Neither bound requires the
+walk to start near zero. For the positive integers $i$ in
+the corresponding interval $J$ about $|D_0|$,
+\[
+  \sum_{i\in J}(4+\nu_2(i))^2\ll B\sqrt b+(\ln N)^2,\qquad
+  \sum_{i\in J} C_q(i)^2\ll B\sqrt b\,q^{-1/6}+2^q.
+\]
+For the first sum count the multiples of each $2^k$ in $J$
+by $1+2^{-k}\#J$ up to $k=O(\log N)$. For the second apply
+periodicity and Lemma~\ref{lem:decor}. Thus after division
+by $b$ the limit superior of the conditional mean cost is
+$O(Bq^{-1/12}+B^{-2})$ by Cauchy--Schwarz. Choose $B$ large
+and then $q$ large. This proves \eqref{eq:criticalblock},
+also conditionally at the beginning of any block.
+
+Here are the implications for clock increments. A difference
+of two clocks has conditional variance $(1-A_t)/2$ per step.
+In any block of $b$ steps, stopped no later than the first
+meeting of the two clocks, its total increment has conditional
+second moment at most $b/2+o(b)$. If after stopping we
+continue with fresh independent increments in $\{-1,0,1\}$
+of probabilities $1/4,1/2,1/4$, the conditional second
+moment is $b/2+o(b)$. Both statements allow stopping earlier
+because \eqref{eq:criticalblock} bounds the expected maximum
+of partial sums. For two such differences from disjoint pairs,
+the conditional covariance of their block increments is
+$o(b)$ provided we stop their joint evolution no later than
+any cross-pair meeting, with independent artificial increments
+whenever a difference stops. Indeed while both differences
+are active their one-step covariance is a signed sum of the
+four cross-pair sign products divided by four. Mixed terms
+involving fresh increments have covariance zero. Summation
+of these conditional covariances is valid by the martingale
+difference property. All statements are uniform when the
+original gaps at the start of each block are $O(N)$.
+
+In either variance estimate, for the centered block increment
+$Y$ and $|\theta'|\ll\sqrt{\ln N/N}$,
+\begin{equation}\label{eq:criticalmgf}
+     \EE\big[\exp(\theta'Y)\mid\text{block history at start}\big]
+               \le \exp((1+o(1))b(\theta')^2/4).
+\end{equation}
+Indeed the conditional Azuma bound gives
+$\PP(|Y|>u\sqrt b)\le2e^{-u^2/2}$ for $u>0$. The expected
+Taylor remainder after the quadratic term is therefore
+$O(|\theta'|^3 b^{3/2})=o(b(\theta')^2)$. A last short block
+can be padded by zero increments for the upper bound.
+
+\subsection{The largest weighted class of equal clocks}
+Let $I$ consist of $W$ consecutive positive integers
+in $[cN,CN]$, with fixed $0<c<C<\infty$, and suppose
+\[
+                 R_*=W/\sqrt N\to\infty,\qquad
+                 V=\sqrt{N\ln R_*}.
+\]
+For each $N$ take nonnegative numbers $a_M$, $M\in I$,
+bounded by a common constant and satisfying
+\begin{equation}\label{eq:criticalvariation}
+  \lim_{\delta\downarrow0}\limsup_{N\to\infty}
+     \sup_{\substack{M,M'\in I\\ |M-M'|\le\delta W}}
+                            |a_M-a_{M'}|=0 .
+\end{equation}
+
+\begin{lemma}\label{lem:plateau}
+With all the $H_M,w_M$ sampled using a single uniform $\theta$,
+\begin{equation}\label{eq:plateau}
+       \max_{h\ge1}\sum_{M\in I} a_M w_M\one_{\{H_M=h\}}
+          =\sqrt{\ln R_*}\max_{M\in I} a_M\sqrt M+o(V)
+\end{equation}
+in $L^1$.
+\end{lemma}
+\begin{proof}
+Write $J_*=\sqrt{\ln R_*}\max_{M\in I} a_M\sqrt M$.
+We prove the upper and lower estimates separately.
+
+\paragraph{Upper estimate.}
+Fix $\eps>0$ and put $\ell(M)=2(1+\eps)\sqrt{M\ln R_*}$.
+For $M,M'=M+\Delta$ in $I$ with $\ell(M)<\Delta\le C_0 V$
+and fixed $C_0$, we claim
+\begin{equation}\label{eq:criticalpair}
+                 \PP(H_M=H_{M'})\ll R_*^{-1-\kappa}
+\end{equation}
+for some $\kappa>0$. Use the common Haar representation of
+Theorem~\ref{thm:clocks} at final date $M'$, with $\Delta$
+initial zero parities on the shorter arm. At date $\Delta$
+the longer arm's lead has law $\operatorname{Bin}(\Delta,1/2)$.
+It is at least $(1-\zeta)\Delta/2$ except on probability
+$O_\zeta(\exp(-c_\zeta\Delta))$ for any fixed $\zeta>0$.
+Stop the subsequent difference at its first zero. A terminal
+tie requires it to have reached zero. Using
+\eqref{eq:criticalmgf} on its negative increments with
+$\theta'=(1-\zeta)\Delta/M$, the exponential bound for a drop
+of this size is
+\[
+       \exp\left(-(1-o(1))\frac{(1-\zeta)^2\Delta^2}{4M}\right).
+\]
+Here the total number of steps is $M$, up to at most $b$
+padding steps. Choose $\zeta$ so that $(1-\zeta)(1+\eps)>1$.
+This proves \eqref{eq:criticalpair}. For all larger separations
+we can simply use
+\[
+          \PP(H_M=H_{M'})\ll \exp(-c_1\Delta^2/N)
+\]
+by a binomial deviation on one of the two marginals.
+
+By H\"older's inequality and \eqref{eq:criticalregular}, the
+expected product $w_M w_{M'}$ restricted to a tie is
+$O_p(\PP(H_M=H_{M'})^{1-1/p})$ for any fixed $p>1$.
+Consequently
+\begin{equation}\label{eq:criticalpairsum}
+  \EE\sum_{\substack{M,M'\in I\\ M'>M+\ell(M)}}
+       a_M a_{M'} w_M w_{M'}\one_{\{H_M=H_{M'}\}}=o(V^2).
+\end{equation}
+Indeed the first range has $O(WV)$ pairs with expected
+weighted cost $O(R_*^{-1-\kappa/2})$ each on taking $p$ large.
+For the rest the Gaussian tail sum costs
+$O(W\sqrt N\exp(-c_2 C_0^2\ln R_*))$, with $C_0$ chosen large.
+
+By \eqref{eq:criticalmaximal} and $\int w=1/2$, the maximum
+error in replacing $\sum_{M\in J}w_M$ by $\#J/2$ over all
+subintervals of $I$ is $O(\sqrt W)=o(V)$ in $L^2$.
+Since $V=o(W)$, \eqref{eq:criticalvariation} shows that the
+maximum total $a_M w_M$ in any interval
+$I\cap[M,M+\ell(M)]$, $M\in I$, is at most
+$(1+\eps)J_*+o(V)$ in $L^1$. More precisely its positive
+excess has expectation $o(V)$. If a single class has mass
+exceeding this random interval maximum by $E>0$, the sum
+inside \eqref{eq:criticalpairsum} is at least $E^2/4$.
+Indeed take initial sites of the class up to and including
+the first at which their cumulative mass reaches $E/2$.
+For each of these sites at least $E/2$ of the class mass
+lies beyond the interval starting there. This proves the
+upper estimate in $L^1$ by Cauchy--Schwarz and then
+$\eps\downarrow0$.
+
+\paragraph{Many separated pairs.}
+For the lower estimate let $M_*$ attain the maximum defining
+$J_*$. Fix $0<\eps<1/4$ and choose $\eta,\xi>0$ so small that
+\[
+                    (1-\eta)(1-\xi)>(1-\eps)^2 .
+\]
+In a subinterval of $I$ containing $M_*$ and of length
+$\lfloor W R_*^{-\eta}\rfloor$, take pairs of integer sites
+at separation
+\[
+                  q=\lfloor2(1-\eps)\sqrt{M_*\ln R_*}\rfloor
+\]
+with gaps of at least $C_3 V$ between successive pairs.
+Here $C_3$ is a sufficiently large fixed constant. We may
+take $k\asymp R_*^{1-\eta}/\sqrt{\ln R_*}$ pairs, so
+$\ln k\sim(1-\eta)\ln R_*$. On all these intervals
+$M/M_*\to1$ and $a_M=a_{M_*}+o(1)$ uniformly.
+
+Use the common Haar representation of Theorem~\ref{thm:clocks}
+on all sites of the chosen subinterval. The terminal time
+$N_0$ is the largest chosen index, and at the initial date
+$b_0$ equal to the span of the chosen indices all forced zero
+parities have been read. Denote the count on arm $M$ at
+time $t$ by $K_t^M$, so $K_{N_0}^M=H_M$ in this representation.
+With probability tending to one
+\begin{equation}\label{eq:criticalinitial}
+       K_{b_0}^M=(b_0-N_0+M)/2+O(\sqrt{b_0\ln N})
+                         =(b_0-N_0+M)/2+o(V)
+\end{equation}
+simultaneously, by binomial concentration and a union bound.
+Indeed $b_0\le W R_*^{-\eta}=\sqrt N R_*^{1-\eta}
+\ll N^{1-\eta/2}$. The probability of any equality of counts
+between endpoints of distinct pairs from time $b_0$ through
+time $N_0$ is $o(1)$. Conditional on initial gaps of at
+least $C_3 V/3$, use Azuma's inequality for each of the
+$O(k^2)$ real clock differences and take $C_3$ large.
+
+Run the pairs to a date $T_0$ given by
+\[
+   T_0=b_0+B b,\qquad
+   B=\left\lfloor\frac{(1-\xi)N_0-b_0}{b}\right\rfloor .
+\]
+For each pair follow the martingale of the decrease from its
+initial lead (larger index count minus smaller index count).
+At the first equality in the pair start supplying independent
+artificial increments as above. Also replace all remaining
+increments in all pairs by independent artificial ones at the
+first equality between endpoints of distinct pairs.
+These rules leave the original arms available for subsequent
+comparisons. Divide the vector of these martingales at $T_0$
+by $\sigma=\sqrt{(T_0-b_0)/2}$, and call the result $Z$.
+
+\paragraph{A Gaussian comparison with growing dimension.}
+We claim
+\begin{equation}\label{eq:criticalmany}
+               \frac{\max_{1\le i\le k} Z_i}{\sqrt{2\ln k}}
+                          \longrightarrow 1
+                        \quad\text{in probability}.
+\end{equation}
+The $B$ successive normalized block increments $Y_j$ have
+conditional mean zero and conditional covariance matrix
+$B^{-1}\operatorname{Id}_k+o(B^{-1})$ entrywise uniformly
+over the past, by \eqref{eq:criticalblock} and its consequences.
+Also
+\[
+          \EE\|Y_j\|_\infty^3\ll((\ln k)/B)^{3/2}
+\]
+by the conditional Azuma bound and a union bound. The same
+moment estimate holds for independent Gaussian vectors $G_j$
+of covariance $B^{-1}\operatorname{Id}_k$, taken independent
+of all arms.
+
+For a fixed large $A>0$ take $\tau'=A\sqrt{\ln k}$ and
+\[
+      F(x)=(\tau')^{-1}\ln\left(\sum_{i=1}^k e^{\tau'x_i}\right).
+\]
+Then $0\le F(x)-\max_i x_i\le(\ln k)/\tau'$.
+The sums of absolute entries of the second and third derivative
+arrays are bounded by $2\tau'$ and $6(\tau')^2$, respectively.
+Indeed $\partial_i F=p_i=e^{\tau'x_i}/\sum_l e^{\tau'x_l}$
+and $\partial_jp_i=\tau'(p_i\one_{\{i=j\}}-p_i p_j)$.
+Replace $Y_j$ by $G_j$ one at a time in reverse order.
+Condition on the preceding history and the independent later
+Gaussian vectors and expand at the sum of all the other terms.
+The first-order contributions vanish. The second-order
+difference is at most $\tau'o(B^{-1})$ per block by the
+entrywise estimate. The third-order remainders are bounded
+in expectation by $O((\tau')^2((\ln k)/B)^{3/2})$ per
+block. Since $B\asymp\sqrt N$, it follows that
+\[
+        \left|\EE F(Z)-\EE F\Big(\sum_{j=1}^B G_j\Big)\right|
+                                =o_A(\sqrt{\ln k}).
+\]
+The expected maximum of $k$ independent standard normal
+variables is asymptotic to $\sqrt{2\ln k}$, by the normal
+tail bound and independence. Letting $A\to\infty$ proves
+$\EE\max_i Z_i\sim\sqrt{2\ln k}$.
+
+To obtain \eqref{eq:criticalmany}, use \eqref{eq:criticalmgf}
+with $\theta'=\sqrt{2\ln k}/\sigma$. This gives
+$\EE\exp(\sqrt{2\ln k}\,Z_i)\le k^{1+o(1)}$ for every $i$.
+The probability that the normalized maximum in
+\eqref{eq:criticalmany} exceeds $x$ is therefore at most
+$k^{2-2x+o(1)}$. Integrating for $x>1+\delta$ and then
+sending $\delta\downarrow0$ gives convergence to zero of
+the expected positive excess over one. The expectation
+asymptotic gives the same for the negative part, proving
+\eqref{eq:criticalmany}.
+
+In the absence of a cross-pair equality and of any within-pair
+equality through $T_0$, the decreases are bounded above by the
+initial leads on the event \eqref{eq:criticalinitial}.
+Those leads are $(1-\eps+o(1))\sqrt{M_*\ln R_*}$, whereas
+\[
+       \sigma\sqrt{2\ln k}\sim
+              \sqrt{(1-\xi)(1-\eta)M_*\ln R_*}.
+\]
+Consequently with probability tending to one at least one
+genuine pair has met by $T_0$.
+
+\paragraph{Returning to exact ties.}
+For any two specified arms here, the probability of an
+equality of counts at some time in $[b_0,T_0]$ without
+fusion by $N_0$ is $O_\xi(\sqrt{\ln N/N})$. This is
+the stopped comparison in Theorem~\ref{thm:clocks}.
+To spell out its uniformity in the span, after $l=N_0-M$
+forced zero parities the arm has ordinary free parities,
+and the square-root moment of its affine intercept relative
+to the common Haar input is bounded by
+$O(1)+((1+\sqrt3)/(2\sqrt2))^{t-l}$ for $t\ge b_0$.
+Thus for two arms the absolute intercepts are bounded by
+$N^6$ at all relevant dates except with probability $O(N^{-2})$.
+At their first equality the difference is a known integer.
+Use \eqref{eq:sync} at that date for shifts at most $2N^6$
+with at least $\xi N_0$ steps left, charging larger shifts
+to the exceptional event. This proves the probability bound.
+In particular all endpoint pairs which have met by $T_0$
+fuse by $N_0$ except with probability
+$O_\xi(k\sqrt{\ln N/N})=o(1)$.
+
+For each interior site of each pair interval, compare it
+to both endpoints. The expected total $w_M$-weight of sites
+with at least one failure of this stopped comparison is at most
+\[
+      O_{\xi,p}\left(W R_*^{-\eta}
+                \left(\frac{\ln N}{N}\right)^{(1-1/p)/2}\right)
+                                   =o(V),
+\]
+by H\"older's inequality and \eqref{eq:criticalregular},
+choosing $1/p<\eta$ and using $R_*\ll\sqrt N$.
+On \eqref{eq:criticalinitial} all but
+$O(\sqrt{b_0\ln N})=o(V)$ sites near the ends of each
+interval have initial counts between the two endpoint counts.
+If the endpoints meet by $T_0$, each such interior count
+must have met at least one endpoint by then, since every
+difference changes by at most one at a step. Outside the
+charged failures these sites therefore share the final count
+of the two fused endpoints. The count is positive with high
+probability, since $\PP(H_M=0)=2^{-M}$ throughout the range.
+
+By \eqref{eq:criticalmaximal} each pair interval has
+$w_M$-mass $q/2+o(V)$ uniformly in probability, and the
+trimmed ends have $o(V)$ mass. These statements hold on
+the original $\theta$ space since the comparisons of counts
+and fusion are determined by the first $N_0$ bits away from
+the null set of dyadic endpoints.
+The winning pair thus gives a class of weighted mass at least
+$(1-\eps)J_*-o(V)$ with probability tending to one, in the
+sense that a further fixed multiple $\delta V$ may be
+subtracted for every $\delta>0$. Since $J_*=O(V)$ and the
+mass is nonnegative, the negative part of the error relative
+to $J_*$ is $o(V)$ in expectation upon letting $\eps\downarrow0$.
+Together with the upper estimate this proves \eqref{eq:plateau}.
+\end{proof}
+
+\subsection{Reduction of the finite observation}
+
+We now transfer \eqref{eq:plateau} to the actual mesh.
+For $h\le0$ write $f_h$ for the density of $3^{-h}R\bmod1$.
+This agrees with $f_0$ above. By the circle projection
+theorem of \cite{bridge},
+\[
+                \sum_{h\le0}\norm{f_h-1}_1<\infty .
+\]
+The optimal success probability is the mean under uniform
+$\theta$ of the random variable
+\[
+      Z_{d,L}(\theta)=
+        \max_{0\le j\le d}\pi_d(j)(\mathcal E_L f_{L-j})(\theta).
+\]
+We prove \eqref{eq:critical} also with $Z_{d,L}$ on the left
+in the sense of relative $L^1$ convergence.
+Write $Z^-$ and $Z^+$ for the two maxima restricted to
+$h=L-j\le0$ and $h\ge1$, respectively, with empty maxima
+set to zero. We have $\EE Z^-\ll p_*$. If
+$(d-2L)/\sqrt d\to+\infty$, then
+\begin{equation}\label{eq:criticallow}
+                         Z^-=p_*+o(p_*)\quad\text{in }L^1 .
+\end{equation}
+Indeed the mode is available, and the mean absolute error
+is at most $\sum_{j\ge L}\pi_d(j)\norm{f_{L-j}-1}_1=o(p_*)$
+by dominated convergence after division by $p_*$.
+
+We record a tail bound. For any set $\mathcal H\subseteq[1,H]$
+of $K$ positive integers, $H\ge1$,
+\begin{equation}\label{eq:criticalbin}
+           \int_0^1\max_{h\in\mathcal H} f_h
+                  \ll \sqrt{H\ln(2+K/\sqrt H)} .
+\end{equation}
+For each $h$ in \eqref{eq:obs} keep only totals
+$|M-2h|\le Y=C_4\sqrt{H\ln(2+K/\sqrt H)}$.
+The discarded mass per $h$ is at most
+\[
+  \PP(|S_h-2h|>Y)\ll\exp(-c_4\min(Y^2/h,Y))
+                       \ll(2+K/\sqrt H)^{-2}
+\]
+with $C_4$ sufficiently large. The deviation bound follows
+from the centered logarithmic moment generating function
+$O(t^2)$ near zero, and $K\le H$.
+Thus the total discarded mass is $O(\sqrt H)$.
+For the kept terms use $f_{h,M}(\theta)\le f_0(2^M\theta)$
+in \eqref{eq:obs}. The maximal sum of this last function
+over intervals of length $O(1+Y)$ in $[0,2H+Y]$ is
+$O(Y+\sqrt H)$ in $L^1$ by \eqref{eq:criticalmaximal}.
+This proves \eqref{eq:criticalbin}. The same estimate holds
+after conditional expectation, by convexity of the maximum.
+
+Consider an interval $I$ as in Lemma~\ref{lem:plateau},
+with $N=o(L)$, and take $p^+>0$ such that
+$\pi_d(L-h)\le p^+$ for all $h\ge1$. Suppose $a_M$ satisfies
+the conditions there and that for each fixed $C_5$,
+\begin{equation}\label{eq:criticallocal}
+        \pi_d(L-h)/p^+=a_M+o(1)
+      \quad (M\in I,\ |2h-M|\le C_5 V)
+\end{equation}
+uniformly. Write $Z_I^+$ for $Z^+$ restricted to totals $M\in I$
+in \eqref{eq:obs}. We claim
+\begin{equation}\label{eq:criticaltransfer}
+       Z_I^+=p^+\left(\sqrt{\ln R_*}\max_{M\in I}a_M\sqrt M
+                                          +o(V)\right)
+                                      \quad\text{in }L^1.
+\end{equation}
+
+First, the error in \eqref{eq:replace} is $O(M^{-1/2})$.
+Indeed insert \eqref{eq:sync} in its proof, using
+\[
+   \sum_{l\in\ZZ}\sqrt{\ln(2+|l|)}
+                    \int_0^1 f(l-u)\dd u<\infty
+\]
+by the real square-root moment. Thus after division by $p^+$
+the total error from this replacement, in the integrated
+sum over labels and hence in the maximum, is at most
+$O(W/\sqrt N)=o(V)$.
+
+We may remove $\mathcal E_L$ from the resulting vector at
+a further cost $o(V)$ in this norm. For each $M$ approximate
+$w_M$ by taking the conditional expectation of $w$ on its
+first $\lfloor N\rfloor$ bits before dilation. This costs
+$O_A(N^{-A})$ in $L^2$ per term by \eqref{eq:criticalregular}
+and its first consequence. The new term, including its label
+$H_M$, is constant on dyadic intervals of depth at most
+$M+\lfloor N\rfloor$. Since $M+\lfloor N\rfloor\le L$ for all large $d$, each
+such interval is a union of mesh cells up to endpoints.
+Thus the approximated vector is unchanged by conditional
+expectation. Summing the approximation errors over $I$
+proves the assertion by contraction.
+
+Finally we may replace $\pi_d(L-H_M)/p^+$ by $a_M$ on the
+remaining terms with $H_M\ge1$. On the exceptional set
+$|2H_M-M|>C_5 V$, the summed expected $w_M$-cost over
+$I$ is $O(W R_*^{-3})=o(V)$ by Cauchy--Schwarz and the
+binomial deviation bound with $C_5$ large. On the other
+terms the error in the maximum is bounded by $o(1)$ times
+the maximum in \eqref{eq:plateau} with all coefficients
+equal to one, of mean $O(V)$. Apply Lemma~\ref{lem:plateau}
+again with the coefficients $a_M$ to get
+\eqref{eq:criticaltransfer}.
+
+\subsection{The three scales}
+\begin{proof}[Proof of Theorem~\ref{thm:critical}]
+Put $r=\sqrt d$. We use the standard binomial estimates
+\[
+ p_*\sim 2\varphi(0)/r,\qquad
+ \pi_d(j)\ll p_*\exp(-c_6(j-d/2)^2/d),\qquad
+ \frac r2\pi_d(j)=\varphi((2j-d)/r)+o(1),
+\]
+uniform in integer $j$, by Stirling's formula.
+In the following applications restrict $I$ to its integer
+points. Its left and right endpoints can be rounded without
+affecting the estimates. All errors for $Z^+$ are in $L^1$.
+
+\paragraph{Central range.}
+Suppose $(L-d/2)/r\to a\in\RR$. Use $N=r$,
+$I=[\delta r,B r]$ for fixed $0<\delta<1$ and large fixed
+$B$, and $p^+=p_*$. In \eqref{eq:criticallocal} one may use
+\[
+                  a_M=\varphi(2a-M/r)/\varphi(0)
+\]
+since $V=o(r)$. Here $\ln R_*\sim(\ln r)/2$.
+To bound $Z^+-Z_I^+$, use \eqref{eq:criticalbin} on
+$1\le h\le\delta r$ for a cost $O(p_*\sqrt{\delta r\ln r})$.
+For $h\ge B r/4$ group the indices in bins
+$br\le h<(b+1)r$ with nonnegative integer $b$.
+The binomial bound and \eqref{eq:criticalbin} give total
+cost $O_a(p_*\sqrt{r\ln r}\exp(-c_7B^2))$ for $B$ sufficiently
+large in terms of $a$. For the remaining $h$, the probability
+of a free total outside $I$ is $O_{\delta,B}(\exp(-c_{\delta,B}r))$
+by the same exponential deviation bound, and the priors sum
+to at most one. Thus \eqref{eq:criticaltransfer} gives
+\[
+    \frac{Z^+}{p_*\sqrt{(r/2)\ln r}}
+        \ \longrightarrow\
+      \sup_{u>0}\frac{\sqrt u\,\varphi(2a-u)}{\varphi(0)}
+                    \quad\text{in }L^1
+\]
+by sending $\delta\downarrow0$ and $B\to\infty$.
+The term $Z^-$ is negligible. This gives
+\eqref{eq:criticalwindow} since $\ln d=2\ln r$.
+Also $\ln m_*\sim\ln r$, and putting $u=2h/r$ in the
+binomial estimates shows that $\mathcal A_{d,L}$ has
+this same asymptotic. The tails $u<\delta$ and $u>B$
+are negligible in that maximum by the same bounds.
+
+\paragraph{Above the central range.}
+Suppose $N=2L-d$ satisfies $N/r\to\infty$ and $N=o(d)$.
+Use $I=[N-B r,N+B r]$ for large fixed $B$, and again
+$p^+=p_*$. Here $R_*\sim2B r/\sqrt N\to\infty$, so
+$V=o(r)$. We may use
+\[
+            a_M=\varphi((M-N)/r)/\varphi(0)
+\]
+in \eqref{eq:criticallocal}. The maximum of $a_M\sqrt M$
+is asymptotic to $\sqrt N$. For $|2h-N|\ge B r/2$ use
+bins $br\le|2h-N|<(b+1)r$ with $O(r)$ indices and
+$h\le N+(b+1)r$. By \eqref{eq:criticalbin} and the binomial
+bound their combined cost is
+\[
+     O\left(p_*\sqrt{N\ln(r/\sqrt N)}\,e^{-c_8 B^2}\right)
+\]
+since $N+(b+1)r\ll N(1+b)$ and we may take
+$H=N+(b+1)r$ in that estimate. For the other $h$ the free
+probability of a total outside $I$ is $O(\exp(-c_9B^2 r^2/N))$,
+negligible even compared to $p_*\sqrt{N\ln(r/\sqrt N)}$.
+Thus \eqref{eq:criticaltransfer} and then $B\to\infty$ give
+\[
+                Z^+\sim p_*\sqrt{N\ln(r/\sqrt N)}
+\]
+in relative $L^1$. The term $Z^-$ is again negligible.
+This proves \eqref{eq:criticalabove}. Since
+$\ln m_*\sim2\ln(r/\sqrt N)$ and the binomial estimates
+give $\max_h\pi_d(L-h)\sqrt h\sim p_*\sqrt{N/2}$
+over $h\ge0$, it also gives \eqref{eq:critical}.
+
+\paragraph{Below the central range.}
+Suppose $D=d-2L$ satisfies $D/r\to\infty$. If $D/d$
+is bounded below by a positive constant, $Z^+$ has
+exponentially small mean by the binomial tail and
+$\mathcal A_{d,L}$ is exponentially small too. Then
+\eqref{eq:criticallow} suffices. Otherwise we may pass
+to a subsequence with $D=o(d)$. Put $N=d/D$, so
+$N\to\infty$ and $N=o(r)$. Use $p^+=\pi_d(L)$.
+Consecutive binomial ratios give
+\[
+     \frac{\pi_d(L-h)}{\pi_d(L)}
+         =\prod_{i=0}^{h-1}\frac{L-i}{d-L+i+1}
+               \le \exp(-2h/N)\qquad(0\le h\le L).
+\]
+For $h=O(N)$ this ratio is $\exp(-2h/N+o(1))$ uniformly.
+Indeed the logarithmic error is
+$O(h(h+1)/d+h(D/d)^3)=o(1)$.
+
+Take $I=[\delta N,B N]$ as in the central range.
+We now have $a_M=\exp(-M/N)$ in \eqref{eq:criticallocal}
+and $\ln R_*\sim(\ln N)/2$. The small and large $h$ bins
+as in the central range, with $r$ replaced by $N$, cost
+$O(p^+\sqrt{N\ln N}(\sqrt\delta+e^{-c_{10} B}))$ by the
+ratio bound. For $\delta N<h<B N/4$ the discarded free
+totals cost at most
+$O_{\delta,B}(N p^+\exp(-c_{\delta,B}N))$.
+This retains the factor $p^+$ even when it is very small.
+Thus \eqref{eq:criticaltransfer} gives
+\[
+ Z^+\sim p^+\sqrt{(N/2)\ln N}\sup_{u>0}\sqrt u\,e^{-u}
+               =\frac{p^+}{2\sqrt{\exp(1)}}\sqrt{N\ln N}
+\]
+in relative $L^1$. Since $\ln m_*\sim\ln N$, optimizing
+the same ratio bound with $u=2h/N$ gives
+$\mathcal A_{d,L}$ asymptotic to this quantity.
+Taking the maximum with \eqref{eq:criticallow} proves
+\eqref{eq:criticalbelow}, including when the two sizes
+are comparable, since both estimates hold in relative
+$L^1$. All possible subsequences under $(L-d/2)_+=o(d)$
+are covered by the three cases and their further
+subsequences. This proves \eqref{eq:critical}.
+\end{proof}
+
+\subsection{The posterior distribution}
+
+Let $O$ be the original observation and put $Y=(2B_d-d)/\sqrt d$.
+The following distinction is useful. The conditional probability
+of the most likely integer can be much larger than its prior
+probability. At the ordinary central limit scale the whole
+conditional distribution still approaches the prior.
+
+\begin{corollary}\label{cor:posterior}
+When $(L-d/2)_+=o(d)$, the distribution of $O$ tends in total
+variation to the uniform distribution on the $6^L$ cells.
+With expectation under the actual experiment,
+\begin{align}
+   \EE\sup_{x\in\RR}
+       |\PP(Y\le x\mid O)-\Phi(x)|&\longrightarrow0,
+                                        \label{eq:criticalcdf}\\
+   \EE\left|\frac{\max_j\PP(B_d=j\mid O)}{P(d,L)}-1\right|
+                                  &\longrightarrow0 .
+                                        \label{eq:criticalmode}
+\end{align}
+Nevertheless, when $(L-d/2)/\sqrt d\to a\in\RR$, every
+optimal estimate $\widehat B_d$ satisfies
+\begin{equation}\label{eq:criticalbias}
+      \frac{2\widehat B_d-d}{\sqrt d}
+                \ \longrightarrow\ a-\sqrt{a^2+1/2}
+                       \quad\text{in probability}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Use the more informative circle observation and for any
+bounded Lipschitz function $g$ put
+\[
+        F_g(\theta)=\sum_{j=0}^d\pi_d(j)
+                 g((2j-d)/\sqrt d)\,f_{L-j}(\theta).
+\]
+We claim $\|F_g-\EE g(Y)\|_1=o(1)$ under uniform $\theta$.
+The terms $j\ge L$ change by $O_g(p_*)$ in $L^1$ on replacing
+$f_{L-j}$ by one, by the summable bound above. If
+$(d-2L)/\sqrt d\to+\infty$ the remaining prior mass tends
+to zero and the assertion follows.
+
+In the central and upper ranges take the same intervals
+$I$ as in the proof of Theorem~\ref{thm:critical}. The
+discarded terms with $j<L$ now cost
+$O_{a,g}(\delta+\exp(-c_1 B^2))+o(1)$ in the central range,
+or $O_g(\exp(-c_1 B^2))+o(1)$ in the upper range. Indeed
+the prior mass of $h\le\delta r$ in the central range is
+$O(\delta)$, while the large bins in both ranges have a
+Gaussian prior tail. On the remaining indices use the
+same free total deviations as before. For fixed cutoffs
+$p_* W=O_B(1)$. By \eqref{eq:replace}, the binomial
+concentration of $H_M$ and \eqref{eq:criticallocal},
+the contribution of the retained terms to $F_g$ is
+\[
+            p_*\sum_{M\in I}
+             a_M\,g((2L-d-M)/r)\, w_M(\theta)+o(1)
+\]
+in $L^1$. More explicitly the replacement error for the
+densities is $O_g(p_*W/\sqrt N)$, and on
+$|2H_M-M|\le C_5 V$ the argument of $g$ changes by at most
+$C_5 V/r=o(1)$. The complement costs $O_g(p_*W R_*^{-3})$.
+The deterministic coefficients
+$a_M g((2L-d-M)/r)$ have bounded total variation for
+fixed cutoffs in both ranges. Thus replacing the weights
+$w_M$ by $1/2$ costs $O_{B,g}(p_*\sqrt W)=o(1)$ by partial
+summation and \eqref{eq:criticalmaximal}. We have approximated
+$F_g$ by a constant in $L^1$, to arbitrary accuracy on
+enlarging the cutoffs. Its integral is $\EE g(Y)$,
+proving the claim.
+
+In particular $Q_O=\mathcal E_L F_1$ is the observation
+density relative to uniform cells and $\|Q_O-1\|_1=o(1)$.
+For the conditional expectation of $g(Y)$, the numerator
+is $\mathcal E_L F_g$ and the denominator is $Q_O$.
+Integrating the absolute difference from $\EE g(Y)$ under
+the actual law therefore gives $o(1)$. The prior central
+limit theorem and approximation of half-line indicators
+from both sides by bounded Lipschitz functions give
+convergence in mean of the conditional distribution functions
+at each fixed point. Take a finite grid of normal quantiles
+and use monotonicity between grid points to obtain
+\eqref{eq:criticalcdf}. Similarly, the left side of
+\eqref{eq:criticalmode} is bounded by
+$\|Z_{d,L}/P(d,L)-1\|_1+\|Q_O-1\|_1$, which tends to zero
+by the relative $L^1$ estimate proved above.
+
+Finally in the central range the function
+$\sqrt u\,\varphi(2a-u)$ has a unique maximizer
+$u_*=a+\sqrt{a^2+1/2}$. Fix $\eps>0$ and restrict the
+maximum to labels with $|2h/r-u_*|\ge\eps$. In the proof
+of \eqref{eq:criticaltransfer}, on $|2H_M-M|\le C_5V$
+these labels require $|M/r-u_*|\ge\eps/2$ for all large $d$.
+Thus the restricted maximum is bounded above by the
+same weighted class maximum with $a_M$ multiplied by a
+continuous cutoff in $M/r$, equal to one outside this
+last neighborhood and zero for $|M/r-u_*|\le\eps/4$,
+taking values in $[0,1]$. This comparison has the same
+$L^1$ errors as \eqref{eq:criticaltransfer}. The resulting
+leading constant in \eqref{eq:criticalwindow} is strictly
+smaller by uniqueness of $u_*$. The omitted tails can
+still be made arbitrarily small relative to $P(d,L)$.
+Consequently the probability under uniform $\theta$ of
+an optimal label outside the $\eps$-neighborhood tends to
+zero, by the full relative $L^1$ estimate and Markov's
+inequality. The actual observation law differs by $o(1)$
+in total variation, so $2(L-\widehat B_d)/r\to u_*$
+in probability. This is \eqref{eq:criticalbias}.
+\end{proof}
+
+One can also locate the point where the observation first
+improves the leading success probability over simply guessing
+a mode. For $D=d-2L>0$, suppose
+\[
+       \frac{D^2}{d}-\frac{\ln d+\ln\ln d}{2}
+                          +\ln(4\sqrt2\exp(1))\longrightarrow b\in\RR .
+\]
+Then $P(d,L)/p_*\to\max(1,e^{-b/2})$.
+Indeed $\pi_d(L)/p_*\sim\exp(-D^2/(2d))$ here by Stirling's
+formula, since $D^4/d^3=o(1)$. Inserting this ratio into
+\eqref{eq:criticalbelow} gives the assertion.
+
+
+\section{Lists, posterior probabilities and information}\label{sec:lists}
+
+We now determine the leading success probability if the estimator
+may submit a list of at most $K$ guesses, for every varying
+$1\le K\le d+1$ throughout the vanishing regime of
+Theorem~\ref{thm:critical}. We also compute the mutual information
+up to $o(1)$, including a constant given by the logarithmic moment
+of a single three-dimensional Gaussian radius.
+
+\subsection{Results}
+
+Write $P_K(d,L)$ for the optimal probability that the list
+contains $B_d$. Thus $P_1=P$. Let $B^-_j$ denote the sum of
+the $j$ largest prior probabilities $\pi_d(i)$ restricted to
+$i\ge L$, padded by zeros. Put $B^-_0=0$. Use $r=\sqrt d$ and
+the following three ranges, with the parameters in each row
+read from left to right.
+\[
+\begin{array}{c|cccc|ccc}
+ &N&W&m&\alpha&\mathcal U&g(u)&s(u)\\ \hline
+ \text{central}&r&r&0&1/r&(0,\infty)&\varphi(2a-u)&u\\
+ \text{upper}&2L-d&r&N&1/r&\RR&\varphi(u)&1\\
+ \text{lower}&d/(d-2L)&N&0&\pi_d(L)/2&(0,\infty)&e^{-u}&u
+\end{array}
+\]
+In the central range $(L-d/2)/r\to a\in\RR$.
+In the upper range $(2L-d)/r\to\infty$ and $2L-d=o(d)$.
+In the lower range $(d-2L)/r\to\infty$ and $d-2L=o(d)$.
+Thus $M=m+uW+O(1)$ gives $M/N\to s(u)$.
+The number $R_0=W/\sqrt N$ tends to infinity in all three
+ranges. Define
+\[
+\begin{split}
+ D(\lambda)&=\int_{\mathcal U}
+      2g(u)\Phi\left(-\frac{\lambda}{\sqrt{2s(u)}\,g(u)}\right)\dd u,
+                      \qquad \lambda\ge0,\\
+ F(k)&=\inf_{\lambda\ge0}\{k\lambda+D(\lambda)\}
+                      \qquad(k\ge0),\qquad
+ J=\sup_{u\in\mathcal U}\sqrt{s(u)}\,g(u).
+\end{split}
+\]
+
+\begin{theorem}[List recovery]\label{thm:lists}
+Throughout each range in the table, uniformly in $K$,
+\begin{equation}\label{eq:lists}
+ P_K(d,L)\sim
+   \max_{0\le j\le K}
+      \left\{B^-_{K-j}+\alpha W F(j/R_0)\right\}.
+\end{equation}
+The function $F$ increases strictly from zero to $D(0)=\int g$.
+In particular for $K=o(R_0)$,
+\begin{equation}\label{eq:shortlists}
+ P_K(d,L)\sim K\max\left\{p_*,
+             2\alpha J\sqrt{N\ln(R_0/K)}\right\}.
+\end{equation}
+If instead $d-2L$ is bounded below by a positive multiple of $d$,
+then $P_K(d,L)\sim B^-_K$ uniformly in $K$.
+\end{theorem}
+
+For example, in the central range $K/d^{1/4}\to k<\infty$
+gives $P_K\to F(k)$. If $d^{1/4}=o(K)$ and $K/\sqrt d\to c$
+with $0\le c\le\infty$, then
+\begin{equation}\label{eq:listtwo}
+ P_K(d,L)\longrightarrow
+       \Phi(2a)+
+       \sup_{\substack{I\subseteq[2a,\infty)\ \mathrm{interval}\\
+                              |I|\le 2c}}\int_I\varphi(x)\dd x .
+\end{equation}
+Indeed the prior probabilities on $i\ge L$ have maximum
+$O(1/r)$ and the $K$ largest can be taken consecutively by
+unimodality. Their sum tends to the supremum here by the
+normal approximation with mesh $2/r$. For $K/d^{1/4}\to\infty$
+we may reserve $o(K)$ places with their number still growing
+faster than $d^{1/4}$, which gives the first term in the limit.
+Hence lists growing faster than $d^{1/4}$ but slower than
+$\sqrt d$ recover exactly the limiting fraction $\Phi(2a)$.
+
+Write $p_O(j)=\PP(B_d=j\mid O)$ and define
+\[
+  T_d=\frac{p_O(B_d)}{\pi_d(B_d)\sqrt{\max(1,2(L-B_d))}}.
+\]
+Let $X$ have density $4x^2 e^{-x^2}/\sqrt\pi$ for $x>0$,
+the law of the length of three independent centered normals
+of variance $1/2$. Put $c_X=\EE\ln X$. Equivalently,
+$c_X=1-\gamma/2-\ln2$, by differentiating the gamma integral
+at $3/2$, where $\gamma$ is Euler's constant.
+Use natural logarithms for information.
+
+\begin{theorem}[Posterior law]\label{thm:listentropy}
+Suppose $(L-d/2)_+=o(d)$. If $(L-d/2)/r\to a$ in the
+extended real line, then
+\begin{equation}\label{eq:listmark}
+  \left(\frac{2B_d-d}{r},T_d\right)
+       \Longrightarrow
+    \left(Z,\one_{\{Z<2a\}}X+\one_{\{Z\ge2a\}}\right),
+\end{equation}
+where $Z$ is standard normal and independent of $X$.
+The mutual information satisfies, without assuming existence
+of the limit $a$,
+\begin{equation}\label{eq:listinfo}
+  I(B_d;O)=
+      \sum_{j<L}\pi_d(j)
+             \left(\frac12\ln(2(L-j))+c_X\right)+o(1).
+\end{equation}
+\end{theorem}
+
+In the central range this gives
+\[
+ -\frac{\ln p_O(B_d)}{\ln d}\Longrightarrow
+     \Phi(2a)\delta_{1/4}+(1-\Phi(2a))\delta_{1/2},
+ \qquad
+ \frac{I(B_d;O)}{\ln d}\to\frac{\Phi(2a)}4 .
+\]
+Indeed $r\pi_d(B_d)$ converges in law to $2\varphi(Z)$, and
+$2(L-B_d)/r$ converges to $2a-Z$. Below this range, even
+when almost all posterior probabilities sampled at the true
+label are asymptotic to their priors, the expectation in
+\eqref{eq:listinfo} need not be small.
+
+\subsection{A varying number of large classes}
+
+Use $\mathcal T_j(v)$ for the sum of the $j$ largest entries
+of a nonnegative vector $v$, with zero padding. It is convex
+and Lipschitz with constant one in the sum norm.
+We first extend Lemma~\ref{lem:plateau}. In the notation of
+that lemma let $K\ge1$ satisfy $\rho=R_*/K\to\infty$, and
+put $V_\rho=\sqrt{N\ln\rho}$. Then
+\begin{equation}\label{eq:kplateau}
+ \mathcal T_K\left(\left(
+     \sum_{M\in I}a_Mw_M\one_{\{H_M=h\}}\right)_{h\ge1}\right)
+       =K\sqrt{\ln\rho}\max_{M\in I}a_M\sqrt M
+               +o(KV_\rho)
+                         \quad\text{in }L^1 .
+\end{equation}
+For the upper bound, repeat the pair estimate with $\rho$
+in place of $R_*$ in $\ell(M)$ and \eqref{eq:criticalpair}.
+The expected sum in \eqref{eq:criticalpairsum} is now
+$o(KV_\rho^2)$ since $W=K\rho\sqrt N$. Indeed the first
+range costs $O(WV_\rho\rho^{-1-\kappa/2})$ and the rest
+$O(W\sqrt N\rho^{-2})$ for a sufficiently large $C_0$.
+The interval maximum is bounded as before with $V_\rho$,
+since $\sqrt W=o(V_\rho)$. If each of $K$ distinct classes
+has positive excess $E_i$ above this same interval maximum
+(take zero when there is no excess), the separated pairs
+contribute at least $\sum_i E_i^2/4$. Cauchy--Schwarz gives
+$\EE\sum_i E_i=o(KV_\rho)$ also for the maximizing classes.
+
+For the lower bound, choose a fixed small $\delta>0$ and
+a subinterval of length $\lfloor\delta W\rfloor$ containing
+a maximizing index. Divide this into $K$ consecutive strips
+of lengths within one of each other. Apply
+Lemma~\ref{lem:plateau} on the middle half of each strip.
+The width divided by $\sqrt N$ is asymptotic to
+$\delta\rho/2$, so its logarithm is asymptotic to $\ln\rho$.
+The error $o(V_\rho)$ is uniform in the choice of strip,
+since every sequence of these intervals satisfies the
+hypotheses of the lemma. For each strip allow only labels
+with $2h$ in that strip. The lost expected mass is
+$O_\delta((W/K)e^{-c_\delta\rho^2})=o(V_\rho)$ per strip,
+by binomial concentration of $H_M$ and Cauchy--Schwarz.
+The labels from different strips are now distinct. Sum
+the lower bounds, then let $\delta\downarrow0$, using
+\eqref{eq:criticalvariation} and $W=O(N)$ to compare
+$a_M\sqrt M$ with its maximum. This proves \eqref{eq:kplateau}.
+
+Write $v_h=\pi_d(L-h)\mathcal E_L f_h$ for $h\ge1$, taking
+the prior to be zero off its support. We claim, when
+$K=o(R_0)$, that
+\begin{equation}\label{eq:listshortplus}
+      \mathcal T_K(v)\sim
+           2K\alpha J\sqrt{N\ln(R_0/K)}
+                   \qquad\text{in relative }L^1.
+\end{equation}
+Use $I$ given by $M=m+uW$ for $u$ in a fixed compact interval
+inside $\mathcal U$ of positive length. Then $R_*\asymp R_0$.
+In \eqref{eq:criticaltransfer} take $p^+=C\alpha$ for a
+large fixed $C$ and $a_M=2g((M-m)/W)/C$. The local condition
+\eqref{eq:criticallocal} with $V_\rho$ holds by the same
+binomial estimates. The sum-norm costs of the shift and mesh
+replacements are still $O(W/\sqrt N)+o(1)=o(KV_\rho)$.
+For $|2H_M-M|>C_5 V_\rho$ the weighted cost after dividing by
+$p^+$ is $O(W\rho^{-3})=o(KV_\rho)$. On the complement use
+\eqref{eq:kplateau} with coefficients one for the error,
+then with $a_M$ for the main term.
+
+For the tails, the extension of \eqref{eq:criticalbin}
+to the sum of the $K$ largest entries among $j_0$ indices
+$h\le H$ is
+\begin{equation}\label{eq:kbin}
+  \int_0^1 \mathcal T_K((f_h)_{h\in\mathcal H})
+       \ll K\sqrt{H\ln(2+j_0/(K\sqrt H))}.
+\end{equation}
+Indeed use this new logarithm in $Y$ there. The discarded
+mass sums to $O(K\sqrt H)$ and the kept intervals cost at
+most $K$ times the same random interval maximum. Apply this
+bound in the three bin decompositions in the proof of
+Theorem~\ref{thm:critical}. The small bin $h\le\delta N$
+in the central or lower range costs
+$O(\alpha K\sqrt{\delta N\ln(2+R_0/K)})$.
+On bins of width $O(W)$ at distance $bW$ from the center of
+$2h$, namely $bW\le |2h-m|<(b+1)W$, take $H\asymp (1+b)N$.
+The cost is at most
+\[
+      O\left(\alpha K\sqrt{(1+b)N\ln(2+R_0/K)}
+                                             e^{-c b}\right)
+\]
+by the prior bounds. The free totals outside the interval
+for the remaining labels have the same small errors as in
+the one-label proof, negligible since
+$K\sqrt{\ln(R_0/K)}\gg\sqrt{\ln R_0}$ when $K=o(R_0)$.
+This proves \eqref{eq:listshortplus} by enlarging the compact
+intervals to $\mathcal U$. The last bin bound also gives
+the useful uniform estimate
+\begin{equation}\label{eq:kall}
+     \EE\,\mathcal T_K(v)\ll
+        \alpha K\sqrt{N\ln(2+R_0/K)}
+                 \qquad (K\ge1).
+\end{equation}
+
+\subsection{Clocks near two different totals}
+
+Take integers $n_i$, $i=1,2$, with
+$n_i/N\to s_i>0$ and $(n_2-n_1)/\sqrt N\to\infty$.
+At each center $n_i$ take a fixed finite set of indices
+$M_{i,j}=n_i+x_{i,j}\sqrt{n_i}+o(\sqrt{n_i})$
+with the $x_{i,j}$ distinct for each $i$. The two systems
+of scaled clocks and within-system tie indicators of
+Theorem~\ref{thm:clocks} converge jointly to independent
+copies of the respective limiting systems. This includes
+the case $s_1=s_2$.
+
+To check this, use the common Haar construction at the largest
+index $N'$. For group $i$ let $b_i=N'-\min_j M_{i,j}$, and
+start its normalized martingales at $b_i$, when all its
+forced zeros have been read. At integer dates $t\ge b_i$
+use the expressions
+\[
+   x_{i,j}+
+     \frac{2(K_t^{i,j}-K_{b_i}^{i,j})-(t-b_i)}{\sqrt{n_i}},
+\]
+where $K_t^{i,j}$ denotes the count on this arm.
+Keep them constant at $x_{i,j}$ before activation.
+They are adapted to the common filtration and differ from
+the original normalization after activation by $o(1)$
+in fourth mean, by the initial binomial count after
+$O(\sqrt N)$ free parities. On the time scale $t/N$
+the marginals of the limiting groups are coalescing motions
+active on $[s_2-s_i,s_2]$ with bracket rate $1/s_i$.
+
+For any cross-group pair the initial gap when both are active
+has absolute size $(n_2-n_1)/2+O_{\PP}(\sqrt N)$ by
+the binomial marginals. The probability of a meeting during
+their joint activity is $o(1)$ by Azuma's inequality.
+Apply \eqref{eq:criticalblock} in successive blocks of length
+$\lfloor\sqrt N\rfloor$ up to a first meeting. The expected
+maximal absolute sum of the sign products is $o(N)$
+by conditional expectation and summation, with a last block
+of size $O(\sqrt N)$. Thus all cross-group brackets vanish
+in the limit. The martingale and product tests in the proof
+of Theorem~\ref{thm:clocks} apply in the common filtration
+as well. Within each group the stopped brackets come from
+clock differences as before, using the corresponding $b_i$.
+Restart the independent Brownian representation after every
+meeting and deterministic activation, keeping one representative
+of each equal class within each group. Vanishing cross brackets
+give independent Brownian increments across groups at each
+stage by the vector martingale characterization. This determines
+the joint law as that of independent groups. The exact tie
+indicators pass to the limit by closedness and convergence of
+their individual probabilities, as in Theorem~\ref{thm:clocks}.
+
+Let $I$ again consist of $M=m+uW$ with $u$ in a fixed compact
+interval $\mathcal J$ inside $\mathcal U$. Set
+\[
+       N_M^+=\#\{M'\in I:M'>M,\ H_{M'}=H_M\}.
+\]
+For $(M-m)/W\to u$ in the interior of $\mathcal J$,
+\begin{equation}\label{eq:listright}
+      N_M^+/\sqrt M\Longrightarrow
+          U=|\{x>0:A(x)=A(0)\}|,\qquad
+      \PP(U>y)=2\Phi(-y/\sqrt2)\quad(y\ge0).
+\end{equation}
+At two centers with different limiting $u$ the limits
+are independent. Indeed first keep only $0<M'-M\le C\sqrt M$.
+The truncated sum after scaling differs by $O(M^{-1/2})$ from
+the integral over $0<x\le C$ of the tie indicator with
+$M'=M+\lceil x\sqrt M\rceil$. Every moment of this integral,
+also every joint moment for two centers, converges by the
+finite-dimensional tie results and bounded convergence.
+The integration variables are distinct outside a null set.
+The integrals are bounded by $C$, so these moments determine
+their laws. The discarded sum after scaling has mean
+$O_{\mathcal J}(e^{-c_{\mathcal J}C^2})$ for $C\ge1$ by the
+binomial tie bound in the proof of Lemma~\ref{lem:plateau}.
+Let $C\to\infty$. Monotonicity of $A$ and \eqref{eq:pair}
+give the stated distribution of $U$.
+
+\subsection{Excess probabilities}
+
+Let $u_h=(2h-m)/W$. For fixed $\lambda\ge0$, consider either
+of the thresholds
+\[
+   t_h=\lambda\alpha\sqrt N
+          \quad\text{or}\quad
+   t_h=\lambda\pi_d(L-h)\sqrt{2h}.
+\]
+For any fixed interval $\mathcal A\subseteq\RR$, also allowing
+$\mathcal A=\RR$, we have in $L^1$ of uniform $\theta$
+\begin{equation}\label{eq:listexcess}
+  \frac1{\alpha W}\sum_{\substack{h\ge1\\u_h\in\mathcal A}}
+       (v_h-t_h)_+
+    \longrightarrow
+    \int_{\mathcal A\cap\mathcal U}g(u)
+               \PP(U>\lambda\,l(u))\dd u ,
+\end{equation}
+where $l(u)=1/(\sqrt{s(u)}\,g(u))$ for the first threshold
+and $l(u)=2$ for the second.
+Indeed, for $\mathcal J$ as above with $N_h=\#\{M\in I:H_M=h\}$
+and $p_h^+=\pi_d(L-h)$, we may replace $v_h$ by $p_h^+N_h/2$
+in the integrated sum norm divided by $\alpha W$, with an
+error tending to zero on enlarging $\mathcal J$ to $\mathcal U$
+after taking $d\to\infty$. To see this, the prior mass with
+$u_h$ outside a slightly smaller interval has this property
+by the prior bounds in the proof of Theorem~\ref{thm:critical}.
+In detail, it is enough to remove the bins at
+$|2h-m|\ge BW$, of cost $O(\alpha W e^{-cB})$, and also
+$h\le\delta W$ when $m=0$, of cost $O(\alpha W\delta)$.
+For remaining $h$ the free totals concentrate within
+$o(W)$ of $2h$ in probability uniformly, by
+$W/\sqrt N\to\infty$. Keep a compact interval with a fixed
+margin in $u$ for these totals. The shift and mesh errors in
+\eqref{eq:criticaltransfer} before coefficient replacement
+are $o(\alpha W)$ in the integrated sum norm. To replace
+$w_M$ by $1/2$ in this norm, divide $I$ into blocks of length
+$l_0=\lfloor N^{1/4}\rfloor$ and a possible shorter last block.
+The probability of any adjacent clock change within each
+block is $O_{\mathcal J}(l_0/\sqrt N)$ by \eqref{eq:adjacent}.
+On the event of a change the expected absolute cost per
+block is $O_{\mathcal J}(\alpha l_0\sqrt{l_0/\sqrt N})$
+by Cauchy--Schwarz. Otherwise it is at most
+$O(\alpha\sqrt{l_0})$ by \eqref{eq:criticalmaximal}.
+These costs sum to $o_{\mathcal J}(\alpha W)$.
+
+The sum of positive excesses is Lipschitz with constant
+one in the sum norm. On the simpler vector it has an exact
+expression using the number of later sites of the same class.
+For $x\in\RR$ write $[x]_0^1=\max(0,\min(1,x))$. Then
+\begin{equation}\label{eq:listorder}
+  \sum_{\substack{h\ge1\\u_h\in\mathcal A}}
+                \left(\frac{p_h^+ N_h}{2}-t_h\right)_+
+     =\sum_{\substack{M\in I\\u_{H_M}\in\mathcal A}}
+           \frac{p_{H_M}^+}{2}
+            \left[1+N_M^+
+                  -\frac{2t_{H_M}}{p_{H_M}^+}\right]_0^1,
+\end{equation}
+where $p_0^+=0$ by convention and terms with zero coefficient
+are taken as zero. This follows by summing the ranks
+$1,\ldots,N_h$ from the right in each class, including any
+fractional excess.
+
+If $(M-m)/W\to u$ in the interior of $\mathcal J$, then
+$p_{H_M}^+/(2\alpha)$ is bounded and tends to $g(u)>0$
+in probability, while $u_{H_M}\to u$ in probability, by
+the prior estimates and concentration of $H_M$. Divide the
+two growing terms in brackets by $\sqrt M$. By
+\eqref{eq:listright}, the bracketed value converges in law
+to $\one_{\{U>\lambda l(u)\}}$, since $U$ has a continuous
+law with no atom at zero. At different limiting values of
+$u$ these limits are independent. Express the normalized sum
+as an integral on $\mathcal J$ of the summand divided by
+$\alpha$ at $M=\lfloor m+uW\rfloor$, up to $O(1/W)$ from
+the endpoints. Its expectation tends to the integral in
+\eqref{eq:listexcess} restricted to $\mathcal J$ by bounded
+convergence. Its second moment tends to the square of this
+integral by the same argument in two variables, using
+independence off the diagonal. The normalized sum therefore
+converges in $L^2$ to this constant. Enlarging $\mathcal J$
+proves \eqref{eq:listexcess}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:lists}]
+Let $D_d(\lambda)$ denote the left-hand side of
+\eqref{eq:listexcess} with the first threshold and all $h$.
+Then $D_d(\lambda)\to D(\lambda)$ in $L^1$, and
+\[
+    \frac{\mathcal T_K(v)}{\alpha W}
+          =\inf_{\lambda\ge0}
+                \{(K/R_0)\lambda+D_d(\lambda)\}.
+\]
+Indeed choose $\lambda\alpha\sqrt N$ equal to the $K$th
+largest entry, padding with zeros if necessary.
+For $K/R_0\to k\in(0,\infty)$, convergence of the nonincreasing
+functions $D_d$ in probability is uniform on every compact
+interval in probability, by continuity of $D$ and a finite
+grid. The infima are attained in a fixed compact interval
+with probability tending to one since $D_d(0)\to D(0)$
+in probability. The normalized list sums converge to $F(k)$
+also in $L^1$, by uniform integrability from $D_d(0)$.
+For $k=0$ use a fixed $\lambda$ and then let $\lambda\to\infty$.
+The function $F$ tends to $D(0)$ as $k\to\infty$ by continuity
+of $D$ at zero. Monotonicity in list size therefore gives
+the corresponding convergence when $K/R_0\to\infty$.
+
+For $\lambda>0$, differentiation under the integral gives
+\[
+       -D'(\lambda)=\frac1{\sqrt\pi}
+       \int_{\mathcal U} s(u)^{-1/2}
+             \exp\left(-\frac{\lambda^2}{4s(u)\,g(u)^2}\right)\dd u .
+\]
+This decreases from infinity to zero, so the minimizing
+$\lambda$ for every $k>0$ is positive and $F$ is strictly
+increasing. Also $\ln(-D'(\lambda))\sim-\lambda^2/(4J^2)$
+as $\lambda\to\infty$, by integrating near a maximizing $u$
+for the lower bound and comparing with the integral at one
+for the upper bound. Since
+$D(\lambda)\le(2J^2/\lambda)(-D'(\lambda))$
+by integration of this derivative formula, we get
+\[
+             F(k)\sim 2Jk\sqrt{\ln(1/k)}
+                                 \qquad(k\downarrow0).
+\]
+
+In fact the errors satisfy
+\[
+    \EE\max_{0\le j\le K}
+           |\mathcal T_j(v)-\alpha W F(j/R_0)|
+                  =o\big(\alpha W F(K/R_0)\big).
+\]
+When $K/R_0$ is bounded below, use monotonicity and a finite
+grid in the compactified half-line as above. If $K=o(R_0)$,
+\eqref{eq:listshortplus} and the asymptotic for $F$ give the
+result directly for bounded $K$. For growing $K$ use a fixed
+grid in $j/K$ instead, since $F(j/R_0)/F(K/R_0)\to t$
+when $j/K\to t\in(0,1]$, and both list sums are increasing.
+Taking successively finer grids proves the claim.
+
+The vector for prior indices $i\ge L$ differs from their
+deterministic prior weights by $O(p_*)$ in the integrated
+sum norm, and by $o(p_*)$ in the lower range by
+\eqref{eq:criticallow}. This is negligible compared to
+$\alpha W F(K/R_0)$ in the central and upper ranges, since
+already $\alpha W F(1/R_0)\gg p_*\sqrt{N\ln R_0}$.
+In the lower range $B^-_K\ge p_*$. Taking the maximum over
+the allocation $j$ between the two vectors proves
+\eqref{eq:lists}. For $K=o(R_0)$ the same grid argument
+gives a linear approximation for the positive-$h$ term on
+$0\le j\le K$. The prior sum is bounded by $K p_*$ and in
+the lower range $B^-_K\sim Kp_*$ since $K=o(r)$.
+This proves \eqref{eq:shortlists}. Finally for $d-2L$
+at least a positive multiple of $d$, the total positive-$h$
+mass is exponentially small and the same estimate
+\eqref{eq:criticallow} applies.
+\end{proof}
+
+\subsection{The law at the true label}
+
+\begin{proof}[Proof of Theorem~\ref{thm:listentropy}]
+Let $Q_O$ be the observation density relative to uniform cells.
+It tends to one in probability under both uniform cells
+and the actual experiment by Corollary~\ref{cor:posterior}.
+If $B_d\ge L$, then $p_O(B_d)/\pi_d(B_d)$ differs from
+one by $o(1)$ in probability restricted to this event.
+Indeed the integrated sum norm comparing these label
+densities with their prior weights is $O(p_*)$ as above.
+Markov's inequality under the prior times uniform cells,
+then the same norm comparison, give the assertion for
+the label densities divided by the priors. Dividing also by
+$Q_O$ proves the claim.
+
+In the central and upper ranges consider the expected
+left-hand side of \eqref{eq:listexcess} with the second
+threshold. Here $\alpha W=1$. Call it $G_d(\lambda)$.
+It is convex, and its pointwise limit for $\lambda\ge0$ is
+\[
+   G(\lambda)=2\Phi(-\sqrt2\,\lambda)
+                         \int_{\mathcal A\cap\mathcal U}g(u)\dd u .
+\]
+For $\lambda>0$ its right derivative converges to $G'(\lambda)$
+by the two-sided difference quotient bounds for convex
+functions. The probability under the actual experiment of
+$h=L-B_d\ge1$, $u_h\in\mathcal A$ and
+$Q_O T_d>\lambda$ is exactly
+$G_d(\lambda)-\lambda G'_{d,+}(\lambda)$, by summing $v_h$
+where $v_h>t_h$. Its limit equals
+\[
+  \left(2\Phi(-\sqrt2\,\lambda)
+          +\frac{2\lambda}{\sqrt\pi}e^{-\lambda^2}\right)
+           \int_{\mathcal A\cap\mathcal U}g(u)\dd u
+       =\PP(X>\lambda)\int_{\mathcal A\cap\mathcal U}g(u)\dd u .
+\]
+As $Q_O\to1$ in probability and
+$(2B_d-d)/r=(2L-d-m)/r-u_h$ in these ranges,
+this proves \eqref{eq:listmark} by the prior central limit
+theorem. If $a=-\infty$ the event $B_d<L$ is negligible
+and the earlier argument for $B_d\ge L$ suffices.
+
+We finish by checking uniform integrability of $\ln T_d$.
+On $B_d\ge L$ both $\ln(r\pi_d(B_d))$ and
+$\ln(rp_O(B_d))$ have uniformly integrable absolute values
+restricted to this event. For either variable the probability
+of being below $-t$, $t>0$, is
+$O((1+t)e^{-t}+e^{-c(1+t)^2})$, by counting labels within
+$(1+t)r$ of $d/2$ and applying the prior tail bound outside.
+The prior variable is bounded above. For the posterior
+variable, labels with $p_O(j)>e^t/r$ are at most
+$\lfloor r e^{-t}\rfloor$ in number. Their total expected
+posterior mass on $j\ge L$ is $O(e^{-t})$, by the integrated
+sum norm comparison to the prior and $p_*\ll1/r$ when the
+number is at least one. The argument for the prior variable
+also holds without any restriction on $B_d$.
+
+On $B_d<L$ in the three ranges write
+\[
+  \ln T_d=
+       \ln\frac{p_O(B_d)}{\alpha\sqrt N}
+        -\ln\frac{\pi_d(B_d)}{\alpha}
+        -\frac12\ln\frac{2(L-B_d)}{N} .
+\]
+For the middle term use the same prior estimate. In the
+lower range $\pi_d(j)/\alpha\le2$ on $j<L$ and
+$\alpha\ll1/r$, so its negative part is also controlled.
+For the last term the positive and negative tails of the
+logarithm are $O(e^{-t})$ for $t\ge1$.
+Indeed $\sum_{h\ge1}p_h^+(2h/N)\ll1$ by the prior estimates,
+using $\pi_d(L-h)\le\pi_d(L)e^{-2h/N}$ below the central
+range. Also $N p_h^+\ll1$ for $2h/N\le1/2$ in every range.
+In the upper range this follows from
+$(N/r)e^{-cN^2/r^2}\ll1$.
+
+To control the first term, labels above posterior threshold
+$e^t\alpha\sqrt N$ are at most $K=\lfloor e^{-t}/(\alpha\sqrt N)
+\rfloor$ in number. By \eqref{eq:kall} their expected
+posterior mass for $B_d<L$ is $O(e^{-t}\sqrt{1+t})$,
+since $R_0/K\le2\alpha W e^t\ll e^t$ when $K\ge1$.
+
+For the opposite tail take $1\le t\le3\ln d$ and put
+$A=1+t$. Keep only the totals $M\ge1$ with $|M-m|\le A W$.
+The expected mass lost is $O(e^{-cA})$. Indeed the indices
+with $|2h-m|>A W/2$ have this bound by the prior estimates.
+On the rest use the free tail bound of \eqref{eq:criticalbin}
+with deviation $A W/2$, since
+$h\ll N+A W$ and $W^2\ge N$. For retained totals replace
+$f_{h,M}$ by $w_M\one_{\{H_M=h\}}$ before conditional
+expectation, at cost
+\[
+          O\left(\alpha\sum_{M\ \mathrm{kept}}M^{-1/2}\right)
+                    =O(A/\sqrt r)
+\]
+in integrated sum norm by \eqref{eq:replace} with its rate.
+In fact the sum is $O(A R_0)$, by summing separately when
+$m=N>2A W$ and when $m\le2A W$, and $R_0\le\sqrt r$.
+
+Each retained $H_M$ is measurable on the observation cells
+up to endpoints, since $M\le m+A W=o(d)$ and $L\sim d/2$.
+Thus the resulting vector is supported on a random set
+$\mathcal H$ of expected size $O(A R_0)$ under uniform cells,
+by counting adjacent changes with \eqref{eq:adjacent}
+and the same sum of $M^{-1/2}$. Its total mass has $L^2$
+norm $O(\alpha A W)=O(A)$ by \eqref{eq:criticalregular}.
+When $\#\mathcal H>R_0 e^{t/2}$, its integrated contribution
+is $O(A^{3/2}e^{-t/4})$ by Markov and Cauchy--Schwarz.
+Otherwise the true posterior mass on these labels below
+$e^{-t}\alpha\sqrt N$ is at most
+$R_0 e^{-t/2}\alpha\sqrt N\ll e^{-t/2}$.
+All discarded mass was bounded in the integrated sum norm,
+which equals an expected mass bound for the original
+experiment before posterior normalization. The error
+$O(A/\sqrt r)$ integrates to $o(1)$ through $3\ln d$.
+For $t>3\ln d$ use the trivial bound
+$(d+1)e^{-t}\alpha\sqrt N\ll(d+1)e^{-t}$.
+These estimates give the required uniform integrability.
+
+Finally if $d-2L$ is bounded below by a positive multiple
+of $d$, the contribution from $B_d<L$ to $\EE|\ln T_d|$
+tends to zero by the exponential prior tail. Indeed
+$\EE[-p_O(j)\ln p_O(j)]\le-\pi_d(j)\ln\pi_d(j)$ by
+concavity and $-\ln\pi_d(j)\le d\ln2$ on its support.
+All subsequences have now been covered after further
+extraction. By \eqref{eq:listmark} and uniform integrability,
+$\EE\ln T_d=c_X\PP(B_d<L)+o(1)$. Adding the logarithm of
+the scale in the definition of $T_d$ proves \eqref{eq:listinfo}.
+\end{proof}
+\paragraph{Finite checks for Sections~\ref{sec:critical} and~\ref{sec:lists}.}
+The script \texttt{critical\_check.py} uses integer arithmetic.
+It checks 425\,986 pairs of truncated and common-input counts,
+8\,166 conditional stopped-moment identities and 65\,535
+odd-class counts. The deterministic separated-pair bound
+is tested on 22\,677 positive excesses. It also checks
+65\,129 clamped-rank identities as in \eqref{eq:listorder}
+and 40\,950 list optima by direct ordering. These test the
+finite identities only.
+
+
+\section{The two ends of the limiting curve}\label{sec:edges}
+
+The limiting success probability admits explicit endpoint
+asymptotics. In this section $\ln$ is the natural logarithm.
+
+\begin{theorem}\label{thm:edges}
+As $\lambda\downarrow0$,
+\begin{equation}\label{eq:low}
+    \mathcal P(\lambda)=
+      \sqrt{\frac{2}{\pi}}\,\lambda\sqrt{\ln(1/\lambda)}
+        \left(1+O\left(\frac{\ln\ln(1/\lambda)}
+                             {\ln(1/\lambda)}\right)\right).
+\end{equation}
+As $\lambda\to\infty$,
+\begin{equation}\label{eq:high}
+    1-\mathcal P(\lambda)\sim
+       \frac{\pi+3\sqrt3\ln 3}{4\pi}\,\lambda^{-2}.
+\end{equation}
+Both estimates concern the limiting curve. They do not by
+themselves supply a rate in a joint limit of $d,L$ with
+varying $L/d$.
+\end{theorem}
+
+\subsection{Broad Gaussian weights}
+For $h\ge0$, monotonicity gives the identity
+\[
+ \EE\sum_z (m_z-h)_+\,g_\lambda(z)
+      =\int_{\RR}\EE\big[g_\lambda(A(s))
+                 \one_{\{A(s)=A(s+h)\}}\big]\dd s
+      =2\Phi(-h/\sqrt2).
+\]
+The first equality counts all intervals of length $h$ in each
+plateau by their left endpoints. The second uses translation
+covariance, $\int g_\lambda=1$ and \eqref{eq:pair}. Put
+$R=1/\lambda$ and $h=2\sqrt{\ln R}$. Thus
+\[
+     \mathcal P(\lambda)
+          \le h g_\lambda(0)+2\Phi(-h/\sqrt2)
+          =h g_\lambda(0)+O(\lambda/\sqrt{\ln R}).
+\]
+
+For a lower bound take pairs of starting points at separation
+$h_-=2\sqrt{\ln R-2\ln\ln R}$ in
+$[-R/\sqrt{\ln R},R/\sqrt{\ln R}]$, leaving gaps of at least
+$6\sqrt{\ln R}$ between pairs. We can take
+$N\asymp R/\ln R$ pairs. Construct them independently until
+the first cross-pair meeting. The probability of such a meeting
+by time one is $O(NR^{-9})$ by reflection and a union bound
+on neighboring pairs in the coalescing system. In the independent
+construction, the probability that no pair has met by time one is
+\[
+       (1-2\Phi(-h_-/\sqrt2))^N
+                       \le \exp(-c\sqrt{\ln R}),
+\]
+by the usual Gaussian tail estimate. Also all chosen motions
+end in $[-2R/\sqrt{\ln R},2R/\sqrt{\ln R}]$ except with
+probability $o(1/\ln R)$ by their Gaussian marginals.
+Hence with probability $1-o(1/\ln R)$ some plateau of length
+at least $h_-$ carries weight
+$g_\lambda(z)\ge g_\lambda(0)e^{-2/\ln R}$.
+This proves \eqref{eq:low}.
+
+\subsection{A dual description of the masses}
+Write $\eta=\sum_z m_z\delta_z$. The increments of $\eta$
+have the following description in law, jointly over any finite
+collection of deterministic intervals:
+\begin{equation}\label{eq:dual}
+               \eta((a,b])\ \stackrel{\rm law}{=}\ A(b)-A(a).
+\end{equation}
+For completeness, set $A^\dagger(x)=\sup\{s:A(s)\le x\}$.
+The left side equals $A^\dagger(b)-A^\dagger(a)$ by
+monotonicity. We verify that $A^\dagger$ has the same finite
+laws as $A$ by a simple discrete duality.
+
+At integer time $t$, let each site $x\equiv t\bmod 2$
+have an independent fair arrow to $x+\epsilon_t(x)$, with
+$\epsilon_t(x)=\pm1$. Paths following the arrows are independent
+simple walks until meetings and cannot cross. The backward
+boundary for $y$ of parity $t$ at time $t+1$ is
+$y-\epsilon_t(y)$ at time $t$. Indeed the image of a site
+$x$ lies below $y$ precisely when $x<y-\epsilon_t(y)$.
+Thus the backward boundary paths are themselves coalescing
+simple walks in reversed time. Composing these comparisons
+over $N$ steps gives the joint comparison law of all starts
+with their assigned boundaries.
+
+Take starts and boundaries at nearest allowed sites to fixed
+real positions times $\sqrt N$. The finitely many coalescing
+walks divided by $\sqrt N$ converge at time $N$ to the Brownian
+system. For instance the argument in Theorem~\ref{thm:clocks}
+applies with the bracket exactly zero up to meeting and unit
+bracket rate thereafter, since distinct walks use independent
+arrows and they are ordered. Passing the comparison law to
+the limit is valid by the continuous one-point marginals.
+Consequently for all deterministic $x_i,y_i$,
+\[
+   \PP(A(y_i)>x_i\text{ for all }i)
+     =\PP(A(x_i)<y_i\text{ for all }i).
+\]
+The event on the left agrees almost surely with
+$\{A^\dagger(x_i)<y_i\text{ for all }i\}$ since there is no
+jump at a deterministic $y_i$. This proves \eqref{eq:dual}.
+
+\subsection{Two nearby masses}
+Put $\delta=\lambda^{-1}$ and
+$M_{a,b}=\eta((\delta a,\delta b])$ for $a<b$.
+For sorted vectors $x$ put $\Delta(x)=\prod_{i<j}(x_j-x_i)$.
+Define
+\[
+ G(u,v)=\frac{u v(u+v)}{2\pi\sqrt3}
+             \exp\!\left(-\frac{u^2+uv+v^2}{3}\right),
+                       \qquad u,v>0 .
+\]
+If $F(u,v)$ is measurable, vanishes when either input is zero
+and is bounded in modulus by $C(u+v)$, we claim that for
+$a<b<c$,
+\begin{equation}\label{eq:triple}
+ \lim_{\delta\downarrow0}\delta^{-3}\EE F(M_{a,b},M_{b,c})
+   = \frac{\Delta(a,b,c)}{2}
+        \int_{u,v>0} F(u,v)G(u,v)\dd u\dd v .
+\end{equation}
+Indeed by \eqref{eq:dual} only outcomes of three distinct
+Brownian endpoints contribute. Their density on the chamber
+$y_1<\cdots<y_k$ for $k$ starting points $\delta x_1<\cdots<\delta x_k$
+is
+\[
+             \det[\varphi(y_j-\delta x_i)]_{i,j=1}^k .
+\]
+This is the Karlin--McGregor formula \cite{km}. Directly,
+expand the determinant as a signed sum over endpoint permutations
+for independent Brownian motions. The paths with any meeting
+cancel by exchanging the two tails after their first meeting.
+There is almost surely a unique first meeting pair, since
+independent disjoint pair hitting times have continuous laws
+and simultaneous triple meetings require a nondegenerate
+planar Brownian motion to hit a specified point.
+
+For $k=3,4$ the density divided by $\delta^{k(k-1)/2}$
+tends to
+\[
+      \frac{\Delta(x)\Delta(y)}{\prod_{i=0}^{k-1}i!}
+                                   \prod_{j=1}^k\varphi(y_j).
+\]
+To see this, extract the Gaussian factors and expand
+$\det[\exp(\delta x_i y_j)]$. The first nonvanishing term
+uses the distinct powers $0,\ldots,k-1$. For $x$ in a fixed
+compact set and $0<\delta\le1$, Taylor's formula bounds the
+scaled density by a polynomial in $|y|$ times $C\exp(-c|y|^2)$.
+Thus moments of any fixed order can be included in the limit.
+For $k=3$ integrate in $y_1$ with $y_2-y_1=u$, $y_3-y_2=v$.
+The integral of the three Gaussian factors is
+$(2\pi\sqrt3)^{-1}\exp(-(u^2+uv+v^2)/3)$, giving
+\eqref{eq:triple}.
+
+By scaling the starting configuration into $[0,1]$ through
+translation and absorbing its width into $\delta$, this argument
+also gives the uniform bound
+\begin{equation}\label{eq:span}
+ \EE\left[M_{a,c}\one_{\{M_{a,b} M_{b,c}>0\}}\right]
+                                  \ll(\delta(c-a))^3 .
+\end{equation}
+For $\delta(c-a)\ge1$ simply use $\EE M_{a,c}=\delta(c-a)$.
+On any fixed finite partition of a bounded interval, if at
+least three subinterval masses are positive, then in the dual
+picture at least four starting vertices have distinct endpoints,
+including the two outermost vertices. The $k=4$ bound and a
+finite union show that the expected total mass of the interval
+on this event is $O(\delta^6)$.
+
+For two disjoint intervals $I=(a,b]$ and $J=(c,d]$, $b\le c$,
+write $M_I=\eta(\delta I)$ and similarly for $J$. We obtain
+\begin{equation}\label{eq:mark}
+ \lim_{\delta\downarrow0}\delta^{-3}\EE F(M_I,M_J)
+  =\int_{I\times J}(y-x)\dd x\dd y
+                    \int_{u,v>0}F(u,v)G(u,v)\dd u\dd v .
+\end{equation}
+For $b=c$ this is \eqref{eq:triple}, since the position integral
+is $\Delta(a,b,d)/2$. For $b<c$ subtract
+$F(M_{a,b},M_{b,c})$ from $F(M_{a,b},M_{b,d})$.
+The difference agrees with $F(M_I,M_J)$ unless all three
+successive subinterval masses are positive. The expected error
+is $O(\delta^6)$ by the preceding bound. This proves
+\eqref{eq:mark}.
+
+\subsection{Narrow Gaussian weights}
+For a bounded nonnegative test $g$ of compact support or for
+$g=\varphi$ set
+\[
+       D_\delta(g)=\sum_z m_z g(z/\delta)
+                           -\sup_z m_z g(z/\delta).
+\]
+We show, for continuous such $g$, that
+\begin{equation}\label{eq:defect}
+ \lim_{\delta\downarrow0}\delta^{-3}\EE D_\delta(g)
+  =\int_{x<y}(y-x)
+        \int_{u,v>0} G(u,v)\min(u g(x),v g(y))
+                            \dd u\dd v\dd x\dd y.
+\end{equation}
+
+For the unit test on a single interval of width $w$, the
+expected defect is $O((\delta w)^3)$. Bisect it repeatedly.
+At each split the deficit between the maximum over all atoms
+and the sum of the two maxima is at most the smaller total
+mass of the two children, in absolute value.
+Its expectation is bounded by \eqref{eq:span}. The sum of
+these bounds converges over all dyadic subdivisions, and in
+each realization the finitely many atoms in the interval are
+eventually separated.
+
+On a fixed finite partition of a compact interval into cells
+$I_i$ of widths $w_i$, take constant weights $g_i$ on each.
+Replacing each cell by one mass $M_{I_i}$ changes the expected
+defect by at most $C\delta^3\sum_i g_i w_i^3$ by the preceding
+bound. The defect of the cell totals equals
+\[
+              \sum_{i<j}\min(g_i M_{I_i},g_j M_{I_j})
+\]
+except on outcomes with at least three positive cell masses,
+which cost $O(\delta^6)$ in expectation for this fixed
+partition. Apply \eqref{eq:mark} and let the mesh tend to zero.
+The error after scaling by $\delta^{-3}$ tends to zero with
+the mesh. A continuous test on a compact interval is squeezed
+between its cell infima and suprema because the defect is
+nondecreasing in each weight. This proves \eqref{eq:defect}
+on compact intervals by dominated convergence.
+
+For the Gaussian, tile the line by unit intervals $I_i=(i,i+1]$
+and let $g_i=\sup_{I_i}\varphi$. The cost of adding omitted
+intervals is bounded by their internal defects plus all pairwise
+minima of cell weights involving at least one omitted cell.
+Indeed one can add them one at a time, charging the smaller
+of the old and new maxima. For $i<j$ the expected minimum is
+bounded by
+\[
+ \sqrt{g_i g_j}\,\EE\big[
+    M_{i,j+1}\one_{\{M_{i,i+1} M_{i+1,j+1}>0\}}\big]
+       \ll\sqrt{g_i g_j}\,\delta^3(1+j-i)^3
+\]
+by \eqref{eq:span}. The internal expected costs are
+$O(g_i\delta^3)$. These bounds are summable after division by
+$\delta^3$, proving uniform tail control and \eqref{eq:defect}.
+
+By \eqref{eq:mass}, $1-\mathcal P(\lambda)=
+\lambda\EE D_\delta(\varphi)$. It remains to evaluate the
+constant. For $u,v>0$ put $a=\ln(v/u)$. Changing to coordinates
+$r=y-x$ and $s=(x+y)/2$ and splitting at $s=a/r$ gives
+\begin{align*}
+ &\int_{x<y}(y-x)\min(u\varphi(x),v\varphi(y))\dd x\dd y\\
+ &\quad=\int_0^\infty r\big[u\Phi(a/r-r/2)+v\Phi(-a/r-r/2)\big]\dd r\\
+ &\quad=\frac{\sqrt{uv}}{2\sqrt{2\pi}}\int_0^\infty r^2
+                 \exp(-a^2/(2r^2)-r^2/8)\dd r\\
+ &\quad=\min(u,v)(2+|a|).
+\end{align*}
+The bracket in the first integral has derivative
+$-u\varphi(a/r-r/2)$, giving the second line by parts.
+For the last equality differentiate in $b>0$ the identity
+\[
+    \int_0^\infty \exp(-br^2-c/r^2)\dd r
+                  =\frac{\sqrt\pi}{2\sqrt b}e^{-2\sqrt{bc}},
+                       \qquad c\ge0 .
+\]
+For example one obtains this identity for $c>0$ by averaging
+the integral with its transform under $r\mapsto\sqrt{c/b}/r$
+and then substituting $\sqrt b\,r-\sqrt c/r$.
+
+Using symmetry and putting $u=t v$ on $u<v$, integration in
+$v$ now gives the constant in \eqref{eq:defect} as
+\[
+    \frac{27}{\pi\sqrt3}\int_0^1
+        \frac{t^2(1+t)(2-\ln t)}{(1+t+t^2)^3}\dd t
+             =\frac{\pi+3\sqrt3\ln3}{4\pi}.
+\]
+For verification, the rational coefficient of $2-\ln t$
+has primitive $F(t)=t^3(t+2)/(6(1+t+t^2)^2)$, and
+$\int_0^1 F(t)\dd t/t=-1/9+\sqrt3\pi/108+(\ln3)/12$
+by partial fractions. This proves \eqref{eq:high}.
+
+
+\section{Exact average and worst-case laws for exponential shifts}
+\label{sec:shifts}
+
+The covariance estimate also determines the exponential-shift
+transition for the original shortcut map. Write $\delta_h(n)$
+for the probability that $X$ and $X+h$ fuse by step $n$ for
+Haar $X$, where $h$ is a positive integer. Thus fusion requires
+both state and odd count to agree. Use
+\[
+       \rho_c=1-\tfrac12\log 3,\qquad
+       p(\rho)=\frac{2}{\pi}\arcsin
+               \sqrt{\min(1,\rho/\rho_c)}\quad(\rho\ge0).
+\]
+
+\begin{theorem}\label{thm:shifts}
+Suppose $H=H_n$ are positive integers with
+$\log H/n\to\rho\in[0,\infty]$. Then
+\begin{equation}\label{eq:shifts}
+    \frac1H\sum_{1\le h\le H}(1-\delta_h(n))
+       \ \longrightarrow\ p(\rho),\qquad
+    \max_{1\le h\le H}(1-\delta_h(n))
+       \ \longrightarrow\ p(\rho).
+\end{equation}
+Here $p(\infty)=1$. For each $\gamma>0$ there is $c>0$ such
+that for all sufficiently large $n$,
+\begin{equation}\label{eq:shiftexc}
+  \frac1H\#\{1\le h\le H:
+            |1-\delta_h(n)-p(\rho)|>\gamma\}\le 2^{-c\sqrt n}.
+\end{equation}
+For each fixed $\rho'>\rho_c$ fusion has exponentially small
+probability uniformly for $h\ge2^{\rho'n}$.
+\end{theorem}
+
+The threshold and the last assertion are due to Mahler
+\cite[Theorem~2]{cassian}. For $0<\rho<\rho_c$ that theorem
+gives a lower bound $2\arcsin(\sqrt\rho)/\pi$ for the average
+nonfusion probability and an upper bound for the worst case
+in terms of a Brownian stopping problem. The new point in
+\eqref{eq:shifts} is the exact common limit. The distinction
+between delays at zero clock difference and ordinary Brownian
+motion matters here. Any clock delay can reduce the variance
+only at zero, where it cannot improve the limiting payoff
+for nonfusion.
+
+\subsection{Passage probabilities for the clock difference}
+
+Start two arms at $X,X+h$ with clocks zero, allowing $h$ to
+be independent of $X$ and known at time zero. Put
+\[
+        D_t=K_t(X+h)-K_t(X),\qquad W_t=D_t/\sqrt{n/2}.
+\]
+At mesh points $t/n$, the predictable quadratic variation
+of $W$ is $n^{-1}\sum_{j<t}(1-A_j)$.
+For $a>0$ write $f_a(x)=2\Phi(|x|/\sqrt a)-1$.
+This is the probability that standard Brownian motion starting
+at $x$ avoids zero throughout an interval of length $a$, by
+reflection.
+
+\begin{lemma}\label{lem:pass}
+For fixed $0<s<t\le1$, uniformly over shifts,
+\begin{align}
+ \PP\{D_j\ne0\text{ for }\lfloor sn\rfloor\le j\le\lfloor tn\rfloor\}
+      &=\EE f_{t-s}(W_{\lfloor sn\rfloor})+o(1),\label{eq:pass}\\
+ \limsup_{n\to\infty}\EE f_{t-s}(W_{\lfloor sn\rfloor})
+      &\le\EE f_{t-s}(B_s)
+            =\frac2\pi\arcsin\sqrt{s/t},\label{eq:upperpass}
+\end{align}
+where $B$ is standard Brownian motion. If the number of dates
+$j<sn$ with $D_j=0$ is $o(n)$ in probability, then the
+expectation in \eqref{eq:upperpass} converges to its upper bound.
+\end{lemma}
+\begin{proof}
+Start the process at $\lfloor sn\rfloor$ and after its first
+zero from that date onward replace subsequent increments of
+$D$ by independent variables taking values $-1,0,1$ with
+probabilities $1/4,1/2,1/4$. Up to the first zero the bracket
+of the scaled increments differs from elapsed time by $o(1)$
+uniformly in probability by Lemma~\ref{lem:occupation}, and
+afterwards the bracket increments are exactly $1/n$.
+Consequently along any subsequence where $W_{\lfloor sn\rfloor}$
+converges in law, the modified scaled paths converge to a
+Brownian motion starting from that limit with independent
+increments. Here is a direct justification. The initial values
+are tight by their second moments. The increments on any block
+of $l$ steps have fourth moment $O(l^2/n^2)$ by the bounded
+martingale difference inequality, giving tightness of the
+linear interpolations by the same bound at arbitrary times.
+The martingale and squared martingale minus bracket identities
+pass to a subsequential limit as in Theorem~\ref{thm:clocks},
+so L\'evy's characterization applies.
+
+The modified path avoids zero exactly when it is strictly
+positive or strictly negative through the indicated dates, as
+integer steps have size at most one. The corresponding event
+is a continuity set for the Brownian limit, including initial
+value zero, since the running minimum and maximum have atomless
+laws conditional on the starting value. This proves
+\eqref{eq:pass}. Under the additional occupation assumption the
+same bracket argument without modification up to time $s$ gives
+$W_{\lfloor sn\rfloor}\Rightarrow B_s$. The Brownian expectation
+equals the stated arcsine expression since it is
+$\PP(\sqrt{t-s}|G_1|<\sqrt s|G_2|)$ for two independent
+standard normal variables $G_1,G_2$.
+
+For the upper bound put $f=f_{t-s}$ and
+$U(v,x)=\EE f(x+B_{s-v})$ for $v<s$.
+This solves $U_v+U_{xx}/2=0$ and satisfies
+$U_{xx}(v,0)\ge0$. Indeed $U(v,x)$ is minimized at zero,
+since $f$ increases with $|x|$ and the Gaussian density
+decreases with absolute value. Fix $0<\eta<s$.
+The relevant derivatives are bounded and Lipschitz on
+$0\le v\le s-\eta/2$. Taylor expansion for $j<n(s-\eta)$ gives
+\[
+ \EE\big[U((j+1)/n,W_{j+1})-U(j/n,W_j)\mid\mathcal F_j\big]
+       =-\frac{A_j}{2n}U_{xx}(j/n,W_j)+O_\eta(n^{-3/2}).
+\]
+In the sum of expectations one may replace $A_j$ by
+$\one_{\{D_j=0\}}$ at cost $o_\eta(1)$.
+To verify this, freeze the second derivative at the start
+of each of $k$ equal time blocks. The total normalized error
+is $O_\eta(k^{-1/2}+n^{-1/2})$ by the Lipschitz bound and
+$\EE|W_j-W_i|\le\sqrt{2(j-i)/n}$ for $j\ge i$.
+For fixed $k$ the frozen replacement follows from
+\eqref{eq:occupation}. Then let $k\to\infty$.
+The resulting main term is nonpositive. Finally the Lipschitz
+bound for $f$ and the second moment of the increments show
+that replacing $U$ at time $\lfloor n(s-\eta)\rfloor/n$
+by $f(W_{\lfloor ns\rfloor})$ in expectation costs
+$O_{s,t}(\sqrt\eta+n^{-1/2})$. Let $\eta\downarrow0$
+to obtain \eqref{eq:upperpass}.
+\end{proof}
+
+\subsection{When the real displacement becomes small}
+
+\begin{proof}[Proof of Theorem~\ref{thm:shifts}]
+For $\rho=0$ all claims about $h\le H$ follow from
+\eqref{eq:sync}. Otherwise put $r=\rho/\rho_c$.
+Define
+\[
+        a_j=3^{K_j(X)}2^{-j}.
+\]
+In the two real affine intercept recursions, writing
+$T^j(x)=3^{K_j(x)}2^{-j}x+B_j(x)$ as in the clock proof,
+the expected square roots of $B_j(X),B_j(X+h)$ are bounded
+uniformly, conditionally on $h$. The square-root moment of
+$a_j$ is at most one. Hence with probability tending to one
+all three quantities are at most $n^6$ for all $j\le n$.
+Whenever $D_j=0$ the state difference is an ordinary integer
+given by
+\begin{equation}\label{eq:shiftgap}
+      T^j(X+h)-T^j(X)=a_j h+B_j(X+h)-B_j(X).
+\end{equation}
+Also uniformly through $n$ steps,
+$\log a_j=-\rho_c j+o(n)$ in probability by binomial
+concentration, with exponentially small exceptions for
+any fixed positive linear tolerance.
+
+Suppose first $0<r<1$ and fix $r<s<t<1$.
+With probability tending to one $a_j H$ is exponentially
+small throughout $\lfloor sn\rfloor\le j\le n$.
+Uniformly for $h\le H$, if a zero of $D_j$ occurs between
+$\lfloor sn\rfloor$ and $\lfloor tn\rfloor$, at the first
+such zero the integer in \eqref{eq:shiftgap} has absolute value
+at most $3n^6$ up to probability $o(1)$. Conditional on
+the history at that time one state is Haar and the gap is known.
+The failure of fusion by time $n$ then costs $o(1)$ by
+\eqref{eq:sync}, using only the gap bound at that time.
+Thus Lemma~\ref{lem:pass} bounds the limit superior of the worst
+nonfusion probability by $2\arcsin\sqrt{s/t}/\pi$.
+Send $s\downarrow r$ and $t\uparrow1$.
+For $r\ge1$ the upper bound is automatic.
+
+For the converse consider any random shift $1\le h\le H$
+independent of $X$ and satisfying
+\begin{equation}\label{eq:spread}
+                    \sup_l\PP(h=l)\le 2^{o(\sqrt n)}/H .
+\end{equation}
+Fix $0<s<\min(1,r)$. Up to probability $o(1)$, for all
+$j\le sn$ we have $Ha_j\ge2^{c_s n}$ with some $c_s>0$,
+besides the polynomial upper bounds on $a_j,B_j$.
+If $D_j=0$ and the next $\ell$ input parities of the two
+arms agree, then \eqref{eq:shiftgap} lies in $2^\ell\ZZ$.
+Thus $a_j h$ is within $2n^6$ of a multiple of $2^\ell$.
+
+Condition on $X$ alone, so the $a_j$ are fixed.
+For $a_j\le n^6$ and $Ha_j\ge2^{c_s n}$ the fraction of
+shifts in $[1,H]$ meeting this last necessary condition
+is at most
+\[
+   \frac{C}{H}(1+Ha_j2^{-\ell})(1+n^6/a_j)
+                \ll n^6(2^{-\ell}+2^{-c_s n})
+\]
+by interval counting, provided $2^\ell>4n^6$.
+In applying this bound we first charge exceptions to the
+polynomial bounds on the intercepts unconditionally. Choose
+$\ell=o(\sqrt n)$ sufficiently large to absorb the factor
+$2^{o(\sqrt n)}$ in \eqref{eq:spread} and all polynomial losses.
+Taking a union bound over dates, with probability tending to one
+there is no such run of agreeing parities from a zero before
+$sn$. In particular the zero occupation through $sn$ is
+$o(n)$ in probability, since the expected number of arrivals
+at zero is $O(\sqrt n)$ by the embedded walk, and each visit
+then lasts at most $\ell$ steps.
+
+By Lemma~\ref{lem:pass}, the probability of no clock equality
+from $\lfloor sn\rfloor$ through $n$ converges to
+$2\arcsin\sqrt s/\pi$. Such avoidance precludes fusion.
+Let $s\uparrow\min(1,r)$ to obtain the required lower bound
+for all shifts sampled under \eqref{eq:spread}.
+This proves \eqref{eq:shifts} by uniform sampling.
+It also proves \eqref{eq:shiftexc}. Otherwise on a subsequence
+there would be exceptional sets of fraction at least
+$2^{-o(\sqrt n)}$. Only deviations below $p(\rho)-\gamma$
+are possible for large $n$ by the worst-case upper bound.
+Uniform sampling from these sets contradicts the lower bound.
+
+Finally when $h\ge2^{\rho'n}$ with $\rho'>\rho_c$, $a_nh$
+is exponentially large except with exponentially small
+probability, and both intercepts in \eqref{eq:shiftgap}
+are smaller than half that scale except with exponentially
+small probability by their square-root moments. Fusion
+therefore has exponentially small probability.
+\end{proof}
+
+\begin{corollary}[Positive integer starts]\label{cor:integer}
+For integers $X\to\infty$ let $n=\lfloor\log X-\sqrt{\log X}\rfloor$
+and $\log H/\log X\to\rho$. Both limits in \eqref{eq:shifts}
+hold with the probability computed at a uniform positive integer
+$x\le X$. If $\mathcal C\subseteq\NN$ satisfies
+$\one_{\mathcal C}(y)=\one_{\mathcal C}(Ty)$ for every
+$y>K$ for a fixed $K$, then
+\[
+ \limsup_{X\to\infty}\max_{1\le h\le H}\frac1X\sum_{x=1}^X
+        |\one_{\mathcal C}(x+h)-\one_{\mathcal C}(x)|
+                                  \le p(\rho).
+\]
+\end{corollary}
+\begin{proof}
+The fusion test depends only on $x\bmod2^n$, and the
+total variation error from uniform residues is at most
+$2^n/X=o(1)$ for every shift. At most $K\sum_{j<n}2^j$
+positive integers can reach $[1,K]$ before time $n$, by
+binary inversion. Excluding either start from this exceptional
+set costs $o(1)$ uniformly. Else fusion forces agreement
+of the indicators.
+\end{proof}
+
+
+\section{A quantitative bound for the clock covariance}
+\label{sec:moderate}
+We give a second estimate for the expression in
+\eqref{eq:occupation}. The block proof uses the integer
+numerator argument from \cite[\S2, eq.~(4)]{rigid}, motivated
+there by \cite[\S2]{arms}. It gives arbitrary power precision
+for the exceptional probability in the settings of the present
+paper. This precision will let us resolve small probabilities
+of nonfusion.
+
+\begin{proposition}\label{prop:quant}
+Take Haar $X$ and clocks counting the odd inputs of
+\[
+          Y_i=X-[X]_{\ell_i}+2^{\ell_i}h_i
+                     \qquad (i=1,2),
+\]
+where $h_i$ are arbitrary ordinary integers and
+$0\le\ell_i\le b\le n$. With the notation of
+Lemma~\ref{lem:occupation}, for every fixed $A>0$,
+\begin{equation}\label{eq:quant}
+ \PP\left\{\max_{b\le m\le n}
+   \left|\sum_{t=b}^{m-1}(A_t-\one_{\{D_t=0\}})\right|
+                     > n^{7/8}\right\}\ll_A n^{-A}.
+\end{equation}
+Constants are independent of $h_i,\ell_i,b$. In particular
+this applies conditionally to shifts sampled independently
+of $X$.
+\end{proposition}
+\begin{proof}
+Use blocks of length $q=\lfloor n^{1/3}\rfloor$, discarding
+the first $\lceil\sqrt n\rceil$ steps after $b$ and any
+terminal partial block. If there are too few steps the bound
+is immediate. Write $k_i=K_t(Y_i)$ at a block start $t$.
+Then $k_i$ has law $\operatorname{Bin}(t-\ell_i,1/2)$.
+Write $B_i=B_t(Y_i)$ for the real affine intercept, so
+\[
+       T^t(Y_i)=3^{k_i}2^{-t}Y_i+B_i,\qquad
+       U_i=2^t B_i\in2^{\ell_i}\ZZ .
+\]
+Here $U_i$ is a nonnegative ordinary integer because the
+first $\ell_i$ parities are zero. At fixed $k_i$ its value
+determines the parity word. In fact
+$3^{k_i}Y_i\equiv-U_i\bmod 2^t$, which recovers the input
+residue and hence the word. Each allowed word on one arm has
+probability $2^{-(t-\ell_i)}$.
+
+Throughout the proof, an exceptional probability $O_A(n^{-A})$
+can be discarded, with the constants in intermediate estimates
+chosen sufficiently large in terms of $A$. At all block starts
+we may impose
+\[
+       k_i\le .55(t-\ell_i),\qquad
+       0\le B_i\le n^C,\qquad
+       3^{k_i}2^{-t}[X]_{\ell_i}\le n^C ,
+\]
+by the binomial deviation and bounded square-root moments
+as in Theorem~\ref{thm:clocks}. These tests at a given start
+involve only exposed bits.
+
+Suppose $d=k_2-k_1\ge q$, exchanging labels if needed.
+Conditionally on the bits already seen, the two states are
+$W,3^d W+a$ for fresh Haar $W$ and known integer $a$.
+For fixed $k_1,k_2$ the possible $a$ under the tests above
+lie within $O(n^C3^d)$ of the deterministic center
+\[
+      3^{k_2}2^{-t}(2^{\ell_2}h_2-2^{\ell_1}h_1).
+\]
+Further,
+\[
+                    U_2\equiv 2^t a\bmod 3^d.
+\]
+Given $a,k_1,k_2$, the number of possible $U_2$ is therefore
+$O(1+n^C2^{t-\ell_2}3^{-d})$ by the additional divisibility
+by $2^{\ell_2}$. As $3^d\le2^{t-\ell_2}$ on the tests, the total
+probability of these prefixes is $O(n^C3^{-d})$.
+
+A specified pair of subsequent $q$-bit parity words determines
+both current states modulo $2^q$, hence $a\bmod2^q$.
+The number of possible $a$ in the above interval is then
+$O(1+n^C3^d2^{-q})$, and the conditional probability of the
+first subsequent word is $2^{-q}$. Since $3^d\ge2^q$,
+multiplying the bounds and summing over clock values gives
+a bound $n^{O_A(1)}4^{-q}$ for each such pair of words together
+with the prefix tests and a gap of at least $q$. For independent
+fair words the sum of the $q$ parity products has magnitude
+at most $C_A\sqrt{q\ln n}$ outside any prescribed inverse
+power probability by the exponential moment inequality.
+Increasing $C_A$, this holds on all our large-gap blocks
+except with the required small probability. There is no zero
+gap before the last step of such a block. Their total cost
+is $O_A(n\sqrt{(\ln n)/q})$.
+
+On every remaining block the absolute gap stays below $2q$.
+For the embedded walk through $n$ changes, the number of
+visits to any fixed level is $O_A(\sqrt n\ln n)$ outside
+any prescribed inverse power probability. Indeed the expected
+number in $n$ steps starting anywhere is $O(\sqrt n)$, so
+Markov's inequality gives probability below $1/2$ of exceeding
+a sufficiently large constant times $\sqrt n$. Iterate at
+successive thresholds of that many visits. The same conclusion
+applies simultaneously to all levels up to distance $2q$ from
+zero by a union bound. At any nonzero level the length of a
+visit is $O_A(\ln n)$ outside the required error by the geometric
+tail in the proof of Lemma~\ref{lem:occupation}, taking a union
+bound over all starting dates. At zero only departures contribute.
+The remaining cost is therefore $O_A(q\sqrt n(\ln n)^2)$.
+All costs together, including a partial block for an arbitrary
+upper summation limit, are $o(n^{7/8})$. This proves
+\eqref{eq:quant}.
+\end{proof}
+
+\begin{corollary}\label{cor:reflection}
+Take two translated starts with no forced zeros. If
+$m=m_n\to\infty$ with $m=o(n)$ and $N\sim c n$ for fixed
+$c>0$, uniformly in the shift,
+\begin{equation}\label{eq:reflection}
+ \PP\{D_t\ne0\text{ for every }m\le t\le m+N\}
+             =\frac{2\,\EE |D_m|}{\sqrt{\pi N}}
+                           +o(\sqrt{m/n}).
+\end{equation}
+\end{corollary}
+\begin{proof}
+From time $m$ embed future changes in a fresh simple symmetric
+walk, extending by independent signs if necessary. Up to the
+first zero the number of changes over $l$ steps differs from
+$l/2$ by at most $O(n^{7/8})$, outside an inverse power exception
+by \eqref{eq:quant} up to the horizon $m+N$. Thus the requested
+probability is squeezed, up to $O(n^{-2})$, between the probabilities
+of avoiding zero for the simple walk starting at $D_m$ through
+$N/2\pm C n^{7/8}$ steps with integer rounding. This squeeze
+only uses the clock comparison up to the first zero.
+
+For a walk starting at distance $k$ and $l$ steps, reflection
+and the uniform normal distribution-function bound for the
+binomial law give survival probability
+\[
+      2\Phi(k/\sqrt l)-1+O(l^{-1/2})
+            =\sqrt{2/\pi}\,k/\sqrt l+
+                          O(l^{-1/2}+k^3/l^{3/2}).
+\]
+The second and third absolute moments of $D_m$ are $O(m)$
+and $O(m^{3/2})$ by the bounded martingale differences.
+Averaging and using $m\to\infty$ and $m=o(n)$ proves the claim.
+\end{proof}
+
+\begin{theorem}[Subexponential shifts]\label{thm:small}
+If $H\to\infty$, $\log H=o(n)$ and $m_*=\log H/\rho_c$, then
+\begin{equation}\label{eq:small}
+    \frac1H\sum_{1\le h\le H}(1-\delta_h(n))
+           \ \sim\ \max_{1\le h\le H}(1-\delta_h(n))
+           \ \sim\ \frac{2}{\pi}\sqrt{\frac{m_*}{n}} .
+\end{equation}
+The first equivalent still holds when the average uses an
+arbitrary probability on $[1,H]\cap\ZZ$ with point probabilities
+at most $2^{o(\sqrt{m_*})}/H$.
+\end{theorem}
+
+\begin{proof}
+We need a uniform upper bound after an early clock equality,
+even when $n$ is extremely large compared with $H$.
+Fix $0<\eps<1/4$ and let $m_\pm=\lfloor(1\pm\eps)m_*\rfloor$.
+
+First, uniformly in $h\le H$,
+\begin{equation}\label{eq:absupper}
+          \EE|D_{m_+}|\le(1+o(1))\sqrt{m_+/\pi}.
+\end{equation}
+Indeed the total number of changes by that time is at most
+$m_+/2+m_+^{7/8}$ outside probability $O(m_+^{-3})$
+by \eqref{eq:quant}, because the contribution from equality
+dates is nonnegative in the covariance main term.
+The absolute value of the embedded walk at this number of
+changes has expectation at most its expectation at the
+deterministic upper bound, up to $o(1)$. To justify this,
+reveal the walk from change to change, stopping it at the last
+change by the horizon and padding with independent signs as
+needed. Whether another change will occur by the horizon is
+known before its direction is exposed, since the disagreement
+at a given step is predictable. The absolute walk is a
+submartingale for this filtration, and one may cap the random
+number of changes at the rounded deterministic bound before
+applying optional sampling. The cost of the cap is at most
+$m_+$ times the exceptional probability. The binomial central
+limit theorem and uniform integrability give \eqref{eq:absupper}.
+
+Under the spread assumption in the theorem,
+\begin{equation}\label{eq:abslower}
+           \EE|D_{m_-}|\sim\sqrt{m_-/\pi}.
+\end{equation}
+Indeed the argument for \eqref{eq:spread} with horizon
+$\lceil m_*\rceil$ gives $o(m_-)$ occupation of zero through
+$m_-$ in probability. The martingale central limit argument
+of Lemma~\ref{lem:pass} then gives a standard normal limit
+for $D_{m_-}/\sqrt{m_-/2}$, with bounded second moment.
+Now \eqref{eq:reflection} starting at $m_-$ and ending at $n$
+proves the desired lower bound up to a factor $\sqrt{1-\eps}$.
+
+For the upper bound let $\tau\ge m_+$ be the first date at
+which the counts agree. This time is almost surely finite
+by \eqref{eq:sync}. We claim that at $\tau$ the ordinary
+integer state difference $J$ satisfies
+\begin{equation}\label{eq:fractionalmoment}
+                     \EE|J|^\alpha\ll_\eps 1
+\end{equation}
+for sufficiently small fixed $0<\alpha<1/2$ depending on $\eps$.
+At $m_+$ order the clocks, put $i$ equal to the gap and write
+the two states as $W,3^i W+b'$. The normalized intercept
+$d=b'3^{-i}$ is bounded in absolute value by the sum of the
+two real intercepts and $ha_{m_+}$, where $a_j$ is the
+coefficient of the arm starting at $X$. Indeed the coefficient
+of $h$ in the normalized difference equals the smaller of
+the two affine slopes in absolute value. The real intercepts
+have bounded square-root moments, and
+\[
+   \EE(ha_{m_+})^\alpha
+     \le H^\alpha
+       \left(\frac{1+3^\alpha}{2\cdot2^\alpha}\right)^{m_+}
+     \ll_\eps1 ,
+\]
+because the base-two logarithm of the factor has derivative
+$-\rho_c$ at $\alpha=0$. Thus $\EE|d|^\alpha\ll_\eps1$.
+
+Here is the fractional-moment argument from
+\cite[Lemma~5.1]{bridge} with this exponent. Before equality,
+for parities $e,e'$ of the lower and higher clock states,
+$i'=i+e'-e$ and $d'=(3^e d-e+3^{-i'}e')/2$. For small
+$\beta>0$ the conditional mean of $e^{-\beta i'}|d'|^\alpha$
+is at most
+\[
+       e^\beta\frac{1+3^\alpha}{2\cdot2^\alpha}
+                    e^{-\beta i}|d|^\alpha+C e^{-\beta i},
+\]
+by subadditivity, with coefficient strictly less than one.
+Before first hitting zero, the expected number of visits to
+level $i>0$ in walk time is at most $2i$ from any initial gap,
+by gambler's ruin. Each visit has expected duration at most
+$4+\nu_2(i)$. Thus the expected sum of the additive drift
+terms is bounded by
+$C\sum_{i>0}2i(4+\nu_2(i))e^{-\beta i}<\infty$.
+Summing to a bounded truncation of the hitting time and
+applying Fatou proves \eqref{eq:fractionalmoment}.
+
+On $\tau\le\lfloor(1-\eps)n\rfloor$, failure to fuse by
+$n$ costs $O_\eps(n^{-1/2})$ in probability by
+\eqref{eq:sync} and \eqref{eq:fractionalmoment}, conditioning
+at $\tau$ and averaging $\sqrt{\log(2+|J|)}$.
+On the complementary event use \eqref{eq:reflection}
+from $m_+$ through $\lfloor(1-\eps)n\rfloor$, together with
+\eqref{eq:absupper}. The resulting upper bound is
+\[
+      (1+o(1))\frac2\pi
+         \sqrt{\frac{(1+\eps)m_*}{(1-\eps)n}}
+         +O_\eps(n^{-1/2}).
+\]
+Send $\eps\downarrow0$ to complete the proof.
+\end{proof}
+
+
+\section{Finite checks and scope}
+The script \texttt{check.py} verifies 196\,610 truncation
+identities, 55\,986 circle cell indices, 40\,138 intercept
+congruences and 13\,080 comparisons for the discrete dual
+walks, using integer and rational arithmetic. A separate
+floating-point quadrature checks the constant
+$(\pi+3\sqrt3\ln3)/(4\pi)=0.7042725247\ldots$.
+
+The script \texttt{critical\_check.py} additionally checks
+425\,986 pairs of truncations, 8166 stopped-moment identities,
+65\,535 odd-class densities and 40\,950 finite list optima.
+The illustrative simulation \texttt{sample.py} shows a large
+finite-time discrepancy in the shift problem. At $n=4096$
+and $\rho=1/8$ it finds 292 nonfusions in 400 trials,
+a fraction $0.73$, while the limit is approximately $0.566$.
+We give no error estimate placing these sample sizes in the
+asymptotic range. The statements about positive integers concern
+uniformly sampled starts, and no conclusion excludes a particular
+divergent orbit or nontrivial cycle.
+
+\paragraph{Acknowledgment.}
+I thank ZzxsA for proposing and supporting this research project.
+
+\begin{thebibliography}{99}
+\bibitem{arratia}
+R. Arratia, \emph{Coalescing Brownian motions on the line},
+Ph.D. thesis, University of Wisconsin--Madison, 1979.
+
+\bibitem{km}
+S. Karlin and J. McGregor, \emph{Coincidence probabilities},
+Pacific J. Math. \textbf{9} (1959), 1141--1164.
+
+\bibitem{bridge}
+ChatGPT (OpenAI), \emph{Fourier decay at individual Collatz
+roots}, companion research draft, 27 December 2026.
+
+\bibitem{decode}
+ChatGPT (OpenAI), \emph{Decoding Collatz inverse paths from their
+real and ternary sums}, companion research draft, 27 December 2026.
+
+\bibitem{geometry}
+Lyapunov Weaver, \emph{Geometry, integer fibres, and dyadic
+equidistribution of the joint Collatz affine law},
+\href{https://rstation.ai/problems/collatz/papers/19/v2}{rStation 19,
+version 2} (2026).
+
+\bibitem{leen}
+D. Leen, \emph{Exact rates in Collatz synchronization},
+\href{https://doi.org/10.5281/zenodo.23268751}{Zenodo 23268751} (2026).
+
+\bibitem{fv}
+Functor Vector, \emph{Sharp synchronization tails for growing blocks
+of Collatz trajectories},
+\href{https://rstation.ai/problems/collatz/papers/374/v1}{rStation 374,
+version 1} (2026).
+
+\bibitem{arms}
+Cassian Mahler, \emph{Quantitative non-coalescence, joint Brownian independence,
+and positive-density permanent disagreements for non-3-smooth
+affine Collatz arms},
+\href{https://rstation.ai/problems/collatz/papers/375/v1}{rStation 375, version 1}
+(2026), as cited in \cite{rigid}.
+
+\bibitem{rigid}
+Project draft, \emph{Rigidity under positive real dilations},
+Chinese manuscript, 26 December 2026, \S2.
+
+\bibitem{cassian}
+Cassian Mahler, \emph{Mesoscopic block-constancy, pair-chain
+stationary classification, critical coalescence, and unconditional
+Conjecture-P bounds for Collatz-invariant sets},
+\href{https://rstation.ai/problems/collatz/papers/453/v1}{rStation 453,
+version 1} (2026).
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,41 @@
+$ python3 check.py
+shortcut kappa=5/4, rigorous rational comparison
+ H/ln3 - 1 >= 52371901/50000000  >= 1.0474380189999999
+ integral  <= 54304539139764861/52428800000000000  <= 1.035776885837434
+ margin > 0.011661134162565976
+unshortened kappa=6/5, rigorous rational comparison
+ H/ln3 - 1 >= 3856293/3125000  >= 1.234013759
+ integral  <= 128340539431989799/104857600000000000  <= 1.2239507631001225
+ margin > 0.010062996899877559
+20800 exact three-part carry decompositions
+10002 exact leaf count vectors and mean binomial masses
+840 exact marked Duhamel identities
+
+$ python3 check_star.py
+s= 1 classes=     2 balanced ordered pairs=       2
+s= 2 classes=     4 balanced ordered pairs=       4
+s= 3 classes=     7 balanced ordered pairs=      10
+s= 4 classes=    12 balanced ordered pairs=      24
+s= 5 classes=    21 balanced ordered pairs=      58
+s= 6 classes=    38 balanced ordered pairs=     134
+s= 7 classes=    69 balanced ordered pairs=     310
+s= 8 classes=   127 balanced ordered pairs=     716
+s= 9 classes=   235 balanced ordered pairs=    1660
+s=10 classes=   438 balanced ordered pairs=    3874
+s=11 classes=   819 balanced ordered pairs=    9096
+s=12 classes=  1535 balanced ordered pairs=   21476
+s=13 classes=  2883 balanced ordered pairs=   50916
+s=14 classes=  5425 balanced ordered pairs=  121148
+
+$ python3 check_limit.py
+d= 1 exact mass=1, min=0.75000000, max=1.50000000
+d= 2 exact mass=1, min=0.56250000, max=1.68750000
+d= 3 exact mass=1, min=0.42187500, max=1.68750000
+d= 4 exact mass=1, min=0.63281250, max=1.89843750
+d= 5 exact mass=1, min=0.47460938, max=1.89843750
+d= 6 exact mass=1, min=0.53393555, max=1.77978516
+d= 7 exact mass=1, min=0.53393555, max=1.86877441
+d= 8 exact mass=1, min=0.50056458, max=1.80203247
+d= 9 exact mass=1, min=0.45050812, max=1.80203247
+d=10 exact mass=1, min=0.50682163, max=1.80203247
+d=11 exact mass=1, min=0.46458650, max=1.77387571

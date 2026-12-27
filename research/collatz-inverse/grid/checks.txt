@@ -1,0 +1,9 @@
+$ python3 check.py
+residue_images 15240
+gap_totals 1022
+uniform_trits 586
+adaptive_crt 25
+terminal_shift 792
+folded_profile 584
+sparse_carries 19602
+bridge_flip 284

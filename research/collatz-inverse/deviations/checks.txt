@@ -1,0 +1,8 @@
+$ python3 check.py
+Forward cuts checked: 40960
+Restricted inverse gap identities: 278723
+Independent inverse reconstructions through time 18 : 27154
+Empty gap words in that range: 8928
+Nonempty (v,n,d,y) count cells: 24775
+Curvature tests: 26. Phase integral tests: 4.
+Tilted residue class and binomial comparisons: 167958

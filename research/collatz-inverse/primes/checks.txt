@@ -10,3 +10,14 @@ Merged conditional profiles: 48
 Uniform high-trit lifts: 20768
 Stopped prefix / signed convolution tests: 92
 Full word / gap identities: 126948
+
+$ python3 check_sieve.py
+Reflections: 16382
+Three-band Bonferroni comparisons: 10976
+Exact prefix and count distances: 90
+Parity prefixes on odd multiples: 1764
+
+$ python3 check_factors.py
+Doubling chain mark checks: 73728
+Labels after removing a large prime: 20182
+Selberg majorant checks: 1600

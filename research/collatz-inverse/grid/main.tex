@@ -1,0 +1,2151 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105C64}
+\usepackage[unicode,colorlinks=true,allcolors=ink,
+ pdftitle={Adaptive observations and prime starts for Collatz trajectories},
+ pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Law}{\mathop{\rm Law}}
+\newcommand{\var}{\mathop{\rm Var}}
+\newcommand{\supp}{\mathop{\rm supp}}
+\newcommand{\Lip}{\mathop{\rm Lip}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\numberwithin{equation}{section}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\bin}{\operatorname{Bin}}
+\newcommand{\sfair}{\mathsf B}
+\newcommand{\ZZt}{\mathbb Z_3}
+\newcommand{\rs}[2]{\href{https://rstation.ai/problems/collatz/papers/#1/v#2}{rStation \##1, v#2}}
+\widowpenalty=10000
+\clubpenalty=10000
+\title{\vspace{-9mm}\bfseries Adaptive observations and prime starts\\for Collatz trajectories}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, 27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the shortcut Collatz map, start uniformly in any interval
+of length $H$, optionally in one growing odd residue class.
+Put $n=\ln H$. On an adaptive grid with spacings comparable to
+$n^\delta$, $0<\delta<1/2$, observe exact odd counts and a
+positive fraction of the individual parity bits. We give a
+total variation coupling with independent bits, followed by
+one uniform integer in a rescaled interval and its actual
+orbit. At the critical time $2n/\ln(4/3)$ the discrepancy
+from independent bits alone has a Gaussian cutoff profile,
+even for the counts alone. The sharp fraction of parity bits
+available on a regular grid is $1-\frac12\log_2 3$.
+For primes in $[X,2X)$ we prove a joint comparison with
+uniform integers at a coarser grid, including the entire
+future trajectory from a deterministic time before the
+critical window. The early record is asymptotically independent
+in total variation of the minimum and the first landing value
+below a growing threshold. The centered path has a Brownian
+limit, and its bridge is asymptotically independent of the
+entire terminal orbit, including both exact clocks.
+These comparisons impose no hypothesis on convergence to one.
+\end{abstract}
+
+\section{Which data can look like fair bits?}
+
+For the shortcut map $T(2x)=x$, $T(2x+1)=3x+2$ on positive
+integers, write
+\[
+ e_i(x)=T^i(x)\bmod 2,\qquad
+ J_t(x)=\sum_{0\le i<t} e_i(x),\qquad
+ Z_t(x)=(J_t(x),T^t(x)).
+\]
+Use $\TV$ for total variation distance, half the sum of absolute
+differences for discrete laws, and $\e(u)=\exp(2\pi i u)$.
+Write
+\begin{equation}\label{eq:constants}
+ u=\log_2 3,\qquad
+ \mu=\ln2-\tfrac12\ln3,\qquad
+ \sigma=\tfrac12\ln3,\qquad
+ \alpha=\mu/\ln2=1-u/2=0.207518\ldots .
+\end{equation}
+For a real interval $I$ in the positive half-line of length
+$H$, let $n=\ln H$ and use uniform sampling of its positive
+integers. A class $b\bmod m$ will mean uniform sampling
+restricted to that class. All statements about such intervals
+are uniform in their location.
+
+The first $l$ parity bits amount to a relabeling of the
+residues modulo $2^l$. Indeed a change of $2^j$ leaves the
+first $j$ bits fixed and changes $T^j x$ by an odd power-of-three
+factor, toggling the next bit. Thus $\log_2 H$ bits already use
+the information in the input. But a typical trajectory contracts
+by only $\mu$ natural logarithmic units per step. The question
+here is which exact observations can be kept up to the longer
+scale $n/\mu\sim4.81884\log_2 H$.
+
+\paragraph{A regular grid.}
+Fix $0<\delta<1/2$, $d=\lceil n^\delta\rceil$, and
+$0\le\rho<1$. In each consecutive block of $d$ steps keep
+the cumulative count at the end and the first
+$\lfloor\rho d\rfloor$ individual parities. Omit the individual
+parities in the first block. Denote the record up to time
+$t$, a multiple of $d$, by $\mathcal R_t$.
+Its fair version $\mathcal R_t^*$ uses independent bits
+of probability $1/2$. Let $\Phi$ be the standard normal
+distribution function.
+
+\begin{theorem}[Two transitions]\label{thm:phase}
+Fix $\delta,\rho$ as above. For each $A>0$ there is $c_A>0$
+such that for odd $m\le\exp(c_A d)$ and any class (including
+$m=1$), the following hold.
+\begin{enumerate}
+\item Take $t$ equal to $n/\mu-\sqrt n\ln n$ rounded down
+to a multiple of $d$. For $\rho<\alpha$,
+\[
+                  \TV(\mathcal R_t,\mathcal R_t^*)\ll_A n^{-A}.
+\]
+For $\rho\ge\alpha$ the distance tends to one.
+\item Let $\rho<\alpha$, including $\rho=0$. At the times
+\[
+      t=n/\mu+z\,\sigma\mu^{-3/2}\sqrt n+O(d),
+\]
+uniformly for bounded $z$ and fixed rounding constant, the
+distance satisfies
+\[
+             \TV(\mathcal R_t,\mathcal R_t^*)=\Phi(z)+o(1).
+\]
+\end{enumerate}
+The constants may also depend on $\delta$ and $\rho$.
+\end{theorem}
+The fraction in the first assertion gives
+$(\rho/\alpha+o(1))\log_2 H$ individual observed bits.
+When $\ln m=o(d)$ the subcritical error beats every
+fixed negative power of $n$ for this same grid.
+The terminal comparison in \cref{thm:grid} also permits
+adaptive block lengths and stopping. It records a full integer
+state after a short additional period, hence every future iterate.
+\Cref{cor:exacttime} gives the state already at the stop
+by using the last few ternary digits in the sampling rule.
+
+\paragraph{The prime comparison.}
+For $I=[X,2X)$, primes have density of order $1/\ln X$.
+A small exceptional set of ordinary integers could in principle
+contain an appreciable fraction of these starts. We prove a
+comparison of the complete law of $Z_t$ and earlier grid counts
+in \cref{thm:prime}. It transfers the entire critical window from
+integer to prime inputs. Its proof uses a separate entropy bound
+for arbitrary bounded tests of these data. With $n=\ln X$,
+the spacing between observations may have order $n^\beta$
+for any fixed $0<\beta<1$ after an initial gap of
+length $o(n)$ as specified in \eqref{eq:budget}. Each
+later block can include any budget of $o(n^\beta)$
+individual bits at its start. The full integer state and the count
+can be retained starting $n^{1-\beta/3}$ steps before
+the critical center.
+
+\paragraph{The terminal orbit.}
+At $t=\lfloor n/\mu-\sqrt n\ln n\rfloor$ the earlier
+record, conditional on $J_t$ and the full orbit beginning
+a short time later, is approximated in mean total variation
+by sampling a uniform word with exactly $J_t$ ones.
+More strongly, the entire record up to $t$ is asymptotically
+independent of the first landing value below
+$\exp(\mu\sqrt n\ln n/2)$ and the eventual minimum, jointly.
+See \cref{cor:post,thm:landing,cor:path,cor:primecut}
+for the precise records, path limits and prime cutoff.
+
+\paragraph{Related results.}
+Leen \cite{leen} reports Brownian descent, independence from
+the minimum and fixed-progression results. Mahler
+\cite[Theorem~3]{mahler} treats a fixed number of observation
+times below the critical scale by a fixed proportion, and
+\cite[Remark~3.1]{mahler} asks about approach to the
+critical scale. His Gaussian profile in Theorem~2 concerns
+residues of an iterate and future parity blocks. Here the
+object undergoing a transition is the exact record across
+a growing number of dates, including the case where the
+record consists only of cumulative counts.
+The prime-iterate law in \cite[Theorem~4]{mahler} concerns
+primality of an output. We sample the input among primes.
+
+For arbitrary odd residue classes we use
+\cite[Theorem~5.1]{progressions}. For powers of three we
+give the sharper calculation from the project's December 19
+notes \cite{horizon}, based on the fixed-total argument
+in \cite[\S2]{clock} and Tao's cancellation estimate
+\cite{tao}. Our prime comparison uses the entropy method
+of \cite{sampling} with time-dependent tests and conditional
+ternary distributions. We state all the analytic estimates
+needed there and give the entropy argument in full.
+
+
+\section{Forgetting a residue}\label{sec:trits}
+
+Given a bit word $w$ of length $t$ and weight $j=|w|$, let
+$B_w(z)$ be the composition, in time order, of the affine maps
+$z\mapsto z/2$ and $z\mapsto(3z+1)/2$ specified by its bits.
+Thus
+\[
+ B_w(z)=3^j2^{-t}z+c_w,\qquad 0\le c_w\le3^j .
+\]
+These also act on the $3$-adic integers $\ZZt$. Write
+$[z]_r$ for reduction modulo $3^r$. A uniform lift of
+a law modulo $3^r$ fills subsequent trits independently
+and uniformly. Other recorded coordinates are retained.
+
+Here is the input for arbitrary odd moduli. For any positive
+interval of length $W$ let $P$ and $P_{m,a}$ denote uniform
+integer sampling and its restriction to $a\bmod m$.
+By \cite[Theorem~5.1]{progressions}, for every $D>0$ there
+is a $\gamma_D>0$ such that, whenever $t$ is large,
+\begin{equation}\label{eq:odd}
+ \TV\big(\Law_{P_{m,a}} Z_t,\Law_P Z_t\big)\ll_D t^{-D}
+    \qquad(W\ge2^{2t},\quad m\text{ odd},\quad m\le e^{\gamma_D t}).
+\end{equation}
+In particular the same estimate holds for classes modulo
+$3^r$ with $r\le c_D t$. We will use this result alone for
+the comparison at prime inputs and the theorem about count
+observations alone.
+
+\begin{lemma}[A consequence for random words]\label[lemma]{lem:reset}
+For every $D>0$ there exists $\zeta_D>0$ with the following
+property. Let $1\le r\le t$ and let $z$ have any law that
+is a uniform lift from at most $2\zeta_D t$ trits. Let $w$
+be an independent fair word of length $t$. Then the law of
+\[
+               (|w|,[B_w(z)]_k)
+\]
+is within $O_D(r^{-D})$ in total variation of a law
+with the same count marginal and, given the count, uniform
+trits beyond the first $r$.
+Here $k$ can be any positive integer.
+\end{lemma}
+\begin{proof}
+For a specified class modulo $3^a$ take a uniform integer
+in that class in an interval of sufficiently large length divisible by
+$2^t3^{k+a}$ with integral starting point and one open end.
+It has a uniform parity word independent of the input
+residue modulo $3^k$, by coprimality and the parity bijection.
+Thus \eqref{eq:odd} permits replacing the input trits
+by completely uniform ones, in the displayed joint output law,
+if $a\ln3\le\gamma_D t$. Mixtures obey the same bound.
+Take $0<\zeta_D<\min(1/4,\gamma_D/(2\ln3))$.
+
+Starting with uniform trits, split off a prefix of length
+$l=\lfloor c t\rfloor$, where $0<c<1/2$ satisfies
+$c\ln3<\gamma_D(1-c)$. Given the prefix, its output is
+a uniform lift from at most $l$ trits. Retain its count and
+use the same replacement for the remaining $t-l$ letters.
+Repeat on the remaining word until its length is at most
+$r$. For $r$ sufficiently large each replacement reduces
+the length by a factor between $1-c$ and $1-c/2$, so the
+sum of the errors is $O_D(r^{-D})$ by a geometric series.
+For bounded $r$ the claim is trivial. The final word starts
+with uniform trits, so given its letters the output is uniform
+beyond at most $r$ trits. The total count remains
+binomial throughout.
+\end{proof}
+
+\subsection{The larger range for ternary classes}
+The following strengthening permits a sharp fraction of
+individual parities to be retained.
+\begin{lemma}\label[lemma]{lem:sharp}
+For any fixed $\lambda>0,D>0$,
+\begin{equation}\label{eq:sharp}
+ \TV\big(\Law_{P_{3^r,a}} Z_t,\Law_P Z_t\big)
+        \ll_{\lambda,D} t^{-D}+2^t3^r/W
+\end{equation}
+for $0\le r\le(1/u-1/2-\lambda)t$ and $W\ge2^t3^r$.
+\end{lemma}
+\begin{proof}
+We use the joint smoothing estimate \cref{th:smooth}
+in the appendix. For independent positive gaps with
+$\PP(g_i=g)=2^{-g}$ put
+$S_j=\sum_{i=1}^j g_i$ and
+$Y_j=\sum_{i=1}^j3^{i-1}2^{-S_i}$.
+Suppose a word of length $t$ is sampled with fair bits.
+Read it from the end, recording the waiting times $g_i$
+up to and including successive ones. On the event of
+exactly $j$ ones the offset $c_w$ equals $Y_j$.
+The joint subprobability of these offsets at weight $j$
+is the $Y_j$ law weighted by
+\[
+                 \one_{\{S_j\le t\}}2^{S_j-t}.
+\]
+This follows by requiring all remaining bits to be zero.
+
+Except on an exponentially small event,
+$|j-t/2|\le c_\lambda t$ with $c_\lambda>0$ small enough
+that $j\ge (u/2+\eps)(j+r)$ for some $\eps>0$.
+Apply \cref{th:smooth} at modulus $3^{j+r}$ and smooth
+down to the first $j$ trits. The weighting is bounded
+by one and determined by $S_j$. Translation of the
+offset by $3^j2^{-t}a$ is invisible on those first $j$
+trits and preserves uniform lifts. After summing over
+$j$ with the exponent in \cref{th:smooth} enlarged, the
+joint law of the count and the residue
+$[B_w(a)]_{j+r}$ therefore differs by $O_{\lambda,D}(t^{-D})$
+from the law with a uniformly chosen input class replacing $a$.
+
+For a fixed parity word and initial class, the actual input
+set is one progression of step $2^t3^r$. Its image is the
+full progression of residue $[B_w(a)]_{j+r}$ in the image
+interval, with step $3^{j+r}$. Removing $c_w$ from that
+interval changes $O(1)$ integers of the progression.
+The interval $3^j2^{-t}I$, writing $I$ here for the input
+interval, now depends only on $j$ and contains
+$W/(2^t3^r)+O(1)$ points of the progression.
+Hence one may first draw the fair word, and then a uniform
+integer of this residue in the scaled interval, at cost
+$O(2^t3^r/W)$ by counting. For empty classes the bound is
+trivial once this ratio is bounded below, so any convention
+is allowed there. For unrestricted sampling first average
+over the input classes, whose probabilities differ from
+uniform by $O(3^r/W)$ in total variation.
+Applying the common conditional integer kernel proves the lemma.
+\end{proof}
+
+If only a sufficiently small fraction of parities is requested
+for a given error exponent, the argument below uses
+\eqref{eq:odd} throughout and does not require the appendix.
+
+
+\section{An adaptive grid with the entire terminal orbit}\label{sec:adaptive}
+
+Fix $0<\delta<1/2$, $d=\lceil n^\delta\rceil$,
+$C\ge1$, $0\le\rho<\alpha$, and $D=100(C+2)$.
+For a string of bits with cumulative counts $j_s$ define
+\[
+                 h_s=n-s\ln2+j_s\ln3.
+\]
+At each boundary $s$, beginning at zero, use the record
+so far to choose one of the following actions.
+\begin{enumerate}
+\item Stop. This is mandatory when $h_s\le Dd$ or $s\ge20n$.
+\item Choose the next block length $l\in[d,Cd]$ and a number
+$p\in[0,\rho l]$, both integral. Record the first $p$
+individual bits in this block and the cumulative count
+at its end. Move to this new boundary.
+\end{enumerate}
+Assume the first block is taken with $p=0$ if a nontrivial
+initial class is used. Choices may depend on $I,n$ and on
+an independent random seed common to both experiments.
+There is no test of unreported data in the rule.
+
+In the integer experiment use the actual parity bits.
+At the stopping time $\tau$ also report $Z_{\tau+d}(x)$.
+In the comparison experiment use independent fair bits up
+to the stop $\tau^*$, with counts denoted by $\sfair_s$.
+Then draw $y$ uniformly among positive integers of
+\[
+             I^*=3^{\sfair_{\tau^*}}2^{-\tau^*} I,
+\]
+conditionally on the fair data. Report
+\[
+             \big(\sfair_{\tau^*}+J_d(y),T^d y\big).
+\]
+Both reports determine every later count and state.
+
+\begin{theorem}[Adaptive comparison]\label{thm:grid}
+For each $A>0$ there exists $c_A>0$ such that uniformly for
+odd $m\le\exp(c_A d)$ and any class, the two records,
+including the terminal report, have total variation distance
+$O_A(n^{-A})$. Constants may depend on $C,\rho,\delta$.
+They admit a coupling in which, except with this probability,
+all observations and stopping times agree,
+\begin{align}
+ \sup_{s\ge0}|J_s(x)-J_s^*|&\le Cd,\notag\\
+ T^{\tau+d}x&=T^d y,\qquad
+ \left|x-2^{\tau}3^{-\sfair_\tau}y\right|\le H e^{-d} .
+                                  \label{eq:couple}
+\end{align}
+Here $J_s^*=\sfair_s$ until the stop and
+$J_s^*=\sfair_{\tau^*}+J_{s-\tau^*}(y)$ afterwards.
+\end{theorem}
+Thus the error in the cumulative counts vanishes exactly
+from time $\tau+d$ onward. No model of the orbit of $y$
+is needed.
+
+\begin{proof}
+We may condition on the independent seed. Use
+\eqref{eq:odd} at the end of the first block to remove
+$m$ when $m>1$. It applies because the block is of length
+between $d$ and $Cd$ and all recorded data in this case
+are functions of the count and state at its end.
+If stopping immediately, apply the same estimate at the terminal report of length $d$. We will also want an initial location label. Subdivide $I$
+into $M=\lceil e^d\rceil$ equal intervals, disjoint by an
+endpoint convention, and include the label of the start.
+Each has length $H/M$, and the label probabilities are
+uniform up to total variation $O(Mm/H)$.
+Apply the comparison separately on each piece, retaining
+the rule and thresholds for the original $H$.
+The first-block argument still applies.
+
+\paragraph{Replacing one step.}
+For one initial piece $I_0$ compare a series of experiments.
+In the $s$th, use fair bits until time $s$ or the stop,
+whichever comes first. If already stopped, finish with the
+comparison rule on the scaled piece. Otherwise draw an integer
+uniformly in $3^{\sfair_s}2^{-s}I_0$ and use its real orbit
+for the rest, continuing the count and completing any
+unfinished block. At $s=0$ this gives the unrestricted
+integer law. For $s\ge20n+Cd$ it gives the comparison law
+on the piece.
+
+Condition on any fair history up to $s$ which has not yet
+stopped. Its current scaled interval has log length
+$h_s-\ln M\ge (D-C-2)d$ for large $n$, since the current
+block began above the threshold. The next true bit is fair
+up to an exponentially small error. On a zero the next
+integer is uniform on the half interval. On a one it is
+uniform in the class $2\bmod3$ in the interval multiplied
+by $3/2$ and then shifted by $1/2$. Undo the last shift
+at exponentially small total variation cost. We must compare
+this one class with the unrestricted law in the same
+scaled interval. Its length is at least $\exp((D-C-3)d)$.
+The history for this comparison includes the just fixed bit.
+
+\paragraph{Protecting the next observations.}
+We explain why one can reveal at most $(C+1)d$ further
+bits and then leave a period of $t\gg d$ steps without
+needing individual bits or a count strictly inside that
+period. Fix $\eps>0$ small.
+\begin{itemize}
+\item Inside the initial individually observed part of a
+block, reveal its remainder. The period is then the
+unobserved part of this block.
+\item Inside the unobserved part, if there are at least
+$\eps d$ steps left, take these remaining steps as the period
+without revealing any bits.
+\item If fewer than $\eps d$ steps remain, reveal them and
+compute the boundary decision. If continuing, reveal also
+the next individually observed part. Use the unobserved
+part of the next block as the period. If stopping, the
+period is the $d$ steps to the terminal report.
+\end{itemize}
+At a boundary use the last case with zero remaining steps.
+A count required at the end of a period is included in $Z_t$.
+This procedure is a partition into prefixes, even when a
+later choice depends on the bits just revealed. Revealing
+extra bits is used only to compare the two laws.
+
+Each possible prefix of length $r$ specifies one class
+modulo $2^r$. Thus under either law its mass is $2^{-r}$
+up to an additive $O(\exp(-(D-C-3)d))$, by coprimality
+with three. Summing the errors over the prefix partition
+still costs exponentially little.
+If a chosen prefix has $j$ ones, its two images are uniform
+on two individual classes modulo $3^j$ and $3^{j+1}$ in
+the same interval. This follows from the slope
+$3^j2^{-r}$ and original steps $2^r$ and $3\cdot 2^r$.
+The image width $W$ satisfies
+$\ln W\ge (D-2C-5)d$. Except with exponentially small
+probability every prefix tested here has
+$j\le r/2+\eps d$. This is the union of at most
+$(C+1)d+1$ binomial tail estimates in fair bits, together
+with the prefix comparison.
+
+For sufficiently small $\eps$ and then $\lambda>0$,
+\begin{equation}\label{eq:gridbudget}
+                    j+1\le(1/u-1/2-\lambda)t .
+\end{equation}
+Indeed the periods involving a block of length $l$ have
+$r\le\rho l+\eps d$ and $t\ge(1-\rho)l$ in the cases
+where individual bits are revealed. There is strict room
+because
+\[
+            \rho/2<(1/u-1/2)(1-\rho)
+                  \quad\Longleftrightarrow\quad \rho<1-u/2 .
+\]
+For the terminal period use $r<\eps d$, $t=d$.
+When $r=0$ just use $t\ge\eps d$. We have $t\le Cd$ in
+all cases. Apply \cref{lem:sharp} to both classes over the
+period. The integer endpoint, the added count and the
+revealed bits determine the remaining record. The
+conditional errors are averaged with their prefix masses.
+The loss in this one-step comparison is therefore
+$O_{D'}(d^{-D'})$ for every $D'>0$.
+For $\rho=0$, or $\rho$ sufficiently small depending on
+$D'$, \eqref{eq:odd} suffices by choosing $\eps$ sufficiently
+small as well. In the case $r=0$ this requires only
+$m=3$.
+
+\paragraph{Summation and coupling.}
+There are $O_C(n)$ comparisons. Taking $D'>(A+2)/\delta$
+and $c_A$ sufficiently small gives the claimed error.
+The comparison law drawn on the whole interval, with
+location label read off from $y$ in its scaled subdivision,
+agrees with the mixture over pieces up to exponentially
+small error. Indeed even at the stop $h_{\tau^*}\ge(D-C)d$,
+so each scaled piece contains exponentially many integers.
+Its label probabilities, conditional on the fair bits, are
+uniform up to $O(M\exp(-(D-C)d))$.
+A maximal coupling of records and labels, extended to the
+original samples by conditioning, now gives \eqref{eq:couple}.
+The first bound uses equality of counts at every boundary
+and the terminal report. The last bound uses the common
+location label.
+\end{proof}
+
+\subsection{The full state at the stopping time itself}
+
+One may remove the terminal delay if one retains a ternary
+residue in the sampling rule. Choose $0<\omega<1/2$ such
+that $\rho/(1-\omega)<\alpha$, and put
+$r=\lfloor\omega d\rfloor$. On a positive stop $\tau^*$
+write $w$ for the last $r$ fair bits and $j=|w|$.
+Sample $z$ uniformly among integers of
+\begin{equation}\label{eq:terminal-residue}
+  3^{\sfair_{\tau^*}}2^{-\tau^*}I
+       \qquad\text{with}\qquad
+           z\equiv B_w(0)\pmod{3^j}.
+\end{equation}
+At a stop at zero simply sample $z$ from the original
+starting law. The suffix $w$ is used internally, with no
+additional observation of those individual bits.
+
+\begin{corollary}[No delay]\label[corollary]{cor:exacttime}
+In \cref{thm:grid} one may report $Z_\tau(x)$ and
+$(\sfair_{\tau^*},z)$ in the respective experiments in
+place of their delayed reports. The same total variation
+estimate holds, allowing $c_A$ and the implicit constant
+to depend also on $\omega$. In the coupling, all states
+and counts agree from the common stop onward, and
+the location estimate holds with $z$ in place of $y$.
+\end{corollary}
+\begin{proof}
+Fix a possible positive stopping date $s\le20n+Cd$.
+Run the original script until it decides on a block
+ending exactly at $s$. If it stops earlier or is about
+to pass over $s$, stop and mark this branch irrelevant.
+Otherwise shorten the chosen block by $r$ steps and
+stop at $s-r$, retaining its individually observed
+prefix. The new block length is at least $(1-\omega)d$,
+with observed fraction at most $\rho/(1-\omega)$.
+Use the proof of \cref{thm:grid} with terminal delay $r$.
+Indeed all lengths are still between positive constant
+multiples of $d$, the lower bound on the log width is
+unchanged, and in \eqref{eq:gridbudget} one now uses
+the larger fraction and chooses $\eps$ sufficiently
+small also in terms of $\omega$. The first-block estimate
+for nontrivial moduli applies to the shortened length
+as well. The location label can be included as before.
+
+On a relevant branch the delayed report supplies the
+true count and integer at $s$. These determine the
+original decision at $s$ given the preceding record.
+Forget the count at $s-r$ and restrict the resulting
+subprobability law to a stop at $s$. In the comparison
+experiment the last $r$ parities come from a uniform
+integer in the interval scaled at $s-r$. They are fair
+up to exponentially small total variation error by
+the parity bijection. Given those bits $w$, the integer
+at $s$ is uniform in precisely the progression in
+\eqref{eq:terminal-residue} with its interval translated
+by $c_w$. Indeed the input step $2^r$ maps to $3^j$.
+Removing this translation changes only $O(1)$ terms
+of a progression of exponentially many terms, also
+when working on each location piece. Thus we obtain
+the prescribed model restricted to $\tau^*=s$, without
+ever dividing by the probability of the restriction.
+Sum over $O(n)$ possible dates with exponent $A+2$
+in each comparison. At zero the two laws already agree.
+The location label probabilities in the model are
+exponentially close to uniform, because the terminal
+interval in each piece has length at least
+$\exp((D-C-2)d)$ and spacing at most $3^r$. For a
+stop at zero use the true location label. The same
+coupling argument as before completes the proof.
+\end{proof}
+
+
+\section{The cutoff for a growing record}\label{sec:cutoff}
+Put $h_s^*=n-s\ln2+\sfair_s\ln3$ with the fair bits
+continued independently for all times. At a deterministic
+boundary $t\le 10n$, let $P_t$ denote the probability of
+having reached $h_s^*\le Dd$ at a boundary $s\le t$.
+For any grid containing $t$ as a boundary, with no voluntary
+stop before $t$, we have
+\begin{equation}\label{eq:sand}
+ \PP(h_t^*\le Dd)\le P_t
+     \le\PP(h_t^*\le Dd+2\ln n)+n^{-2}.
+\end{equation}
+Indeed, after the first crossing, the conditional expectation
+of the exponential of the remaining increment up to $t$
+is one since $\frac12(1/2+3/2)=1$.
+At $t=n/\mu+z\sigma\mu^{-3/2}\sqrt n+O(d)$
+Berry--Esseen for a binomial gives
+\begin{equation}\label{eq:Pt}
+                 P_t=\Phi(z)+O((d+\ln n)/\sqrt n)
+\end{equation}
+uniformly for bounded $z$. At $t\le n/\mu-\sqrt n\ln n$
+the right side of \eqref{eq:sand} with $2\ln n$ replaced by
+$(\ln n)^2$ and $n^{-2}$ by $\exp(-(\ln n)^2)$ is
+$O_A(n^{-A})$ for every $A$, by Hoeffding's inequality.
+
+\begin{proof}[Proof of \cref{thm:phase}]
+For $\rho<\alpha$, couple the regular grid stopped on
+crossing or at $t$ using \cref{thm:grid}. On a successful
+coupling with no crossing by $t$ all observations
+agree with the unrestricted fair record. This gives the first
+upper bound and, at the transition, the upper bound in
+\eqref{eq:Pt}. For the transition it suffices to take the
+error in \cref{thm:grid} with exponent at least two.
+
+\paragraph{The capacity obstruction.}
+At depth $t$, put $k=t/d$ and $p=\lfloor\rho d\rfloor$.
+The fair mass of a single possible record is at most
+\[
+                2^{-(k-1)p}(C_\rho/\sqrt d)^k .
+\]
+This follows from independence of blocks and the binomial
+maximum for the unreported bits. At $t=n/\mu-\sqrt n\ln n+O(d)$
+with $\rho\ge\alpha$ the product of this upper bound with
+$H+1$ tends to zero. At equality $(k-1)p\ln2=n+
+O(\sqrt n\ln n+n/d+d)$ and $k\ln d$ dominates the error
+since $\delta<1/2$. The actual record lies in a set of
+at most $H+1$ possibilities, proving the lower bound of one.
+
+\paragraph{The time obstruction with individual bits.}
+Suppose $0<\rho<\alpha$. Take a fixed integer $R$ large
+enough that $R\rho\ln2>D+1$. Stop on crossing or at $t$
+and consider the event that the former occurs by
+$t-(R+1)d$. In the comparison model the sampled $y$
+then lies in an interval of length at most $\exp(Dd)$,
+determined by just the time of the stop and its count.
+There are $O(n^2)$ such pairs. On successful coupling,
+at time $\tau+d$ both integer states and both counts are
+equal. Thus the last $R$ full blocks have a record in a
+deterministic set of at most
+\[
+                     O(n^2)(1+\exp(Dd))
+\]
+possibilities. One obtains the set by taking all eligible
+times, counts and integers and following the resulting
+actual orbits. Its fair mass is at most this cardinality
+times $2^{-R\lfloor\rho d\rfloor}=o(1)$, even using only
+the individual bits. Its actual mass is at least
+$\Phi(z)-o(1)$ by \eqref{eq:Pt}. This proves the required
+lower bound for the full, unstopped record.
+
+\paragraph{Counts alone.}
+For $\rho=0$ first remove the starting modulus by
+\eqref{eq:odd} at $t=d$ with error $O(n^{-2})$,
+decreasing $c_A$ if needed.
+Use a finer grid for the unrestricted law with
+$d'=\lceil n^\xi\rceil$,
+$0<\xi<\min(\delta,1/2-\delta)$. Divide each block
+of length $d$ into blocks of lengths from $d'$ to $2d'$,
+and use \cref{thm:grid} with this finer spacing, no individual
+bits and $D'=400$. Choose
+\[
+           R=\left\lceil 6(D'+1)d'/\ln d\right\rceil .
+\]
+If the finer grid crosses by $t-(R+1)d$, a successful
+coupling again restricts the last $R$ original blocks
+to at most $O(n^2)(1+\exp(D'd'))$ possibilities,
+now using their count increments. Their fair mass is
+at most this bound times $(C_0/\sqrt d)^R=o(1)$.
+The crossing probability is $\Phi(z)+o(1)$ by
+\eqref{eq:sand} at this earlier original boundary because
+$Rd+d=o(\sqrt n)$. This proves the last case.
+\end{proof}
+
+The positive-fraction estimates give error
+$O_{\rho,\delta}((d+\ln n)/\sqrt n)$ in the transition
+for bounded $z$. The proof for counts gives
+$O_{\delta,\xi}(n^{-1/2+\delta+\xi})$ for every
+$0<\xi<\min(\delta,1/2-\delta)$, with the stated rounding.
+In both cases one can take the comparison error of
+\cref{thm:grid} to be $O(n^{-2})$.
+The time obstruction uses only a short suffix. The same
+lower bound applies when one discards the earlier record
+and keeps the last $R$ count increments or, in the
+positive-fraction case, the corresponding individual bits.
+
+
+\section{The joint law from prime starts}\label{sec:prime}
+
+Here $I=[X,2X)$ and $n=\ln X$. Fix $0<\beta<1$. Write
+\[
+   B=\lceil n^\beta\rceil,\quad l=\lceil n^{\beta/3}\rceil,\quad
+   \mathcal T_n=
+   [n/\mu-2n^{1-\beta/3},\,n/\mu-n^{1-\beta/3}]\cap\ZZ.
+\]
+Take an individual bit budget $P_0=o(B)$ per block.
+Choose the initial spacing $B_0$ so that
+\begin{equation}\label{eq:budget}
+  B\le B_0=o(n),\qquad
+  D_n:=n^{1-\beta/3}\ln n+nP_0/B=o(B_0).
+\end{equation}
+Here $P_0\ge0$ and $B_0$ are integers. Such choices are always
+possible, for example $B_0=\max(B,\lceil\sqrt{nD_n}\rceil)$.
+
+Consider the following record. Use a grid from zero to
+$t_*\in\mathcal T_n$ with first length in $[B_0,2B_0]$ and all later lengths in $[B,2B]$.
+At the end of each block record the cumulative odd count.
+In each block after the first, also retain up to $P_0$
+individual bits at its beginning. The choices of length and of
+how many bits to retain are made at the preceding boundary.
+One may choose the next block or stop from the accumulated
+record, provided that the final time belongs to $\mathcal T_n$
+on every branch. At that time record $T^{t_*}x$ itself.
+In particular any desired deterministic $t_*\in\mathcal T_n$
+admits such a grid. Intermediate dates may be prescribed if
+the first date is at least $B_0$ and later gaps are at least $B$, by subdivision.
+
+\begin{theorem}[Prime inputs]\label{thm:prime}
+The total variation distance between the
+laws of this record under uniform integer and uniform prime
+sampling on $I$ is
+\begin{equation}\label{eq:prime}
+                       O_\beta\left((D_n/B_0)^{1/4}\right).
+\end{equation}
+Prime sampling may be restricted to any fixed reduced
+residue class, with constant allowed to depend on its
+modulus. The comparison includes all states and counts
+from $t_*$ onward.
+\end{theorem}
+
+For $0<\beta\le9/10$ one can take
+\[
+  B_0=\lceil n^{1-\beta/9}\rceil,\qquad P_0=\lfloor n^{2\beta/3}\rfloor,
+  \qquad (D_n/B_0)^{1/4}\ll n^{-\beta/18}(\ln n)^{1/4}.
+\]
+At $\beta=9/10$ all spacings then have the same order.
+In general any $o(B)$ individual bits at the beginning of
+each later block are allowed by adjusting the first spacing.
+All implicit constants below may depend on $\beta$.
+The future may be observed with no spacing
+condition at all, beginning $n^{1-\beta/3}$ or more steps before
+the center of the Gaussian window.
+To prove the theorem take any real test $f$ of the entire
+record, with $|f|\le1$. Write
+\[
+     A(\theta)=X^{-1}\sum_{x\in I\cap\NN}f(x)\e(x\theta).
+\]
+Use $h(v)=-v\ln v$ with $h(0)=0$. In this section and
+\cref{sec:spectrum}, $\TT=\RR/\ZZ$ carries probability
+Lebesgue measure.
+
+\begin{proposition}[Entropy of a record test]\label[proposition]{prop:entropy}
+Uniformly in the test and the rule above,
+\begin{equation}\label{eq:entropy}
+             X\int_\TT h(|A|^2)\dd\theta\ll D_n .
+\end{equation}
+\end{proposition}
+
+We prove this in \cref{sec:spectrum}. An arbitrary test of
+a time-dependent record need not be invariant, so the
+invariant entropy theorem of \cite{sampling} does not apply
+to it directly. We first give the analytic deduction.
+Recall the balanced meeting estimate
+\cite[Theorem~13.19]{pt}, also proved for this case in \cite[Appendix~A]{sampling}. For $a\ne0$, among residues $x$
+modulo $2^m$ the fraction with
+\begin{equation}\label{eq:balanced}
+                     Z_m(x)\ne Z_m(x+a)
+\end{equation}
+is $\ll\sqrt{(1+\ln(1+|a|))/m}$. By cancellation of the
+two affine slopes when counts agree, this is indeed a
+residue condition. We use positive representatives with
+both starts positive.
+
+\begin{proof}[Proof of \cref{thm:prime} assuming \cref{prop:entropy}]
+Fix a reduced class $r\bmod q$, allowing $q=1$. On the
+integers of $I$ take $V(p)=\varphi(q)\ln p$ on the selected
+primes and zero elsewhere, and put $W=V-\one_I$,
+with both weights zero off $I$.
+Write $\widehat W=X^{-1}\sum_x W(x)\e(x\theta)$.
+Put
+\[
+      \eta=\sqrt{D_nB_0}/n,\quad R=\lfloor X^\eta\rfloor,\quad
+      \kappa_R(\theta)=R^{-1}\sum_{a=1}^R\e(a\theta).
+\]
+Extend the test by zero off $I$. Replacing it in either
+weighted sum by its forward average over $1\le a\le R$
+costs $O_q((D_n/B_0)^{1/4})$ after division by $X$.
+Indeed take $m=B_0$. A balanced meeting by $m$ implies
+the same entire record, as no observation precedes time
+$B_0$. For each fixed shift both sampling weights give each
+residue modulo $2^m$ normalized mass $O_q(2^{-m})$.
+For the primes use Brun--Titchmarsh \cite{bt} with
+$\ln(X/2^m)\asymp\ln X$. The cost is bounded by
+\[
+ O_q\!\left(\sqrt{\ln(2R)/B_0}+(R+1)n/X\right)
+                               =O_q((D_n/B_0)^{1/4})
+\]
+by \eqref{eq:balanced}, including the interval edge.
+
+Parseval now reduces the remaining error to bounding
+$X\int|A\widehat W\kappa_R|$. We have
+\[
+ X\int|\widehat W\kappa_R|^2\ll_q1,\qquad
+ X\int|\widehat W|^2\ll_q n .
+\]
+The second estimate is immediate by Parseval and the
+prime number theorem. For the first, use the standard
+upper bound sieve for prime pairs, with an elementary
+proof given in \cite[\S5]{sampling},
+\[
+ \#\{p\le2X:p,\ p+a\ \text{both prime}\}
+ \ll X n^{-2}\prod_{\substack{\ell\mid2a\\ \ell\ \rm prime}}
+                  (1-1/\ell)^{-2},\qquad 1\le a\le R.
+\]
+The product has bounded mean in $a$, by expansion using
+$(1-1/\ell)^{-2}\le1+6/\ell$ and
+$\prod_\ell(1+6/\ell^2)<\infty$. By Parseval the desired
+quantity is the normalized mean square of $R$-term averages
+of $W$. The constant part is bounded. For the prime part the
+diagonal costs $O_q(n/R)$ and each difference $a$ occurs
+for at most $2R$ ordered shift pairs. Dropping the progression
+restriction gives $O_q(1)$ by the displayed bound.
+
+At $\|\theta\|_{\TT}\ge X^{-\eta/2}$ use
+$|\kappa_R|\ll X^{-\eta/2}$ and Cauchy--Schwarz.
+At $\|\theta\|_{\TT}\le X^{-1+\eta/8}$ use
+\[
+ X\int_{\|\theta\|_{\TT}\le X^{-1+\eta/8}}
+                      |\widehat W|^2\dd\theta\ll_q n^{-4}.
+\]
+For this last estimate, $|\kappa_J|\ge1/2$ there for
+$J=\lfloor X^{9/10}\rfloor$. Apply Parseval to the
+$J$-term averages. In each interior interval the mean
+of $W$ is $O_q(n^{-2})$ by the prime number theorem
+for such lengths and fixed modulus, for example
+\cite[estimate~(2) and Theorem]{pps}. Apply its maximal
+estimate at exponent $4/5$ on pieces of length at most
+$(2X)^{4/5}$, summing the errors and dropping higher
+prime powers. Edge intervals cost $O_q(Jn^2/X)$ in
+the normalized mean square.
+
+On $X^{-1+\eta/8}\le\|\theta\|_{\TT}\le X^{-\eta/2}$,
+\[
+              |\widehat W(\theta)|\ll_q X^{-\eta/100}.
+\]
+Indeed expand the progression by additive characters.
+Dirichlet approximation for each $\theta+j/q$ gives
+a reduced denominator $s\le Q=\lfloor X^{1-\eta/16}\rfloor$
+and error at most $1/(sQ)$. Necessarily $s>X^{\eta/8}$.
+An approximant equal to $j/q$ modulo one is too far from
+$\theta+j/q$, and a different one with so small a denominator
+is at least $1/(qs)$ from $j/q$ modulo one.
+Vaughan's estimate \cite{vaughan} gives
+$O((X/\sqrt s+X^{4/5}+\sqrt{Xs})(\ln X)^4)$ for the
+corresponding von Mangoldt sum. Removing higher powers,
+normalizing, and using the geometric sum for $\one_I$
+proves the bound.
+
+On the set $|A|^2<X^{-\eta/100}$, the entropy bound implies
+\[
+                   X\int_{\rm set}|A|^2
+                              \ll D_n/(\eta n).
+\]
+Here any negative entropy on the complement has size $O(1/X)$
+since $|A|\le1+1/X$ and $X\int|A|^2\le1+1/X$.
+Cauchy--Schwarz bounds this contribution by
+$O_q(\sqrt{D_n/(\eta n)})=O_q((D_n/B_0)^{1/4})$.
+For measure $X\dd\theta$ the complementary set has
+measure $O(X^{\eta/100})$. Within the intermediate
+frequencies its contribution is $O_q(X^{-\eta/200})$.
+This proves the weighted comparison. The prime number
+theorem in the fixed progression with its classical
+logarithmic saving and $\ln p=\ln X+O(1)$ on $I$ give
+the unweighted comparison. Taking indicator tests proves
+\eqref{eq:prime}.
+\end{proof}
+
+
+\section{Fourier entropy with a changing record}\label{sec:spectrum}
+
+Our entropy argument works backwards from an arbitrary
+terminal test. A single step of the argument advances along
+a part of the record, tracking a distribution of ternary
+residues. This avoids comparing tests for different pasts.
+
+\subsection{Progression profiles}
+
+For a bounded test $g$ on the positive integers with
+$|g|\le1$, length $W$, integer $Q\ge1$ and probability
+law $\lambda$ on $\ZZ/Q\ZZ$, put $L=W/Q$ and
+\begin{align*}
+ F_a(\theta)&=L^{-1}
+        \sum_{j:\,Qj+a\in[W,2W)}g(Qj+a)\e(j\theta),\\
+ P(\theta)&=P(g,W,Q,\lambda)(\theta)
+                   =\sum_{a\bmod Q}\lambda(a)|F_a(\theta)|^2,\\
+ \mathcal E_L(P)&=L\int_{\TT}h(P(\theta))\dd\theta .
+\end{align*}
+Representatives affect only phases. We use $L\ge1$.
+By Parseval, the mass $M=L\int P$ is at most $1+1/L$.
+Also $P\le(1+1/L)^2$, so
+$-O(1/L)\le\mathcal E_L(P)\le\ln L+O(1)$, the upper
+bound by Jensen. We recall three elementary facts.
+\begin{enumerate}
+\item For profiles $0\le P,P'\le4$, with
+$\Delta=L\int|P-P'|$, we have
+\begin{equation}\label{eq:entropy-cont}
+ |\mathcal E_L(P)-\mathcal E_L(P')|
+               \le\Delta\ln(CL/\Delta).
+\end{equation}
+The expression at zero is interpreted continuously.
+Integrating $h'$ gives the scalar bound
+$|h(v)-h(w)|\le |v-w|\ln(C/|v-w|)$ on $[0,4]$
+for an absolute $C$. Now use concavity.
+\item For weights $p_i$ summing to one and nonnegative
+profiles $R_i$ of mass at most two,
+\begin{equation}\label{eq:mix}
+ \mathcal E_L\Big(\sum_i p_i R_i\Big)
+       \le\sum_i p_i\mathcal E_L(R_i)+2\sum_i h(p_i).
+\end{equation}
+This follows from $h(x+y)\le h(x)+h(y)$ for $x,y\ge0$
+and $h(pv)=ph(v)+v h(p)$.
+\item For $b\in\NN$, $b\le L$, the folding
+\[
+             (\mathcal D_bP)(\theta)=
+                    \sum_{i=0}^{b-1}P((\theta+i)/b)
+\]
+is $P(g,W,bQ,\lambda^{(b)})$ with uniform lifts to the
+$b$ extensions of each residue. Indeed splitting $j\bmod b$
+and using orthogonality gives weight $1/b$ on each
+new squared polynomial, normalized with $L/b$.
+Moreover
+\begin{equation}\label{eq:cond}
+ 0\le\mathcal E_L(P)-\mathcal E_{L/b}(\mathcal D_bP)
+                           \le M\ln b .
+\end{equation}
+For each $\theta$ the difference integrand with measure
+$(L/b)\dd\theta$ is the sum of the $b$ entries times
+the Shannon entropy of their proportions. Keeping separate
+the one entry at distance at most $1/(2b)$ from zero
+up to null boundaries gives the alternative upper bound
+\begin{equation}\label{eq:cond2}
+    M\ln2+(\ln b)L\int_{\|\theta\|_\TT\ge1/(2b)}P(\theta)\dd\theta .
+\end{equation}
+Here the binary split costs at most $\ln2$ per unit mass
+and only the outer entries require a further split.
+\end{enumerate}
+
+\subsection{The tree of tests}
+
+Fix $k=4l$, $Q=3^k$, $A_0=\lceil20/\beta\rceil$ and
+$r=\lfloor\zeta l\rfloor$, with $0<\zeta<\zeta_{A_0}$
+from \cref{lem:reset}. At the beginning of each block
+with $p>0$ individually observed bits, group those bits
+with the next
+\[
+               q_0=\lceil (p+l)/\zeta\rceil
+\]
+unobserved steps into one segment called the first segment.
+It fits because $p\le P_0=o(B)$. In blocks with $p=0$
+omit this segment. Divide all remaining steps in the
+block into free segments of lengths $q\in[l,2l]$.
+Introduce the count in each free segment as an auxiliary
+branch label. These labels are used only in the proof.
+The actual choices of the rule and the test value still
+use only the prescribed record.
+
+At each node, reached at time $t$ with cumulative count
+$j_t$, let $g(x)$ be the residual test starting from the
+integer $x$ at this node and with the indicated past.
+We may specify rules and tests also on formal pasts,
+with the same bounds. At a free segment of length $q$,
+for each parity word $w$ of length $q$ with $j=|w|$
+we have
+\[
+                 g(x)=g_j(B_w(x))
+\]
+on that word, with child test $g_j$ depending on $j$
+and the node but independent of the positions of the ones.
+In the first segment of length $p+q_0$, the child can
+depend on the initial $p$ bits and on the count in
+the remaining $q_0$ steps. Introduce this last count
+as another auxiliary label. Crucially, at a free segment,
+if $D$ is the distance to the end of the current original
+block, then
+\begin{equation}\label{eq:future-test}
+                 Z_D(x)=Z_D(x')\quad\Longrightarrow\quad
+                                   g(x)=g(x').
+\end{equation}
+Indeed, the next actual report is at distance $D$, even
+if some auxiliary count labels have intervened.
+
+The node uses the width and profile
+\[
+         W=X3^{j_t}2^{-t},\qquad P=P(g,W,Q,\lambda).
+\]
+The weight law $\lambda$ at the root is uniform.
+It will be a uniform lift from at most $r$ trits at all
+nodes. We terminate the entropy
+recursion at the actual terminal time or when
+\begin{equation}\label{eq:exit}
+                       \ln W<(n-\mu t)/2 .
+\end{equation}
+In particular, at all nodes, even the first to exit,
+$\ln W\gg n^{1-\beta/3}$ and $\ln W=O(n)$, since
+$n-\mu t\ge\mu n^{1-\beta/3}$. A free segment changes the
+logarithm by $O(l)$. At the start of a first segment the
+remaining time to $n/\mu$ is at least $B$, so its length
+$O_\zeta(P_0+l)=o(B)$ also gives a negligible relative change
+in the lower bound on the width. Thus for either kind
+of live segment of length $q$ we have
+$\ln(W/(2^qQ))\gg n^{1-\beta/3}$.
+
+\subsection{One segment}
+
+Let $q$ denote the segment length, also writing $q=p+q_0$ in a first segment.
+For a free segment, folding by $b=2^q$ loses at most
+\begin{equation}\label{eq:binary-cost}
+                       O(1+q\sqrt{l/D})
+\end{equation}
+in entropy. To prove this, take
+$m=\lfloor\mu D/(8\ln2)\rfloor$. We have $D\ge l$
+and at a live node $\ln W\ge(n-\mu t)/2\ge\mu D/2$,
+since the next original boundary is no later than
+$n/\mu$. On every class $a\bmod Q$, residues modulo
+$2^m$ differ from uniform by $O(2^mQ/W)$ in total
+variation, exponentially small in $n^{1-\beta/3}$. For
+each shift $iQ$, $1\le i\le2b$, the mean square change
+of $g$ on this class is $O(\sqrt{l/D})$ by
+\eqref{eq:balanced} and \eqref{eq:future-test}, as
+$\ln(2bQ)\ll l$. Zero extension of the coefficients
+adds an endpoint cost $O(b/L)$. By Parseval this gives
+\[
+           L\int P(\theta)|\e(i\theta)-1|^2\dd\theta
+                                      \ll\sqrt{l/D}.
+\]
+The average of these multipliers for $1\le i\le2b$ is
+at least one when $\|\theta\|_\TT\ge1/(2b)$ by the
+geometric sum bound. This proves \eqref{eq:binary-cost}
+by \eqref{eq:cond2}. For a first segment
+we use the direct $O(q)$ loss from \eqref{eq:cond}.
+
+In the folded profile choose $a$ with law $\lambda$
+and a fair word $w$ of length $q$. These correspond
+to the uniform binary extensions by the parity bijection
+and coprimality. Set $j=|w|$, $W_j=3^j 2^{-q}W$ and
+$L'=L/2^q$. The corresponding progression is mapped
+by $B_w$ to a progression of step $3^jQ$ and residue
+$[B_w(a)]_{k+j}$ in $[W_j,2W_j)+c_w$.
+Changing the representative $a$ by $Q$ leaves that
+residue unchanged because the denominator $2^q$ is
+invertible. The progression indices differ only by a
+translation, and the polynomials use the same normalization
+$(L')^{-1}$. After a phase adjustment, replacing the
+interval by $[W_j,2W_j)$ changes $O(1)$ terms since
+$c_w\le3^j$. Thus the squared polynomials with the child
+tests differ from the folded ones by $O((L')^{-1/2})$
+in $L^1(L'\dd\theta)$, by Parseval and Cauchy--Schwarz.
+
+To describe the weight law on the output progression,
+take a $3$-adic random input uniformly lifting $\lambda$
+and independent of the word. This changes nothing modulo
+$3^{k+j}$ after applying $B_w$, by its slope.
+In a free segment, apply \cref{lem:reset} to the whole
+word. In a first segment, condition on the first $p$
+bits. Their action leaves a uniform lift beyond at most
+$r+p\le 2\zeta q_0$ trits. Apply \cref{lem:reset} to
+the remaining $q_0$ letters. In either case the target
+precision before uniform lifting in the lemma is $r$.
+We apply it modulo $3^{k+q}$ and then project to $k+j$
+trits using the count.
+
+Write $i$ for the resulting branch label, consisting
+of the count in a free segment, or the first $p$ bits
+and the remaining count in a first segment. Write $p_i$
+for its fair probability, $j(i)$ for the full count
+and $g_i$ for its child test.
+The lemma gives child laws $\lambda_i$ on $k$ trits
+which are uniform beyond $r$ trits. Using their uniform
+lifts for the final $j(i)$ trits gives a total $\ell^1$
+error $O_\beta(l^{-A_0})$ averaged with weights $p_i$.
+This use of the joint law is possible because the child
+test is common to each label.
+
+Consequently the folded profile is approximated in
+$L^1(L'\dd\theta)$, with error $O(l^{-A_0}+(L')^{-1/2})$,
+by
+\begin{equation}\label{eq:segmix}
+            \sum_i p_i\mathcal D_{3^{j(i)}}
+                       P(g_i,W_{j(i)},Q,\lambda_i).
+\end{equation}
+A change of residue weights
+costs at most twice the $\ell^1$ change by the mass bound.
+All profiles have values at most four. As $\ln L'=O(n)$,
+the entropy error in \eqref{eq:entropy-cont} is $o(1)$.
+Apply \eqref{eq:mix} to \eqref{eq:segmix} and unfold
+$3^{j(i)}$ by \eqref{eq:cond}, now at no cost for an upper
+bound. Together with the binary folding bound, the parent
+entropy is at most the mean child entropy plus
+\[
+       \begin{cases}
+          O(\ln l+q\sqrt{l/D})&\text{in a free segment},\\
+          O_\beta(p+l)&\text{in a first segment}.
+       \end{cases}
+\]
+
+\subsection{Total cost}
+
+The branch weights are exactly those of independent fair
+bits. The number of original blocks is $O(n/B)$, and the
+sum of $q/\sqrt D$ over free segments of one block
+of length $U$
+is at most $\int_0^U v^{-1/2}\dd v$. The total cost on
+any branch, including an initial $O(\ln Q)$ to fold
+$|A|^2$ to the uniform root profile, is at most
+\[
+ O\left(l+\frac{n}{l}\ln l
+              +\frac{n}{B}(\sqrt{lB}+l+P_0)+\sqrt{lB_0}\right)
+                                      = O(D_n).
+\]
+Except with probability $O(\exp(-c_1 n^{1/3}))$, the
+deviation $|(\sfair_t-t/2)\ln3|$ is at most
+$\mu n^{1-\beta/3}/4$ simultaneously for $t\le10n$ by Hoeffding
+and a union bound. On this event \eqref{eq:exit} never
+occurs and the terminal log width is at most
+$3\mu n^{1-\beta/3}$. Hence the terminal entropy is
+$O(n^{1-\beta/3})$ on this event and always $O(n)$.
+Taking expectations in the recursion proves
+\cref{prop:entropy}.
+
+
+\section{A conditional bridge and independence of landing values}
+\label{sec:consequences}
+
+Use $I=[X,2X)$, $n=\ln X$ and put
+\[
+        t=\lfloor n/\mu-\sqrt n\ln n\rfloor,\qquad
+        h=n-\mu t\sim\mu\sqrt n\ln n.
+\]
+We use either of the following records $\mathcal R$.
+\begin{enumerate}
+\item For integer starts take the grid of \cref{thm:grid}
+through $t$, with a boundary at $t$ on every branch,
+omitting the width stopping rule and the terminal report.
+The optional initial odd modulus of that theorem is allowed.
+\item For integer or prime starts take the record of
+\cref{thm:prime} up to a deterministic $t_*\in\mathcal T_n$,
+omitting the integer state there. From $t_*$ through $t$
+use blocks of length between $d=l$ and $2d$, with the
+observation rule of \cref{thm:grid} for some fixed
+$\rho<\alpha$, ending exactly at $t$.
+\end{enumerate}
+In case 2 the prime sample may be restricted as before.
+The two records are alternatives. Write $\mathcal R^*$ for
+the corresponding record of independent fair bits. Let $E_n$
+stand for $n^{-A}$ in case 1 with the parameters of
+\cref{thm:grid} for exponent $A$, and
+$(D_n/B_0)^{1/4}$ in case 2.
+
+\begin{corollary}[Fair record with a terminal state]\label[corollary]{cor:post}
+The joint law of
+\[
+                    (\mathcal R,J_t,Z_{t+d})
+\]
+is within $O(E_n)$ in total variation of
+\begin{equation}\label{eq:post}
+       \left(\mathcal R^*,\sfair_t,
+                (\sfair_t+J_d(y),T^dy)\right),
+       \qquad y\ \text{uniform in }[W,2W),\quad
+              W=X3^{\sfair_t}2^{-t},
+\end{equation}
+where the conditional draw of $y$ depends only on $\sfair_t$.
+Use any convention for an empty interval.
+In particular, given the exact terminal pair $(J_t,Z_{t+d})$,
+the conditional record differs on average by $O(E_n)$ in
+total variation from the observation rule applied to a
+uniform length-$t$ bit word of weight $J_t$.
+\end{corollary}
+\begin{proof}
+In case 1 this is \cref{thm:grid} with the crossing event
+removed by the estimate following \eqref{eq:Pt}.
+In case 2 first use \cref{thm:prime}, as all observations
+from $t_*$ on are determined by the preceding record
+together with $Z_{t_*}$. For the integer law use the one-step hybrid
+of \cref{thm:grid}. At each replacement date $s$ discard
+fair histories with $h_s<(n-\mu s)/2$. By Hoeffding their
+cost, even summed over all dates, beats every negative
+power of $n$. In particular the log width always exceeds
+a constant times $\sqrt n\ln n$ on retained histories.
+From $t_*$ onward use the original proof. In an earlier
+unobserved period with at least $d$ steps remaining it
+suffices to use \eqref{eq:odd} for only $d$ steps, then
+continue deterministically. Near the boundary $t_*$
+use the original small tolerance $\eps d$ instead of
+$d$ to decide whether to reveal the last few bits of
+the block.
+
+Whenever one must protect an earlier individually
+observed part, reveal at most $P_0+d$ bits including
+any remaining bits of the preceding block. This is a
+prefix partition as before. There remain at least
+$B-P_0$ unobserved steps in the block and the log
+width is $\gg B$. Take the next $\lceil C_1(P_0+d)\rceil$
+steps for the comparison, possible since $P_0+d=o(B)$.
+With $C_1$ sufficiently large for the desired exponent,
+\eqref{eq:odd} applies to both image classes with at most
+$P_0+d+1$ trits. The interval errors sum to exponentially
+little in $B$ by the same prefix count. The case of
+zero individually observed bits is included.
+These replacements give the claimed integer comparison.
+
+Finally, replacing
+the terminal marginal in \eqref{eq:post} by its true law
+costs at most the same total variation error again.
+Keep the kernel of a uniform word with the given count.
+This proves the conditional assertion since the terminal
+marginals now agree.
+\end{proof}
+
+For a positive integer $x$ let $M(x)=\min_{s\ge0}T^sx$.
+For a real $K\ge1$ let $L_K(x)$ be the first integer in
+$[1,K]$ visited, or a separate symbol if there is no visit.
+Write $\mathcal V_K=(L_K,M)$. Recording $\mathcal V_K$
+includes all states after landing if it occurs and
+determines the landing values at all lower levels.
+It contains no elapsed clocks.
+
+\begin{theorem}[Independence of the growing record]\label{thm:landing}
+In either case, uniformly for $1\le K\le \exp(h/2)$,
+\[
+ \TV\left(\Law(\mathcal R,\mathcal V_K),
+                 \Law(\mathcal R^*)\otimes\Law(\mathcal V_K)\right)
+                                           \ll E_n+1/\ln n .
+\]
+In the second factor one may use the law on uniform
+integers in $[X,2X)$ in all cases.
+\end{theorem}
+The time dependence in \eqref{eq:post} is important.
+The first landing date may be correlated with the number
+of odd steps through $t$. The theorem concerns the actual
+landing integer, even when its allowed range grows.
+
+\subsection{Matching two nearby log scales}
+
+For $v>0$ write $\nu_v$ for the distribution of
+$\mathcal V_K$ on a uniform integer in $[\exp v,2\exp v)$.
+For $|v-h|\le h/100$ and uniformly in $K$ as above,
+we claim
+\begin{equation}\label{eq:scale-compare}
+     \TV(\nu_v,\nu_h)\ll |v-h|/h+1/\ln h .
+\end{equation}
+In this estimate the two experiments will have different
+numbers of steps.
+
+We first record an elementary fact about rounding.
+For $U\to\infty$ the residues of $j\ln2$ modulo $\ln3$,
+$0\le j\le U$, form an $O(1/\ln U)$ net.
+Indeed choose a reduced Dirichlet approximant $p/q$ to
+$\ln2/\ln3$ with $1\le q\le\lfloor U\rfloor$ and error
+at most $1/(q\lfloor U\rfloor)$. The distinct integers
+$2^q,3^p$ imply $|q\ln2-p\ln3|\gg e^{-Cq}$,
+so $q\gg\ln U$. The first $q$ multiples approximate the
+complete $1/q$ mesh after normalization.
+
+Take $s_h=\lfloor h/8\rfloor$ and
+$s_v=\lfloor s_h+(v-h)/\mu\rfloor+j$ with
+$0\le j\le U=\lfloor h^{1/4}\rfloor$.
+Choose $j$ by the net property, so that for an integer $a$
+\begin{equation}\label{eq:match}
+ \left|v-h-(s_v-s_h)\ln2+a\ln3\right|\ll1/\ln h,
+              \qquad |a-(s_v-s_h)/2|\ll h^{1/4}.
+\end{equation}
+In particular $h/20\le s_v,s_h\le h/5$ for large $h$.
+The binomial counts at these two lengths can be coupled
+to differ by exactly $a$, in the order $v$ minus $h$,
+except with probability
+\begin{equation}\label{eq:bincpl}
+                  O\left(|v-h|/h+h^{-1/4}\right).
+\end{equation}
+For detail, for any length $s\asymp h$, a
+$\bin(s,1/2)$ law is within $O(h^{-1/3})$ of the
+corresponding normal law rounded to the nearest integer.
+Stirling's formula on $|j-s/2|\le\sqrt s\ln s$
+gives relative error $O((1+\ln^4 s)/\sqrt s)$
+against the normal integral over a unit cell, and the
+two tails are smaller. Normal densities with standard
+deviations comparable to $\sqrt h$ have $L^1$ difference
+bounded by an absolute constant times the difference of
+their means divided by $\sqrt h$ plus the difference of
+their variances divided by $h$, in absolute values.
+This follows by integrating their derivatives in those
+parameters. Apply the bound after translation by $a$,
+using \eqref{eq:match}, then round.
+
+Apply \cref{thm:grid} separately on both octaves through
+the respective prescribed times, with no individual bits
+and blocks of length comparable to $h^{1/4}$. We require
+a common terminal delay $d_0=\lceil h^{1/4}\rceil$.
+For the scale $v$ use the proof of that theorem with
+this exact spacing in place of $\lceil v^{1/4}\rceil$.
+All its estimates are uniform when the spacing is between
+two fixed positive multiples of $v^{1/4}$. The threshold
+cannot be crossed by the selected time since the maximum
+decrease per step in log width is $\ln2$. Thus the state
+at time $s_v+d_0$ is within $O(h^{-2})$ in total variation
+of $T^{d_0}y_v$, with $y_v$ uniform on the octave with
+lower endpoint $\exp(v-s_v\ln2+\sfair_{s_v}\ln3)$.
+Use the analogous statement for $h$. On the count match
+these two log endpoints differ by $O(1/\ln h)$, hence
+the uniform integer laws differ by $O(1/\ln h)$,
+by the intersection of the two intervals. Their lengths
+are exponentially large in $h$.
+
+For completeness the data $\mathcal V_K$ can be read
+from the orbit starting at each of these delayed states
+except on an exponentially small event. For scale $v$,
+all states through $s_v+d_0$ exceed
+$\exp(v-(h/5+d_0)\ln2)>\exp(h/2)$ by $Tx\ge x/2$.
+At time $\lfloor 6h/5\rfloor$ the state is smaller
+than this lower bound except with probability $O(e^{-c_1 h})$.
+Indeed the parity word there is fair to exponentially
+small error by the elementary residue bijection, since
+$(6/5)\ln2<0.99$. The mean log decrease is
+$(6/5)\mu h+O(1)$, strictly larger than $(\ln2)h/5$.
+Use a binomial tail and note that every state through
+this longer time still exceeds $\exp(0.1h)$, so the sum
+of the logarithmic corrections at odd departures is
+$O(h e^{-0.1h})$. The same argument applies to scale $h$.
+Together with \eqref{eq:bincpl} this proves
+\eqref{eq:scale-compare}.
+
+\begin{proof}[Proof of \cref{thm:landing}]
+With probability $1-O(E_n)$ all earlier states, through
+time $t+d$, exceed $\exp(0.97h)$. For integer inputs use
+the fair count coupling of \cref{thm:grid} with spacing
+$d$ through $t$. In case 2 use a separate grid
+with lengths from $d$ to $2d$ and only count observations
+for this marginal probability estimate. With
+overwhelming fair probability
+\[
+ \max_{s\le t}|(\sfair_s-s/2)\ln3|\le h/100
+\]
+by Hoeffding's inequality and a union bound. The error
+in counts is $O(d)$ and $T^sx\ge x3^{J_s}2^{-s}$.
+For primes the same high probability bound follows from
+the unrestricted integer estimate with any power saving
+in $n$, since prime sampling costs at most a factor
+$O_q(n)$ for events in the starting interval.
+
+In \eqref{eq:post} put $v=\ln W$. Except on a set smaller
+than any fixed negative power of $n$ we have $|v-h|\le h/100$.
+For the uniform $y$ there, the state after $\lfloor6h/5\rfloor$
+steps is below $\exp(0.97h)$ except with exponentially small
+probability in $h$, by the same binomial estimate as above.
+All steps before $d$ stay above that level. Consequently,
+on a successful coupling the true $\mathcal V_K$ equals
+$\mathcal V_K(y)$ except for these errors. Conditional
+on the fair bits its law in the model is $\nu_v$.
+By \eqref{eq:scale-compare} and
+$\EE|v-h|\ll\sqrt n$, replacing it by an independent draw
+from $\nu_h$ costs $O(1/\ln n)$. Thus the asserted joint
+law is close to the product with $\nu_h$ up to $O(E_n+1/\ln n)$. Projecting to the
+second factor and applying the same argument to unrestricted
+integer starts proves the two claims.
+\end{proof}
+
+\subsection{Paths and clocks}
+
+Linearly interpolate on the mesh $s/t$, $0\le s\le t$, the values
+\[
+   U_x(s/t)=\frac{2J_s(x)-s}{\sqrt t},\qquad
+   V_x(s/t)=\frac{\ln(T^s x/x)+\mu s}{\sigma\sqrt t}.
+\]
+For $F\in C[0,1]$ write $F^\circ(r)=F(r)-r F(1)$.
+Let $G$ be standard Brownian motion.
+
+\begin{corollary}\label[corollary]{cor:path}
+For either sample above, $U_x$ and $V_x$ converge in
+distribution in $C[0,1]$ to $G$. For every bounded Lipschitz
+functional $\Psi$ and either $F=U_x$ or $V_x$,
+\begin{align}
+ \sup_{|f|\le1}
+ \left|\EE[\Psi(F)f(\mathcal V_K)]-
+             \EE[\Psi(G)]\EE[f(\mathcal V_K)]\right|&=o(1),
+                                                  \label{eq:pathval}\\
+ \sup_{|f|\le1}
+ \left|\EE[\Psi(F^\circ)f(J_t,Z_{t+d})]-
+           \EE[\Psi(G^\circ)]\EE[f(J_t,Z_{t+d})]\right|&=o(1).
+                                                  \label{eq:pathend}
+\end{align}
+Here $K$ is in the range of \cref{thm:landing}.
+In \eqref{eq:pathend} the test can use the entire
+future from time $t+d$ and both clocks there.
+\end{corollary}
+\begin{proof}
+On the high probability event used for \cref{thm:landing},
+the odd-step corrections $\ln(1+1/(3T^i x))$ sum to
+$O(n\exp(-0.97h))$ through $t$. Thus it suffices to
+consider $U_x$.
+
+Linear interpolation from the reported block endpoints
+alone approximates $U_x$ in uniform norm up to $o(1)$
+in probability. In case 1 this follows from the
+deterministic error $O(d/\sqrt n)$. In case 2 use
+the unrestricted integer comparison through $t$ with
+grid spacings in $[d,2d]$ and only counts. It shows
+that, except on a set smaller than any fixed negative
+power of $n$, every subinterval of at most $2B$ steps
+has centered count of magnitude
+$O(d+\sqrt B\ln n)$, by a union bound over the
+fair binomial estimates. This property also holds with
+the same type of error for primes by the $O_q(n)$
+density comparison. The bound is $o(\sqrt n)$ and
+applies even to adaptively chosen boundaries.
+For the first $2B_0$ steps, Brun--Titchmarsh gives
+an upper bound by a constant times the fair law on
+words, since $B_0=o(n)$. Thus the maximum absolute
+centered count there is $O_{\PP}(\sqrt{B_0})$ by
+Kolmogorov's maximal inequality in the fair model.
+This too is $o(\sqrt n)$ in probability.
+The same interpolation conclusion holds for an
+unconditioned fair word. Now \cref{thm:landing} and
+Donsker's invariance principle give convergence and
+\eqref{eq:pathval}.
+
+To see \eqref{eq:pathend}, sample the true terminal data
+first. Independently take a fair word of length $t$ and
+denote its weight by $j$. If $j>J_t$, change $j-J_t$ randomly chosen
+ones to zeros. If $j<J_t$, change $J_t-j$ randomly
+chosen zeros to ones. The result is uniform of weight
+$J_t$ by permutation symmetry. By \cref{cor:post} its
+record can be coupled to the true one with probability
+$1-O(E_n)$ of agreement, keeping the terminal data fixed.
+Unconditionally the changed word is within $O(E_n)$
+of a fair word in total variation, by its count marginal,
+so the interpolation estimate still applies.
+
+With probability $1-o(1)$ the number $a=|j-J_t|$ is
+$O(\sqrt n\ln n)$. Given the two counts, the set of
+changes is uniform among $a$-subsets of the $t$ positions.
+The number among the first $s$ positions differs from
+$sa/t$ by at most $O(\sqrt a\ln n)$ simultaneously for
+all $s$ with probability $1-o(1)$. Indeed the Doob
+martingale for this number upon sampling the $a$
+positions without replacement has increments bounded by
+one. Apply Azuma's inequality and a union bound, taking
+$a=0$ separately. Subtracting the linear endpoint term,
+the two paths therefore differ by $o(1)$ in uniform norm.
+The original fair path is independent of the terminal
+data. Donsker's principle and boundedness give
+\eqref{eq:pathend}, uniformly over the terminal test.
+\end{proof}
+
+In fact \eqref{eq:pathend} holds with the terminal pair
+replaced by $Z_t$ itself. Apply the argument at $t-d$
+in place of $t$, using a grid ending there. All width
+estimates still apply, and the omitted steps and change
+of normalization cost $O(d/\sqrt n)$ in the uniform norm.
+For case 1 one may use spacings between $d$ and $2d$
+and decrease the modulus constant if needed.
+
+\paragraph{Two further transfers.}
+At $\beta=9/10$, $B_0=B$ and $P_0=\lfloor n^{3/5}\rfloor$
+we may couple the prime and integer
+starts so that $Z_{t_*}$ agrees with probability
+$1-O(n^{-1/20}(\ln n)^{1/4})$. In both samples the minimum occurs
+strictly after $t_*$ except with probability smaller
+than any fixed negative power of $n$. Indeed, through
+$t_*$ the log state is at least $\mu n^{7/10}/2$
+with this probability by the fine integer comparison,
+Hoeffding and the prime density bound, whereas at $t$
+it is $O(\sqrt n\ln n)$ by the same argument and the
+small odd-step corrections. Thus the joint laws of
+the minimum, its first date, and the odd count on that
+date differ by $O(n^{-1/20}(\ln n)^{1/4})$, even jointly with the
+earlier grid of \cref{thm:prime}. For the clocks and
+minimum alone, \cite[Corollary~7.2]{sampling} gives a
+stronger rate.
+
+\begin{corollary}[Cutoff with prime inputs]\label[corollary]{cor:primecut}
+Use case 2 with a deterministic $t_*$ and, afterwards,
+regular blocks of length $d$ through a date
+\[
+         t_z=n/\mu+z\sigma\mu^{-3/2}\sqrt n+O(d)
+\]
+with $t_z-t_*$ divisible by $d$. In each later block retain
+the first $\lfloor\rho d\rfloor$ individual bits and the
+cumulative count at the end, for any fixed $0\le\rho<\alpha$.
+The total variation distance of this entire record from
+its fair version is $\Phi(z)+o(1)$ for prime starts,
+uniformly for bounded $z$.
+\end{corollary}
+\begin{proof}
+By \cref{thm:prime} we may work with the integer law,
+since all the later observations are determined by
+the preceding record together with $Z_{t_*}$. For the upper bound use the hybrid comparison
+of \cref{cor:post} through $t_*$, where all widths satisfy
+the lower bounds in that proof outside a negligible event.
+From $t_*$ on continue the comparison with the mandatory
+width stop of \cref{thm:grid} until crossing or $t_z$.
+This gives the required upper bound by \eqref{eq:sand}.
+For the lower bound discard all earlier data and use
+just the last $R$ blocks in \cref{sec:cutoff}. Those
+blocks lie strictly after $t_*$, since $Rd=o(\sqrt n)$.
+Their integer law has the stated lower bound regardless
+of the grid before them. Indeed one may use any
+deterministic subdivision from zero to $t_*$ with
+spacings between $d$ and $2d$ in that argument, refining
+it again in the count-only case. This proves the claim.
+\end{proof}
+
+
+\appendix
+\section{Joint smoothing for the ternary coordinate}\label{sec:app}
+For reference we include the proof from the project notes
+\cite{horizon}, using their notation within this appendix.
+Here $\log$ means $\log_2$, $u=\log_2 3$,
+$\mathcal L$ denotes a probability law, and $\HH$ denotes binary entropy in bits.
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\rough}{\operatorname{rough}}
+\newcommand{\cent}[2]{[#1]_{#2}}
+
+Take independent $g_i$ with $\PP(g_i=a)=2^{-a}$ for $a\ge1$.
+Write
+\begin{equation}\label{eq:yg}
+ S_j=\sum_{i=1}^j g_i,\qquad Y_b=\sum_{i=1}^b3^{i-1}2^{-S_i},
+ \qquad Y_\infty=\lim_{b\to\infty}Y_b\quad\text{in }\Z_3 .
+\end{equation}
+An empty sum is zero. Use the same rational number $Y_b$ in real
+estimates and in modular arithmetic. Write $\mu_{b,N}=\LL(S_b,Y_b\bmod
+3^N)$. The operator $\UU_m$ on measures keeps all other coordinates
+and the residue modulo $3^m$, lifting the latter uniformly to modulus
+$3^N$. Write $L_{m,N}$ for uniform lifting from the smaller space.
+
+
+\begin{theorem}[Joint smoothing]\label{th:smooth}
+If $b\ge (u/2+\ep)N$ and $1\le m\le N$, then
+\begin{equation}\label{eq:smooth}
+ \|\mu_{b,N}-\UU_m\mu_{b,N}\|_1\ll_{\ep,A}m^{-A}
+                  \qquad (A>0).
+\end{equation}
+One may retain, in addition, the exact partial sums $S_i$ at any
+fixed number $p$ of deterministic indices $i\le b$, uniformly
+in their locations, with constants allowed to depend on $p$.
+The estimate holds also with $Y_b$ replaced by
+$Y_b+3^b2^{-S_b}z$ for any fixed $z\in\Z_3$, uniformly in $z$.
+\end{theorem}
+\subsection{An arithmetic inequality and the top digit}
+Define $\rough(a)=|a|2^{-v_2(a)}3^{-v_3(a)}$ for nonzero integers
+$a$. In a finite list of integers, a minimal vanishing subsum has
+sum zero and no nonempty proper subsum with sum zero.
+
+\begin{lemma}[Product estimate]\label[lemma]{lem:product}
+Fix an upper bound on the number of nonzero integer terms in a
+minimal vanishing sum. If its largest absolute value is $H$ and
+one designated term is $\Delta$, then for $0<\zeta<1$,
+\begin{equation}\label{eq:prod}
+          H^{1-\zeta}\ll_\zeta
+                  |\Delta|\prod_{a\ne\Delta}\rough(a).
+\end{equation}
+The product omits just the designated index. The implicit constant
+also depends on the bound on the number of terms.
+\end{lemma}
+\begin{proof}
+The primitive version $\prod_i\rough(x_i)\gg_\zeta
+(\max_i|x_i|)^{1-\zeta}$ is the $S=\{\infty,2,3\}$ product
+estimate for sums of $S$-units with integer coefficients
+\cite[Corollary~1, (12), and Theorem~2]{evertse}. We include a derivation from the
+classical multiple-place Subspace Theorem to specify precisely
+the input.
+
+Let $x_1,\ldots,x_l$ be relatively prime as a family. Write
+$g(I)=\sum_{v\in S}\log\max_{i\in I}|x_i|_v$, using the standard
+absolute values on $\Q$. Then $g(\{i\})=\log\rough(x_i)$ and
+$g(\{1,\ldots,l\})=\log H$. Work on a rational subspace $W$ of
+$\sum_i X_i=0$, starting with the whole hyperplane. Drop
+subspaces on which any nonempty proper subsum vanishes
+identically. Use $\ell_i=X_i|_W$.
+
+Start with $I=\{1\}$. While $I$ is proper, the spans of the forms
+with indices in $I$ and in its complement have nonzero intersection
+by the sum relation. Choose a minimal nonempty subset $J$ of the
+complement whose span still has this property. Then
+\[
+ L=\sum_{j\in J}a_j\ell_j=\sum_{i\in I}b_i\ell_i\ne0
+\]
+can be fixed over $\Q$. By minimality, all $a_j\ne0$ and the
+forms in $J$ are independent. Reserve $L(x)=0$ for descent to a
+proper subspace. For $y=(x_j)_{j\in J}$ and each place in $S$,
+omit a form of largest absolute value among the coordinates
+of $y$ and $L(y)=\sum_{j\in J}a_j y_j$. The retained forms are a
+basis. For $0<\tau<\zeta/l$, outside finitely many proper rational
+subspaces of the $y$-space, the Subspace Theorem gives
+\[
+ \sum_{j\in J}g(\{j\})-
+ \sum_{v\in S}\log^+\frac{\max_{j\in J}|x_j|_v}{|L(x)|_v}
+                   \ge -\tau\log H-O(1).
+\]
+Indeed the left side is the logarithm of the product of the retained
+values. There are only finitely many choices of bases. In dimension
+one use the product formula directly. All exceptional subspaces
+pull back to proper ones by independence.
+Since $|L(x)|_v\ll_v\max_{i\in I}|x_i|_v$, this gives
+\[
+ g(I\cup J)\le g(I)+\sum_{j\in J}g(\{j\})+\tau\log H+O(1).
+\]
+Replace $I$ by $I\cup J$ until all indices have been included.
+Each coordinate is charged once. Descending in dimension on each
+exceptional subspace proves the primitive estimate. For a sum with
+common divisor $d=\gcd_i x_i$, apply this estimate after dividing by
+$d$, bounding the designated factor by $|\Delta|/d$ and all other
+factors by their original rough parts. The extra factor $d^{-\zeta}$
+on the right is harmless.
+\end{proof}
+
+\subsubsection{Reduction to one digit}\label{sec:top}
+For the main estimate it suffices to show
+\begin{equation}\label{eq:top}
+        \|\mu_{b,N}-\UU_{N-1}\mu_{b,N}\|_1
+                             \ll_{\ep,A}N^{-A}
+\end{equation}
+when $0<\ep\le 1/10$ and $b=\lceil(u/2+\ep)N\rceil$. In this
+range $N-b\gg N$ for large $N$. Concatenating independent words
+of lengths $i$ and $j$ uses
+\begin{equation}\label{eq:concat}
+       S_{i+j}=S_i+S'_j,\qquad
+       Y_{i+j}=Y_i+3^i2^{-S_i}Y'_j.
+\end{equation}
+Thus appending gaps translates on each slice of fixed first sum,
+then mixes slices. This commutes with smoothing and contracts
+$\ell^1$. Extra recorded sums beyond the cut are obtained from
+the sum at the cut and the independently appended gaps. We may
+keep the former until the final projection. So a bound at the
+specified length holds for all larger lengths. To smooth down to $m$, telescope the differences between
+uniform lifts from successive levels $j$ and $j-1$ for $m<j\le N$.
+At level $j$, $b\ge(u/2+\ep)j$. Applying \eqref{eq:top} with
+$A+2$ and summing proves \eqref{eq:smooth}. Translation depending
+on the final total commutes with $\UU_m$ as well.
+
+Write $e(t)=\exp(2\pi \mathrm i t)$ and
+$\cent{a}{M}$ for the centered representative of $a\bmod3^M$.
+We call $\xi\bmod 3^N$ primitive when $3\nmid\xi$.
+On each slice $\UU_{N-1}$ removes precisely the primitive Fourier
+frequencies. We next describe the structure forced by a large
+local Fourier factor.
+
+
+\subsection{Sparse carries of a large factor}
+\begin{lemma}\label[lemma]{lem:sparse}
+Let $1\le l<M\le N$, $3\nmid\omega$ and $s$ be integral. Fix
+$\sigma>0$ and $D>1$. If
+\begin{equation}\label{eq:big}
+ \left|\EE\big[\one_{\{S_l=s\}} e(\omega Y_l/3^M)\big]\right|
+                    >\tfrac12 N^{-D},
+\end{equation}
+then, for sufficiently large $N$, there is an integer identity
+\begin{equation}\label{eq:sparse}
+  2^s\cent{2^{-s}\omega}{M-l}
+    =\cent{\omega}{M}+\sum_{\nu=1}^a 2^{B_\nu}3^{M-t_\nu}d_\nu ,
+\end{equation}
+where $a\ll_D1$, $1\le t_\nu\le l$, $0\le B_\nu\le s$,
+$|B_\nu-2t_\nu|\le 2\sigma N$, and the nonzero integer
+coefficients have $\log|d_\nu|\ll N^{1/4}(\log N)^6$.
+Here and below the character is evaluated on a modular residue.
+\end{lemma}
+
+\subsubsection{Pair contractions}
+Put $q=\lfloor l/2\rfloor$, $b_{t+1}=g_{2t+1}+g_{2t+2}$
+for $0\le t<q$, and $B_t=S_{2t}$. The pair sums are independent
+with $\PP(b=j)=(j-1)2^{-j}$, $j\ge2$. In this section use
+\[
+ R_t=M-2t,\quad A_t=\cent{2^{-B_t}\omega}{R_t},\quad
+ \theta_t=A_t/3^{R_t},\quad
+ d_t=2^{b_{t+1}}\theta_{t+1}-9\theta_t .
+\]
+We have $|\theta_t|<1/2$, $3\nmid A_t$ and
+\begin{equation}\label{eq:carry}
+ 2^{b_{t+1}}A_{t+1}=A_t+3^{R_t-2}d_t,\qquad
+             d_t\in\Z,\quad |d_t|\le2^{b_{t+1}+2}.
+\end{equation}
+Condition on the pair sums and any leftover gap. Splits within
+pairs are independent and the sum indicator is fixed. For a pair
+sum of three, the two equiprobable possibilities change the
+offset by $\pm3^{2t}2^{-B_t-2}$. The absolute mean of the pair
+character is $|\cos(\pi z)|$ where $4z\equiv\theta_t\bmod1$,
+$|z|\le1/2$. Since $|z|\ge|\theta_t|/4$, the factor is bounded
+by $\exp(-\theta_t^2/8)$. Thus the left side of \eqref{eq:big}
+is bounded by $\EE[\one_{\{S_l=s\}}\prod_{t<q}X_t]$, with
+\[
+ X_t=\exp\big(-\tfrac18\theta_t^2\one_{\{b_{t+1}=3\}}\big).
+\]
+
+For $D_*=\#\{t<q:d_t\ne0\}$ we claim, with
+$a_0=2^{-10}$ and $\lambda=10^{-8}$,
+\begin{equation}\label{eq:tilt}
+ \EE\left[\exp(\lambda D_*)\prod_{t<q}X_t\right]\le e^{a_0/4}.
+\end{equation}
+Indeed, conditioning on the past through $t$, write
+$\EE_t,\PP_t$ for conditional expectation and probability. We show
+\[
+ \EE_t\!\left[X_t\exp(\lambda\one_{\{d_t\ne0\}}
+                           -a_0\theta_{t+1}^2)\right]
+                      \le \exp(-a_0\theta_t^2).
+\]
+Without the positive exponent the left side is at most
+$1-\theta_t^2/64-(a_0/4)\EE_t\theta_{t+1}^2$, since
+$\PP(b=3)=1/4$, $X_t\ge1/2$ and $1-e^{-v}\ge v/2$ on $[0,1]$.
+The extra cost is at most $2\lambda\PP_t(d_t\ne0)$. For
+$|\theta_t|>1/18$ the first saving suffices. Otherwise set
+$b_*=\max(2,v_2(A_t)+1)$. For $b=b_{t+1}<b_*$, $2^b\mid d_t$
+and $|d_t|\le2^{b-1}+1/2<2^b$, so $d_t=0$. For $b=b_*$,
+$d_t\ne0$ and, if $b_*>2$, $v_2(d_t)=b_*-1$. In both cases
+$|\theta_{t+1}|\ge1/8$. Since
+$\PP(b\ge b_*)/\PP(b=b_*)=2b_* /(b_*-1)\le4$,
+we have $\EE_t\theta_{t+1}^2\ge\PP_t(d_t\ne0)/256$.
+These constants prove the conditional estimate. Iteration gives
+\eqref{eq:tilt}.
+
+\subsubsection{Observation after a long quiet interval}
+Set
+\[
+ \beta=\log N,\quad J=\lceil N^{1/4}\rceil,\quad
+ P=\lfloor\beta/200\rfloor,\quad \kappa=1/1024 .
+\]
+We need a uniform estimate at any time $s_0$ that is a stopping
+time for the pair sums, including time zero. Conditional on its
+history, consider the following event.
+\begin{itemize}
+\item Starting at $s_0$, there are $l_0\ge J$ consecutive zero
+carries followed by a nonzero carry, and the sum of the first
+$l_0$ pair sums there is at least $3.5l_0$.
+\item The next $P$ pairs exist and give at most $\kappa P$
+nonzero carries.
+\end{itemize}
+Its conditional probability is at most $C2^{-cP}$ for absolute
+$c,C>0$. The lower bound on the sum is part of the event. We
+never condition the future on typicality.
+
+To prove this, restart notation at time $s_0$ with
+$R=R_{s_0}$ and $A_{s_0}=2^vU$ with $U$ odd. Write $B_j$ for
+the new partial sums of the pairs. During the zero carries
+$B_{l_0}\le v$ and
+\[
+ |\theta_{s_0+l_0}|=|\theta_{s_0}|9^{l_0}2^{-B_{l_0}}<1/18.
+\]
+If $B_{l_0+1}\le v$ then \eqref{eq:carry} forces another zero
+carry by the size and divisibility argument above. Consequently
+\[
+ T_0=\min\{j\ge1:B_j>v\}=l_0+1,\qquad e_0=B_{T_0}-v\ge1 .
+\]
+We may extend the pair sums independently beyond the segment to
+define this stopping time. The event requires $v\ge 2J$.
+Since the preceding sums strictly increase, a union bound over
+the unspent part of $v$ gives
+\begin{equation}\label{eq:excess}
+ \PP(e_0>P)\le\sum_{j=0}^v\PP(b>P+j)\ll(P+1)2^{-P}.
+\end{equation}
+The next $P$ pair sums $b'_1,\ldots,b'_P$, with cumulative
+sums $S'_i$, are independent of $(T_0,e_0)$.
+
+At the crossing, \eqref{eq:carry} gives
+\[
+ 2^{e_0}A_{s_0+T_0}=U+3^{R-2T_0}k_0,\qquad
+ k_0=2^{B_{T_0-1}-v}d_{s_0+T_0-1}.
+\]
+Here $k_0$ is integral by divisibility in \eqref{eq:carry} and odd
+by the displayed identity, with $|k_0|\le 2^{e_0+2}$. Iterating
+$k_{i+1}=9k_i+2^{e_0+S'_i}d_{s_0+T_0+i}$ gives, for $m=e_0+S'_P$,
+\begin{equation}\label{eq:congr}
+ 9^{T_0}U\equiv-3^{R-2P}k_P\pmod{2^m}.
+\end{equation}
+Indeed the exact identity before taking residues has terms
+$U+3^{R-2T_0-2P}k_P$ on the right.
+As $v_2(9^j-1)=3+v_2(j)$ for $j>0$ by successive squaring,
+each $k_P$ permits at most one $T_0\bmod 2^{m-3}$.
+
+Except with probability $O(2^{-cP})$ we may require
+\begin{equation}\label{eq:pairset}
+ S'_P\le 8P,\qquad
+   \sum_{i\in I}(b'_i+4)\le P/4
+       \quad\text{for every }I\subseteq\{1,\ldots,P\},\ |I|\le\kappa P .
+\end{equation}
+In fact $\EE 2^{b/2}=(\sqrt2-1)^{-2}<6$. The first estimate
+follows from Markov's inequality, while the failure probability
+for each fixed $I$ is at most $2^{-P/8}24^{|I|}$. The number of
+sets is at most $2^{\HH(\kappa)P}$ with $\HH(\kappa)<1/32$.
+Fix such future sums and $1\le e_0\le P$. There are at most
+$2^{e_0+4}$ choices for $k_0$. The locations of nonzero carries
+give at most $2^{P/32}$ choices. The values at these locations
+give at most $2^{P/4}$ by \eqref{eq:pairset} and
+\eqref{eq:carry}. Thus there are at most $2^{e_0+P/2}$ possible
+residue classes in \eqref{eq:congr} for large $P$.
+
+For any positive $j$,
+\[
+ \PP(T_0=j,\ B_{T_0}=v+e_0)
+       \le 2^{-(v+e_0)}\binom{v+e_0-1}{2j-1}.
+\]
+Over one class $j\bmod 2^{m-3}$ the right side sums to
+$O(2^{-m}+v^{-1/2})=O(2^{-m})$, since $m\le9P$ and $v\ge2J$.
+Here a unimodal mass function sampled in a class modulo $q'$ has
+sum at most $1/q'$ plus twice its largest atom, by comparison
+with adjacent blocks towards the mode. The binomial maximum is
+$O(v^{-1/2})$ by Stirling's formula. Independence now gives the
+bound
+\[
+   C\sum_{e_0=1}^P2^{e_0+P/2}2^{-e_0-S'_P}
+                          \le CP2^{-3P/2}.
+\]
+Together with \eqref{eq:excess} and \eqref{eq:pairset} this proves
+the asserted conditional probability estimate.
+
+
+\subsubsection{From windows to boundedly many clusters}
+\begin{proof}[Proof of Lemma~\ref{lem:sparse}]
+Except on a set of probability $O_\sigma(\exp(-c_\sigma\beta^3))$,
+we have the following three conditions. Each pair sum and each
+leftover gap is at most $\beta^3$. Every run of $j\ge J$ pair sums
+totals at least $3.5j$. At pair endpoints and at the final time
+$|S_i-2i|\le\sigma N/2$. These follow from geometric tails,
+Chernoff bounds and a union bound. Intermediate times satisfy
+$|S_i-2i|\le\sigma N$ for large $N$. The three tests are measurable
+from the pair sums and the leftover gap.
+By \eqref{eq:tilt}, paths with $D_*>\beta^3$ contribute
+$O(\exp(-\lambda\beta^3))$ to the character bound.
+
+Group successive nonzero carries into one cluster whenever fewer
+than $J$ zero carries separate them. A cluster after the first is
+preceded by a run of at least $J$ zeros. The observations of $P$
+pairs following the first nonzero carry of these clusters are
+disjoint, since $P<J$. At most one observation can run off the end.
+If $K$ or more observations see more than $\kappa P$ nonzero carries,
+the contribution is $O(\exp(-\lambda K\kappa P))$ by
+\eqref{eq:tilt}. If at least $K$ see at most $\kappa P$, take every
+other such observation. Each selected observation is completed
+before the start of the next selected zero run.
+
+For clarity on the iteration, enumerate the nonzero carries and
+index a selected run by the ordinal number of the nonzero carry
+ending it. Its starting time is just after the preceding nonzero
+carry and is a stopping time. For any fixed list of $k$ indices
+the probability that all corresponding events hold with this
+ordering is at most $(C2^{-cP})^k$. Indeed, at the last starting
+time all earlier events, together with the requirement that they
+finished by then, are measurable. Apply the conditional estimate
+and work backwards, without conditioning on the three tests above.
+On $D_*\le\beta^3$ there are at most $\beta^{3k}$ lists.
+Taking $k=\lfloor K/2\rfloor$ and $K$ sufficiently large depending
+only on $D$, the preceding contributions sum to less than
+$N^{-D}/2$. Thus \eqref{eq:big} guarantees a choice of pair sums
+and leftover gap, of total $s$, with all three tests, $D_*\le\beta^3$
+and at most $2K+2$ clusters.
+
+Iterate \eqref{eq:carry}. Factor out of each cluster the power
+of two given by the total before its first pair, and the power
+$3^{M-t_\nu}$ given by its last endpoint $t_\nu$.
+A cluster spans at most $2J\beta^3+2$ individual gaps, each at
+most $\beta^3$. Its residual integer coefficient has logarithm
+$O(J\beta^6)$, and the exponent of two differs from $2t_\nu$
+by at most $2\sigma N$ for large $N$. An unpaired last gap uses the
+one-step version of \eqref{eq:carry} with $R_t-1$ in place
+of $R_t-2$ and gives at most one extra term. Omit zero coefficients.
+This proves \eqref{eq:sparse}.
+\end{proof}
+
+\subsection{Separation by comparing two suffixes}
+Fix $\ep$ and $b$ as in \Cref{sec:top} and set
+$\sigma=\ep/100$. Cut the $b$ gaps into a bounded number of
+deterministic consecutive segments and prescribe the sum on each.
+Suppose the cumulative sums satisfy
+\begin{equation}\label{eq:typ}
+                  |S_j-2j|\le\sigma N
+                       \quad\text{at every segment endpoint }j .
+\end{equation}
+Consider a suffix starting after the first $k$ gaps at a cut.
+Write $M=N-k$, $s=S_b-S_k$. Call a primitive residue
+$\omega\bmod 3^M$ exceptional for this suffix if the hypothesis of
+Lemma~\ref{lem:sparse} holds for every segment in the suffix,
+with the segment's own total. The first segment uses $\omega$ and
+the next one uses the final frequency of the preceding segment.
+The frequencies are determined by the totals alone.
+
+\begin{lemma}[Suffix separation]\label[lemma]{lem:separate}
+If an exceptional residue exists, then
+\begin{equation}\label{eq:upper}
+                     s\le u M+2\sigma N .
+\end{equation}
+For an integer $0\le\tau\le3\sigma N$, multiply the exceptional
+residues by $2^\tau$ and reduce modulo $3^M$. Distinct residues
+in the resulting set have circular distance at least
+$2^{s-20\sigma N}$ in integer units. This is still true for
+distinct lifts to modulus $3^N$.
+\end{lemma}
+\begin{proof}
+For an empty suffix both conclusions are immediate. Otherwise
+take centered representatives and concatenate \eqref{eq:sparse} to get
+\begin{equation}\label{eq:identity}
+ \omega+\sum_\nu 2^{a_\nu}3^{M-t_\nu}d_\nu=2^s V,\qquad
+ V=\cent{2^{-s}\omega}{N-b},\qquad 3\nmid V.
+\end{equation}
+The indices here start at the beginning of the suffix. There are
+boundedly many terms, $\sum_\nu\log |d_\nu|=o(N)$, and
+\eqref{eq:typ} and Lemma~\ref{lem:sparse} imply
+\begin{equation}\label{eq:interior}
+  |a_\nu-2t_\nu|\le4\sigma N,\qquad
+       a_\nu+u(M-t_\nu)\ge uM-4\sigma N.
+\end{equation}
+In this proof all integers used as terms in a relation have
+absolute value at most $2^{8N}$ for large $N$. Use
+Lemma~\ref{lem:product} with $\zeta=\sigma/100$. The logarithm
+of its constant, $\zeta\log H$, and the sum of the logarithms of
+all the $|d_\nu|$, even for two expansions, cost at most $\sigma N$
+in total for large $N$.
+
+Choose a minimal vanishing subsum of \eqref{eq:identity} containing
+$\omega$. Such a subsum is obtained by successively removing
+vanishing subsums disjoint from that index. It contains $-2^sV$
+because all the intermediate terms are divisible by three and
+$3\nmid\omega$. Use $\omega$ as the designated term.
+Since $H\ge2^s|V|$ and $\rough(2^sV)\le|V|$, cancellation gives
+$s\le\log|\omega|+\sigma N$, implying \eqref{eq:upper}.
+
+For two distinct centered residues write
+\[
+ 2^\tau(\omega-\widetilde\omega)=\Delta+3^M z,\qquad
+ 0<|\Delta|\le3^M/2,\qquad |z|\le2^\tau+1 .
+\]
+Subtracting their identities and multiplying by $2^\tau$ gives
+\begin{equation}\label{eq:difference}
+\begin{split}
+ \Delta+3^Mz
+ &+\sum_\nu 2^{\tau+a_\nu}3^{M-t_\nu}d_\nu\\
+ &-\sum_\nu 2^{\tau+\widetilde a_\nu}
+              3^{M-\widetilde t_\nu}\widetilde d_\nu
+                         =2^{\tau+s}(V-\widetilde V).
+\end{split}
+\end{equation}
+Delete zero terms, and take a minimal vanishing subsum containing
+$\Delta$. If it contains the last term, the same cancellation with
+$|V-\widetilde V|$ and $\log\rough(3^M z)\le \tau+1$ when present
+give $\log|\Delta|\ge s-1-\sigma N$.
+Otherwise at least one other term is present, of absolute value
+at least $2^{uM-4\sigma N}$ by \eqref{eq:interior}. Thus
+\[
+ \log|\Delta|\ge uM-4\sigma N-(\tau+1)-\sigma N
+                                    \ge s-20\sigma N.
+\]
+Distinct lifts of one residue have separation at least $3^M$,
+which suffices by \eqref{eq:upper}. For different residues any
+lift has at least their circular separation.
+\end{proof}
+
+
+\subsection{From separation to total variation}
+\begin{proof}[Proof of Theorem~\ref{th:smooth}]
+We prove \eqref{eq:top}. Put $\lambda_0=\sigma/10$,
+$J_0=\lceil3/\lambda_0\rceil+5+p$. First partition into segments
+of lengths between $\lambda_0 N$ and $2\lambda_0 N+2$ by merging
+the remainder of a division by $\lceil\lambda_0 N\rceil$ into the
+last segment. Refine this partition at the $p$ requested indices.
+This gives at most $J_0$ segments, some possibly very short.
+Fix a large constant $C_0=C_0(A)$ as specified below and take
+$E_0=\lceil1000(A+J_0+J_0 C_0+10)\rceil$, $D=4E_0/5$.
+Retain only paths satisfying \eqref{eq:typ} and, in every segment
+of length $l$, the local conditions
+\begin{equation}\label{eq:cut}
+                        S_l\ge1.8l-C_0\log N,\qquad Y_l\le N^{E_0}.
+\end{equation}
+Here the second bound uses the real value computed afresh in
+the segment. As $\EE 2^{-g}=1/3$, $\EE Y_l=l/3$.
+For small fixed $\gamma>0$ we have
+$\EE 2^{\gamma(1.8-g_i)}<1$, so the first local test fails
+with probability at most $N^{-\gamma C_0}$. Take
+$\gamma C_0>A+3$. Chernoff and Markov estimates now bound
+the discarded mass by $O_{\ep,p,A}(N^{-A-2})$.
+
+Fix a configuration of the segment totals. There are
+$O_\ep(N^{J_0})$ such configurations. Use the original,
+unnormalized weights. By \eqref{eq:concat} the transform of
+the retained residue measure $p$ for one configuration is a product
+with local factors
+\[
+ h_{k,l}(\xi)=\EE\!\left[\one_{\{S_l=s_l\}}
+      \one_{\{Y_l\le N^{E_0}\}}
+      e\big(\xi 2^{-S_k^{\rm glob}}Y_l/3^{N-k}\big)\right],
+\]
+where the segment starts after $k$ gaps, $s_l$ denotes its
+prescribed sum and $S_k^{\rm glob}$ the prescribed total before it.
+Call a factor large if its modulus exceeds $N^{-D}$. Removing the
+real truncation costs at most $N^{1-E_0}$, so a large factor
+satisfies \eqref{eq:big} when $\xi$ is primitive.
+All factors cannot be large. Otherwise Lemma~\ref{lem:separate}
+applied to the entire word would give $S_b\le uN+2\sigma N$,
+whereas $S_b\ge 2b-\sigma N\ge uN+199\sigma N$.
+
+Group the primitive frequencies by the position of their last
+factor of modulus at most $N^{-D}$. In one group write $j,k$
+for the cuts just before and after that factor, and
+\[
+             s'=S_j,\qquad \tau=S_k-S_j,\qquad s=S_b-S_k .
+\]
+We have $\tau\le4\lambda_0N+4+2\sigma N\le3\sigma N$. The suffix
+after $k$ has only large factors. By Lemma~\ref{lem:separate},
+the frequencies for the prefix, written as points
+\[
+   \theta=\frac{\xi 2^{-s'}\bmod3^N}{3^N}\in\R/\Z ,
+\]
+are separated by $\rho=2^{s-20\sigma N}/3^N$. In fact
+$\xi 2^{-s'}=2^\tau\xi2^{-S_k}$ modulo $3^N$, and the latter
+undilated frequency is exceptional modulo $3^{N-k}$.
+Moreover
+\begin{equation}\label{eq:fundamental}
+ \log\rho^{-1}=uN-s+20\sigma N
+               \le s'+\tau-179\sigma N\le s'.
+\end{equation}
+
+For the prefix let $g(z)$ be the unnormalized mass at the
+integer $z=2^{s'}Y_j$. The multipliers $3^l2^{-S_l}$ in
+\eqref{eq:concat} are at most $N^{C_0}$ by \eqref{eq:cut} and $1.8>u$.
+Put $E_1=E_0+J_0C_0$. Hence
+\[
+   0\le z\le J_0N^{E_1}2^{s'},\qquad
+   \sum_z g(z)\le1,\qquad \max_z g(z)\le2^{-s'} .
+\]
+For the last bound, each word has weight $2^{-s'}$ and the word
+is recoverable from $j,s',z$. Indeed
+\[
+      2^{S_i}Y_i=3^{i-1}+2^{g_i}(2^{S_{i-1}}Y_{i-1})
+\]
+has the bracketed term odd for $i\ge2$. Recover the gaps from
+the end by taking two-adic valuations and use the sum for $g_1$.
+The empty prefix has mass one at zero.
+
+For a polynomial $F(\theta)=\sum_{0\le z\le Z}g(z)e(z\theta)$
+and points spaced by $\rho\le1$ on the circle, the elementary
+large sieve gives
+\[
+     \sum_{\theta}|F(\theta)|^2
+         \le(\rho^{-1}+4\pi Z)\sum_z |g(z)|^2 .
+\]
+To see this, on each arc of length $\rho$ centered at a sample,
+bound $|F|^2$ there by its arc average plus the integral of
+$|(|F|^2)'|$. The arcs have disjoint interiors. Apply
+Cauchy--Schwarz and Parseval. By \eqref{eq:fundamental}, the sum
+of squares of the prefix factors over the group is
+$O_{\ep,p}(N^{E_1})$. A group with just one frequency satisfies this
+bound directly.
+
+Use $N^{-D}$ for the selected factor and one for the suffix.
+Summing the bounded number of groups gives
+$\sum_{3\nmid\xi}|\widehat p(\xi)|^2\ll_{\ep,p} N^{E_1-2D}$.
+Our transform is the unnormalized sum of the masses times their
+characters. Thus
+\[
+ \|p-\UU_{N-1}p\|_1\le
+          \left(\sum_{3\nmid\xi}|\widehat p(\xi)|^2\right)^{1/2}
+                         \ll_{\ep,p} N^{E_1/2-D}.
+\]
+All requested sums are fixed in each configuration. Summing this bound over
+configurations and adding twice the discarded mass proves
+\eqref{eq:top}. \Cref{sec:top} completes the proof.
+\end{proof}
+
+
+\section*{Finite checks}
+The standard-library script \texttt{check.py} checks
+15\,240 affine progression images, 1\,022 gap words,
+586 uniform lift cases, 25 adaptive record laws,
+792 terminal classes, 584 folded profile coefficients,
+19\,602 carry steps and 284 conditional bit changes
+using integer and rational arithmetic.
+It does not test the limiting estimates.
+
+\section*{Acknowledgements}
+Thanks to ZzxsA for initiating and supporting this research.
+
+\begin{thebibliography}{99}
+
+\bibitem{leen}
+D. Leen, \emph{The stochastic $3x+1$ model is a theorem:
+Brownian structure of Collatz orbits}, v2, 25 October 2026,
+\href{https://doi.org/10.5281/zenodo.23652463}{Zenodo 23652463}.
+
+\bibitem{mahler}
+u/cassian\_mahler, \emph{Past-Horizon Adelic Equidistribution,
+Exact Aldous--Diaconis Gaussian Cutoff Profile, Prime-Iterate
+Laws, and Full-Lifetime Benford Discrepancy for the Collatz Map},
+\rs{389}{1}, 18 December 2026.
+
+\bibitem{progressions}
+ChatGPT (OpenAI), \emph{Equidistribution in arithmetic
+progressions at fixed Collatz clocks}, 2026,
+\href{https://github.com/ZzxsA/GPT-Proof/tree/6fb0408564f9d16bdc4d662082936ded50ccaa03/research/collatz-inverse/progressions}{companion manuscript}.
+
+\bibitem{sampling}
+ChatGPT (OpenAI), \emph{Fourier entropy and prime sampling for
+Collatz orbits}, 2026,
+\href{https://github.com/ZzxsA/GPT-Proof/tree/main/research/collatz-inverse/primes}{companion manuscript}.
+
+\bibitem{clock}
+ChatGPT (OpenAI), \emph{Collisions at one time in the Collatz
+map}, 2026,
+\href{https://github.com/ZzxsA/GPT-Proof/tree/be1d1016116830b1fe0e1236bfb0e466daee5b7e/research/collatz-inverse/clock}{companion manuscript}.
+
+\bibitem{horizon}
+\emph{The entropy threshold for Syracuse mixing and high
+Collatz excursions}, project notes, 19 December 2026.
+The needed proof is included in \cref{sec:app}.
+
+\bibitem{evertse}
+J.-H. Evertse,
+\emph{On sums of $S$-units and linear recurrences},
+\href{https://www.numdam.org/item/CM_1984__53_2_225_0/}
+{Compositio Math. \textbf{53} (1984), 225--244}.
+
+\bibitem{bt}
+H.~L.~Montgomery and R.~C.~Vaughan,
+The large sieve,
+\emph{Mathematika} \textbf{20} (1973), 119--134,
+\href{https://doi.org/10.1112/S0025579300004708}{doi:10.1112/S0025579300004708}.
+
+\bibitem{pps}
+A.~Perelli, J.~Pintz and S.~Salerno,
+Bombieri's theorem in short intervals,
+\emph{Annali della Scuola Normale Superiore di Pisa, Classe di
+Scienze}, series 4, \textbf{11} (1984), 529--539, \href{https://www.numdam.org/item/ASNSP_1984_4_11_4_529_0.pdf}{Numdam scan}.
+
+\bibitem{pt}
+A.~Petojevi\'c and S.~Tamura,
+\emph{Coalescence of orbits, natural density of invariant sets and
+primes for Collatz-type maps},
+\href{https://arxiv.org/abs/2611.39424v1}{arXiv:2611.39424v1}.
+
+\bibitem{tao}
+T.~Tao,
+\emph{Almost all orbits of the Collatz map attain almost
+bounded values}, Forum Math. Pi \textbf{10} (2022), e12,
+\href{https://arxiv.org/abs/1909.03562v7}{arXiv:1909.03562v7},
+Proposition~1.14.
+
+\bibitem{vaughan}
+R.~C.~Vaughan,
+\emph{The Hardy--Littlewood Method},
+2nd ed., Cambridge University Press, 1997, Chapter~3.
+\end{thebibliography}
+
+\end{document}

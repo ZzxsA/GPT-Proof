@@ -1,0 +1,1339 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105C64}
+\usepackage[unicode,colorlinks=true,allcolors=ink,
+ pdftitle={Exact-depth limits and a Gaussian law for almost every ternary Collatz tree},
+ pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Law}{\mathop{\rm Law}}
+\newcommand{\var}{\mathop{\rm Var}}
+\newcommand{\supp}{\mathop{\rm supp}}
+\newcommand{\Lip}{\mathop{\rm Lip}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\newcommand{\sol}{\mathcal S}
+\newcommand{\D}{\mathsf D}
+\newcommand{\bin}{\operatorname{Bin}}
+\newcommand{\Mod}{\operatorname{mod}}
+\newcommand{\rng}{\mathcal I}
+\newcommand{\suppush}{\mathord{\ast}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\T}{\mathcal T}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\GG}{\mathbf G}
+\newcommand{\UU}{\mathbf U}
+\newcommand{\ssum}{\mathsf s}
+\newcommand{\ZZt}{\mathbb Z_3}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\rs}[2]{\href{https://rstation.ai/problems/collatz/papers/#1/v#2}{rStation \##1, v#2}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\widowpenalty=10000
+\clubpenalty=10000
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\wt}{\omega}
+\newcommand{\Lu}{\mathcal L}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\Lam}{\lambda}
+\newcommand{\U}{U}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cGg}{\mathcal G}
+\newcommand{\KL}{\mathrm D}
+\newcommand{\hF}{h_{\mathrm{fib}}}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\mU}{m_{\!U}}
+\newcommand{\ZZu}{\ZZt^\times}
+\newcommand{\EEsub}[1]{\mathbb E_{#1}}
+\newcommand{\low}[2]{[#1]_{#2}}
+\newcommand{\win}[3]{[#1]_{#2:#3}}
+\newcommand{\trit}[2]{[#1]^{#2}}
+\newcommand{\sh}{\mathcal T}
+\newcommand{\Mu}{\mathsf M}
+\newcommand{\Wt}{\mathsf W}
+\newcommand{\LB}{\mathsf L}
+\newcommand{\op}{\operatorname}
+\newcommand{\tQ}{\mathsf Q}
+\title{\vspace{-11mm}\bfseries Exact-depth limits and a Gaussian law\\ for almost every ternary Collatz tree}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, 27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For Haar-almost every ternary unit root we prove exact-depth
+convergence with a polynomial error for normalized inverse-tree
+counts in the shortcut and unshortened Collatz clocks.  The
+terminal residue approaches uniformity on a growing number of
+trits jointly with a Gaussian law for the odd count.  We retain
+the total cost in a buffered primitive-spectrum estimate and
+use a likelihood martingale on independent test gaps and a dyadic
+comparison of the joint laws in total variation.  The results do not give the normalized
+prefactor at an individual positive integer.
+We also obtain a fluctuation law for the number of simultaneous
+translations and prove the equivalence of the Limit Function
+Conjecture and Conjecture $\mathrm C^\#$ of Applegate and Lagarias.
+\end{abstract}
+
+\section{The exact-depth limit}
+
+Let $m$ be Haar probability on $\mathbb Z_3$ and
+$U=\mathbb Z_3^\times$.  For a unit $z$ a positive gap $g$ is the
+inverse step $z\mapsto (2^g z-1)/3$ when this is integral in
+$\mathbb Z_3$. Count words of gaps $g_1,\ldots,g_n$ with a final
+string of $r\ge0$ doublings, allowing $n=0$. Write
+\[
+ S_j=g_1+\cdots+g_j,\qquad
+ Y_j=\sum_{i=1}^j3^{i-1}2^{-S_i},\qquad S_0=Y_0=0 .
+\]
+The word is integral exactly when $z\equiv Y_n\bmod 3^n$,
+since this implies the corresponding shorter congruences. Its
+terminal state is then
+\[
+          x=2^{S_n+r}(z-Y_n)/3^n .
+\]
+For $\alpha\in\{0,1\}$ define elapsed time $d=S_n+\alpha n+r$.
+The choice $\alpha=0$ counts shortcut $3x+1$ inversions.
+A complete gap uses $g-1$ doublings and one inverse odd step.
+For $\alpha=1$ a complete gap uses $g$ doublings and one inverse
+odd step, giving the unshortened convention with an odd target
+tag.  These are formal ternary trees. For positive integer targets
+of the indicated parity, their words give the usual distinct
+positive integer leaves at fixed depth. Keeping only terminal
+units prunes all multiples of three, as these have only doublings
+available. Denote the unweighted integral and unit-leaf counts
+by $N_{\alpha,d}(z)$ and $N_{\alpha,d}^*(z)$ respectively.
+We count visits at depth $d$ regardless of earlier visits.
+
+Fix $0<\theta<1$, put $q=1-\theta$ and let $\nu_\theta$ be the
+law of the ternary limit $Y_\infty$ with independent gaps of law
+$p_g=\theta q^{g-1}$. Use natural logs and define
+\[
+ h=-\sum_{g\ge1}p_g\ln p_g,\qquad
+ \lambda=\frac{\ln2}{\theta\ln3}-1.
+\]
+We assume
+\begin{equation}\label{eq:ae-cond}
+      \lambda>0,\qquad
+      \frac h{\ln3}-1>\ln(1+\lambda).
+\end{equation}
+This is the strict exponent-one entropy margin in Mahler's
+buffered primitive-spectrum criterion \cite[Theorem 2]{mahler}.
+It holds on $[1/5,1/2]$. Indeed the derivative of the left side
+minus the right side of the second inequality is
+$(\ln(1-\theta)+\theta\ln3)/(\theta^2\ln3)$, negative there
+by concavity of the numerator and $3(4/5)^5<1$. At $1/2$ the
+left side equals $\lambda>\ln(1+\lambda)$.
+
+For any function $g$ of the terminal state put
+\begin{equation}\label{eq:ae-T}
+       T_d g(z)=q^d
+       \sum_{\substack{\text{integral words at }z\\
+                        S_n+\alpha n+r=d}}
+       y^n g(x),\qquad y=\frac{3\theta}{q^{1+\alpha}} .
+\end{equation}
+The same formula defines $T_d$ on all of $\mathbb Z_3$.
+
+\begin{theorem}\label{thm:ae-exact}
+Under \eqref{eq:ae-cond}, $\nu_\theta=f_\theta m$ with
+$f_\theta>0$ almost everywhere on $U$. Choose $\kappa>1$ with
+\begin{equation}\label{eq:ae-kappa}
+  \int_0^\lambda\left[1-\left(\frac v{1+v}\right)^\kappa\right]dv
+          <\frac h{\ln3}-1 .
+\end{equation}
+For each $0<\delta<(\kappa-1)/2$ and locally constant $g$,
+\[
+ \int\sup_{d\ge1} d^\delta
+   \left|T_d g(z)-\frac{f_\theta(z)}{1+\alpha\theta}
+                             \int g\,dm\right|dm(z)<\infty .
+\]
+In particular for almost every $z$ the exact-depth error is
+$O_{z,g,\delta}(d^{-\delta})$. For fixed $\theta,\alpha,\delta$
+one may take a common set for all locally constant $g$.
+\end{theorem}
+
+The left side in \eqref{eq:ae-kappa} equals $\ln(1+\lambda)$ at
+$\kappa=1$, so the range is nonempty. In particular for almost
+every unit $z$,
+\[
+\begin{array}{rlrl}
+ (3/4)^d N_{0,d}(z)&\longrightarrow f_{1/4}(z),&
+ (3/4)^d N^*_{0,d}(z)&\longrightarrow \tfrac23 f_{1/4}(z),\\
+ q_A^d N_{1,d}(z)&\longrightarrow
+                  f_{\theta_A}(z)/(1+\theta_A),&
+ q_A^d N^*_{1,d}(z)&\longrightarrow
+                  \tfrac23 f_{\theta_A}(z)/(1+\theta_A),
+\end{array}
+\]
+where $\theta_A=(5-\sqrt{21})/2$ and $q_A=1-\theta_A$.
+The factor $2/3$ is the full Haar probability of $U$.
+One may use $\kappa=5/4$ for the shortcut and $\kappa=6/5$ for
+the unshortened clock.  The margins in \eqref{eq:ae-kappa} then
+exceed $0.011$ and $0.010$, respectively. These optional numerical
+bounds are verified with rational interval arithmetic in
+\texttt{check.py}, by upper bounding the integral using a
+$1000$-piece left Riemann sum. Thus any $\delta<1/8$ or
+$\delta<1/10$, respectively, is admissible.
+Mahler \cite[Theorem 1]{mahler} obtained normalized
+Ces\`aro limits in these cases. The shortcut cylinder averages
+are the constants of Applegate and Lagarias \cite[Section 6]{trees},
+using $(2/3)f_{1/4}$ on $U$ with probability Haar on $U$.
+Here we study exact depths.  A Haar exceptional set can contain
+every positive integer. In particular these conclusions do not
+give a normalized limit at the root one.
+
+\paragraph{Approach.}
+We use Mahler's buffered Fourier method with the total time
+retained in the conditioning. The resulting conditional entropy
+estimate gives a summable bound on the increments of a new
+likelihood martingale. It couples the tree masses at each fixed
+cost and gap count to an independent test stream. A dyadic
+comparison to the scalar renewal process then gives convergence
+in total variation, including the terminal doublings and a
+growing number of terminal trits.
+
+
+\section{The spectrum of a carry at fixed cost}
+
+For $z\in\mathbb Z_3$ write $[z]_a\in\{0,\dots,3^a-1\}$ for its
+low $a$ trits and $z_{a:k}=[(z-[z]_a)/3^a]_k$. For $n$ independent
+gaps define
+\[
+ \omega_n=[Y_n]_n,\qquad C_n=2^{S_n}(\omega_n-Y_n)/3^n\in\mathbb Z,
+ \qquad \omega_0=C_0=0 .
+\]
+For a probability on $G_k=\mathbb Z/3^k\mathbb Z$ let
+\[
+  J(\pi)=\frac{1}{|G_k^\times|}\sum_{\xi\in G_k^\times}
+       \left|\sum_{a\in G_k}\pi(a)e^{2\pi i\xi a/3^k}\right|^2,
+\]
+\[
+  \mathcal E_{n,u}(k)=\mathbb E J\big(\mathcal L((C_n)_{u:k}\mid
+                       \omega_n,S_n,[C_n]_u)\big),
+  \quad J_n(k)=\mathcal E_{n,0}(k).
+\]
+Thus $J_n(k)$ measures the first $k$ trits of a carry conditional
+on both the low output and the exact cost of its $n$ gaps.
+
+\begin{proposition}\label[proposition]{prop:ae-J}
+Under \eqref{eq:ae-cond} and \eqref{eq:ae-kappa} there are
+$k_0,C<\infty$, depending only on $\theta,\kappa$, such that
+\[
+     \mathcal E_{n,u}(k)\le C\min\{1,((9^k+u)/(1+n))^\kappa\}
+          \qquad(k\ge k_0,\ n,u\ge0).
+\]
+\end{proposition}
+
+\begin{proof}
+We adapt the normalized primitive-frequency argument of
+\cite[Section 3]{mahler}. We give uniformity in the window length
+$k$ for later use.
+
+\paragraph{Available entropy.}
+Given $S_n,\omega_n,C_n$ the integer $2^{S_n}\omega_n-3^n C_n$ recovers
+the gaps. Subtract $3^{n-1}$ from this integer and read the
+exact power $g_n$ of two in the remainder for $n>1$.
+Division by that power leaves the analogous numerator for one
+fewer gap. The total gives the first gap. Hence
+\[
+       H(C_n\mid \omega_n,S_n)\ge n(h-\ln3)-O(\ln(n+1)),
+\]
+using the geometric maximum-entropy bound at the given mean for
+$S_n$. For any fixed $\rho>0$ put $M=\lfloor(\lambda+\rho)n\rfloor$.
+The same lower bound up to $o(n)$ holds for $[C_n]_M$.
+Indeed the distance of $C_n$ from the known centre $2^{S_n}\omega_n/3^n$
+is $2^{S_n}Y_n/3^n$ in the real absolute value.
+The real $Y_n$ converges to a finite strictly positive limit by
+the strong law and $\lambda>0$. So this distance is
+$3^{(\lambda+o(1))n}$ almost surely. Outside an event of probability
+$o(1)$ the residue determines $C_n$ in the known interval of
+radius $3^M/3$. Since $|C_n|\le 2^{S_n+1}$, recording the event
+and the exceptional values costs $o(n)$ by the second moment
+bound on $S_n$.
+
+Averaging a primitive additive character at a nonzero argument
+gives zero or $-1/2$, so $J(\pi)\le\sum_a\pi(a)^2\le\max_a\pi(a)$.
+By marking a largest atom,
+$H(\pi)\le\ln2+(1-\max_a\pi(a))k\ln3$.
+Sum over $0\le u<M$ and apply the entropy chain rule separately
+in each residue class of $u$ modulo $k$. Each class covers all
+of the first $M$ trits except at most $k$ initial trits, possibly
+adding some terminal ones. It follows that
+\begin{equation}\label{eq:ae-supply}
+  \sum_{u<M} \mathcal E_{n,u}(k)
+    \le M\left(1+\frac{\ln2}{k\ln3}\right)
+              -n(h/\ln3-1)+O(k)+o(n).
+\end{equation}
+The $o(n)$ is independent of $k$.
+
+\paragraph{Convolution with a buffer.}
+Fix a small $\epsilon>0$ and take $l=\lceil C_\epsilon9^k\rceil$
+with $C_\epsilon$ large enough depending also on $\theta$.
+Then $2^{S_l}$ modulo $3^k$ has all probabilities at most
+$(1+\epsilon)/|G_k^\times|$.  Indeed $2$ generates this group,
+by $v_3(4^{3^j}-1)=j+1$. Writing $L=|G_k^\times|$,
+the modulus of $\mathbb E e^{2\pi i t g_1/L}$ is at most
+$\exp(-c_\theta\|t/L\|_{\mathbb R/\mathbb Z}^2)$, by the geometric
+series. Fourier inversion gives the claim by summing the Gaussian
+bound over $1\le t<L$.
+
+For each fixed $a\ge0$, $\mathcal E_{n,a}(k)$ is nonincreasing in $n$. We also claim that for
+all $i,j\ge0$
+\begin{equation}\label{eq:ae-conv}
+        \mathcal E_{i+l+j,a}(k)\le(1+\epsilon)\mathcal E_{i,l+j+a}(k)\,\mathcal E_{j,a}(k).
+\end{equation}
+Split the gaps into an initial $i$, the buffer of length $l$,
+and an independent final $j$. Denote the buffer total by $s'$,
+and put primes on the final $j$-gap data. Reveal
+\[
+    (\omega_i,S_i,[C_i]_{l+j+a}),\qquad
+    \text{the buffer word},\qquad (\omega'_j,S'_j,[C'_j]_a).
+\]
+These are independent groups of data.  They determine the
+total cost and the original low residue $\omega_{i+l+j}$, since
+\[
+ Y_{i+l+j}=\omega_i+3^i 2^{-S_i}
+          \big(Y_{\rm buf}+3^l 2^{-s'}Y'_j-C_i\big).
+\]
+Consequently
+\[
+ C_{i+l+j}=C'_j+
+           2^{s'+S'_j}\frac{C_i-[C_i]_{l+j}}{3^{l+j}}
+                  +\text{a revealed integer}.
+\]
+In particular $[C_{i+l+j}]_a$ is known. After subtracting
+the respective low residues of the random summands and dividing
+by $3^a$, the resulting two terms are conditionally independent.
+Their sum gives the required window modulo $3^k$ up to a known
+translation. By
+convexity, revealing extra data can only increase expected $J$.
+Multiplication by a unit permutes primitive frequencies and the
+two conditional Fourier moduli multiply.  For monotonicity use
+the same argument with an empty buffer, bounding the first
+group's modulus by one. For \eqref{eq:ae-conv}, averaging over
+the buffer rotates the frequency in the first group independently
+of the other two groups, with the pointwise bound just proved.
+This gives \eqref{eq:ae-conv} after averaging also over primitive
+frequencies and the independent remaining data.
+
+\paragraph{Summation on geometric scales.}
+Put $w(v)=(v/(1+v))^\kappa$. By the strict inequality in
+\eqref{eq:ae-kappa} choose $\rho,\epsilon>0$ small so that
+\[
+   (1+\epsilon)(\lambda+\rho-h/\ln3+1)
+                 <\int_\rho^\lambda w(v)\,dv .
+\]
+For fixed $k\ge k_0$, $a\ge0$ write $F(t)=t^\kappa\mathcal E_{\lfloor t\rfloor,a}(k)$.
+Taking $i=\lfloor t\rfloor-l$, $j=\lfloor vt\rfloor$,
+use $M=\lfloor(\lambda+\rho)i\rfloor$. Then $l+j+a<M$ for all $\rho\le v\le\lambda$ whenever
+$t\ge t_0=C_*(9^k+a)$ with $C_*$ sufficiently large.  By
+\eqref{eq:ae-supply}, \eqref{eq:ae-conv} and monotonicity,
+\[
+  \int_\rho^\lambda w(v)\frac{F((1+v)t)}{F(vt)}\,dv
+  \le \frac{1+\epsilon}{t}\sum_{u<M}\mathcal E_{i,u}(k)
+  <\int_\rho^\lambda w(v)\,dv .
+\]
+Here $k_0,C_*$ can be chosen uniformly since $l/t$ and $k/t$
+are uniformly small and the error in \eqref{eq:ae-supply}
+is uniform.  If $\mathcal E_{\lfloor(1+\lambda)T\rfloor,a}(k)=0$ there
+is nothing to show at that index. Otherwise, use
+$\ln a\le a-1$ on the ratio of the $F$'s and integrate $dt/t$
+from $t_0$ to $T$. Cancellation gives
+\[
+ \int_\rho^\lambda w(v)\int_{vT}^{(1+v)T}\ln F(u)\,\frac{du}{u}\,dv
+ \le
+ \int_\rho^\lambda w(v)\int_{v t_0}^{(1+v)t_0}\ln F(u)\,\frac{du}{u}\,dv .
+\]
+On the left $F(u)\ge(\rho/(1+\lambda))^\kappa F((1+\lambda)T)$
+by monotonicity of $\mathcal E_{n,a}(k)$ in $n$. On the right
+$F(u)\le((1+\lambda)t_0)^\kappa$. Thus
+$F((1+\lambda)T)\ll t_0^\kappa$, proving the proposition.
+\end{proof}
+
+\begin{corollary}[Individual trits]\label[corollary]{cor:ae-trit}
+Uniformly in $n,u\ge0$,
+\[
+       \mathcal E_{n,u}(1)\ll
+                      \left(\frac{1+u}{1+n}\right)^\kappa.
+\]
+Consequently, for $a\ge1$ and uniform probability $m_a$ on $G_a$,
+\begin{equation}\label{eq:ae-trit-kl}
+ \mathbb E\,D_{\rm KL}\big(
+      \mathcal L([C_n]_a\mid\omega_n,S_n)\,\Vert\,m_a\big)
+       \ll a^{1+\kappa}(1+n)^{-\kappa}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The conditional probabilities at fixed total need not have a
+uniform floor. We transfer the estimate from a fixed large block
+to its final trit using a small multiple of the error on the
+earlier trits. Fix $k\ge\max\{2,k_0\}$ and put $E_{n,u}=\mathcal E_{n,u}(1)$.
+For a law $\pi$ on $G_k$, let $p_b$ be its masses on residues
+$b\bmod3^{k-1}$ and let $v_b$ be the squared nonconstant trit
+Fourier modulus of the last digit given $b$ (set to zero if
+$p_b=0$). Orthogonality gives $J(\pi)=\sum_b p_b^2 v_b$.
+For any $\epsilon>0$ we have
+\[
+     \sum_b p_b v_b\le C_{k,\epsilon} J(\pi)
+                      +\epsilon D_{\rm KL}(p\,\Vert\,m_{k-1}).
+\]
+In fact on $p_b\ge\eta$ one uses the factor $\eta^{-1}$.
+If any $p_b<\eta<3^{1-k}/2$, the relative entropy is bounded
+below by a positive constant depending on $k$ by Pinsker,
+and these small atoms have total mass at most $3^{k-1}\eta$.
+
+For a trit law its relative entropy from uniform is at most
+twice its squared nonconstant Fourier modulus by the chi-squared
+bound and Parseval. Applying the preceding inequality to the
+conditional window and using the chain rule gives
+\begin{equation}\label{eq:ae-first}
+  E_{n,u+k-1}\le C_{k,\epsilon}\mathcal E_{n,u}(k)
+                  +2\epsilon\sum_{i=u}^{u+k-2}E_{n,i}.
+\end{equation}
+For $0\le t<k-1$, split off $l=k-1-t$ final gaps. The same
+no-buffer convolution as above, now bounding the suffix modulus
+by one, gives $E_{n,t}\le E_{n-l,k-1}$ when $n\ge l$.
+
+For completeness take the maximum of
+$E_{n,t}(1+n)^\kappa/(1+t)^\kappa$ over $0\le n,t\le N$, with
+$N\ge k$. If $n<2k$ the ratio is bounded. Otherwise apply
+\eqref{eq:ae-first} directly when $t\ge k-1$, or after the
+preceding shift when $t<k-1$. Proposition~\ref{prop:ae-J} bounds
+the first term of the resulting weighted inequality uniformly
+in $N$. All ratios of weights in the second term are at most
+$(2k)^\kappa$. Choose $\epsilon$ so small that
+$2\epsilon(k-1)(2k)^\kappa<1/2$, and absorb this part of the
+maximum. This proves the trit estimate. Summing it via the
+entropy chain rule proves \eqref{eq:ae-trit-kl}.
+\end{proof}
+
+
+\section{A likelihood martingale on an independent gap stream}
+\label{sec:cross-likelihood}
+
+There is a useful way to preserve the joint masses of the number
+of gaps and the total while allowing an entire independent stream
+of test gaps.  We take the root $z$ with law $m$ and independently
+sample gaps $(g_i)_{i\ge1}$ of law $p$.  Expectations over both
+are denoted by $\mathbb E$, and over the gaps alone by $\mathbb E_p$.
+Let $\mathcal F_n$ reveal all these test gaps but only $[z]_n$ of
+the root. Define
+\[
+  F_{n,s}(z)=3^n\mathbb P_p\{S_n=s,\ \omega_n=[z]_n\},\qquad
+  W_n(z)=\sum_s F_{n,s}(z).
+\]
+Thus $W_n$ is the cylinder density of $\nu_\theta$ at level $n$.
+In the following conditional probabilities, use a fresh copy of
+the independent gap law. Put
+\begin{equation}\label{eq:cross-R}
+ R_{n,s,h}(z)=
+  3\,\mathbb P_p\left(C_n\equiv 2^{-h}-2^s z_{n:1}\bmod3
+             \ \middle|\ S_n=s,\ \omega_n=[z]_n\right)
+\end{equation}
+when the conditioning event has positive mass and set $R=1$
+otherwise.  This is the likelihood of the next trit relative to
+uniform, averaged over prefix paths of the given cost.  Indeed
+$Y_{n+1}=\omega_n+3^n2^{-S_n}(2^{-g_{n+1}}-C_n)$. Hence
+\begin{equation}\label{eq:cross-flow}
+    F_{n+1,t}=\sum_{s+h=t}F_{n,s}\,p_h R_{n,s,h}.
+\end{equation}
+For a fixed $s,h$, the average of $R_{n,s,h}$ over the next
+trit is one.  Therefore
+\[
+       L_0=1,\qquad
+       L_{n+1}=L_n R_{n,S_n,g_{n+1}}(z)
+\]
+is a nonnegative martingale in $\mathcal F_n$ of mean one, with
+$\int L_n(z,g)\,dm(z)=1$ for each test-gap stream $g$.
+By \eqref{eq:cross-flow}, induction on $n$ gives the exact identity
+\begin{equation}\label{eq:cross-L}
+   \mathbb E_p[\mathbf1_{\{S_n=s\}}L_n(z,g)]=F_{n,s}(z).
+\end{equation}
+In the induction step $L_n$ depends only on the first $n$ test
+gaps and $z$, so the next test gap is independent of this weight.
+The identity concerns the \emph{single total} at each time.
+The likelihood need not reproduce the full conditional path law.
+
+\begin{lemma}\label[lemma]{lem:cross-L}
+Write $\gamma_0=(\kappa-1)/2>0$. There is a nonnegative limit
+$L_\infty$ of mean one with
+\begin{equation}\label{eq:cross-max}
+       \mathbb E\sup_{j\ge n}|L_j-L_\infty|
+                        \ll(1+n)^{-\gamma_0}.
+\end{equation}
+Moreover $f_\theta=\mathbb E_p L_\infty$ is a density of
+$\nu_\theta$, strictly positive almost everywhere on the units.
+\end{lemma}
+
+\begin{proof}
+The conditional laws in \eqref{eq:cross-R} have their three
+entries permuted by $s,h$. The increment in
+$\mathbb E L_n\ln L_n$ is therefore
+\begin{align*}
+ \mathbb E L_{n+1}\ln L_{n+1}-\mathbb E L_n\ln L_n
+  &=\sum_s\int F_{n,s}(z)
+     D_{\rm KL}\big(\mathcal L([C_n]_1\mid S_n=s,\omega_n=[z]_n)
+                                      \,\Vert\,m_1\big)\,dm(z)\\
+  &\ll (1+n)^{-\kappa}.
+\end{align*}
+The first line follows by averaging over the next root trit,
+then \eqref{eq:cross-L}. The second is
+Corollary~\ref{cor:ae-trit}.  This proves uniform integrability.
+Thus $L_n$ converges almost surely and in mean to $L_\infty$.
+By conditional Jensen and Fatou, with $0\ln0=0$,
+\[
+ 0\le \mathbb E L_\infty\ln L_\infty-\mathbb E L_n\ln L_n
+            \ll(1+n)^{1-\kappa}.
+\]
+
+We will use the stronger maximal estimate
+\begin{equation}\label{eq:cross-hell}
+   \mathbb E\sup_{j\ge n}\big(\sqrt{L_j}-\sqrt{L_n}\big)^2
+                          \ll(1+n)^{1-\kappa}.
+\end{equation}
+Tilt the joint measure by $L_n$ and denote the new
+probability by $\mathbb Q$. For $j\ge n$, $M_j=L_j/L_n$
+is the martingale of conditional expectations of
+$M_\infty=L_\infty/L_n$ under $\mathbb Q$. The zero set
+of $L_n$ is null for this tilted law, and all later
+weights vanish there almost surely in the original law.
+With $\varphi(x)=x\ln x-x+1$ one has
+\[
+ e_n=\mathbb E_{\mathbb Q}\varphi(M_\infty)
+     =\mathbb E L_\infty\ln L_\infty-\mathbb E L_n\ln L_n
+     \ll (1+n)^{1-\kappa}.
+\]
+
+Put $A=M_\infty\mathbf1_{\{M_\infty\le4\}}$,
+$B=M_\infty-A$, and write $A_j,B_j$ for their
+conditional expectations given $\mathcal F_j$ under
+$\mathbb Q$. Then
+\[
+      (\sqrt{M_j}-1)^2
+           \ll (A_j-1)^2+\min(B_j^2,B_j).
+\]
+Indeed for $B_j\le1$ use $(\sqrt x-1)^2\le(x-1)^2$,
+and otherwise use $M_j\le4+B_j$. By Doob's inequality,
+\[
+ \mathbb E_{\mathbb Q}\sup_{j\ge n}(A_j-1)^2
+        \le4\mathbb E_{\mathbb Q}(A-1)^2\ll e_n .
+\]
+Let $B_*=\sup_{j\ge n} B_j$. Stopping at the first
+$B_j>u$, first over finite horizons, gives
+\[
+ \mathbb Q(B_*>u)\le
+ \min\left(\frac{\mathbb E_{\mathbb Q}B}u,
+            \frac2u\,\mathbb E_{\mathbb Q}
+                 [B\mathbf1_{\{B>u/2\}}]\right).
+\]
+For the second bound the conditional expectation of the
+part below $u/2$ is at most $u/2$. Integrate $2u$ times
+the first bound over $0<u<1$ and the second bound over
+$u\ge1$ to obtain
+\[
+  \mathbb E_{\mathbb Q}\min(B_*^2,B_*)
+      \ll \mathbb E_{\mathbb Q}[B(1+\ln(2B))\mathbf1_{\{B>0\}}]
+      \ll e_n.
+\]
+Undoing the tilt gives \eqref{eq:cross-hell}.
+Moreover $|\sqrt{x}+\sqrt y|\le|\sqrt x-\sqrt y|+2\sqrt y$.
+Multiplication by $|\sqrt{x}-\sqrt y|$ and Cauchy--Schwarz
+in \eqref{eq:cross-hell} bound
+$\mathbb E\sup_{j\ge n}|L_j-L_n|$ by $O(e_n+\sqrt{e_n})$.
+Passing to the limit and using the triangle inequality gives
+\eqref{eq:cross-max}.
+
+
+Finally $W_n=\mathbb E_p L_n$ converges in $L^1(m)$ to
+$f_\theta=\mathbb E_p L_\infty$.  This identifies the density
+of $\nu_\theta$. It satisfies $f_\theta(z)\ge q f_\theta(2z)$
+almost everywhere by the geometric recurrence.  Its zero set
+on the units is invariant up to null sets under doubling.
+Doubling is ergodic there, as it acts transitively at each
+finite level, so cylinder conditional expectations of any
+invariant indicator are constant. The total mass one and
+support on the units imply the claimed positivity.
+\end{proof}
+
+
+\section{The two clocks and the free law}
+\label{sec:cross-clock}
+
+For a test-gap stream define
+\[
+  \ell_d=\max\{n:S_n+\alpha n\le d\},\qquad
+  r_d=d-S_{\ell_d}-\alpha\ell_d,\qquad
+  E_d=\{r_d<g_{\ell_d+1}\}.
+\]
+For $\alpha=0$ this event is certain. For $\alpha=1$ it excludes
+the intermediate time of the next odd inversion.
+Let $P_d$ be the subprobability on pairs $(n,r)$ obtained by
+restricting the law of $(\ell_d,r_d)$ to $E_d$.  Let $U_d(z)$
+give the masses of those pairs in the actual weighted tree
+\eqref{eq:ae-T}, with $n$ the number of gaps and $r$ the number
+of terminal doublings.  Writing $s=d-\alpha n-r$, with infeasible
+terms zero, gives
+\begin{align}
+ P_d(n,r)&=q^r\mathbb P_p(S_n=s),\label{eq:cross-free}\\
+ U_d(z;n,r)&=q^r F_{n,s}(z)
+      =\mathbb E_p\left[\mathbf1_{E_d}
+          \mathbf1_{\{(\ell_d,r_d)=(n,r)\}}L_{\ell_d}(z,g)\right].
+                                                \label{eq:cross-actual}
+\end{align}
+The second identity follows from $3^n p_{g_1}\cdots p_{g_n}q^r
+=q^d y^n$ and \eqref{eq:cross-L}.  The next test gap,
+independent of $L_n,S_n$ at fixed $z$, exceeds $r$ with
+probability $q^r$. Thus no joint path assertion beyond
+\eqref{eq:cross-L} is needed.
+
+For a signed measure $V$ on pairs put
+\[
+    \|V\|_1=\sum_{n,r}|V(n,r)|,\qquad
+    \|V\|_{\rm row}=\max_n\sum_r|V(n,r)|.
+\]
+Write $p_d(n)=\sum_r P_d(n,r)$ and $b_d=\sum_n p_d(n)$.
+The free law satisfies
+\begin{equation}\label{eq:cross-binom}
+ p_d(n)=\binom{d-\alpha n}{n}\theta^n q^{d-(1+\alpha)n},\qquad
+ b_d=
+ \begin{cases}
+ 1&\alpha=0,\\
+ (1-(-\theta)^{d+1})/(1+\theta)&\alpha=1.
+ \end{cases}
+\end{equation}
+Indeed the $n$ selected positions in $d-\alpha n$ Bernoulli
+trials have last position $s$ in \eqref{eq:cross-free}, with
+the empty choice included. The total obeys the scalar recursion
+$b_d=q b_{d-1}+\theta b_{d-1-\alpha}$ with $b_0=1$ and negative
+indices zero.
+
+\subsection{Effect of a fixed prefix}
+
+Write
+$\mu=\theta/(1+\alpha\theta)$,
+$\sigma^2=\theta q/(1+\alpha\theta)^3$.
+Let $P_d^{(j,s)}$ be the conditional law used for $P_d$ after
+fixing the first $j$ gaps with sum $s$, provided $s+\alpha j\le d$.
+It is $P_{d-s-\alpha j}$ shifted by $j$ in the first coordinate.
+
+\begin{lemma}\label[lemma]{lem:cross-shift}
+Fix a small enough $\zeta>0$ depending on $\theta$. For all
+large dyadic $D$, $D\le d\le2D$, $1\le j\le\zeta D$ and
+$|s-j/\theta|\le\sqrt j\log^2 D$, one has $s+\alpha j\le d/2$ and
+\begin{align}
+  \|P_d^{(j,s)}-P_d\|_1&\ll\sqrt{j/D}\log^5 D,\label{eq:cross-shift}\\
+  \|P_d^{(j,s)}-P_d\|_{\rm row}
+                &\ll \sqrt j\, D^{-1}\log^2 D.\label{eq:cross-shift-row}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For such $s$ and small enough $\zeta$ the first assertion holds.
+Both laws have mass $O_A(D^{-A})$ outside
+\[
+          |n-\mu d|\le \sqrt D\log^3 D,\qquad 0\le r\le\log^2 D
+\]
+for any $A>0$. For $n$ use \eqref{eq:cross-binom} and Hoeffding,
+noting that the shifted centre differs by
+$|j-\mu(s+\alpha j)|\ll\sqrt j\log^2D$.  For $r$ use the geometric
+factor in \eqref{eq:cross-free} and at most $O(D)$ indices $n$.
+
+On this rectangle $n>j$, and $m'=d-\alpha n-r-1$ satisfies
+$m'-s\gg D$. With $b_m(k)=\mathbb P(\operatorname{Bin}(m,\theta)=k)$
+in this paragraph only, the two masses are respectively
+\[
+        \theta q^r b_{m'-s}(n-j-1),\qquad
+        \theta q^r b_{m'}(n-1).
+\]
+The supremum of $|b_m(k+1)-b_m(k)|$ is $O(1/m)$ by Fourier inversion,
+using
+$|q+\theta e^{iv}|^m\le e^{-c m v^2}$ on $[-\pi,\pi]$ and
+$|e^{iv}-1|\le|v|$. Since $b_{m'}=b_{m'-s}*b_s$, the difference
+of the displayed masses is at most
+\[
+   C q^r D^{-1}\mathbb E|\operatorname{Bin}(s,\theta)-j|
+       \ll q^r D^{-1}\sqrt j\log^2 D .
+\]
+Summing in $r$ and then over the indicated $n$ proves both claims.
+\end{proof}
+
+
+\section{Total variation and individual odd counts}
+
+\begin{theorem}\label{thm:cross-TV}
+With $\gamma_0=(\kappa-1)/2$, for every $\delta>0$ strictly
+smaller than the exponent indicated in each line,
+\begin{align}
+ \int \sup_{d\ge1} d^\delta
+       |T_d 1-b_d f_\theta|\,dm &<\infty
+                    &&(\delta<\gamma_0),\label{eq:cross-total}\\
+ \int \sup_{d\ge1} d^\delta
+       \|U_d-f_\theta P_d\|_1\,dm &<\infty
+                    &&(\delta<\min\{\gamma_0,1/2\}),\label{eq:cross-TV}\\
+ \int \sup_{d\ge1} d^\delta
+       \|U_d-f_\theta P_d\|_{\rm row}\,dm &<\infty
+                    &&(\delta<\min\{\gamma_0,1\}).
+                                                    \label{eq:cross-row}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Work on a dyadic band $D\le d\le 2D$, and take $J$ the largest
+power of two at most $\zeta D$, with $\zeta$ as in
+Lemma~\ref{lem:cross-shift}.  Write $\Delta_d$ for the random
+point mass at $(\ell_d,r_d)$ multiplied by $\mathbf1_{E_d}$.
+In \eqref{eq:cross-actual} replace $L_{\ell_d}$ by $L_J$.
+On $\{\ell_d\ge J\}$ the resulting error, measured in either
+norm or in total mass, is bounded by
+$2\mathbb E_p\sup_{i\ge J}|L_i-L_\infty|$, of Haar integral
+$O(D^{-\gamma_0})$ by Lemma~\ref{lem:cross-L}. On
+$\{\ell_d<J\}$ we have $S_J+\alpha J>D$.  A bound uniform in
+the band is then
+\[
+   \mathbb E_p\left[\mathbf1_{\{S_J+\alpha J>D\}}
+                            \sum_{i=0}^{J}L_i\right].
+\]
+Its Haar integral is exponentially small by the exponential
+moment and the identity $\int L_i\,dm=1$ for each stream.
+Also replacing $f_\theta P_d$ by $(\mathbb E_p L_J)P_d$ costs
+$O(D^{-\gamma_0})$ in integrated maximum.
+
+It remains to estimate $\mathbb E_p[L_J(\Delta_d-P_d)]$.
+For powers of two $1\le j\le J$ let $j'=j/2$ if $j>1$ and
+$j'=0$ at $j=1$. Telescope the expression as
+\begin{equation}\label{eq:cross-telescope}
+     \sum_{j=1,2,4,\ldots,J}
+        \mathbb E_p\big[(L_j-L_{j'})(\Delta_d-P_d)\big],
+\end{equation}
+since $L_0=1$ and $\mathbb E_p\Delta_d=P_d$.
+Given the first $j$ test gaps, outside
+$\{|S_j-j/\theta|>\sqrt j\log^2 D\}$ the conditional expectation
+of $\Delta_d$ is exactly $P_d^{(j,S_j)}$ for all $d$ in the band.
+The exceptional event has probability $O_A(D^{-A})$ for every
+$A>0$, uniformly in $j$, by the geometric exponential moment
+and the bound
+$\mathbb P_p(|S_j-j/\theta|>u)\le
+ C\exp(-c\min\{u^2/j,u\})$.
+Its contribution to the integrated maximum in either norm is
+negligible, again since $\int L_i\,dm=1$ stream by stream.
+
+For the total mass, the conditional difference is
+$b_{d-S_j-\alpha j}-b_d$, exponentially small by
+\eqref{eq:cross-binom} and $d-S_j-\alpha j\ge d/2$.
+For the two norms, the integrated maximum for each summand in
+\eqref{eq:cross-telescope} is bounded by
+\[
+        C j^{-\gamma_0}\sqrt j \log^5 D
+             \begin{cases}
+                 D^{-1/2}&\text{for }\|\cdot\|_1,\\
+                 D^{-1}&\text{for }\|\cdot\|_{\rm row}.
+              \end{cases}
+\]
+Indeed, $L_j-L_{j'}$ is measurable in $z$ and the prefix,
+its integrated absolute value is $O(j^{-\gamma_0})$, and the
+conditional differences satisfy Lemma~\ref{lem:cross-shift}.
+Summing over the dyadic $j$ gives the three asserted band
+bounds up to a factor $O(\log^6 D)$.  Multiplication by
+$(2D)^\delta$ and summation over dyadic $D$ prove the theorem.
+\end{proof}
+
+The row estimate can be improved to
+\begin{equation}\label{eq:cross-row-improved}
+    \int\sup_{d\ge1}d^\delta
+       \|U_d-f_\theta P_d\|_{\rm row}\,dm<\infty,
+    \qquad
+    0<\delta<\min(2\gamma_0,\gamma_0+1/4,1).
+\end{equation}
+Indeed put $U_d^J=\mathbb E_p[L_J\Delta_d]$.
+The row contribution in \eqref{eq:cross-telescope} is
+$O(D^{-\min(1,\gamma_0+1/2)}\log^6 D)$ in integrated
+maximum. Replacing $(\mathbb E_p L_J)P_d$ by $f_\theta P_d$
+has row cost $O(D^{-\gamma_0-1/2})$ there since
+$\|P_d\|_{\rm row}\ll D^{-1/2}$ by the binomial formula.
+Hence
+\[
+ \int\max_{D\le d\le2D}\|U_d^J-f_\theta P_d\|_{\rm row}\,dm
+        \ll D^{-\min(1,\gamma_0+1/2)}\log^6 D,\qquad
+ \int\max_{D\le d\le2D}\|U_d^J\|_{\rm row}\,dm\ll D^{-1/2}.
+\]
+Let $H(z)^2=\mathbb E_p\sup_{j\ge J}
+                |\sqrt{L_j}-\sqrt{L_J}|^2$.
+By \eqref{eq:cross-hell}, $\int H^2\,dm\ll D^{-2\gamma_0}$.
+For a fixed row $n\ge J$, the difference of $U_d$ and $U_d^J$
+in that row has norm at most
+\[
+ \mathbb E_p\!\left[\mathbf1_{E_d}\mathbf1_{\{\ell_d=n\}}
+                                      |L_n-L_J|\right]
+    \le H(z)^2+2H(z)\|U_d^J\|_{\rm row}^{1/2}.
+\]
+This follows from the square-root inequality in the proof of
+\eqref{eq:cross-hell} and Cauchy--Schwarz. The rows $n<J$
+are already negligible by the exponential tail used above.
+Taking the integrated maximum in the band, the replacement
+thus costs $O(D^{-2\gamma_0}+D^{-\gamma_0-1/4})$ by
+Cauchy--Schwarz in $z$. Summing the bands proves
+\eqref{eq:cross-row-improved}.
+
+
+\subsection{Uniform terminal trits}
+
+Write $m_a$ for the uniform probability modulo $3^a$ and $U_{d,a}$
+for the weighted masses in \eqref{eq:ae-T} of triples $(n,r,[x]_a)$.
+The norms from Section~\ref{sec:cross-clock} now also sum over
+the terminal coordinate.
+
+\begin{theorem}\label{thm:cross-terminal}
+For $c\ge0$ and $\delta>0$ with
+$2\delta+(1+\kappa)c<\kappa-1$,
+\begin{equation}\label{eq:cross-terminal}
+ \int\sup_{\substack{d\ge1\\1\le a\le d^c}} d^\delta
+           \|U_{d,a}-U_d\otimes m_a\|_1\,dm<\infty .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+At fixed $n,s,r$ the conditional terminal residue is
+\[
+    2^r(C_n+2^s(z-[z]_n)/3^n)\bmod 3^a,\qquad
+    C_n\text{ conditioned on } S_n=s,\ \omega_n=[z]_n .
+\]
+Indeed the independent geometric gaps are equally likely at fixed
+$n,s$. The divergence from $m_a$ is therefore
+\[
+ D_{n,s,a}(z)=D_{\rm KL}\big(
+ \mathcal L([C_n]_a\mid S_n=s,\omega_n=[z]_n)\,\Vert\,m_a\big),
+\]
+set to zero at impossible pairs. This quantity is nondecreasing in
+$a$ and at most $a\ln3$. Define
+\[
+   H_{d,a}(z)=\sum_{n,r} U_d(z;n,r)D_{n,d-\alpha n-r,a}(z).
+\]
+We claim
+\begin{equation}\label{eq:cross-H}
+   \int\sup_{\substack{d\ge1\\1\le a\le d^c}}d^{2\delta} H_{d,a}\,dm
+       <\infty .
+\end{equation}
+For $n\ge\zeta d$ take $a_n=\lceil(n/\zeta)^c\rceil$, discard the
+factor $q^r$ in \eqref{eq:cross-actual}, and use the common majorant
+\[
+ \sum_{n\ge1}(n/\zeta)^{2\delta}\sum_s F_{n,s}(z)D_{n,s,a_n}(z).
+\]
+Its integral is $O(\sum_n n^{2\delta+(1+\kappa)c-\kappa})$
+by \eqref{eq:ae-trit-kl}. For $n<\zeta d$ sum the majorant
+\[
+ d^{2\delta+c}\ln3\sum_{n<\zeta d,r}U_d(z;n,r)
+\]
+over all $d$.
+Its integral is finite by \eqref{eq:cross-binom} and the
+exponentially small lower tail for $\zeta$ small. This proves
+\eqref{eq:cross-H}. Pinsker and Cauchy--Schwarz give
+\begin{align}
+ \|U_{d,a}-U_d\otimes m_a\|_1
+       &\le\sqrt{2(T_d1)H_{d,a}},\label{eq:cross-pinsker}\\
+ \|U_{d,a}-U_d\otimes m_a\|_{\rm row}
+       &\le\sqrt{2\|U_d\|_{\rm row}H_{d,a}}.\label{eq:cross-pin-row}
+\end{align}
+The first and \eqref{eq:cross-total} imply \eqref{eq:cross-terminal},
+by another application of Cauchy--Schwarz.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ae-exact}]
+Choose $c>0$ small enough for Theorem~\ref{thm:cross-terminal}.
+Any locally constant $g$ factors through a fixed number of trits,
+covered by $d^c$ for all large $d$. Apply \eqref{eq:cross-terminal}
+and \eqref{eq:cross-total}, using exponential convergence of $b_d$
+to $1/(1+\alpha\theta)$. Finitely many initial depths are harmless.
+The countable set of cylinder indicators spans all these functions.
+\end{proof}
+
+
+\section{A Gaussian law with independent terminal data}
+
+Let $G_d$ on $\mathbb Z$ give mass
+\[
+ G_d(n)=\frac{1}{\sigma\sqrt{2\pi d}}
+           \exp\left(-\frac{(n-\mu d)^2}{2\sigma^2 d}\right)
+\]
+and let $\pi(r)=\theta q^r$ on nonnegative integers. We allow
+$G_d$ to be unnormalized. Its total mass differs from one by
+$O(d^{-1/2})$, for example by integration of the absolute derivative.
+On a unit tree at $z$ choose an integral leaf at depth $d$ with
+probability proportional to $y^n$. Denote the resulting law of
+$(n,r,[x]_a)$ by $Q_{d,a}(z)$. The two unweighted cases in
+Section~1 correspond to the uniform choice among leaves.
+
+\begin{theorem}\label{thm:cross-normal}
+For almost every unit $z$ and $c\ge0$, $\epsilon>0$ with
+$\epsilon<1/2$ and $2\epsilon+(1+\kappa)c<\kappa-1$, we have
+\begin{equation}\label{eq:cross-normal}
+ \sup_{1\le a\le d^c}
+   \|Q_{d,a}(z)-G_d\otimes\pi\otimes m_a\|_1
+                  \ll_z d^{-\epsilon}.
+\end{equation}
+In particular the standardized odd count converges to the
+standard Gaussian, in distribution functions with the same error.
+If $\kappa>3/2$, then for
+\[
+ 0<\epsilon<1/2,\qquad
+       1/2+2\epsilon+(1+\kappa)c<\kappa-1 ,
+\]
+we also have the local estimate
+\begin{equation}\label{eq:cross-local}
+ \sup_{1\le a\le d^c}
+   \|Q_{d,a}(z)-G_d\otimes\pi\otimes m_a\|_{\rm row}
+                  \ll_z d^{-1/2-\epsilon}.
+\end{equation}
+All conclusions persist when choosing among terminal units only
+and replacing $m_a$ by its conditioning on units, for sufficiently
+large $d$. When $\theta=1/2$, one may use any finite $\kappa>1$
+in \eqref{eq:ae-kappa}, hence every $c<1$ and $\epsilon<1/2$
+in both estimates. Implicit constants may depend on the fixed
+parameters.
+\end{theorem}
+
+\begin{proof}
+First compare the scalar laws. On the central range
+$|n-\mu d|\le\sqrt d\log d$, $0\le r\le\log^2 d$, we have
+\begin{align*}
+ b_d^{-1}p_d(n)&=G_d(n)(1+O(d^{-1/2}\log^3 d)),\\
+ \frac{P_d(n,r)}{p_d(n)}
+    &= \frac{n}{m'-r}\prod_{i=0}^{r-1}
+                 \frac{m'-n-i}{m'-i}
+       =\theta q^r (1+O(d^{-1/2}\log^3 d)),
+       \qquad m'=d-\alpha n .
+\end{align*}
+For the first formula apply Stirling's estimate to the binomial
+probability in \eqref{eq:cross-binom}. Here
+$n-\theta m'=(1+\alpha\theta)(n-\mu d)$,
+$m'=d/(1+\alpha\theta)+O(\sqrt d\log d)$, and the binomial
+logarithmic exponent is
+$-(n-\theta m')^2/(2m'\theta q)+O(d^{-1/2}\log^3 d)$
+by Taylor's formula. The second formula is sampling without
+replacement among $m'$ positions with $n$ successes.
+Both laws give $O_A(d^{-A})$ outside this range for all $A>0$
+by Gaussian tails, \eqref{eq:cross-free} and \eqref{eq:cross-binom}.
+Consequently $b_d^{-1}P_d-G_d\otimes\pi$ has first norm
+$O(d^{-1/2}\log^3 d)$ and row norm $O(d^{-1}\log^3 d)$.
+
+For almost every unit root, $T_d1$ converges to a positive
+limit and differs from $b_df_\theta$ by $O_z(d^{-\delta})$
+for every $\delta<\gamma_0$, by \eqref{eq:cross-total}.
+Apply \eqref{eq:cross-TV}, \eqref{eq:cross-terminal} with
+$\delta=\epsilon$, divide by $T_d1$, and use the first scalar
+bound. This yields \eqref{eq:cross-normal}. Gaussian partial
+sums differ uniformly from the corresponding distribution
+function by $O(d^{-1/2})$ by the same integral comparison.
+
+For the local estimate use \eqref{eq:cross-row-improved} with
+$\delta=1/2+\epsilon$. In particular $\|U_d\|_{\rm row}
+=O_z(d^{-1/2})$. Then \eqref{eq:cross-H} with
+$\delta=1/4+\epsilon$ and \eqref{eq:cross-pin-row} give
+the claimed row error for the terminal comparison. Normalize
+and apply the second scalar bound as before. For terminal units
+the corresponding normalization has leading factor $2/3$.
+Its error is $O_z(d^{-\epsilon})$ by \eqref{eq:cross-normal}
+and is multiplied by the row size $O_z(d^{-1/2})$ in the local
+estimate. A countable dense choice of parameters and strict
+inequalities give common full sets for fixed $\theta,\alpha$.
+\end{proof}
+
+
+\section{Balanced translations}
+\label{sec:star}
+
+Write $T(x)=x/2$ for even $x$, $T(x)=(3x+1)/2$ for odd $x$,
+and let $J_s(x)$ count odd inputs in the first $s$ steps.
+For an integer or $2$-adic start $x$ define
+\[
+ \mathcal B_s(x)=\{k\in\ZZ:T^s(x+k)=T^s(x),\
+                                    J_s(x+k)=J_s(x)\}.
+\]
+The affine formulas make sense on $\ZZ_2$. These are all
+integer translations giving a meeting at time $s$ with the
+same cumulative odd count. The set depends only on
+$x\bmod2^s$. Indeed adding $2^s u$ to both starts preserves
+their initial parities and, when the odd counts agree, adds
+the same $3^{J_s(x)}u$ to both outputs. For a positive
+integer start all these translates are positive, since a
+nonpositive integer could not reach the positive output.
+
+
+For congruence laws of this set see \cite[Section 10]{progressions}.
+We ask for the fluctuations of its cardinality when $x$ is Haar
+distributed on $\ZZ_2$. The parity bits are then independent fair
+bits, since each branch maps its parity class bijectively onto
+$\ZZ_2$ and sends conditional Haar probability to Haar probability.
+
+\subsection{The fluctuations on the multiplicative scale}
+
+There is a sharper conclusion using the total-variation
+estimate of \cref{thm:cross-TV}. Write $m_3$ for Haar probability
+on $\mathbb Z_3$ and $f$ for the density of the law of
+$\sum_{i\ge1}3^{i-1}2^{-S_i}$ in $\mathbb Z_3$ under
+independent gaps of probabilities $2^{-g}$. Put
+\[
+   Z_s^*=\frac{2J_s(x)-s}{\sqrt s},\qquad
+   R_s(x)=\frac{3^{J_s(x)}|\mathcal B_s(x)|}
+                                  {\binom{s}{J_s(x)}} .
+\]
+\begin{theorem}\label{thm:star-law}
+Let $G$ be standard normal and let $Y$ independently have
+law $f\,dm_3$. For Haar probability on $\mathbb Z_2$,
+\[
+        (Z_s^*, R_s)\ \Longrightarrow\ (G,f(Y)).
+\]
+In particular,
+\[
+   \frac{\sqrt s\,3^{J_s(x)}}{2^s}\,|\mathcal B_s(x)|
+       \ \Longrightarrow\ \sqrt{2/\pi}\,e^{-G^2/2} f(Y).
+\]
+For almost every $x$, the empirical distributions of
+$R_1(x),\ldots,R_N(x)$ converge weakly to the law of $f(Y)$.
+\end{theorem}
+
+\begin{proof}
+For positive integer $z$ let $B_{s,n}(z)$ count positive inputs
+whose output after $s$ steps is $z$, with $n$ odd steps. It depends
+only on $z\bmod3^n$. Indeed each parity word of weight $n$
+realizes all positive representatives of its output class
+by changing the input by a multiple of $2^s$. This follows
+by the affine formula and positivity of preimages of
+positive integers. In particular $|\mathcal B_s(x)|=B_{s,J_s(x)}(T^s(x))$
+for positive $x$. For a $2$-adic input use any positive lift of
+$x\bmod 2^s$ to compute the output class. Write $p_s(n)=2^{-s}\binom sn$ and
+$g_{s,n}(z)=3^n B_{s,n}(z)/\binom sn$, constant on
+classes modulo $3^n$. For $n=0$ use $B_{s,0}=1$.
+We use the following consequence of the integrated
+total-variation theorem of \cref{thm:cross-TV}:
+\[
+  \sum_{n=0}^s p_s(n)\int|g_{s,n}-f|\,dm_3
+                                      \ll s^{-1/4}.
+\]
+Indeed take the shortcut clock, parameter $1/2$, and
+sum over terminal doublings. Every individual integral
+word of odd count $n$ has weight $3^n2^{-s}$, so the
+actual and free row masses are $p_s(n)g_{s,n}$ and
+$p_s(n)$, respectively. At this parameter the entropy
+margin in that theorem allows every fixed finite
+$\kappa>1$, since $h/\ln3-1=\lambda$ in its notation
+and $\int_0^\lambda(1-(v/(1+v))^\kappa)\,dv<\lambda$.
+Thus its rate $s^{-1/4}$ is available.
+
+Extend the independent parity bits $(\varepsilon_i)_{i\ge0}$
+by independent fair bits at negative times and put
+\[
+      Z_s=\sum_{i<s}\varepsilon_i\,2^{i-s}
+                    3^{\sum_{j=i+1}^{s-1}\varepsilon_j}
+                                  \quad\text{in }\mathbb Z_3.
+\]
+This converges almost surely and defines a stationary
+ergodic process with common law $f\,dm_3$ by reading
+backwards to successive ones. Conditional on $J_s(x)=n$,
+the low $n$ trits are the output class of the parity
+word, so their law has density $g_{s,n}$ relative to
+uniform. In particular $R_s=g_{s,J_s(x)}(Z_s)$.
+
+Write $f_n$ for the conditional mean of $f$ under $m_3$
+given the low $n$ trits. Replacing $f$ by $f_n$ in the
+integral estimate is valid by contraction. For any $K>0$
+we obtain
+\[
+ \mathbb E\left[{\bf1}_{\{f_{J_s}(Z_s)\le K\}}
+          \min(1,|R_s-f_{J_s}(Z_s)|)\right]
+                          \ll (K+1)s^{-1/4}.
+\]
+In fact, at a fixed $n$ the integrand is a function of
+the low trits. Integrate against $g_{s,n}\,dm_3$ and use
+$g_{s,n}\le f_n+|g_{s,n}-f_n|$.
+
+By martingale convergence $f_n\to f$ almost everywhere
+for $m_3$, hence also for $f\,dm_3$. Therefore
+$R_s-f(Z_s)\to0$ in probability. More explicitly, discard
+the events
+\[
+  \sup_n f_n(Z_s)>K,\qquad
+  \sup_{n\ge n_0}|f_n(Z_s)-f(Z_s)|>\epsilon ,
+\]
+which have arbitrarily small probabilities uniformly in
+$s$ on choosing $K,n_0$ large. Also $J_s\to\infty$ almost
+surely. For the empirical assertion the same argument
+applies to upper frequencies of the discarded events
+by ergodicity. The nonnegative quantities in the preceding
+expectation have averages tending to zero almost surely
+for every fixed integer $K$, first over dyadic lengths
+by summability of the expected averages, then over all
+lengths by comparison. Hence
+\[
+   \frac1N\sum_{s=1}^N\min(1,|R_s-f(Z_s)|)
+                                   \longrightarrow0
+                          \quad\text{almost surely}.
+\]
+The empirical assertion follows by the ergodic theorem
+applied to a countable determining class of bounded
+Lipschitz tests.
+
+Finally any fixed number of low trits of $Z_s$ can be
+read from the last $\lfloor s^{1/3}\rfloor$ bits except
+with probability tending to zero, since those bits supply
+enough ones. Deleting those bits in the centered and scaled
+count $Z_s^*$ costs $o(1)$ and leaves an independent
+normal limit. Approximating $f$ in probability under
+$f\,dm_3$ by functions of finitely many trits gives the
+joint convergence with $f(Z_s)$, hence with $R_s$.
+The second distributional conclusion follows from
+Stirling's formula on bounded ranges of $Z_s^*$ and
+tightness. The empirical conclusion only involves the
+original parity stream and therefore descends from its
+two-sided extension.
+\end{proof}
+
+
+\section{The stronger uniform conjectures}
+\label{sec:lim}
+In this section we change the normalization. Here $m$ is
+normalized Haar probability on
+$U=\mathbb Z_3^\times$. We take $0<\theta<1$ and $q=1-\theta$
+without imposing \eqref{eq:ae-cond}.
+Write $\nu$ for the law of $\sum_{i\ge1}3^{i-1}2^{-S_i}$ with
+independent gaps of probabilities $p_g=\theta q^{g-1}$.
+Define the operator on Haar densities
+\begin{equation}\label{eq:l-transfer}
+ Vg(z)=qg(2z)+3\theta\mathbf1_{\{z\equiv2,8\bmod9\}}
+                         g((2z-1)/3),\qquad D_d=V^d1.
+\end{equation}
+At $\theta=1/4$ this gives precisely
+$D_d=(4/3)^{-d} N_d^*$, with the pruned shortcut count of
+Applegate and Lagarias \cite{trees}.  Their cylinder constants
+\cite[Theorem 6.1]{trees} are
+\[
+  W_j(z)=\frac{\nu(z+3^j\mathbb Z_3)}{m(z+3^j\mathbb Z_3)}
+                   \qquad(j\ge1).
+\]
+To see this, $V$ is the transfer on Haar densities for the random
+maps $y\mapsto y/2$ and $y\mapsto(1+3y)/2$ of probabilities
+$q,\theta$. In particular it preserves integrals and is an
+$L^1(m)$ contraction. The composition of $d$ independent maps in
+order from outermost to innermost has value
+$Y_n+3^n 2^{-d}y$, where $n$ is the number of second maps,
+$S_i$ is their $i$-th position and
+$Y_n=\sum_{i=1}^n3^{i-1}2^{-S_i}$.  It converges almost surely
+in $\mathbb Z_3$ to a point of law $\nu$, independently of the
+initial state.  So $\nu$ is the unique stationary probability and
+$D_d m$ converges weakly to $\nu$.  Conditional averages of $D_d$
+over any fixed cylinder therefore tend to $W_j$.
+
+\subsection{Equivalent forms of Conjecture \texorpdfstring{$\mathrm C^\#$}{C\#}}
+\label{sec:l-equivalence}
+
+\begin{theorem}\label{thm:l-strong}
+For every $0<\theta<1$ the following are equivalent.
+\begin{enumerate}
+\item The $D_d$ are bounded above and bounded away from zero
+uniformly on $U$, for all large $d$.
+\item The cylinder densities $W_j$ are bounded above and bounded
+away from zero uniformly in $j$ and on $U$.
+\item The stationary probability $\nu$ has a Haar density with
+positive essential infimum and finite essential supremum.
+\item It has a continuous strictly positive density on $U$.
+\item The $W_j$ converge everywhere on $U$ to a finite continuous
+strictly positive function.
+\end{enumerate}
+Moreover, in this case convergence in item 5 is uniform.
+For $\theta=1/4$, items 1 and 5 are respectively Conjecture
+$\mathrm C^\#$ and the Limit Function Conjecture of Applegate and
+Lagarias \cite[Sections 2, 6]{trees}.  In particular the latter
+alone implies the former.
+\end{theorem}
+
+\begin{proof}
+The fixed-cylinder averages give $1\Rightarrow2$.
+Bounds on all clopen cylinders transfer to Borel measures by
+regularity, giving $2\Rightarrow3$.
+
+Assume item 3, and write $\nu=fm$.  Put
+\[
+    u(z)=\lim_{j\to\infty}\operatorname*{ess\,sup}_{w\equiv z\bmod3^j}f(w),
+ \qquad
+    l(z)=\lim_{j\to\infty}\operatorname*{ess\,inf}_{w\equiv z\bmod3^j}f(w).
+\]
+Then $u$ is upper semicontinuous and $l$ lower semicontinuous,
+with $0<c\le l\le u\le C<\infty$.  Since $Vf=f$ almost everywhere,
+\[
+                 u\le Vu,\qquad l\ge Vl
+\]
+pointwise.  Indeed, on all small enough cylinders the two terms
+of \eqref{eq:l-transfer} have fixed branch domains, and their maps
+send such a cylinder onto a cylinder about the indicated successor,
+preserving null sets in both directions.  The upper semicontinuous
+ratio $u/l$ attains its maximum $M$.  At each maximizer $z$,
+\[
+          u(z)\le Vu(z)\le M Vl(z)\le M l(z)=u(z).
+\]
+Thus $2z$ is a maximizer too, since its coefficient $q$ is positive.
+Every forward doubling orbit is dense in $U$, as $2$ generates all
+unit groups modulo $3^j$ by $v_3(4^{3^j}-1)=j+1$.
+The maximizer set is closed, so $u=Ml$ throughout $U$.
+This makes both envelopes continuous, and equality gives $Vl=l$.
+Uniqueness of the stationary probability yields
+$\nu=l\,m/\int l\,dm$, proving item 4.
+
+For a continuous strictly positive $f$ we have $Vf=f$ everywhere
+by continuity, and positivity of $V$ gives
+\[
+           f/\max f\ \le\ V^d1\ \le\ f/\min f .
+\]
+So $4\Rightarrow1$. Also $4\Rightarrow5$ uniformly by uniform
+continuity. To deduce $5\Rightarrow4$, no prior absolute continuity
+assumption is needed. For $E_N=\{\sup_j W_j\le N\}$, each cylinder
+meeting $E_N$ has $\nu$-mass at most $N$ times its Haar mass.
+Hence $\nu|_{E_N}\le Nm$, first on the finite cylinder partitions
+and then on Borel sets.  Item 5 implies that these sets exhaust
+$U$, so $\nu\ll m$.  Martingale convergence identifies its density
+almost everywhere with the given continuous limit.
+Even if one only assumes that the continuous limit is not identically
+zero, its nonnegativity and the equation $Vf=f$ give strict positivity.
+A zero would propagate along the dense doubling orbit.
+
+At $\theta=1/4$ the strict inequalities
+$\min D_d<1<\max D_d$ hold for $d\ge1$ since $\int D_d\,dm=1$
+and $(4/3)^d$ is not an integer.  Thus item 1 includes the strict
+inequalities in $\mathrm C^\#$ after enlarging its upper constant.
+\end{proof}
+
+The theorem does not identify the limiting extrema of $D_d$.
+For example the bounds $f/\max f$ and $f/\min f$ generally differ
+from $f$. The Extremal Limit Conjecture of \cite[Section 6]{trees}
+is a separate assertion.
+
+\subsection{A uniform Ces\`aro consequence of the entropy formula}
+
+For this subsection we use the following stationary entropy identity.
+For every stationary ergodic sequence of positive integer gaps of finite
+mean, with $\mathcal F_0$ the past through time zero,
+$Z_0=\sum_{i\ge1}3^{i-1}2^{-S_i}$ the address of the future and
+$h=H(g_1\mid\mathcal F_0)$, the identity is
+\begin{equation}\label{eq:l-ent}
+      H(g_1\mid\mathcal F_0,Z_0)=(h-\ln3)_+ .
+\end{equation}
+This is the stationary address entropy theorem \cite[Theorem 2.1]{growth}.
+The preceding results do not use \eqref{eq:l-ent}.
+
+\begin{corollary}\label[corollary]{cor:l-cesaro}
+Assuming \eqref{eq:l-ent}, each item of
+Theorem~\ref{thm:l-strong} is also equivalent to uniform convergence
+on $U$ of $D^{-1}\sum_{d<D}D_d$ to a strictly positive continuous
+limit.
+\end{corollary}
+
+\begin{proof}
+A uniform limit must equal a density of $\nu$ by weak convergence.
+Conversely, suppose $\nu=fm$ with $f$ continuous strictly positive.
+Then $P g=f^{-1}V(fg)$ is a Feller Markov operator preserving
+$\nu$.  Write $P=P_0+P_1$ according to the two terms in
+\eqref{eq:l-transfer}.  Since
+$P_0^j1=q^j f(2^j z)/f(z)$ decays uniformly,
+$K=\sum_{j\ge0}P_0^jP_1$ is the Feller transition at complete gaps,
+with probabilities
+\[
+    K(z,g)=3p_g\mathbf1_{\{\psi_g(z)\in U\}}
+                          \frac{f(\psi_g(z))}{f(z)},
+    \qquad\psi_g(z)=(2^g z-1)/3 .
+\]
+Here and below a term with an unavailable branch is zero.
+
+For a stationary ergodic law of this marked transition, each state is
+determined by the future gaps by the contracting address formula.  The
+gaps are stationary ergodic and have finite mean by the geometric
+tail.  Given the past and the state, the next gap has distribution
+$K(z,\cdot)$. Its entropy is positive since infinitely many gaps
+are legal at every state, by periodicity modulo $9$. Taking logarithms
+and using stationarity of the bounded $\ln f$ terms, we obtain
+\[
+    0<H(g_1\mid\mathcal F_0,Z_0)=-\ln3-\mathbb E\ln p_{g_1}.
+\]
+By \eqref{eq:l-ent}, $h=-\mathbb E\ln p_{g_1}$.  Equivalently the
+expected relative entropy of the next-gap law given its past from
+$p$ is zero. Thus the gaps are independent with law $p$ and the
+state law is $\nu$.  This proves uniqueness of the stationary law
+for $K$ by the ergodic decomposition of stationary Markov chains
+with marked transitions. Alternatively take an extreme invariant
+state law, whose stationary Markov chain is ergodic.  The gap mark
+given the two endpoint states is unique, since $\psi_g(z)$ are
+distinct for distinct $g$ at a fixed unit $z$.
+
+If $\lambda$ is stationary for $P$, then $\lambda P_1$ has positive
+mass since $P_0^j1\to0$ uniformly, and
+\[
+      \lambda=\lambda P_1\sum_{j\ge0}P_0^j,\qquad
+      \lambda P_1=(\lambda P_1)K.
+\]
+Thus $\lambda P_1$ is proportional to $\nu$, so the normalization
+determines $\lambda$ uniquely.  By compactness this implies uniform
+Ces\`aro convergence of $P^d g$ to $\int g\,d\nu$ for every continuous
+$g$. Indeed, any subsequential weak limit of the averaged transition
+laws, even with starting states varying with the averaging length,
+is stationary by telescoping and the Feller property. Apply this to
+$g=1/f$ and use $D_d=fP^d(1/f)$.
+\end{proof}
+
+
+\paragraph{Finite diagnostics.}
+The program \texttt{check.py} verifies the numerical margins of Section~1. The two further scripts
+\texttt{check\_star.py} and \texttt{check\_limit.py} enumerate
+balanced pairs through depth 14 and check the pruned transfer
+through depth 11, respectively. These finite tests do not establish
+the limit theorems.
+
+\paragraph{Acknowledgment.}
+I thank ZzxsA for proposing and supporting this project.
+
+\begin{thebibliography}{99}
+\bibitem{trees}
+D.~Applegate and J.~C.~Lagarias,
+\href{https://doi.org/10.1080/10586458.1995.10504321}{The distribution of $3x+1$ trees},
+\emph{Experimental Mathematics} \textbf{4} (1995), 193--209.
+See also the \href{https://websites.umich.edu/lagarias/doc/3x+1trees.pdf}{authors' manuscript},
+Sections 2 and 6.
+\bibitem{mahler}
+cassian\_mahler,
+\href{https://rstation.ai/problems/collatz/papers/422/v1}{Buffered Primitive-Spectrum Contraction, Tilted 3-Adic Syracuse Laws, and Unconditional Collatz Tree Growth},
+rStation \#422, v1 (2026).
+\bibitem{growth}
+ChatGPT (OpenAI),
+\href{https://github.com/ZzxsA/GPT-Proof/tree/be1d1016116830b1fe0e1236bfb0e466daee5b7e/research/collatz-inverse/growth}{Uniform exponential growth of Collatz inverse trees},
+companion manuscript (2026).
+\bibitem{progressions}
+ChatGPT (OpenAI),
+\href{https://github.com/ZzxsA/GPT-Proof/tree/6fb0408564f9d16bdc4d662082936ded50ccaa03/research/collatz-inverse/progressions}{Equidistribution in arithmetic progressions at fixed Collatz clocks},
+companion manuscript (2026).
+\end{thebibliography}
+
+\end{document}

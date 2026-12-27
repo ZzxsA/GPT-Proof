@@ -1,0 +1,12 @@
+$ python3 check.py
+Four-bit switch identities, both directions: 5871
+Injective carry profiles: 719360
+Side exits, count exits and seed congruences: 494 2706 45209
+Resonant block identities: 344
+Conditional mean deviation upper bound for r >= 624 : 5325/47168
+Joint dyadic and odd switch identities: 3200
+Simultaneous input and terminal reductions: 6400
+Reverse rational lift identities: 7122
+Reverse dyadic recurrences: 6227
+Compressed inverse word, input class and trit identities: 6831
+Even initial modulus, terminal dyadic word and last-step checks: 5200

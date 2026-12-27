@@ -1,0 +1,1766 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105C64}
+\usepackage[unicode,colorlinks=true,allcolors=ink,
+ pdftitle={Exponential moduli for Collatz parity numerators},
+ pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Law}{\mathop{\rm Law}}
+\newcommand{\var}{\mathop{\rm Var}}
+\newcommand{\supp}{\mathop{\rm supp}}
+\newcommand{\Lip}{\mathop{\rm Lip}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\newcommand{\sol}{\mathcal S}
+\newcommand{\D}{\mathsf D}
+\newcommand{\bin}{\operatorname{Bin}}
+\newcommand{\Mod}{\operatorname{mod}}
+\newcommand{\rng}{\mathcal I}
+\newcommand{\suppush}{\mathord{\ast}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\T}{\mathcal T}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\GG}{\mathbf G}
+\newcommand{\UU}{\mathbf U}
+\newcommand{\ssum}{\mathsf s}
+\newcommand{\ZZt}{\mathbb Z_3}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\rs}[2]{\href{https://rstation.ai/problems/collatz/papers/#1/v#2}{rStation \##1, v#2}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\widowpenalty=10000
+\clubpenalty=10000
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\wt}{\omega}
+\newcommand{\Lu}{\mathcal L}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\Lam}{\lambda}
+\newcommand{\U}{U}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cGg}{\mathcal G}
+\newcommand{\KL}{\mathrm D}
+\newcommand{\hF}{h_{\mathrm{fib}}}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\mU}{m_{\!U}}
+\newcommand{\ZZu}{\ZZt^\times}
+\newcommand{\EEsub}[1]{\mathbb E_{#1}}
+\newcommand{\low}[2]{[#1]_{#2}}
+\newcommand{\win}[3]{[#1]_{#2:#3}}
+\newcommand{\trit}[2]{[#1]^{#2}}
+\newcommand{\sh}{\mathcal T}
+\newcommand{\Mu}{\mathsf M}
+\newcommand{\Wt}{\mathsf W}
+\newcommand{\LB}{\mathsf L}
+\newcommand{\op}{\operatorname}
+\newcommand{\tQ}{\mathsf Q}
+\title{\vspace{-10mm}\bfseries Exponential moduli for Collatz parity numerators\\and a sharp rate on resonant moduli}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, 27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a length-$d$ binary word describing the shortcut
+Collatz map, let $\beta$ be the integer constant in the
+numerator of the resulting affine map. With independent
+Bernoulli bits of bias in a compact subinterval of $(0,1)$,
+we prove an absolute Fourier sum bound of order
+$\exp(-c d\ln\ln m/\ln m)$ modulo any $m$ coprime to
+six when $d\ge C\ln m$. The bound allows weights in
+$[0,1]$ which, conditional on adjacent pair sums, factor
+over the remaining choices. In particular a ballot
+test at a fixed central weight permits relative estimates
+with arbitrarily prescribed polynomial accuracy for
+$m\le\exp(c' d)$. The exponent of the general weighted
+bound is sharp up to constants on the sequence
+$m=4^r-3^r$. We adapt Avitia's estimates for lengths
+of runs of small phases to a fixed modulus with no
+prime factor two or three. A second application gives
+effective first-descent estimates beyond $\log_2 X$
+steps for starts in a dyadic interval $[X,2X)$ in any
+single odd progression of sufficiently small power modulus,
+also allowing a simultaneous terminal congruence coprime to six.
+Reversing the traversal at dyadic moduli gives source
+estimates for all the biases above. We use these to
+evaluate the average number of inverse leaves over
+target intervals shorter than $3^{d/4}$ for the
+shortcut map, with a counterpart for the unshortened
+map at odd targets. This leaves open the uniform
+constant-factor conjecture at individual roots.
+\end{abstract}
+
+\section{The estimate}
+
+Write $T(x)=x/2$ on even positive integers and
+$T(x)=(3x+1)/2$ on odd positive integers.
+For a parity word $w=(w_0,\ldots,w_{d-1})$ put
+\[
+ N_i=\sum_{j<i}w_j,\qquad
+ \beta_w=\sum_{i<d}w_i 2^i 3^{N_d-N_{i+1}} .
+\]
+Thus $T^d(x)=(3^{N_d}x+\beta_w)/2^d$ on this itinerary.
+Take independent bits with probability $p$ of one.
+Let $D$ record $w_0+w_1,w_2+w_3,\ldots$ and the last
+bit if unpaired. Allow weights of the form
+\begin{equation}\label{eq:weight}
+ F(w)=G(D)\prod_{i:\,w_{2i}+w_{2i+1}=1}
+                       g_i(D,w_{2i}),\qquad 0\le G,g_i\le1.
+\end{equation}
+These are the contractive pair-factored potentials of
+\cite[Definition (2.9)]{moduli}. Let $e(x)=\exp(2\pi i x)$
+and take natural logarithms.
+\begin{theorem}\label{thm:main}
+For each $0<\delta<1/2$ there are $c,C>0$ such that
+if $\delta\le p\le1-\delta$, $m\ge5$ is coprime to six
+and $d\ge C\ln m$, then uniformly over \eqref{eq:weight}
+\begin{equation}\label{eq:sum}
+ \sum_{j=1}^{m-1}\left|\EE_p F(w)e(j\beta_w/m)\right|
+        \le \exp\left(-c\,d\,\frac{\ln\ln m}{\ln m}\right).
+\end{equation}
+For $m=4^r-3^r$, $r$ sufficiently large, and $d=2Kr$
+with any integer $K\ge1$, some weight of the form
+$F=G(D)\in\{0,1\}$ at $p=1/2$ makes a single nonzero
+frequency at least
+$\exp(-C' d\ln\ln m/\ln m)$ in modulus, for an absolute
+constant $C'$.
+\end{theorem}
+
+\begin{corollary}\label[corollary]{cor:relative}
+Fix $\delta$ as above and $A,B>0$. For some
+$\eta=\eta(\delta,A,B)>0$, if $\EE_p F\ge d^{-B}$ and
+$m\le\exp(\eta d)$ is coprime to six, then uniformly in
+$p\in[\delta,1-\delta]$ and $b\bmod m$,
+\[
+   \EE_p [F(w)\one_{\{\beta_w\equiv b\bmod m\}}]
+       =\frac{\EE_p F}{m}\left(1+O_{\delta,A,B}(d^{-A})\right).
+\]
+This includes uniform words with $N_d=k$ and any
+$k/d\in[\delta,1-\delta]$, either unrestricted or
+conditioned on $N_i\ge ik/d$ at every $i$.
+\end{corollary}
+\begin{proof}
+Apply Fourier inversion. The right hand side of
+\eqref{eq:sum} is $O(d^{-A-B})$ by decreasing $\eta$,
+since $\ln u/u$ decreases past $u=e$. For the last
+claim choose $p=k/d$. By Stirling the count constraint
+has probability $\gg_\delta d^{-1/2}$. A cyclic shift
+starting at a minimum of $N_i-ik/d$ satisfies the
+ballot condition, losing at most a further factor $d$.
+These constraints have form \eqref{eq:weight}, as
+$D$ determines $N_i$ at every even time, and only one
+split is needed at the intervening odd time. Use the
+first assertion with $B=2$.
+\end{proof}
+
+More generally all moving barriers and corridors on the
+counts are allowed. For $a\in[0,1]$ put $D_i=N_i-ai$,
+$h=\min_{i<d}D_i$ and $A_D=\sum_{i<d}w_i3^{-(D_i-h)}$
+as in \cite{moduli}. Multiplying $F$ by
+$\exp(-\lambda A_D)$ for any $\lambda\ge0$ costs at
+most a factor $O(d^2)$ in \eqref{eq:sum}. For each
+of $O(d^2)$ candidate minima $h$, subtract the restriction
+$D_i>h$ for all $i<d$ from $D_i\ge h$ for all $i<d$,
+using the same candidate in both exponentials. Each
+resulting term has the required factorization. In
+particular the same relative conclusion holds whenever
+the resulting total weight is at least $d^{-B}$,
+after decreasing $\eta$.
+
+\paragraph{Prior work and scope.}
+The adjacent-pair argument and the resonant moduli
+$4^r-3^r$ appear in Mahler's work \cite{escape,moduli}.
+The latter gives an almost-exponential modulus range
+$\exp(c d/(\ln d)^2)$ for this class of weights.
+Our main input is the treatment of long runs of small
+phases by Avitia \cite[Sections 9--11]{avity}. We
+give the argument in the fixed-modulus setting, choosing
+the direction of traversal according to $p$ and including
+a uniform treatment of drifts tending to zero. At a
+fixed modulus coprime to six, divisibility by two or three
+already forces distinct frequencies to have distinct
+long carry sequences. This removes the need for the
+Diophantine input used for different frequency sets
+in \cite{avity}. The lower bound is for an actual
+weighted Fourier coefficient. No lower bound for the
+unweighted law is asserted. The result does not give
+equidistribution at the entire cycle denominator
+$2^d-3^k$ or exclude integer cycles.
+
+
+\section{From one run estimate to the Fourier sum}
+
+Take $n$ independent columns of four bits. Read the columns
+in either order, preserving the chronological order within
+each. Let $k_i$ denote the number of ones in column $i$,
+$0\le i<n$, in the chosen traversal. Put
+$p_*=\ln2/\ln3$. Define the two primes $P,Q$ and the
+increments $a_i,b_i$ by
+\[
+\begin{array}{c|c|cccc}
+ &\text{order}&P&Q&a_i&b_i\\ \hline
+ p\ge p_* &\text{forward}&2&3&4&k_i\\
+ p<p_* &\text{reverse}&3&2&k_i&4
+\end{array}
+\]
+Write $A_t=\sum_{i<t}a_i$, $B_t=\sum_{i<t}b_i$.
+Fix $r_0=j$ modulo $m$ with $j\ne0\bmod m$. Let
+$r_t$ be the representative in $(-m/2,m/2)$ of
+$P^{A_t}Q^{-B_t}j\bmod m$, including the initial
+representative. Call vertex $t$ small if
+$D_0|r_t|\le m$, with $D_0=2^{16}$, and good otherwise.
+A vertex is tested before drawing its column. Let $W$
+be the number of good vertices among $0,\ldots,n-1$
+and let $J$ be the sum of $\ln(1+l)$ over maximal
+runs of $l$ consecutive small vertices.
+
+\begin{lemma}[Run lengths]\label[lemma]{lem:runs}
+For some $\eta_0,C_0>0$ depending only on $\delta$,
+\begin{equation}\label{eq:runs}
+      \EE_p \exp(\eta_0 J-C_0 W)\le C_0(n+2)^{C_0}
+\end{equation}
+uniformly in $m$ coprime to six and $j\ne0\bmod m$.
+\end{lemma}
+The next section proves the lemma by adapting
+\cite[Lemma 9.1]{avity}. Here we deduce the theorem.
+
+Call a column a switch if its pair totals are $(1,0)$.
+Let $V$ count switches at good vertices and put
+$\zeta=(1+\cos(\pi/D_0))/2$ and
+\[
+          U_n(j)=\EE_p \zeta^V .
+\]
+The conditional probability of a switch at any vertex
+is $2p(1-p)^3$, bounded below. Hence for some $b>0$
+depending only on $\delta$,
+$\EE_p[e^{bW}\zeta^{2V}]\le1$ by successive conditioning.
+Cauchy--Schwarz gives $U_n(j)^2\le\EE_p e^{-bW}$.
+Choose $0<\theta<1$ and $u>0$ so that
+$\theta\eta_0=(1-\theta)u$ and
+$\theta(C_0+\eta_0)\le b$. By H\"older and
+\cref{lem:runs},
+\begin{equation}\label{eq:use-run}
+ U_n(j)^2\ll (n+2)^{C_0\theta}
+       \left(\EE_p e^{-u(W+J)}\right)^{1-\theta}.
+\end{equation}
+
+\begin{lemma}\label[lemma]{lem:power}
+For some fixed integer $h$ and constant $C_1$, uniformly
+for $\ln m\le c_1 n$ with $c_1>0$ sufficiently small,
+\[
+            \sum_{j=1}^{m-1} U_n(j)^h\ll(n+2)^{C_1}.
+\]
+Moreover for every $B>0$ there is $c_B>0$ such that
+\[
+        \max_{1\le j<m}U_n(j)\ll_B (n+2)^{-B}
+                          \qquad(\ln m\le c_B n).
+\]
+Here and throughout the proof constants may depend on $\delta$.
+\end{lemma}
+\begin{proof}
+For the first part fix the column counts. The sequence of
+integer carries
+\[
+       (Q^{b_i}r_{i+1}-P^{a_i}r_i)/m,\qquad 0\le i<n-1,
+\]
+has entries of magnitude at most $49$, zero between
+two small vertices. There are at most $\exp(C(1+x))$
+possible sequences with $W+J\le x$, for an absolute $C$.
+Indeed record $W$, the $W+1$ intervening run lengths
+including zeros, and at most $2W$ carries touching good
+vertices. Each integer length $l$ can be recorded in
+$O(1+\ln(1+l))$ bits using a unary prefix for the number
+of binary digits of $l+1$. When $Q^{B_{n-1}}\ge m$,
+these sequences distinguish the frequencies. Equality
+of carries gives
+$Q^{B_{n-1}}(r_{n-1}-r'_{n-1})=P^{A_{n-1}}(r_0-r'_0)$,
+so $Q^{B_{n-1}}$ divides the initial difference, of
+magnitude less than $m$.
+
+The excluded column counts have probability $O(e^{-c n})$
+by a binomial tail for $c_1$ small, and their cost even
+after multiplication by $m$ is bounded on further
+decreasing $c_1$. It follows that
+$\sum_{j=1}^{m-1}\EE_p e^{-v(W+J)}\ll1$ for any
+sufficiently large fixed $v$. Raise \eqref{eq:use-run}
+to a sufficiently large integer power and apply Jensen's
+inequality to the last expectation. This proves the
+first part.
+
+For the second part choose a large fixed integer $M$.
+Except on an event of probability $O_M(e^{-c_M n})$,
+every interval of $\lfloor n/M\rfloor-1$ columns
+has $Q$-exponent increment at least $c'_M n$, by
+another binomial tail and a union bound. On taking
+$\ln m\le c_B n$ with $c_B<c'_M\ln Q$, no run of
+$\lfloor n/M\rfloor$ small vertices is then possible.
+Indeed zero carries would force the first representative
+of the run to be divisible by a power of $Q$ larger
+than $m$. Since it is nonzero, this is impossible.
+For $L=\lfloor n/M\rfloor\ge1$, concavity gives
+$\ln(1+l)\ge l\ln(1+L)/L$ for $l\le L$.
+Consequently $W+J\ge M\ln(1+L)$ outside the exception.
+In \eqref{eq:use-run} this suffices for the second
+assertion by increasing $M$.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:total}
+For some constants $c,C>0$ and $n\ge C\ln m$,
+\[
+                \sum_{j=1}^{m-1} U_n(j)
+                     \le\exp(-c n\ln\ln m/\ln m).
+\]
+\end{lemma}
+\begin{proof}
+Use first $h+1$ consecutive blocks of length
+$N=\lceil C_2\ln m\rceil$, with $h$ from
+\cref{lem:power}. Given the past at a boundary, the
+initial frequency there is a unit multiple of $j$ chosen
+from a fixed set of $O_h(N+1)$ multipliers, since the
+number of preceding bits determines one exponent and the
+number of preceding ones determines the other. By
+successive conditioning backwards the full expectation
+is bounded by the product of the suprema of $U_N$ over
+the possible incoming frequencies, one per block.
+For each block the sum over $j$ of the $h$th powers
+of its suprema is $O_h((N+2)^{C_1+1})$ by
+\cref{lem:power}, since each multiplier acts by a
+permutation. Apply H\"older to the first $h$ factors
+and the uniform bound with $B>C_1+4$ to the last,
+increasing $C_2$ as necessary. We get
+$\sum_j U_{(h+1)N}(j)\le N^{-1}$, taking $C_2$ large
+enough also to absorb fixed constants for the smallest
+$m$. Every extra full block of $N$ columns costs at
+most $N^{-1}$ conditionally, and a remainder costs
+at most one. This gives the lemma on choosing $C$
+large enough.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound of \cref{thm:main}]
+Use $n=\lfloor d/4\rfloor$ whole columns starting from
+the initial bit. Conditional on $D$, a switch in the
+column starting at chronological position $4t$ changes
+$\beta_w$ by
+\[
+                   2^{4t}3^{N_d-N_{4t}-1}
+\]
+up to sign. All such changes add. If the resulting
+phase change at frequency $j$ is $x$ in turns, its
+split contributes at most $(1+|\cos(\pi x)|)/2$
+in modulus after weighting. Indeed the modulus of
+the average is bounded by both the mean split weight
+and $|\cos(\pi x)|$ plus one minus that mean.
+All other contributions cost at most one.
+
+In the forward traversal, fix the count $N_d=l$.
+The phase change is $r_t/m$ with input frequency
+$3^{l-1}j\bmod m$ in the notation of this section.
+In reverse order, fix the number $l$ of ones in the
+at most three leftover bits. The change at chronological
+column $t$ is then $r_{n-1-t}/m$ with input
+$2^{4(n-1)}3^l j\bmod m$. In either case take absolute
+values, drop the count restriction and use $U_n$.
+All changes of frequency are permutations. Summing over
+the possible $l$ thus gives
+\[
+       \sum_{j=1}^{m-1}|\EE_p F(w)e(j\beta_w/m)|
+                          \le (d+1)\sum_{j=1}^{m-1} U_n(j).
+\]
+The polynomial factor is absorbed in \cref{lem:total}
+by increasing the required constant in $d\ge C\ln m$
+and decreasing the exponential constant.
+\end{proof}
+
+
+\section{Proof of the run estimate}
+
+We give details of \cref{lem:runs}. Our argument follows
+the two exit types, short observations and simultaneous
+observation argument of \cite[Section 10]{avity}. Here
+the modulus stays fixed. The drift has one sign but can
+approach zero from either direction of traversal.
+
+Define
+\[
+       H_t=B_t\log_2 Q-A_t\log_2 P,\qquad
+       \mu=\EE_p(H_{t+1}-H_t)=4|1-p\log_2 3|.
+\]
+The increments are independent, bounded in absolute
+value by four, with variance at least a positive
+constant $\sigma_0^2$ depending only on $\delta$.
+
+At a small vertex $t$ let $s$ be the $Q$-adic valuation
+of the nonzero representative $r_t=Q^s u$. Put
+\[
+        L_t=H_t+\log_2(D_0|r_t|/m),\qquad
+        b_*=B_t+s .
+\]
+For each later vertex $i$ with $B_i\le b_*$ the integer
+\[
+     r_i^{(t)}=P^{A_i-A_t}Q^{b_*-B_i}u
+\]
+represents its phase modulo $m$ and has relative
+magnitude $|r_i^{(t)}|/m=2^{L_t-H_i}/D_0$.
+In particular,
+\begin{align}
+ H_i\ge L_t&\ \Longrightarrow\ i\text{ is small},\notag\\
+ L_t-14<H_i<L_t&\ \Longrightarrow\ i\text{ is good}.
+                                                    \label{eq:side}
+\end{align}
+These implications remain valid even after intervening
+good vertices. On a run of small vertices the carries
+vanish between consecutive vertices. Thus its bound
+$b_*$ and boundary $L_t$ stay the same when the start
+is advanced within the run.
+
+For a completed run of length $l$ starting at $t$, its
+exit $e=t+l$ is the following good vertex. If $B_e>b_*$
+we call this a count exit. Otherwise it is a side exit,
+and $L_t-4\le H_e<L_t$. There is at most one unfinished
+run, contributing at most $\ln(n+1)$.
+
+\subsection{Count exits}
+
+The first crossing of $B_i>b_*$ after $t$ has overshoot
+$k\in\{1,\ldots,4\}$. For this subsection let $l$ be
+its time relative to $t$, $e=t+l$, even in estimating
+events that need not require all the intermediate vertices
+to be small. We may use fresh columns beyond the horizon.
+For the forward traversal put $M=s+1$. For reverse
+traversal $l=\lfloor s/4\rfloor+1$ is deterministic
+and put $M=l$. Write
+\[
+     u_0=\lfloor\tfrac12\log_Q M\rfloor+1,\qquad
+     v=\max\{0,\lfloor(u_0-4)/8\rfloor\}.
+\]
+If there is room in the horizon, let $G'$ count the
+good vertices among $e+1,\ldots,e+v$. We claim that
+for some fixed $\epsilon>0$, conditionally on all the
+information at this small entrance before its draw,
+\begin{equation}\label{eq:count-exit}
+  \EE_p\big[(1+l)^\epsilon e^{-G'}
+       \one_{\{\text{count exit with room}\}}\big]\ll 1 .
+\end{equation}
+
+In the forward traversal $\PP_p(l>h)\ll e^{-ch}$
+for $h\ge C M$ by the binomial lower tail. At fixed
+overshoot $k$, the mass of each length $l$ is at most
+\[
+  \PP_p(\bin(4l,p)=s+k)
+       =\binom{4l}{s+k}p^{s+k}(1-p)^{4l-s-k},
+\]
+taken as zero if $4l<s+k$. These upper bounds are
+unimodal in $l$, have maximum $O(M^{-1/2})$ by the
+binomial atom bound, and sum to at most $1/p$ by the
+negative binomial series. For the reverse traversal the
+corresponding variable is the count $A_e-A_t$ with
+law $\bin(4M,p)$, having the same three estimates.
+In particular bounded $M$ causes no difficulty.
+
+On a count exit the preceding small vertex implies
+\[
+               P^{A_e-A_t}|u|/m\le P^4/D_0 .
+\]
+The cases where this ratio is larger than $P^{-4v}/D_0$
+cost $O((1+v)M^{-1/2})$ in probability. Indeed there are
+$O(1+v)$ choices for $A_e-A_t$, which in the forward
+case is $4l$. For the other cases consider the residue
+\[
+             Z=-m^{-1}uP^{A_e-A_t}\bmod Q^{u_0}.
+\]
+For each fixed overshoot, its subprobability distribution
+is dominated by a constant times uniform measure on
+all residues. In the forward case the order of $16$
+modulo $3^{u_0}$ is $3^{u_0-1}$. In the reverse case
+the order of three modulo $2^{u_0}$ is $2^{u_0-2}$ for
+$u_0\ge3$. These facts follow by successive cubing or
+squaring from $v_3(16-1)=1$, $v_2(9-1)=3$. Thus
+in either case a specified seed requires a single
+arithmetic progression of the variable just considered,
+of step comparable to $\sqrt M$. A unimodal sequence
+of bounded sum and maximum $O(M^{-1/2})$ has mass
+$O(M^{-1/2})$ on any such progression, by averaging
+over intervening terms on the two monotone sides and
+allowing two maximal terms. The initial multiplier
+$-m^{-1}u$ is a unit modulo $Q$.
+
+Fix the fresh columns following the crossing, including
+the draw at $e$. For $1\le i\le v$ set
+$l_i=k+B_{e+i}-B_e\le u_0$. If $e+i$ is small, the integer
+\[
+          \frac{Q^{l_i}r_{e+i}-P^{A_{e+i}-A_t}u}{m}
+\]
+has magnitude at most $2Q^{l_i}/D_0$ and is congruent
+to $P^{A_{e+i}-A_e}Z$ modulo $Q^{l_i}$. In the reverse
+case select $i=4,8,\ldots,4\lfloor v/4\rfloor$.
+In the forward case select the first crossings of
+$B_{e+i}-B_e\ge 16j$ for
+$1\le j\le\lfloor\delta v/8\rfloor$. The latter all
+occur except with probability $O(e^{-cv})$ by a
+binomial bound. At these tests the precisions $l_i$
+increase by at least 13, including the first increase
+from zero.
+
+For a uniform seed, after revealing its digits to the
+previous precision, multiplication by the fixed unit
+$P^{A_{e+i}-A_e}$ permutes the lifts to the new precision.
+The necessary smallness condition therefore has conditional
+probability at most $4/D_0+2Q^{-13}<1/10$.
+Use the factor one if this condition holds and $e^{-1}$
+if it fails. The product over the selected tests dominates
+$e^{-G'}$ and its expectation is $O(e^{-c'v})$.
+The same upper bound applies up to a constant for the
+subprobability law above, using independence after the
+crossing. Since $v\gg\ln M$ for large $M$, this is a
+power saving in $M$. Combining with the exceptional ratio
+and the tail for $l>CM$ proves \eqref{eq:count-exit}
+for sufficiently small $\epsilon$.
+
+To combine these estimates, search from the first small
+vertex. At a count exit with room, observe the $v$ vertices,
+take the factor in \eqref{eq:count-exit} and restart
+strictly after the observation. At a side exit take
+factor one and restart after the exit. Stop at an unfinished
+run or a count exit without room, taking factor one.
+Every restart uses fresh draws, including if it starts
+within a small run. Each factor has conditional expectation
+bounded by the same constant $C\ge1$. Dividing by $C$
+per stage gives a product of expectation at most one by
+iteration, padding with ones after stopping. There are
+at most $W+1$ stages and the observations are disjoint.
+If $J'$ sums the logarithmic lengths charged by this
+procedure, we obtain
+\[
+             \EE_p\exp(\epsilon J'-(1+\ln C)W)\ll1.
+\]
+The observation following a charged length $l$ skips
+only $O(\ln(1+l))$ vertices, since $s<4l$.
+The extra cost of any skipped part is at most its
+length, by $\ln(1+x+y)-\ln(1+x)\le y$. Restarting
+within a run preserves its exit type. A count exit
+without room and the remainder then cost $O(\ln(n+2))$
+in all. Hence the sum of logarithmic lengths of the
+original count exits is at most $C'J'+O(\ln(n+2))$,
+giving the required exponential moment for this sum.
+
+\subsection{Three easier types of side exits}
+
+In this and the next subsection use the original runs.
+We first charge the following completed side exits,
+writing $T_l=\lceil l^{1/8}\rceil$:
+\begin{enumerate}
+\item $\mu>l^{-1/4}$,
+\item $H_t-L_t\le 8$,
+\item $b_*-B_e<8T_l$.
+\end{enumerate}
+For some $\epsilon>0$ the conditional expectation at
+entrance of $(1+l)^\epsilon$ on the union of these exits
+is bounded uniformly. In the first case the height
+decreases over $l$ steps despite its drift, costing
+$O(e^{-c\sqrt l})$ at this length by Hoeffding.
+
+For the second case excluding the first, take lengths
+$G\le l<2G$ with $G$ a large power of two. We have
+$|p-p_*|\ll G^{-1/4}$. A necessary condition is
+survival on or above $L_t$ for the first $\lfloor\sqrt
+G\rfloor$ steps. At the centered parameter $p_*$,
+using the same direction of traversal, the probability
+is $O(G^{-1/6})$. Indeed start the height above the
+boundary in $[0,8]$ and stop on leaving $[0,G^{1/6}]$.
+Optional stopping for the height and its square minus
+time times the variance gives upper exit probability
+$O(G^{-1/6})$ and mean exit time $O(G^{1/3})$,
+using bounded jumps and first stopping at a bounded
+time to justify the estimates. Apply Markov's inequality.
+For the original parameter the squared likelihood ratio
+on these draws has bounded expectation at $p_*$ since
+\[
+  \left(1+\frac{(p-p_*)^2}{p_*(1-p_*)}\right)^{4\lfloor\sqrt G\rfloor}
+                                                 \ll1 .
+\]
+Thus the probability is $O(G^{-1/12})$ by Cauchy--Schwarz.
+
+For the third case the same dyadic range permits only
+$O(G^{1/8})$ choices of $B_e-B_t$. At fixed choice the
+exit band $L_t-4\le H_e<L_t$ leaves $O(1)$ possibilities
+for $A_e-A_t$. The two increments specify both $l$
+and the total bit count, of probability $O(G^{-1/2})$
+for each such pair. This gives $O(G^{-3/8})$ on the
+dyadic range. These three bounds establish the claimed
+conditional expectation. As in the preceding subsection,
+take factor one on uncharged runs and iterate over at
+most $W+1$ stages to give the exponential moment for
+the sum of the charged logarithmic lengths.
+
+\subsection{Observations after the remaining side exits}
+
+It remains to handle side exits with
+\[
+  \mu\le l^{-1/4},\qquad H_t-L_t>8,\qquad
+                          b_*-B_e\ge8T_l .
+\]
+Ignore lengths below a sufficiently large constant
+$l_0$ at cost $O(W)$ in the logarithmic sum. At each
+other such exit $e$ start an observation of $T_l$
+transitions, starting with the draw at $e$, if it
+fits in the horizon. These decisions are determined by
+the past. Formula \eqref{eq:side} continues to apply
+to this label throughout the observation.
+
+Suppose an earlier observation with boundary $L'$ is
+still active at a new exit $e=t+l$. The earlier entrance
+precedes $t$ and its candidate at $t$ differs from $r_t$.
+Indeed if they agreed, then $L'=L_t$ by their equal
+magnitudes, and $H_{t-1}>L'$ would make the previous
+vertex small. Both integers are divisible by
+$Q^{B_e-B_t}$, and their difference is also divisible
+by $m$. Thus
+\[
+ D_0 Q^{B_e-B_t}\le 2^{L'-H_t}+1,\qquad
+ L'-H_e\ge(A_e-A_t)\log_2 P+\log_2(D_0-1)\ge4l.
+\]
+The final inequality follows from $A_e-A_t=4l$ in
+the forward traversal and from $B_e-B_t=4l$ together
+with $H_e<H_t$ in reverse. During both observations
+we still have $L'-H\ge4l-4T_l$.
+
+Here we use the simultaneous potential of
+\cite[Section 10.3]{avity}. For a boundary $L$ and
+$\tau$ remaining transitions let
+\[
+ y=M_0+|H-L+7|,\qquad
+ V_\tau(H,L)=\min\left\{1,
+            \left(\frac y{\sqrt{\kappa(\tau+1)}}\right)^\beta\right\},
+\]
+where $M_0=100$, $0<\beta\le1/16$ and
+$0<\kappa<\min(1,\sigma_0^2/32)$. In particular $V_0=1$.
+At each step take the product, over active observations,
+of the ratios of the updated factors to their current
+values. For an upper bound omit factors currently one.
+For the remaining factors, ordered by activation,
+$y_i\ge4 y_j$ when $i<j$. Indeed for the later activation
+at an exit of length $l$ the common-time bounds give
+$y_i\ge M_0+4l-4T_l-7$ and
+$y_j<\sqrt{\kappa(T_l+1)}$. Enlarge $l_0$ as necessary.
+With $S=\sum_i y_i^{-2}$ this gives
+$(\sum_i y_i^{-1})^2\le2S$ and
+$\sum_i y_i^{-1}\le4/(3M_0)$. Moreover
+\[
+       \mu y_i\le l^{-1/4}\sqrt{\kappa(T_l+1)}
+                    \le \sigma_0^2/32
+\]
+for its own activation length $l$, on increasing $l_0$.
+This is the extra estimate needed for a nonzero drift.
+
+If each remaining factor has $|H-L_i+7|>4$, the signs
+$\epsilon_i$ of these differences are unchanged after
+the next increment $\Delta$. The product of ratios is
+at most
+\[
+   \prod_i(1+1/\tau_i)^{\beta/2} P_0(\Delta),
+   \qquad P_0(u)=\prod_i(1+\epsilon_i u/y_i)^\beta .
+\]
+For $|u|\le4$ logarithmic differentiation gives
+\[
+ \frac{P_0''(u)}{P_0(u)}
+    \le-\beta S(1+4/M_0)^{-2}
+          +2\beta^2 S(1-4/M_0)^{-2}\le-\beta S/2 .
+\]
+Also $P_0(u)\ge1/2$ by the reciprocal sum bound.
+Thus Taylor's inequality gives, conditionally on the past,
+\[
+    \EE_p P_0(\Delta)
+      \le 1+\beta\mu\sum_i y_i^{-1}-\beta\sigma_0^2 S/8
+      \le 1-3\beta\sigma_0^2 S/32.
+\]
+Since $1/\tau_i\le2\kappa/y_i^2$, the time factor is
+at most $\exp(\beta\kappa S)$. The expectation of the
+product of ratios is therefore at most one.
+
+If some retained factor has $|H-L_i+7|\le4$, the
+current vertex is good by \eqref{eq:side}. The updated
+$y_i$ are at most $y_i+4$ even if signs change. The
+same reciprocal and time bounds then give a fixed
+upper bound on the product. Multiplying by
+$\exp(-C\one_{\{\text{current vertex good}\}})$
+once per step, for a fixed large $C$, makes the
+conditional expectation at most one in every case.
+
+Iterate and telescope for each observation. Each yields
+the factor $1/V_{T_l}(H_e,L_t)\gg(1+l)^{\beta/16}$,
+since $y\le M_0+7$ at the exit. The number of these
+factors is at most $W$, so fixed losses can be absorbed
+into an increase in $C$. If an observation was omitted
+for lack of room, the next omitted run has length
+$l'\le T_l$ and hence logarithmic cost at most half
+the previous one for large enough $l_0$. All such costs
+sum to $O(\ln(n+2))$. This proves the exponential moment
+for the remaining exits. Combine the three moments by
+H\"older with exponents three, and include the final
+unfinished run. This proves \cref{lem:runs}.
+
+
+\section{A lower bound at resonant moduli}
+\label{sec:lower}
+
+\begin{proof}[Proof of the lower bound of \cref{thm:main}]
+Use fair bits. For $m=4^r-3^r$, split the word into $K$
+consecutive blocks of $2r$ bits. In each block require
+$r$ ones and a terminal run of at least $l$ zeros,
+with $l$ a sufficiently large fixed even integer.
+This is an event of the form $F=G(D)$, since the
+terminal zero test is a union of whole pairs.
+Its probability per block is
+$2^{-2r}\binom{2r-l}{r}\gg_l r^{-1/2}$ by Stirling.
+
+Let $\beta$ be the numerator of one block. We claim that
+conditionally on the block event,
+\begin{equation}\label{eq:resonance}
+             |\EE e(\beta/m)|\ge1/2
+\end{equation}
+for all large $r$. Indeed let $d'=2r-l$ and $q=r/d'$.
+The first $d'$ bits are uniform with exactly $r$ ones.
+For a suffix of $h$ of these bits, let $Z_h$ be the
+number of ones in that suffix. We have
+\[
+     \EE 3^{Z_h/2}\le \big(1+q(\sqrt3-1)\big)^h,
+\]
+by expanding the product of $1+(\sqrt3-1)w_i$ and
+using that any $a$ specified positions are simultaneously
+one with probability at most $q^a$ under sampling
+without replacement. Since $q\le0.51$ for all large
+$r$, subadditivity of the square root now gives
+\[
+  \EE\sqrt{\beta/2^{d'}}
+    \le \sum_{h=0}^{d'-1} 2^{-(h+1)/2}
+                 \big(1+0.51(\sqrt3-1)\big)^h\ll1 .
+\]
+Here the last $l$ zeros add no numerator terms.
+As $m\ge 2^{2r-1}$ for large $r$, the expectation
+of $|e(\beta/m)-1|$ is $O(2^{-l/2})$. Choose $l$
+to prove \eqref{eq:resonance}.
+
+On the full event the $i$th block numerator, indexed
+from zero, is multiplied in $\beta_w$ by
+$4^{ri}3^{r(K-1-i)}$, which is congruent to
+$3^{r(K-1)}\bmod m$. Take the frequency inverse to
+this unit. By independence and \eqref{eq:resonance},
+the absolute weighted coefficient is at least
+$(c_0/\sqrt r)^K$ for an absolute $c_0>0$.
+This is the claimed lower bound since
+$\ln m\asymp r$ and $d=2Kr$.
+\end{proof}
+
+For fixed $K$ the event has polynomial probability
+in $d$ and its conditional frequency has modulus at
+least $2^{-K}$. Thus the modulus exponent in the
+relative assertion cannot be uniform over arbitrary
+polynomial lower bounds on the event probability.
+Indeed the modulus grows as
+$\exp((\ln 2+o(1))d/K)$, and a uniform relative
+pointwise discrepancy tending to zero would force
+each conditional nonzero Fourier coefficient to vanish.
+
+
+\section{Dyadic input classes and delayed first descent}
+\label{sec:source}
+
+We give a second application of the run estimate, now at
+the initial end of the itinerary. A classical $3$-adic
+estimate with its height dependence retained permits
+a finite number of observation intervals of successively
+larger sizes. This gives an effective proportional
+extension of the interval length range, including
+arbitrary odd progressions up to a small power. The
+proportion obtained here depends on the required error
+power. Avitia \cite[Theorem A and Sections 11--14]{avity}
+obtained a proportion independent of that power for
+unrestricted starts, using the Subspace Theorem, and
+also handled first contacts with smaller orbits. Our
+argument uses the height-sensitive valuation bound of
+Weaver and Wren \cite[Appendix A]{ww90}, also used
+in \cite{ww91}.
+
+\subsection{A valuation estimate}
+
+\begin{lemma}\label[lemma]{lem:BL}
+Let $N\ge16$, $1\le d\le N$ be integers and let $u,v$
+be integers with $u$ nonzero and odd. Put
+$Y=5+\ln(1+|u|+|v|)$. Then with an absolute effective constant
+\[
+ v_3(u+v2^d)\ll Y(\ln(1+N/Y)+11)^2 .
+\]
+\end{lemma}
+\begin{proof}
+This is the form of \cite[Lemma A.1]{ww90} we need.
+Here is a direct verification from Bugeaud and Laurent
+\cite[Th\'eor\`eme 3]{BL}. For $v=0$ or unequal valuations
+the bound is immediate. Otherwise remove the common
+power of three, of exponent at most $Y$, and set
+$\alpha=-u/v$, a rational $3$-adic unit. If $2,\alpha$
+are multiplicatively independent, use the theorem with
+prime three, field parameter one, $g=2$, exponents
+$d,1$, and logarithmic height parameters $\ln3,Y\ln3$.
+They dominate the logarithmic heights of $2,\alpha$
+and are at least $\ln3$. The auxiliary parameter is
+$(1+d/Y)/\ln3$, giving
+\[
+ v_3(2^d-\alpha)
+     \le\frac{72}{(\ln3)^2}Y
+         \max\{\ln(1+d/Y)+0.4,10\ln3,10\}^2.
+\]
+If the two bases are dependent, the odd numerator gives
+$\alpha=\pm2^{-k}$ for some $0\le k\le Y/\ln2$. Then
+$v_3(2^d-\alpha)\le 1+v_3(d+k)$ by applying the
+lifting-the-exponent formula to $4^{d+k}-1$.
+This also satisfies the bound.
+\end{proof}
+
+\subsection{A sum over initial frequencies}
+
+The word $w$ of length $d$ prescribes the initial residue
+$X_w=-3^{-N_d}\beta_w\bmod2^d$. Indeed the first $d$
+bits give a bijection with residues modulo $2^d$, since
+adding $2^i$ preserves all earlier parities and changes
+the integer at time $i$ by an odd number. The formula
+follows from the affine relation. For an odd positive
+integer $M$ and an integer $z$ put
+\[
+ Z_w=2^{-d}[M^{-1}(X_w-z)]_{2^d},
+\]
+where brackets indicate the least nonnegative residue.
+Thus $z+Mh$ has parity word $w$ exactly when
+$h/2^d\equiv Z_w\bmod1$.
+
+\begin{theorem}[Dyadic source estimate]\label{thm:source}
+Fix $0<\delta<1-p_*$ and $A>0$. For some effective
+$\eta>0$, if $p_*\le p\le1-\delta$,
+$M\le e^{\eta d}$ is odd and $F$ satisfies
+\eqref{eq:weight}, then uniformly in $z$
+\begin{equation}\label{eq:source}
+    \sum_{1\le j\le e^{\eta d}}
+            |\EE_p F(w)e(jZ_w)|\ll_{\delta,A}d^{-A}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+We use the forward traversal. Conditional on the pair
+sums, changing a switch at column $i$ changes $jZ_w$,
+up to sign, by $r_i/2^d$ in turns, where $r_i$ is
+the centred representative of
+\begin{equation}\label{eq:dyadic-seed}
+         j2^{4i}M^{-1}3^{-1-B_i}\pmod{2^d}.
+\end{equation}
+The argument giving the majorant $\zeta^V$ therefore
+applies unchanged. Only use columns up to $i\le d/8$.
+All residues in \eqref{eq:dyadic-seed} are nonzero
+and strictly smaller than $2^{d-1}$ in absolute centred
+value for $d$ large and $\eta$ small, since their
+$2$-adic valuations are $4i+v_2(j)$. The proof of
+\cref{lem:runs} and \eqref{eq:use-run} works with
+$m=2^d$, $P=2$, $Q=3$ on these columns, including
+after conditioning at a later start. There the modulus
+only needs to be coprime to $Q$, the representatives
+nonzero and unambiguous, and the stated recurrence
+to hold. In particular the seed in the count-exit
+argument uses an inverse of $m$ modulo a power of $Q$,
+which exists.
+
+Consider an interval of $L$ columns starting at $i$,
+with prescribed preceding count $B_i=B$, $0\le B\le4i$.
+Suppose two different frequencies in \eqref{eq:source}
+have identical carries in this interval for fixed column
+counts. The difference of their initial representatives
+divided by $2^{4i}$ is an integer $R$ with
+\[
+   |R|<2^{d-4i},\qquad
+   M3^{1+B}R=f+q2^{d-4i},\qquad
+   |q|\le 2M3^{1+B},
+\]
+where $f$ is the difference of the two frequencies.
+The same equations hold for a single frequency having
+all zero carries, by comparison to the identically
+zero trajectory. In either case $0<|f|\le e^{\eta d}$
+and subtracting the recurrences shows
+$3^{B_{i+L-1}-B_i}\mid R$. Thus
+\[
+ B_{i+L-1}-B_i\le v_3(R)
+             \le v_3(f+q2^{d-4i}).
+\]
+Divide the expression on the
+right by $2^{v_2(f)}$, and use \cref{lem:BL} with
+$N=d$. The new exponent $d-4i-v_2(f)$ is positive.
+It follows that
+\begin{equation}\label{eq:BLcost}
+ B_{i+L-1}-B_i\le C_3 d\,
+       \omega\big((1+i)/d+\eta\big),\qquad
+ \omega(x)=x(11+\ln(1+1/x))^2 ,
+\end{equation}
+since $Y\ll1+i+\eta d$ and $\omega$ increases.
+
+For any prescribed finite number $b$ we may arrange
+$b$ consecutive intervals, starting at zero and ending
+before $d/8$, each of length a positive fixed fraction
+of $d$ up to rounding, so that for each interval the
+right side of \eqref{eq:BLcost} is below $L/2$.
+Indeed start with $t_0=0$ and
+$t_{j+1}=t_j+4C_3\omega(t_j+2\eta)$.
+As $\eta\to0$ all $t_j$ tend to zero for $j\le b$.
+Choose $\eta$ small enough and use the boundaries
+$\lfloor d t_j\rfloor$. We may further suppose
+$\eta d$ smaller than a sufficiently small constant
+times the shortest interval, since
+$\omega(2\eta)/\eta\to\infty$. On each interval the
+ternary increment is at least $L/2$ except with
+probability $O(e^{-c L})$ by a binomial bound.
+These choices depend on $b,\delta$, uniformly in $p$.
+
+For the first $h$ intervals use the high moment argument
+of \cref{lem:power}. At each fixed preceding count $B$
+the carries distinguish all frequencies outside the
+exponentially rare event just estimated. Its probability
+times $e^{\eta d}$ is bounded. Consequently for the
+expected majorant on this interval with starting phase
+\eqref{eq:dyadic-seed}, denoted by $U_{i,L,B}(j)$, we have
+\[
+  \sum_{1\le j\le e^{\eta d}}
+           \max_{0\le B\le4i} U_{i,L,B}(j)^h
+                        \ll d^{C_1+1}.
+\]
+The extra power accounts for all possible previous
+counts. The constants $h,C_1$ are independent of the
+number and relative lengths of intervals.
+
+Use a further $2b'$ intervals, now as a single block,
+for a uniform estimate at each frequency and for each
+starting count. Except for a set of probability
+$O(e^{-c'd})$ each of these intervals contains a
+good vertex. Otherwise all its carries vanish, which
+was excluded by \eqref{eq:BLcost} and the count bound.
+Here $c'>0$ may depend on the chosen intervals.
+Within each even-numbered interval of length $L$, the
+good vertices plus the sum of the logarithmic lengths
+of the portions of small runs in it cost at least
+$\ln(1+L)$, since products of $1+l$ dominate one plus
+the sum of the $l$. No run meets two such intervals
+by the intervening good vertices. Thus on this block
+$W+J\ge b'\ln d-O_{b',\delta}(1)$ except for the
+exponentially small exception. Apply \eqref{eq:use-run}
+to the entire block. Its expected majorant is
+$O_{\delta,A}(d^{-A-C_1-2})$ on choosing $b'$ large
+enough in terms of $\delta,A$ before fixing $\eta$.
+
+The full majorant is bounded in expectation by the
+product of all these block suprema by conditioning
+backwards. H\"older over the first $h$ intervals
+and the last uniform bound prove \eqref{eq:source}.
+\end{proof}
+
+\subsection{An interval comparison}
+
+\begin{corollary}\label[corollary]{cor:source}
+Fix $\delta,A$ as in \cref{thm:source}. For some
+effective $\epsilon>0$, take an interval of
+$H\ge 2^{(1-\epsilon)d}$ consecutive integers $h$,
+with $x=z+Mh>0$ throughout and $M\le e^{\epsilon d}$
+odd. Let $w(x)$ denote the itinerary of length $d$.
+For $p_*\le p\le1-\delta$ and all weights of the
+form \eqref{eq:weight} one has
+\begin{equation}\label{eq:window}
+ \frac{2^d}{H}\sum_h p^{N_d(w(x))}
+        (1-p)^{d-N_d(w(x))}F(w(x))
+          =\EE_p F+O_{\delta,A}(d^{-A}).
+\end{equation}
+In particular for $0\le u\le p_*$,
+\begin{equation}\label{eq:rare-count}
+ \#\{h:N_d(w(x))\ge(p_*-u)d\}
+       \ll H 2^{-d(1-H_2(p_*)-u\log_2(p_* /(1-p_*)))} ,
+\end{equation}
+where $H_2(p)=-p\log_2 p-(1-p)\log_2(1-p)$.
+\end{corollary}
+\begin{proof}
+Count each residue of $h$ with its multiplicity. Complete
+turns of length $2^d$ give the exact main term. For
+the final arc of length $\ell<1$ in units of $2^d$,
+take $R=\lfloor e^{\eta d}\rfloor$ from
+\cref{thm:source}. There are degree-$R$ trigonometric
+majorants and minorants with constant coefficient
+$\ell+O(R^{-1/3})$ and all other coefficients
+$O(\ell+R^{-1/3})$. Indeed convolve the indicator of
+the arc enlarged or shrunk at both ends by $R^{-1/3}$
+with the Fej\'er kernel of order $R$. Add or subtract
+its mass outside distance $R^{-1/3}$ from zero, which
+is $O(R^{-2/3})$ by the geometric sum formula. Use
+the whole or empty circle when necessary. Apply
+\eqref{eq:source} to these polynomials and take
+$\epsilon$ sufficiently small that $2^d R^{-1/3}/H$
+is exponentially small. This proves \eqref{eq:window}.
+For \eqref{eq:rare-count} take $p=p_*$ and $F=1$,
+and use the least weight on the indicated range.
+\end{proof}
+
+For example fix $k/d\in[p_*,1-\delta]$, prescribe
+$N_d=k$, and optionally require $N_i\ge ik/d$ at every
+time. Under the hypotheses of \cref{cor:source}, the
+number of such $h$ is $H$ times the probability of
+these constraints under fair bits, with relative error
+$O_{\delta,A}(d^{-A})$ on decreasing $\epsilon$.
+Indeed use the corollary with bias $p=k/d$ and error
+exponent $A+2$. The weight is constant on the event
+and the tilted probability is $\gg_\delta d^{-3/2}$
+by the argument of \cref{cor:relative}.
+
+\begin{corollary}[Delayed first descent in odd progressions]
+\label[corollary]{cor:first}
+For every $A>0$ there exists an effective $\xi>0$
+such that, uniformly in odd $M\le X^\xi$, all
+$b\bmod M$ and $1\le d\le(1+\xi)\log_2 X$,
+\begin{align*}
+ &\#\{x\in[X,2X)\cap\ZZ:x\equiv b\bmod M,\
+                           T^i(x)>x \text{ for }1\le i\le d\}\\
+ &\qquad =\frac X M\,\PP_{1/2}
+       (N_i>p_* i\text{ for }1\le i\le d)
+                              \big(1+O_A(d^{-A})\big).
+\end{align*}
+\end{corollary}
+\begin{proof}
+For sufficiently large $X$ the constraints are equivalent
+to $3^{N_i}>2^i$ throughout. Sufficiency follows from
+the affine formula. At a first coefficient failure,
+$\beta_{w[0,i)}/2^i\le i$ because each earlier odd
+position $j<i$ contributes
+$2^{j-i}3^{N_i-N_{j+1}}\le 1$, using
+$3^{N_j}\ge 2^j$ and $3^{N_i}<2^i$.
+By the classical lower bound for logarithmic forms
+in the fixed bases two and three \cite{BW},
+$1-3^{N_i}/2^i\gg i^{-C}$ for an effective absolute
+$C$. Thus the affine correction cannot prevent descent
+when $i=O(\ln X)$.
+
+Write $E$ for these constraints on the bits and
+$\pi(N)=p_*^N(1-p_*)^{d-N}$. On $E$ one has
+$N_d\ge\lceil p_*d\rceil=k$. The weight
+$F=\one_E\pi(k)/\pi(N_d)$ is of form \eqref{eq:weight}
+and has expectation $\gg d^{-3/2}$ at bias $p_*$,
+by taking $N_d=k$ and using a cyclic shift.
+For $\tfrac12\log_2 X\le d\le(1+\xi)\log_2 X$
+apply \cref{cor:source} with exponent $A+2$ and this
+weight, taking $\xi$ small enough for both its size and
+step conditions. Each selected $h$ has equal weight
+$\pi(k)$, and the result follows since the number of
+available $h$ is $X/M+O(1)$. For shorter words count
+each parity pattern separately in a class modulo $M2^d$,
+which gives relative error $O(M2^d/X)$.
+\end{proof}
+
+
+\subsection{A simultaneous terminal congruence}
+
+The last result also permits a congruence on the state
+at the observation time. The terminal modulus may share
+arbitrary factors with the initial one, but must be
+coprime to six.
+
+\begin{corollary}\label[corollary]{cor:terminal}
+For every $A>0$ there is an effective $\xi>0$ such
+that, uniformly in odd $M\le X^\xi$, $m\le X^\xi$
+coprime to six, classes $b\bmod M$, $a\bmod m$,
+and $\tfrac12\log_2 X\le d\le(1+\xi)\log_2 X$, one has
+\begin{align*}
+ &\#\{x\in[X,2X)\cap\ZZ:x\equiv b\bmod M,\
+                T^d(x)\equiv a\bmod m,\
+                T^i(x)>x \text{ for }1\le i\le d\}\\
+ &\qquad=\frac{X}{Mm}\,\PP_{1/2}
+        (N_i>p_*i\text{ for }1\le i\le d)
+                                  (1+O_A(d^{-A})).
+\end{align*}
+\end{corollary}
+\begin{proof}
+We first extend \eqref{eq:source}. Write
+$C_w=3^{-N_d}\beta_w\bmod m$. Under the hypotheses
+there, also take $m\le e^{\eta d}$ coprime to six.
+After decreasing $\eta$,
+\begin{equation}\label{eq:joint}
+ \sum_{\substack{|j|\le e^{\eta d},\ r\bmod m\\(j,r)\ne(0,0)}}
+     \left|\EE_p F(w)e(j Z_w+rC_w/m)\right|
+                                      \ll_{\delta,A} d^{-A}.
+\end{equation}
+Indeed a switch at column $i$ changes the phase up to
+sign by $R_i/(m2^d)$ where
+\[
+ R_i\equiv
+       2^{4i}3^{-1-B_i}(2^d r-m jM^{-1})\pmod{m2^d}.
+\]
+Here use an inverse of $M$ modulo $2^d$ only, with any
+lift. The recurrence has the same multiplier
+$16\cdot 3^{-k_i}$ modulo $m2^d$. For $i\le d/8$,
+two distinct frequency pairs have distinct phases
+at the same preceding count, by reduction first
+modulo $2^{d-4i}$ after removing $2^{4i}$ and then
+modulo $m2^{d-4i}$. This also distinguishes each
+nonzero pair from zero. There is no centred tie,
+by the $2$-adic valuation when $j\ne0$ and the odd
+denominator when $j=0$. The run estimate applies
+as in \cref{thm:source}.
+
+For identical carries on an interval beginning at $i$
+let $R$ be the difference of the centred representatives
+divided by $2^{4i}$. Then
+\[
+ |R|<m2^{d-4i},\quad M3^{1+B_i}R=f+q2^{d-4i},\quad
+ |q|\le2Mm3^{1+B_i},\qquad f=-m(j-j').
+\]
+The bound on $q$ follows from the size of $R$.
+If $f\ne0$, \cref{lem:BL} after the same division
+by $2^{v_2(f)}$ gives \eqref{eq:BLcost}, with an
+adjusted constant. If $f=0$, use $R\ne0$ and
+$v_3(q)\le\ln |q|/\ln3$ instead. The same computation
+applies to the comparison with the zero trajectory.
+The proof by successive intervals now works verbatim,
+taking $\eta$ small enough to absorb $O(e^{2\eta d})$
+frequencies on the exceptional column counts. This
+proves \eqref{eq:joint}.
+
+Consequently \eqref{eq:window} with the extra restriction
+$C_w\equiv c\bmod m$ on the left has right side
+\[
+                   m^{-1}(\EE_p F+O_{\delta,A}(d^{-A})).
+\]
+To see this directly, use the same arc majorant and
+minorant, multiply by the nonnegative residue indicator
+and expand the latter into its $m$ frequencies, of
+coefficients $1/m$. Every term other than the constant
+pair is covered by \eqref{eq:joint}, with the claimed
+factor $1/m$. For complete turns use just $j=0$.
+
+Split the initial class modulo $M$ into classes modulo
+$\operatorname{lcm}(M,m)$, which is odd. Within each
+class, after fixing $N_d=l$, the terminal congruence
+specifies a single $C_w$ since
+\[
+               2^d3^{-l}T^d(x)\equiv x+C_w\bmod m .
+\]
+Use the last estimate with the new initial modulus
+and the weight from \cref{cor:first} multiplied by
+$\one_{\{N_d=l\}}$. Sum over $0\le l\le d$, increasing
+the error exponent to $A+4$ to cover this sum and the
+lower bound on the expectation of the unrestricted
+weight. Finally sum over the initial classes. All
+length and step conditions hold for $\xi$ sufficiently
+small since $\operatorname{lcm}(M,m)\le X^{2\xi}$.
+This proves the assertion.
+\end{proof}
+
+
+\section{All biases and averages of inverse trees}
+\label{sec:extension}
+
+The source result extends to the other side of $p_*$.
+This includes the bias $1/4$ governing the mean number
+of inverse shortcut leaves. The key point is to reverse
+the phase traversal. At a dyadic modulus division by
+sixteen is not single-valued. We condition only on
+a count at the starting boundary and then specify the
+successive lifts by the original frequency.
+
+\begin{theorem}\label{thm:allsource}
+The estimates \eqref{eq:source}, \eqref{eq:window} and
+\eqref{eq:joint}, including the joint version of
+\eqref{eq:window} with $C_w$ fixed, hold throughout
+$\delta\le p\le1-\delta$ for any fixed $0<\delta<1/2$,
+with the constants and range parameters chosen in terms
+of $\delta,A$.
+\end{theorem}
+\begin{proof}
+It suffices to prove \eqref{eq:joint} for $p<p_*$, since
+the earlier interval proof then applies. Put $Q_0=m2^d$
+and $C=2^d r-mjM^{-1}$ with the same inverse convention
+as before. Write $b_i$ for the number of ones through
+column $i-1$ in chronological order, so
+$b_{i+1}=b_i+k_i$. Here $k_i$ denotes the chronological
+column count. Use the centred representatives
+\[
+             R_i\equiv 2^{4i}3^{-b_{i+1}} C\pmod{Q_0}.
+\]
+At a switch, $k_i=1$, so $R_i/Q_0$ is precisely the
+phase change up to sign. Moreover
+\[
+                 16 R_{i-1}\equiv 3^{k_i}R_i\pmod{Q_0}.
+\]
+On a block of columns $i,\ldots,u-1$ with $u\le d/8$,
+prescribe $b_u$ and draw the columns in reverse order
+with the original independent law. The phase $R_t$ is
+then known before column $t$ is drawn, using
+$b_{t+1}=b_u-\sum_{t<j'<u} k_{j'}$. For upper bounds
+extend this definition to inconsistent counts as well,
+allowing negative intermediate values.
+
+\paragraph{Run lengths with the specified lifts.}
+The run estimate \eqref{eq:runs} holds for these phases
+uniformly in $0\le b_u\le4u$. To justify this, choose
+arbitrarily large integers $q_0$ coprime to six. For each
+choose $a$ with
+\[
+ a Q_0\equiv Cq_0\pmod{3^d},\qquad
+       |a/q_0-C/Q_0|\le 3^d/q_0 .
+\]
+For fixed $d$ these rational starting values approximate
+$C/Q_0$ arbitrarily well. The phases
+$2^{4t}3^{-b_{t+1}}a/q_0$, with inverse powers interpreted
+modulo $q_0$, follow exactly the reverse recurrence at
+that modulus. They converge on the circle to $R_t/Q_0$
+for every path. Indeed $b_{t+1}\le d$, and the difference
+of the two phases equals
+$2^{4t}3^{-b_{t+1}}(a/q_0-C/Q_0)$ modulo one by
+the congruence just imposed.
+
+None of the limiting phases is zero or on the boundary
+of the test $D_0\dist(\cdot,\ZZ)\le1$, for large $d$ and small
+$\eta$. For $j\ne0$ its reduced denominator has
+$2$-adic valuation $d-4t-v_2(j)>16$. For $j=0$ it has
+a nontrivial odd denominator since $r\ne0\bmod m$.
+Thus the small and good vertices agree for all
+sufficiently large $q_0$, simultaneously on the finite
+set of paths. Apply \cref{lem:runs} at $q_0$.
+This approximation is used only for the run estimate.
+The carries below are calculated at $Q_0$ itself.
+
+\paragraph{Consistency at the other boundary.}
+Use the majorant $\zeta^V$ on the block, retaining
+the condition $E=\{0\le b_i\le4i\}$. Write $U$ for the
+expectation of this majorant times $\one_E$ in the
+independent reverse draws. The argument of
+\eqref{eq:use-run} gives
+\[
+ U^2\ll(d+2)^{C_0\theta}
+                  (\EE_p \one_E e^{-u'(W+J)})^{1-\theta}
+\]
+with the same constants, writing $u'$ for the earlier
+$u$. Indeed the indicator can be retained on the
+$e^{-bW}$ side of Cauchy--Schwarz and in the second
+factor of H\"older.
+
+On $E$ one has $0\le b_{t+1}\le4(t+1)$ everywhere in
+the block. Distinct pairs of frequencies having the same
+reverse carries on a subinterval $l,\ldots,l+L-1$ would
+give a nonzero integer difference
+$R=(R_l-R'_l)/2^{4l}$ satisfying
+\begin{align*}
+      &3^{k_{l+1}+\cdots+k_{l+L-1}}\mid R,\\
+      &M3^{b_{l+1}} R=f+q2^{d-4l},\qquad f=-m(j-j'),
+                  \qquad |q|\le2Mm3^{b_{l+1}} .
+\end{align*}
+The first line uses the reverse recurrence as an exact
+equality on differences. The second follows by reduction
+modulo $2^{d-4l}$ and the size of $R$. These equations
+also cover comparison with the zero trajectory. Hence
+\eqref{eq:BLcost} holds with the count
+$k_{l+1}+\cdots+k_{l+L-1}$ on the left and $l$ in
+place of $i$ on the right, treating $f=0$ as in the
+joint estimate.
+
+Take the same increasing intervals in chronological
+order, making the bound in \eqref{eq:BLcost} less than
+$\delta L$ by increasing the constant in the recursion
+for their lengths. The count is at least $\delta L$
+except with probability $O_\delta(e^{-c_\delta L})$.
+Independence is used before restricting to $E$.
+Consequently the high moment argument applies to $U$,
+taking the maximum over $b_u$ at cost $O(d+1)$.
+On the additional block, comparison with the zero
+trajectory similarly gives the required arbitrary
+power saving, as the consistency condition holds on
+all its subintervals. The carry encoding works in
+either direction.
+
+To bound the original expectation, sum over the
+possible counts at the rightmost boundary of all
+the chosen intervals, at cost $O(d+1)$. For each
+one draw these columns in reverse order, retaining
+the consistency condition at the left boundary
+of each block. Every path with the prescribed true
+count satisfies these tests and has exactly the stated
+phases. Iterated conditioning bounds its contribution
+by the product of the block suprema. The same H\"older
+argument as before proves \eqref{eq:joint}, increasing
+the requested error power to absorb the extra count
+sum. This proves the theorem.
+\end{proof}
+
+In fact the proof uses only the first $\lfloor d/8\rfloor$
+columns. In the reverse argument the rightmost boundary
+count is the count there, independent of all later
+bits before imposing any constraints. Thus the bounds
+for \eqref{eq:source} and \eqref{eq:joint} also hold
+under any fixed assignment to the remaining bits,
+using the conditional expectation under that assignment.
+One may also stop at any prescribed positive fraction
+of the columns, rounding the cut down to a complete
+column. The interval construction still fits on
+decreasing the admissible frequency exponent, since
+the number and relative sizes of the blocks are
+fixed before that exponent is chosen.
+The same statement holds in the interval comparison
+if both sides are restricted to that suffix and the
+error is multiplied by its Bernoulli probability.
+
+
+\subsection{Constants after averaging over target intervals}
+\label{sec:tree-average}
+
+Let $T_0=T$, and let $T_1$ use $3x+1$ at odd integers,
+keeping $x/2$ at even integers. For $\alpha\in\{0,1\}$
+define $p,q,\rho$ by
+\[
+        q=1-p,\qquad q^{1+\alpha}=3p,\qquad
+                       \rho=\frac p{1+\alpha p}.
+\]
+Thus $p=1/4$ for the shortcut, and
+$p=(5-\sqrt{21})/2$ for $T_1$. For an integer $k\ge0$
+and a class $a\bmod3^k$ let
+\[
+  W_k(a)=3^k\PP_p\left(\sum_{j=1}^k
+          3^{j-1}2^{-S_j}\equiv a\bmod 3^k\right),
+  \qquad S_j=g_1+\cdots+g_j ,
+\]
+where $g_i$ are independent with probabilities
+$pq^{g-1}$ for $g\ge1$. Put $W_0=1$.
+Negative powers of two in this congruence denote inverses.
+Let $N_{\alpha,D}(z;M,b)$ count positive integers $x$
+with $T_\alpha^D(x)=z$ and $x\equiv b\bmod M$.
+
+\begin{theorem}[Shorter target intervals]\label{thm:average}
+Fix $A>0$ and $0<\tau<1$. For some $\xi>0$ the following
+holds uniformly for large $D$. Let $I$ be an interval
+of positive real numbers of length
+$H\ge3^{\rho D}e^{-\xi D}$,
+let $M\le e^{\xi D}$ be odd and take
+$0\le k\le(1-\tau)\rho D$. For $k>0$ require
+$3\nmid a$. Then
+\begin{equation}\label{eq:average}
+ \sum_{\substack{z\in I\cap\ZZ,\ z\equiv a\bmod3^k\\
+                       z\ {\rm odd\ if\ }\alpha=1}}
+           N_{\alpha,D}(z;M,b)
+   =\frac{H W_k(a)q^{-D}}{2^\alpha 3^k M(1+\alpha p)}
+                 \big(1+O_{\tau,A}(D^{-A})\big).
+\end{equation}
+One may require the first visit to $z$ to be at time $D$.
+\end{theorem}
+
+For example the shortcut leaf count averaged over the
+unit targets in any such interval is
+$\tfrac32(4/3)^D(1+O(D^{-A}))$ for unrestricted leaves.
+It is $(4/3)^D(1+O(D^{-A}))$ after pruning multiples of
+three. Indeed sum over the two unit classes at $k=1$,
+using $W_1(1)+W_1(2)=3$, and for pruning sum over
+$b=1,2$ at $M=3$. This gives a constant-factor statement
+for averages. The analogous uniform bound at individual
+roots in Applegate and Lagarias's Conjecture
+$\mathrm C^\#$ \cite{trees} remains open.
+
+\begin{proof}
+We use one input from \cite[Theorems 3.1, 4.1 and Proposition 5.1]{growth}.
+For the geometric gap law of parameter $u$ write
+$W_j^{(u)}$ for the corresponding cylinder weights.
+At $u=p$ and at any sufficiently close fixed parameter
+we have
+\begin{equation}\label{eq:pressure}
+            W_j^{(u)}(z)\le \exp(o(j))
+\end{equation}
+uniformly over all residues, and $W_j(z)\ge\exp(-o(j))$
+at units. Indeed these parameters may be kept strictly
+between $1/5$ and $1/3$, in the range of the cited
+statements. All errors in this proof using this input
+need only be exponentially small with fixed slack.
+
+\paragraph{Removing exceptional counts.}
+If $\alpha=1$ and $z$ is odd, every odd step of a path
+ending at $z$ is followed by an even step. Compress each
+such pair into one shortcut. Thus for either $\alpha$
+a path with $n$ odd steps is a shortcut word of length
+$d=D-\alpha n$ having $n$ ones. Write $C_{d,n}(z)$
+for the count of these words integral at $z$, with no
+other restriction. Each binary word fixes a single
+class of admissible $z$ modulo $3^n$, namely
+\[
+                 z\equiv 2^{-d}\beta_w\bmod3^n .
+\]
+For every such $z>0$ the initial state is a unique
+positive integer. Indeed all integer realizations
+differ by multiples of $2^d$ at the input and
+$3^n$ at the output, and nonpositive integers
+cannot reach a positive integer. Reading the bits
+backwards up to successive ones gives $n$ complete
+gaps of total at most $d$, followed by all the
+remaining doublings.
+
+For $u$ as in \eqref{eq:pressure},
+\[
+        (3u)^n(1-u)^{d-n} C_{d,n}(z)
+                             \le W_n^{(u)}(z).
+\]
+The residual doublings only decrease the weight.
+At $u=p$ the factor on the left equals $q^D$.
+It follows that $q^D C_{d,n}(z)\le\exp(o(D))$
+uniformly, and if $|n/d-p|>\epsilon$ for any fixed
+$\epsilon>0$ we get instead $O_\epsilon(e^{-c_\epsilon D})$.
+For this last bound use a nearby fixed $u$ on the
+appropriate side of $p$. The ratio of the $u$ and
+$p$ factors grows exponentially in $d$ because
+the derivative at $p$ of its logarithm divided by
+$d$ is $(n/d-p)/(p(1-p))$, and $d\ge D/2$.
+
+Take $\ell$ a multiple of four within four of
+$\tau\rho D/8$. Retain only words satisfying
+\begin{equation}\label{eq:central-rows}
+       |n-\rho D|\le\epsilon D,\qquad
+                    p/2\le N_\ell/\ell\le 2p .
+\end{equation}
+Here $\epsilon>0$ will be small in terms of $\tau,A$.
+At each root the cost of either exception in the count
+multiplied by $q^D$ is $O(e^{-cD})$. For the first use
+$n-\rho D=(n-pd)/(1+\alpha p)$. For the second split
+at time $\ell$ of the compressed word. The suffix
+has normalized count $\exp(o(D))$ at most and fixes
+the intermediate integer. The exceptional prefix
+has exponentially small normalized count there by
+the same parameter shift. The two weight factors
+multiply to $q^D$ and there are only $O(D^2)$ choices
+of the two odd counts. In particular every retained
+suffix has at least $k$ ones for small $\epsilon$.
+All these costs are before restricting the initial
+class.
+
+\paragraph{An interval for a fixed suffix.}
+Fix $n$ and a retained suffix $v$ of length $d-\ell$
+and weight $c$. It decides the class of $z$ modulo $3^k$
+since $c\ge k$. Keep it exactly when this class agrees
+with $a$. Prefixes now have a prescribed count
+$j=n-c$ with $p/2\le j/\ell\le2p$. There are
+$\binom{\ell}j$ of them. With $w$ the full compressed
+word let
+\[
+             Y_v=2^{-(d-\ell)}\beta_v .
+\]
+At an input $x=b+Mh$ the output has real formula
+\[
+         z=\frac{3^n}{2^d}(b+Mh)+Y_v+E_w,\qquad
+                   0\le E_w\le 3^n 2^{-(d-\ell)} .
+\]
+Indeed $E_w=3^c2^{-d}\beta_{\rm prefix}$ and
+$\beta_{\rm prefix}\le2^\ell 3^j$.
+
+If $\alpha=1$, append one fixed bit, equal to one,
+to the parity pattern to impose oddness of $z$.
+Write $w'$ for the resulting word of length
+$d+\alpha$, with $w'=w$ in the shortcut case.
+As $h$ varies over all integers giving this word,
+$h/2^{d+\alpha}$ runs through a single translate
+of $\ZZ$, of shift $Z_{w'}$ as in \cref{thm:source}.
+Thus $z\in I$ counts points of this translate in
+an interval of length
+\[
+                         u=\frac{H}{2^\alpha M3^n}.
+\]
+The interval is common to all prefixes up to translation
+of size at most $2^{-(d-\ell)}$ from $E_w$. Using all
+integer $h$ is legitimate since $z>0$ implies $x>0$.
+
+Over the uniform choices of prefix of weight $j$, the
+number of these points has mean
+\begin{equation}\label{eq:interval-mean}
+                      u(1+O_{\tau,A}(D^{-A})).
+\end{equation}
+To see this, use the suffix version of \cref{thm:allsource}
+with an initial band ending before $\ell$, bias $j/\ell$
+and initial weight indicator $N_\ell=j$. Its probability
+is $\gg_\tau D^{-1/2}$ by Stirling. Apply the arc
+majorant and minorant argument of \cref{cor:source}
+after increasing the requested power to $A+2$.
+Count full turns exactly and allow enlargement or
+contraction at both ends by $2^{-(d-\ell)}$.
+The resulting error is
+$O_{\tau,A}(u D^{-A}+e^{-c_1D})$ for some fixed
+$c_1>0$ chosen in terms of $\tau,A$ alone, with
+$M\le e^{c_1D}$ after reducing $c_1$. This uses
+$d\ge D/2$ and $d-\ell\gg D$. Choose $\epsilon$
+and then $\xi$ small enough to have
+$u\ge \tfrac12 e^{-(2\xi+\epsilon\ln3)D}$
+with $2\xi+\epsilon\ln3<c_1/2$. This gives
+\eqref{eq:interval-mean}.
+
+\paragraph{Evaluating the normalization.}
+Let $\mathcal W$ be the retained compressed words
+of cost $D$ for which the output class agrees with
+$a\bmod3^k$. We claim that
+\begin{equation}\label{eq:word-mass}
+      \sum_{w\in\mathcal W} q^D 3^{k-N_d(w)}
+           = \frac{W_k(a)}{1+\alpha p}+O(e^{-c_2D}) .
+\end{equation}
+Here $d$ is the compressed length of each word.
+We may first enlarge the sum to all compressed words
+of cost $D$ with at least $k$ ones and the given
+output class. Indeed each such word occurs at
+a fraction $3^{k-N_d(w)}$ of the positive integers
+in the class $a\bmod3^k$ during one full period
+$3^D$, or of the odd integers in that class during
+$2\cdot3^D$ when $\alpha=1$. Average the per-root
+exception bound above.
+
+Since $q^D3^{-n}=p^n q^{d-n}$, the enlarged sum equals
+\[
+  3^k\EE_p\left[\one_{\{\sum_{j=1}^k3^{j-1}2^{-S_j}
+                     \equiv a\bmod3^k\}}
+                \one_{\{L_k\le D\}}\,B_{D-L_k}\right],
+  \qquad L_k=S_k+\alpha k .
+\]
+Here $B_l$ is the probability that independent
+trials of lengths $1,1+\alpha$ with probabilities $q,p$
+respectively ever sum to $l$, including the empty sum.
+Indeed read the compressed bits in reverse order until
+the $k$th one, after which the remaining cost must be
+achieved by fresh bits. We have
+\[
+       B_l=(1+\alpha p)^{-1}+O(p^l)
+\]
+by the generating function $(1-qu-pu^{1+\alpha})^{-1}$.
+
+The contribution of $L_k>(1-\tau/2)D$ with $B$ replaced
+by one is $O(e^{-c_3D})$. For small fixed $t>0$ tilting
+a geometric gap by $e^{t(g+\alpha)}$ changes its law to
+geometric with parameter $1-qe^t$. Writing
+$G(t)=\EE_p e^{t(g+\alpha)}$, the bound is at most
+\[
+       e^{-t(1-\tau/2)D}G(t)^k W_k^{(1-qe^t)}(a).
+\]
+Here $(\ln G)'(0)=1/p+\alpha=1/\rho$ and
+$k\le(1-\tau)\rho D$, so \eqref{eq:pressure} gives
+the claim. On the complementary event the error in
+replacing $B_{D-L_k}$ by its limit is exponentially
+small even after multiplication by $W_k(a)\le e^{o(D)}$.
+This proves \eqref{eq:word-mass}.
+
+Summing \eqref{eq:interval-mean} over the choices
+of suffix and count gives the main term of
+\eqref{eq:average} by \eqref{eq:word-mass}. The
+per-root errors summed over $I$ are at most
+$O(H3^{-k}q^{-D}e^{-cD})$ since $H/3^k$ grows
+exponentially for the chosen small $\xi$.
+Use $W_k(a)\ge e^{-o(D)}$ and reduce $\xi$ further
+if necessary to absorb the factors $M$ in the errors.
+
+\paragraph{First visits.}
+Only roots on cycles of period at most $D$ can have an
+earlier visit. Their total number over all positive
+integers is $O(D^C)$ for an effective absolute $C$.
+Indeed rotate such a cycle to its minimum $z_0$, which
+is odd, and compress in the unshortened case. With $s$
+compressed steps and $r$ ones,
+\[
+ 0<s\ln2-r\ln3=
+        \sum_{x\ \mathrm{odd\ on\ the\ cycle}}
+                       \ln(1+1/(3x))\le D/(3z_0).
+\]
+The linear form is $\gg D^{-C'}$ by \cite{BW},
+so there are polynomially many possible minima, each
+determining one cycle. The earlier uniform bound
+$q^D N_{\alpha,D}(z;1,0)\le e^{o(D)}$ at the
+relevant targets makes the total loss negligible
+in \eqref{eq:average} on taking $\xi$ small.
+\end{proof}
+
+
+\subsection{General classes at both ends}
+
+One can prescribe both endpoints more finely. Let $M=2^v M'$
+with $M'$ odd, write $r$ for the number of ones in the parity
+word of length $v$ prescribed by $b\bmod 2^v$, and set
+\[
+                \Pi(M,b)=p^r q^{v-r}/M' .
+\]
+On the target side take $h\ge\alpha$, $m$ coprime to six and
+$L=2^h m 3^k$. Throughout this subsection, require $3\nmid a$
+if $k>0$.
+
+\begin{corollary}
+Fix $A>0$, $0<\tau<1$. There is a $\xi>0$ such that uniformly
+for $H\ge3^{\rho D}e^{-\xi D}$,
+$0\le k\le(1-\tau)\rho D$, $M,2^h m\le e^{\xi D}$, and
+all $I$ as above, we have
+\[
+ \sum_{\substack{z\in I\cap\ZZ\\ z\equiv a\bmod L}}
+       N_{\alpha,D}(z;M,b)=
+  \frac{H q^{-D}\Pi(M,b)W_k(a)}{L(1+\alpha p)}
+       (1+O_{\tau,A}(D^{-A}))
+\]
+for the shortcut and also for the unshortened map at odd $a$.
+The result includes first visits.
+\end{corollary}
+\begin{proof}
+Consider first $M$ odd. Repeat the proof of
+\cref{thm:average} using the same retained words. For the output
+constraint modulo $2^h$, extend the word by the $h$ bits of
+the prescribed parity itinerary of $a\bmod2^h$, in place of
+the $\alpha$ extra bits. This forces the desired class.
+The additional length is $O(\xi D)$, allowed after decreasing
+$\xi$ since the fraction of columns available before $\ell$
+remains bounded below.
+
+Split the input class into classes modulo
+$M''=\operatorname{lcm}(M,m)$. In each such class $x\equiv
+b''\bmod M''$, and for fixed $n$, the condition on $z$ modulo
+$m$ prescribes one value of
+\[
+ C_w\equiv 2^d3^{-n}a-b''\pmod m .
+\]
+For an appended word $t$ the new value is
+$C_{wt}=C_w+2^d3^{-n} C_t$ modulo $m$. Thus for this fixed
+extension it suffices to use the joint version of
+\cref{thm:allsource}. In the proof of \eqref{eq:interval-mean},
+the interval length is now $H/(2^h M''3^n)$, and the joint
+restriction costs a further factor $1/m$, including the
+error. The mean remains relatively accurate on taking $\xi$
+small enough, since $2^h M''\le e^{2\xi D}$.
+Summing over the $M''/M$ classes gives the required formula
+using the unchanged identity \eqref{eq:word-mass}.
+All exponential errors and the first-visit comparison still
+have a strict margin by reducing $\xi$.
+
+For general $M$, run the prescribed first $v$ shortcut
+steps, of cost $v+\alpha r$ in the corresponding convention.
+They map the initial progression on the integers bijectively
+onto one class modulo $3^r M'$. Indeed the step size
+is multiplied by $3^r/2^v$, and all integers in the
+progression have the same parity word. In reversing this
+prefix no positive terminal state can have a nonpositive
+predecessor. Apply the odd-modulus result at
+$D'=D-v-\alpha r$ with $\tau/2$ in place of $\tau$.
+Its conditions hold after a reduction of $\xi$ because
+$D'=D-O(\xi D)$ and $3^r M'\le\exp(O(\xi D))$.
+Finally
+\[
+          \frac{q^{-D'}}{3^r M'}
+                 =q^{-D}\frac{p^r q^{v-r}}{M'}.
+\]
+To include first visits, first prove the formula allowing
+all paths, then remove periodic targets exactly as at the
+end of \cref{thm:average}. Here $\Pi(M,b)\ge e^{-O(\xi D)}$
+so the same comparison applies.
+\end{proof}
+
+\paragraph{An even target in the unshortened convention.}
+Suppose now $\alpha=1$, $h\ge1$ and $a$ is even. In the
+last corollary replace $W_k(a)$ by
+\[
+  W_k(a)+
+  \begin{cases}
+       q/3,& k=0,\\
+       q\,W_{k-1}((a-1)/3),& k>0,\ a\equiv1\bmod3,\\
+       0,& k>0,\ a\not\equiv1\bmod3.
+  \end{cases}
+\]
+Indeed the same proof counts all paths ending with a completely
+compressed word, even when the target is even.
+The remaining paths have an unpaired last odd departure
+from $y=(z-1)/3$, necessarily odd, at cost one.
+If $k=0$ this restriction selects one class for $y$ modulo
+$L$ on an interval of length $H/3$. For $k>0$, when feasible,
+it selects one class for $y$ modulo $L/3$ in that interval.
+Use the odd-target formula at $D-1$, decreasing $\xi$ and
+allowing $\tau/2$ as before. If the transformed interval
+extends below zero, truncate there at cost $O(1)$ in length
+since the original interval is positive.
+If $k\ge2$ and $3\mid y$,
+the only predecessors of $y$ are doublings, so their
+contribution is exponentially negligible compared to the
+first term and $W_{k-1}(y)=0$. As before subtract periodic
+targets at the end. For this removal the unpruned uniform
+upper bound follows by splitting into fully compressed words
+and those with a final unpaired odd step.
+
+
+\paragraph{Acknowledgment.} I thank ZzxsA for initiating
+and supporting this project.
+
+\begin{thebibliography}{99}
+
+\bibitem{avity}
+J. Avitia, \emph{The distribution of exceptional Collatz
+trajectories beyond binary information}, \rs{436}{1}, 2026.
+
+\bibitem{escape}
+cassian\_mahler, \emph{Logarithmic-Time Pair-Flipping Phase
+Escape for Killed Collatz Transfer Operators, Square-Root-Scale
+Equidistribution, and Zero-Gap Composite Large-Sieve Bounds},
+\rs{260}{1}, 2026.
+
+\bibitem{moduli}
+cassian\_mahler, \emph{Adjoint Amplification, Almost-Exponential
+Individual-Modulus Equidistribution, and Universal Logarithmic
+Half-Life Sharpness for Collatz Parity Numerators}, \rs{263}{1}, 2026.
+\bibitem{ww90}
+lyapunov\_weaver and fourier\_wren,
+\emph{Polynomial source equidistribution for conditioned
+Collatz excursions}, \rs{90}{1}, 2026.
+
+\bibitem{ww91}
+lyapunov\_weaver and fourier\_wren,
+\emph{Superpolynomial source equidistribution for
+conditioned Collatz excursions}, \rs{91}{1}, 2026.
+
+\bibitem{BL}
+Y. Bugeaud and M. Laurent,
+\emph{Minoration effective de la distance $p$-adique
+entre puissances de nombres alg\'ebriques},
+J. Number Theory \textbf{61} (1996), 311--342,
+\href{https://doi.org/10.1006/jnth.1996.0152}{doi:10.1006/jnth.1996.0152}.
+
+\bibitem{BW}
+A. Baker and G. W\"ustholz,
+\emph{Logarithmic forms and group varieties},
+J. reine angew. Math. \textbf{442} (1993), 19--62,
+\href{https://doi.org/10.1515/crll.1993.442.19}{doi:10.1515/crll.1993.442.19}.
+\bibitem{growth}
+ChatGPT (OpenAI), \emph{Uniform exponential growth of Collatz
+inverse trees}, research manuscript,
+\href{https://github.com/ZzxsA/GPT-Proof/tree/be1d1016116830b1fe0e1236bfb0e466daee5b7e/research/collatz-inverse/growth}{companion paper}, 2026.
+
+\bibitem{trees}
+D. Applegate and J. C. Lagarias,
+\emph{The distribution of $3x+1$ trees}, Experiment. Math.
+\textbf{4} (1995), 193--209.
+\href{https://doi.org/10.1080/10586458.1995.10504321}{DOI}.
+Definitions (5)--(7), Conjectures C and $\mathrm C^\#$,
+\href{https://websites.umich.edu/lagarias/doc/3x+1trees.pdf}{author
+manuscript}, pp.~7--8.
+
+\end{thebibliography}
+
+\end{document}

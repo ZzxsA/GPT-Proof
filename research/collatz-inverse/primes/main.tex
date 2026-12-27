@@ -133,6 +133,20 @@ already taken, for $t\ge(2/\ln(4/3)-o(1))\ln X$. They also
 agree on first entry to a growing initial segment and on
 the orbit minimum for the positive sign. See \cref{cor:clocks}.
 
+\paragraph{Arithmetic data.}
+\Cref{thm:binary-start} identifies an initial parity imbalance
+that can prevent comparison at the exact clocks.
+\Cref{thm:factors} studies dependence on the total and distinct
+numbers of prime factors. Finally \cref{thm:sieve-law} shows
+that revealing all valuations at primes up to $y$ is asymptotically
+independent in total variation of the entire orbit from
+$\lfloor(\ln X)/2\rfloor$ onward, including the odd count so
+far, exactly when $\ln y=o(\ln X)$.
+The last result uses the progression theorem of \cite{progressions}.
+\Cref{thm:almost-clocks} treats the exact clocks when the
+number of prime factors, counted with or without multiplicity,
+is prescribed up to $1+\ln\ln X$.
+
 
 \section{Weighted spectra on progressions}
 
@@ -1175,6 +1189,943 @@ of nonarrival would also transfer. No assertion here
 sets either probability equal to zero or one.
 
 
+\section{The effect of prescribing the initial binary digits}
+\label{sec:binary-start}
+
+The restriction on $v_2(a)$ in \cref{thm:exact} has a precise
+replacement. What matters at exact clocks is the imbalance
+of the forced parity word, measured on a square-root scale.
+Keep $N=\ln X$, $B=N^{2/3}(\ln N)^{1/3}$ and the same $\mu$.
+Write $\mathcal R_t$ for the mark of \cref{sec:law} at time $t$
+and let $\Phi$ denote the standard normal distribution function.
+
+\begin{theorem}\label{thm:binary-start}
+Take integers $a\ge1,c$ with $a+|c|=X^{o(1)}$. Write
+$v=v_2(a)$ and let $j$ be the number of odd steps in the
+$v$-bit parity word prescribed by $c\bmod 2^v$. Put
+$\Delta=j-v/2$. Choose any $L=o(N)$ such that
+\[
+    L\ge B+16\ln(2+K)+4|\Delta|\ln3,\qquad
+    t_*=\lfloor(N-L)/\mu\rfloor .
+\]
+Let $p$ be uniform on primes up to $X/a$, optionally in a
+fixed reduced residue class, and $n$ uniform on positive
+integers up to $X$. For either sign and every $t\ge t_*$,
+\begin{align*}
+ d_{\tv}\big(\mathcal R_t(ap+c),\mathcal R_t(n)\big)
+  &\le 2\Phi\left(\sqrt{\mu}\,|\Delta|/\sqrt N\right)-1\\
+  &\qquad +O\left((L/N)^{1/4}
+                    +\sqrt{\ln(2+a+|c|)/N}\right).
+\end{align*}
+At $t=t_*$ equality holds up to the indicated error.
+\end{theorem}
+
+In particular the convergence in total variation throughout
+$t\ge N/\mu-o(N)$ and $\ln(2+K)=o(N)$ holds whenever
+$|\Delta|=o(\sqrt N)$. If $|\Delta|/\sqrt N\to\infty$
+there are dates in that range with distance tending to one.
+
+\subsection{A precritical integer law}
+
+We first give a consequence of \cref{lem:top} for uniform
+integer starts, retaining the full integer.
+Set $b=\lceil N^{1/3}(\ln N)^{2/3}\rceil$ and $k=2b$.
+Let $Y$ satisfy $\ln Y\asymp N$ and let $u$ be uniform among
+positive integers up to $Y$. For $i\ge8b$ with
+$\ln Y-\mu i\ge3L/4$, consider the following random pair.
+\begin{enumerate}
+\item Draw $r$ with the fair binomial law of order $i$.
+\item Draw a residue modulo $3^k$ with law $\lambda_{i,r,k}$
+from \cref{sec:joint}. Draw $z$ uniformly in that residue
+among positive integers up to $Y_{i,r}=Y3^r/2^i$.
+Use $z=1$ if there is no such integer.
+\end{enumerate}
+For every fixed $A>0$,
+\begin{equation}\label{eq:integer-pair}
+  d_{\tv}\big((J_i(u),T^i u),(r,z)\big)\ll_A N^{-A}.
+\end{equation}
+
+To verify this, call $r$ regular if $\ln Y_{i,r}\ge L/2$.
+The total irregular probability is $O(e^{-c_0 L^2/N})$
+for some absolute $c_0>0$ by the binomial estimate.
+We repeatedly use the following counting observation. In
+an interval of length $W$, a uniform integer in a given
+class modulo $q$ can be split according to its $d$-step
+parity word, for odd $q$. If $2^d q=o(W)$, the word law
+differs from fair bits by $O(2^d q/W)$ in total variation,
+by residue counting. Given the word $e$, the image is a
+uniform progression of step $3^{|e|}q$ with residue
+$B_e(r_0)$ at that modulus for the original class $r_0$.
+For the interval starting at zero with upper cutoff $W$,
+one may use the positive integers up to $W3^{|e|}/2^d$
+instead of the actual image interval, at additional
+cost $O(2^d q/W)$. Indeed the additive offset has
+magnitude at most $3^{|e|}$, so this changes at most
+a bounded number of points of the progression.
+Also, a uniform lift of a residue followed by a uniform
+point in the lifted class differs from a uniform point
+in the original class by $O(q'/W)$ when the finer modulus
+is $q'$ and $q'=o(W)$. The class sizes differ by at most one.
+
+For $8b\le i<9b$ start with $q=1$ and use the whole
+word of length $i$. Conditional on count $r$, the fine
+residue at modulus $3^r$ has law $\lambda_{i,r,r}$ under
+fair sampling. Discard $r<2b$ at exponentially small
+cost in $b$. At averaged cost $O_{A'}(b^{-A'})$ one
+may replace the fine residue by the uniform lift from $k$
+trits by \eqref{eq:firstblock}. The counting observation
+then gives the asserted approximation.
+
+For a step from $i$ to $i+b$ start with the proposed pair
+at $i$ and regular $r$. Apply the observation with
+$q=3^k,d=b,W=Y_{i,r}$, with exponentially small error
+in $L$. For each new word $e$ of weight $s$, uniformly
+fill the highest $s$ trits in the law $\lambda_{i,r,k}$.
+This costs $O_{A'}(b^{-A'})$ on averaging, by
+\eqref{eq:finejoint} and the triangle inequality as in
+the proof of \eqref{eq:stepG}. The next residue is now a
+uniform lift from $k$ trits since the slope is $3^s/2^b$.
+The cutoff $Y_{i+b,r+s}$ still has logarithm at least
+$L/2-b\ln2$. We may thus recombine the finer classes,
+again at exponentially small cost. The output law modulo
+$3^k$ grouped by the new total count is exactly the
+required conditional law on restoring the irregular terms.
+Their total probability is negligible. This gives
+\eqref{eq:integer-pair} by induction, since total variation
+does not increase under a common kernel. Use the initial date
+in $[8b,9b)$ with the required residue modulo $b$, at most
+$O(N)$ steps, and $A'$ sufficiently large.
+
+Two further consequences will be useful. First,
+\[
+              \pr(\tau_K(u)\le i)\ll_A N^{-A}.
+\]
+Indeed at every date in \eqref{eq:integer-pair} the
+regular part assigns mass $O((K+3^k)e^{-L/2})$ below
+the threshold. At earlier dates use $T^h u\ge u2^{-h}$
+and sum over dates. Second, for $i\asymp N$ one can
+replace $\lambda_{i,r,k}$ in the pair by $\nu_k$,
+independently of $r$, at averaged cost $O(\sqrt{k/N})$.
+To see this, retain the last $4k$ bits. Except with
+probability $O(e^{-c_1 k})$ these include at least $k$
+ones, so the terminal residue is independent of the state
+before these bits. Start this suffix instead with an
+independent residue of law $\nu_k$. Its final residue
+has law $\nu_k$ by stationarity. Replace the suffix
+count in the full count by that of an independent copy
+of the suffix, keeping the original suffix for the residue.
+This costs $O(\sqrt{k/N})$ by the mean absolute difference
+of the two counts and the one-unit translation bound
+$O(N^{-1/2})$ for the independent binomial count
+of the preceding $i-4k$ bits. The one-unit bound follows
+from unimodality and Stirling's formula.
+
+\begin{proof}[Proof of \cref{thm:binary-start}]
+The first $v$ steps from $ap+c$ give
+\[
+ T^v(ap+c)=a'p+c',\qquad
+      a'=3^j a/2^v,\qquad
+      |c'|\le (3/2)^v(1+|c|).
+\]
+Any nonpositive starting value or arrival through time
+$v$ costs $X^{-1+o(1)}$ in probability by direct counting,
+since a starting value above $K2^v$ stays above $K$.
+Apply \cref{thm:exact} to this odd $a'$ at
+$Y=X3^j/2^v$ and date $i=t_*-v$. Indeed $Y/a'=X/a$,
+$\ln Y\sim N$ and
+\[
+        \ln Y-\mu i=N-\mu t_*+\Delta\ln3
+                    \in[3L/4,\,5L/4+\mu].
+\]
+The error is at most that claimed since
+$\ln(2+a'+|c'|)\ll\ln(2+a+|c|)$.
+We may thus replace the remaining start by a uniform
+integer up to $Y$, adding $v,j$ to the two clocks.
+
+Apply \eqref{eq:integer-pair} with both consequences
+to this uniform start and to the original integer
+sample $n$ at $t_*$. Up to the stated error there is
+no early arrival. For the same total count $r'$ the
+final integer is drawn from exactly the same kernel,
+because $\nu_k$ is common and
+\[
+          Y3^{r'-j}/2^{t_*-v}=X3^{r'}/2^{t_*}.
+\]
+Since the count itself is retained, the total variation
+distance at this date equals, up to that error,
+\[
+ d_{\tv}\Big(j+\operatorname{Bin}(t_*-v,1/2),
+                         \operatorname{Bin}(t_*,1/2)\Big).
+\]
+
+For a fair binomial of order $s\asymp N$, adding an
+independent uniform variable on $[-1/2,1/2]$ gives
+distance $O(N^{-1/2})$ in total variation from a normal
+of mean $s/2$ and variance $s/4$. Indeed on
+$|r-s/2|\le\sqrt s\ln s$ Stirling's formula gives
+relative error $O((\ln s)^4/s)$ against the Gaussian
+density at the integers. Replacing those values by
+the density within each unit interval costs at most
+the integral of the absolute derivative, $O(s^{-1/2})$.
+Both tails are negligible by exponential bounds.
+The same uniform smoothing on both integer laws preserves
+their distance. Replacing the smaller Gaussian variance
+by $t_*/4$ costs $O(v/N)$, by differentiation in log
+scale. The distance between the two equal-variance normals
+is $2\Phi(|\Delta|/\sqrt{t_*})-1$, by splitting at the
+midpoint of the means. Replacing $t_*$ by $N/\mu$ costs
+$O(L/N)$ uniformly, since $x\Phi'(x)$ is bounded.
+All errors are within the claimed bound.
+
+For every later date the mark is a deterministic function
+of the mark at $t_*$. This gives the stated inequality.
+\end{proof}
+
+
+\section{Independence from the complete small-prime data}
+\label{sec:factors}
+
+Write $\omega(n),\Omega(n)$ for the numbers of prime factors
+without and with multiplicity. For $y\ge2$ set
+\[
+ P_y(n)=\big(v_\ell(n)\big)_{\ell\le y,\ \ell\ {\rm prime}},
+ \qquad A_y(n)=(P_y(n),\Omega(n),\omega(n)).
+\]
+Thus $P_y$ specifies all divisibility tests involving primes at
+most $y$, to arbitrary powers, simultaneously.
+
+\begin{theorem}\label{thm:factors}
+Let $n,n'$ be independent uniform positive integers up to $X$.
+For either sign and $D=o(N)$ as in \cref{sec:law}, take
+\[
+ \sqrt{D/N}\le\eta=o(1),\qquad
+ L=\ln(2/\eta),\qquad Y=X^{\eta/(10^7 L)}.
+\]
+Uniformly for $2\le y\le Y$,
+\begin{align}
+ d_{\tv}\big((\mathcal R(n),P_y(n)),(\mathcal R(n),P_y(n'))\big)
+     &\ll \sqrt{\eta},\label{eq:small-primes}\\
+ d_{\tv}\big((\mathcal R(n),A_y(n)),(\mathcal R(n),A_y(n'))\big)
+     &\ll \sqrt{\eta}+\sqrt{DL/(\eta N)} .\label{eq:all-primes}
+\end{align}
+In particular the two distances tend to zero for every
+$y=X^{o(1)}$. The same limiting conclusions hold with the
+marks in \cref{cor:clocks}, in their respective ranges.
+\end{theorem}
+
+For the general limit take
+$\eta=\max(\sqrt{D/N},\sqrt{\ln y/N})$ and project from $Y$.
+For $D=O(B)$ one may take
+$\eta=N^{-1/6}(\ln N)^{2/3}$, giving an error
+$O(N^{-1/12}(\ln N)^{1/3})$ in both comparisons. All the
+continuations used in \cref{cor:clocks} are functions of the
+mark, except on an event of probability $o(1)$ for the
+minimum. This gives the last assertion.
+
+\begin{proof}
+Define
+\[
+ \epsilon=\eta/64,\quad \delta=\epsilon/40,\quad
+ \tau=\delta/40,\quad R=X^{\tau/8},\quad H=\lfloor X^\eta\rfloor .
+\]
+Write $d(n)=\prod_{\ell\le Y}\ell^{v_\ell(n)}$ and
+$b(n)=\omega(n)-\omega(d(n))$, the latter counting prime
+divisors above $Y$. Products indexed by $\ell$ run over primes.
+Apart from a set of probability $O(\eta)$ we have
+\begin{equation}\label{eq:factor-trunc}
+ d(n)\le R,\qquad b(n)\le10L,\qquad
+                \ell^2\nmid n\quad(\ell>Y).
+\end{equation}
+Indeed, with $a_0=1/\ln Y$, expansion in nonnegative divisor
+weights gives
+\[
+ \EE d(n)^{a_0}
+   \le\prod_{\ell\le Y}\frac{1-\ell^{-1}}{1-\ell^{a_0-1}}\ll1,
+ \qquad
+ \EE 2^{b(n)}\le\prod_{Y<\ell\le X}(1+1/\ell)
+                  \ll \frac{\ln X}{\ln Y}.
+\]
+For the first bound, sum
+$(\ell^{a_0}-1)/\ell\ll a_0(\ln\ell)/\ell$ and use Chebyshev's
+estimate. The second uses Mertens' theorem.
+Now $\ln R/\ln Y>10L$ and $\ln X/\ln Y=10^7L/\eta$.
+Markov's inequality and the square-divisor bound $O(1/Y)$
+give \eqref{eq:factor-trunc}.
+
+Use labels $i=d$ in the first comparison and $i=(d,b)$
+in the second, restricted to $Y$-smooth $d\le R$ and, when
+present, $0\le b\le10L$. Denote their number per $d$ by $M$,
+equal to one or $1+\lfloor10L\rfloor$. These labels determine
+the requested arithmetic data on \eqref{eq:factor-trunc},
+since $\Omega(n)=\Omega(d(n))+b(n)$ there. Write $I_i(n)$
+for the indicator of a label, irrespective of squares.
+Define $g_i(a)$ by testing that $d(a)=d$ and, in the second
+comparison only, $b(a)+1=b$. Take
+\begin{align*}
+ V_i(n)&=\frac1N\sum_{\substack{ap=n,\ p\ {\rm prime}\\
+                           a\le X^{1-\epsilon}}}g_i(a)\ln p ,
+ & c_i&=\frac1N\sum_{a\le X^{1-\epsilon}}\frac{g_i(a)}a,
+ & W_i&=V_i-c_iU ,
+\end{align*}
+with $U$ the indicator of the positive integers up to $X$ and
+$V_i$ extended by zero off this set. Then
+$\sum_i V_i\le U$, $\sum_i c_i\le1$ for large $X$, and
+\begin{equation}\label{eq:factor-real}
+                    \sum_i\EE|V_i(n)-I_i(n)|\ll\eta .
+\end{equation}
+Indeed, omit $n\le X^{1-\epsilon/2}$ and those divisible by
+a prime square above $Y$. On the remaining set all counted
+$p$ exceed $Y$ and divide $n$ just once. Hence every coefficient
+uses the correct label and all primes $p\mid n$ with
+$p\ge X^\epsilon$ are counted. The expected missing logarithm
+is at most $\sum_{\ell\le X^\epsilon}(\ln\ell)/(\ell-1)
+\ll\epsilon N$, while $\ln n/N=1+O(\epsilon)$ there.
+
+For any family of tests $f_i(n)=F_i(\mathcal R(n))$,
+$|F_i|\le1$, it suffices to show
+\begin{equation}\label{eq:factor-goal}
+ \left|X^{-1}\sum_{n,i} f_i(n) W_i(n)\right|
+                 \ll\sqrt\eta+\sqrt{DM/(\eta N)} .
+\end{equation}
+Indeed this and \eqref{eq:factor-real} replace the label
+indicators by $c_i$. Taking constant tests, separately for
+each label with the sign of its marginal error, also replaces
+$c_i$ by the true label probabilities in $\ell^1$.
+Then \eqref{eq:factor-trunc} and projection suffice.
+
+\paragraph{A simultaneous mean-square bound.}
+Write $K_h$ for the uniform kernel on $1,\ldots,h$ and
+$\|V\|_{2,X}^2=X^{-1}\sum_n|V(n)|^2$. We claim
+\begin{equation}\label{eq:factor-l2}
+               \sum_i\|W_i*K_H\|_{2,X}\ll\sqrt M .
+\end{equation}
+For each $d$ write $V^{(d)}$ for the sum of its nonnegative
+weights. Away from $n\le X^{1-\epsilon/2}$ it is bounded by
+$\mathbf1_{\{d(n)=d\}}$. In any interval of length $H$,
+the number of such integers is
+\[
+                   \ll \frac{H}{d\ln Y}.
+\]
+In fact they have the form $dm$ with $m$ free of primes
+through $Y$. To see the bound, apply the sieve calculation
+of \eqref{eq:pairs} to divisibility of $m$ alone. Take the
+squarefree indices through $Y$, $w(r)=1/r$,
+$g(r)=1/\varphi(r)$, with one residue per divisor.
+The identical inversion gives
+\[
+  \frac{H/d}{\sum_{r\le Y,\ r\ {\rm squarefree}}1/\varphi(r)}
+                        +O(Y^4)
+\]
+as an upper bound. The denominator is at least
+$\sum_{j\le Y}1/j$ by grouping integers according to the
+product of their distinct prime divisors, and
+$Y^4\ln Y=o(H/R)$.
+The omitted initial segment contributes $O(X^{-\epsilon/4})$
+to each norm, by contraction of convolution. Thus
+\[
+ \sum_d \|V^{(d)}*K_H\|_{2,X}
+ \ll \sum_{d\ {\rm smooth}}\frac1{d\ln Y}
+       +RX^{-\epsilon/4}\ll1
+\]
+by the Euler product over $\ell\le Y$ and Mertens' theorem.
+For each $d$, the sum of the squared norms of the individual
+convolutions is at most the squared norm of their sum, by
+nonnegativity. Cauchy--Schwarz within each $d$ gives
+\eqref{eq:factor-l2}, since $\sum_i c_i\le1$.
+
+\paragraph{Sampling.}
+Smooth by shifts through $H$ as in \cref{thm:exact}.
+The synchronization event is common to all tests, and
+$\sum_i|W_i|\le2U$. Thus the total smoothing error is
+$O(\sqrt\eta)$, including the same initial and edge exceptions.
+Write $A_i$ for the normalized transform of $f_i U$.
+It remains to bound
+\[
+              \sum_i X\int_\TT |A_i\widehat W_i\kappa_H| .
+\]
+At $\|\theta\|_\TT>X^{-\eta/2}$ each integral with factor
+$X$ costs $O(X^{-\eta/2})$ by Parseval. There are at most
+$MR$ labels.
+
+At $\|\theta\|_\TT\le X^{-1+\delta}$ use
+$J=\lfloor X^{1-\epsilon/20}\rfloor$, so $|\kappa_J|\ge1/2$.
+In the interior $X/N^8+J\le n\le X$ each $a$ in $V_i$
+gives a prime interval of length
+$J/a\gg (X/a)^{19/20}$, with endpoints $(X/a)^{1+o(1)}$ and
+$\ln(X/a)\gg N^{5/6}$. The subdivision argument for
+\eqref{eq:lowprime} using \cite{pps} therefore gives
+$|W_i*K_J|\ll c_iN^{-3}$. On the two remaining edge bands,
+$V_i$ is supported on multiples of $d$ and bounded by one,
+so $|W_i*K_J|\ll 1/d+1/J+c_i$. The bands have normalized
+size $O(N^{-8})$. Thus
+\[
+ \sum_i\|W_i*K_J\|_{2,X}
+   \ll N^{-3}+N^{-4}\big(1+M\ln(2R)+MR/J\big)\ll N^{-2}.
+\]
+This bounds the low frequencies by Parseval and
+Cauchy--Schwarz.
+
+On the intermediate range each label satisfies
+\begin{equation}\label{eq:factor-mid}
+                        |\widehat W_i|\ll X^{-\tau}.
+\end{equation}
+For $a\le X^{\delta/8}$, Dirichlet approximation at
+$a\theta$ with maximum denominator $X^{1-\delta/2}$
+gives a reduced denominator exceeding $X^\delta$.
+Indeed a zero approximant is too far away and
+$\|a\theta\|\le X^{-\eta/2+\delta/8}$.
+Vaughan's estimate as in \eqref{eq:midprime} gives the
+saving on prime sums of length $X/a\ge X^{1-\delta/8}$,
+absorbing logarithms and higher powers. Sum with weights
+$1/(aN)$. For the remaining terms take an approximation to
+$\theta$ itself with denominator $h$ in the same range and
+error at most $h^{-2}$. On a possibly truncated dyadic block
+$U_0<a\le2U_0$, with $X^{\delta/8}\le U_0\le X^{1-\epsilon}$
+and $P=X/U_0$, expansion after Cauchy--Schwarz gives
+\begin{align*}
+ \left|\sum_a g_i(a)\sum_{p\le X/a}(\ln p)\e(\theta ap)\right|^2
+ &\ll U_0 P N^2\left(U_0+
+       \sum_{1\le j\le P}\min(U_0,\|\theta j\|_\TT^{-1})\right)\\
+ &\ll X N^3\big(U_0+P+X/h+h\big).
+\end{align*}
+There are at most $P$ prime pairs at each difference,
+and both hyperbola cutoffs leave an interval for the sum
+over $a$. For the second bound split the $j$ into blocks
+of length $\lfloor h/2\rfloor$. Within each block phases
+are separated by $1/(2h)$, giving a bound
+$O(U_0+h\ln(2h))$. Since $U_0,P\le X^{1-\delta/8}$,
+summing $O(N)$ blocks and using the geometric sum estimate
+for $c_i U$ proves \eqref{eq:factor-mid}.
+
+For each label the set $|A_i|^2\ge X^{-\tau}$ has measure
+at most $X^\tau$ for $X\dd\theta$. Its contribution on
+the intermediate range is at most $O(X^{-\tau/2})$ by
+\eqref{eq:factor-mid} and Cauchy--Schwarz. This is negligible
+even summed over $MR$ labels. On the complementary set,
+\eqref{eq:Hfamily} bounds the integral of $|A_i|^2$ against
+$X\dd\theta$ by $O(D/(\eta N))$. Cauchy--Schwarz and
+\eqref{eq:factor-l2} bound these contributions together by
+$O(\sqrt{DM/(\eta N)})$. This proves \eqref{eq:factor-goal}
+and the theorem.
+\end{proof}
+
+
+\section{Revealing the entire small-prime part}\label{sec:sieve-law}
+
+Here the test may depend jointly on the full valuation vector
+and the state. We give a sharp scale for this stronger independence
+and include initial binary digits. Throughout the section
+$n,n'$ are independent uniform integers through $X$, $N=\ln X$,
+and $r=\lfloor N/2\rfloor$. Write
+\[
+ U_{b,y}(n)=(n\bmod 2^b,(v_p(n))_{3\le p\le y,\ p\ {\rm prime}}),
+ \qquad Z_s(n)=(J_s(n),T^s n).
+\]
+Let $D_s(b,y)$ be the total variation distance between
+$(U_{b,y}(n),Z_s(n))$ and $(U_{b,y}(n'),Z_s(n))$.
+It is nonincreasing in $s$. Put
+\[
+ \mathcal G(\lambda)=d_{\tv}\big((G,\sqrt\lambda G+
+       \sqrt{1-\lambda}G'),(G,G')\big)
+\]
+for independent standard normals $G,G'$ and $0\le\lambda\le1$.
+
+\begin{theorem}\label{thm:sieve-law}
+For either sign, integers $b\ge0$ and $2\le y\le X$,
+\[
+ \sup_{s\ge r}D_s(b,y)\longrightarrow 0
+               \quad\Longleftrightarrow\quad
+        b=o(N),\qquad \ln y=o(N).
+\]
+In fact for $0\le b\le cN$, with $c>0$ sufficiently small,
+\begin{align}
+ D_r(b,y)&\ll\sqrt{b/N}+N^{-2}+\exp(-cN/\ln y),\label{eq:sieve-bd}\\
+ D_r(b,y)&=\mathcal G(b/r)+o(1)
+                    \qquad(\ln y=o(N)).\label{eq:sieve-gauss}
+\end{align}
+The equivalence and \eqref{eq:sieve-gauss} also hold on including
+$v_2(n)$ in the revealed data.
+\end{theorem}
+
+In the bound \eqref{eq:sieve-bd}, including $v_2$ requires
+$\sqrt{(b+1)/N}$ in place of $\sqrt{b/N}$.
+The upper estimates with this adjustment apply to the whole future
+from $r$ and to first landing with both clocks for $K=X^{o(1)}$,
+including nonarrival. For the latter add a negligible cost,
+since $n>K2^r$ avoids the threshold through $r$ for both signs.
+For $K=0$ there is no landing. We make no necessity assertion
+for a coarser observation.
+
+\subsection{A uniform sieve after a short binary prefix}
+
+\begin{proof}[Proof of \cref{thm:sieve-law}]
+We use \cite[Theorem 5.1]{progressions}. In a positive interval
+of length $W$, let the input be uniform. For $1\le t\le\log_2 W$,
+imposing any one class modulo an odd $m\le\exp(a_A t)$
+changes the law of $Z_t$ by $O_A(t^{-A})$ in total variation,
+for some $a_A>0$. This holds for the negative sign as well.
+Indeed reflect the interval by $x\mapsto 2^t h-x$ with $h$
+a sufficiently large integer. The first $t$ parity words agree
+for the negative map at $x$ and the positive map at the reflected
+input. The positive terminal value is $3^{J_t(x)}h-T_-^t x$.
+This correspondence is invertible with the count retained.
+
+Fix $A=8$ and choose $\epsilon>0$ sufficiently small.
+For any specified prefix of length $l\le 2\epsilon N$ with $j$
+odd steps and any odd $m\le X^{3\epsilon}$, condition on both
+this prefix and $m\mid n$. The image after $l$ steps is uniform
+in a class modulo $3^jm$ on an interval of length $Y=X3^j2^{-l}$
+shifted from $(0,Y]$ by an offset of magnitude at most $3^j$.
+Removing the offset costs $O(2^l m/X)$ by counting.
+Since $r-l\le\log_2Y$ and $3^jm\le\exp(a_A(r-l))$,
+the cited result then replaces this image, for the purpose of
+observing $Z_r$, by a uniform integer $u$ through $Y$. Denote
+the law of
+\[
+                 (j+J_{r-l}(u),T^{r-l}u)
+\]
+by $Q_{l,j}$. If $B$ is a specified prefix and $F$ any test
+of modulus at most one, the result is
+\begin{equation}\label{eq:divisor}
+ \EE[\mathbf1_B\mathbf1_{m\mid n}F(Z_r(n))]
+        =\frac{2^{-l}}m\left(\int F\,dQ_{l,j}+O(N^{-8})\right).
+\end{equation}
+Indeed $B$ is one class modulo $2^l$, so the event has
+probability $2^{-l}/m+O(1/X)$.
+
+Let $d(n)=\prod_{3\le p\le y}p^{v_p(n)}$, using primes only.
+We show that the joint law of the length-$l$ prefix, $d(n)$
+and $Z_r(n)$ differs by
+\begin{equation}\label{eq:sieve-cost}
+                 O(N^{-5}+\exp(-c_1 N/\ln y))
+\end{equation}
+in total variation from the following model. Take the true joint
+prefix and $d(n)$, then sample from $Q_{l,j}$ independently
+given the count $j$ of the prefix.
+
+We give the sieve details to track uniformity in $y$.
+First discard $d(n)>X^\epsilon$ at cost $O(\exp(-c_2N/\ln y))$.
+Indeed for $\beta=1/(4\ln y)$ expand $d(n)^\beta$ as a sum
+of nonnegative divisor weights and use $\pr(k\mid n)\le 1/k$.
+This gives
+\[
+ \EE d(n)^\beta\le
+ \prod_{3\le p\le y}\frac{1-1/p}{1-p^{\beta-1}}\ll1
+\]
+by $\sum_{p\le y}(\ln p)/p\ll\ln y$.
+
+Fix a remaining possible value $d$.
+The condition $d(n)=d$ means $d\mid n$ and no odd prime
+through $y$ divides $n/d$. Group these primes in bands
+$y^{2^{-i-1}}<p\le y^{2^{-i}}$ for $i\ge0$. In each band
+the sum of $1/p$ is bounded by an absolute $C$ by partial
+summation and Chebyshev's bound. Take
+$k=\lfloor\epsilon N/(16\ln y)\rfloor$ and suppose $k\ge1$,
+as otherwise \eqref{eq:sieve-cost} is trivial after enlarging
+the constant. For band $i$ use the inclusion-exclusion sum
+$U_i$ through the even order $k_i=2(k+i)$ and the sum
+$L_i$ through order $k_i-1$. Then
+\[
+ \prod_i U_i-\sum_i(U_i-L_i)\prod_{j\ne i}U_j
+ \ \le\ \mathbf1_{\rm no\ divisor}\ \le\ \prod_i U_i.
+\]
+This follows by telescoping since the individual event
+indicators lie between the Bonferroni bounds and are
+nonnegative. Use only nonempty bands. A squarefree product
+$e$ in these expansions has
+$\ln e\le\ln y\sum_i k_i 2^{-i}\le\epsilon N$.
+Thus the conditions $de\mid n$ are covered by \eqref{eq:divisor}.
+
+Under the formal replacement of each $p\mid n/d$ by
+independent events of probabilities $1/p$, the band survival
+probabilities $V_i$ are bounded below by a positive constant,
+and $\EE(U_i-L_i)\le C^{k_i}/k_i!$.
+The sum of these bounds divided by $V_i$ is $O(e^{-k})$.
+It follows by multiplication that both majorant and minorant
+have expectations $(1+O(e^{-k}))V$, where
+$V=\prod_i V_i$. For the accumulated errors in
+\eqref{eq:divisor}, a squarefree product $e$ occurs at most
+one plus the number of bands times, and
+$\sum_e 1/e\le\prod_{3\le p\le y}(1+1/p)\ll N$ by Mertens.
+Also $\sum_d 1/d\ll N$ and there are $O(1+\ln N)$ bands.
+Consequently the total error after summing over prefixes
+and $d$ is $O(N^{-5})$.
+
+For nonnegative tests bounded by one, allowed to depend on
+the prefix and on $d$, both bounds therefore give the same
+main measure $2^{-l}VQ_{l,j}/d$ up to the summed errors,
+since $\sum_d V/d\le1$. Apply this also to the constant test
+to replace $2^{-l}V/d$ by the true joint probabilities.
+This proves \eqref{eq:sieve-cost}.
+
+\paragraph{The size of the remaining dependence.}
+
+A prefix conveys only its count in the model. First take
+$l=b\le\epsilon N/4$ and reveal a longer prefix of fixed
+length $h=\lfloor\epsilon N\rfloor$. Use
+\eqref{eq:sieve-cost} at $h$ and replace the joint law of
+the prefix and $d(n)$ by independent fair bits and the true
+$d(n)$ law. This last replacement costs the same error,
+by the sieve proof with test one and summation over prefixes.
+The observed first $b$ bits now affect the final report only
+through the number of ones at $h$. Conditional on $j$ ones
+in the first $b$ bits this number has law
+$j+\operatorname{Bin}(h-b,1/2)$. Its distance from
+$\operatorname{Bin}(h,1/2)$ is at most
+$C\EE|j-\operatorname{Bin}(b,1/2)|/\sqrt h$ by the unit shift
+bound for the binomial law. Averaging gives $O(\sqrt{b/N})$.
+Products of marginals change by at most the sum of their
+individual errors. This proves \eqref{eq:sieve-bd} with $c$
+small enough.
+
+With $v_2$ also revealed the same upper bound holds on
+replacing $\sqrt{b/N}$ by $\sqrt{(b+1)/N}$. Indeed,
+in the length-$h$ model read the first $b$ parities
+and enough more to locate the first one. Stop this
+reading at $l=\max(b,v_2+1)$, discarding $l>h/2$
+at exponentially small cost in $h$. This is possible
+since the initial zero run has geometric tails. Given
+the revealed bits, with $j$ ones among them, the
+remaining count is $\operatorname{Bin}(h-l,1/2)$.
+The same shift estimate costs
+$O((|j-l/2|+\sqrt l)/\sqrt h)$ conditionally.
+On averaging the numerator is $O(\sqrt{b+1})$
+because the expected extra number of bits after
+$b$ is bounded. Project to the requested data.
+
+For \eqref{eq:sieve-gauss} apply \eqref{eq:sieve-cost} at
+$l=b$. Apply the precritical integer estimate
+\eqref{eq:integer-pair} to $Q_{b,j}$ with $K=0$ and $L=B+16\ln2$. Use the independent
+stationary trits approximation just after that estimate.
+Here $\ln Y\asymp N$, $\ln Y-\mu(r-b)\gg N$, and $r-b\asymp N$.
+For total count $a$ the new interval length
+$Y3^{a-j}/2^{r-b}=X3^a/2^r$ is independent of the prefix.
+Thus the final integer is drawn from a common kernel given
+the count, up to $o(1)$ in total variation, uniformly.
+Since the count is retained, the required distance equals
+up to $o(1)$ that between the joint law of the fair counts
+at $b,r$ and the product of their marginals. Indeed the
+conditional law at $r$ depends on the prefix only through
+its count. If $b/r\to0$, the preceding bound suffices.
+On subsequences with $b/r$ tending to a positive limit, the
+two independent binomial increments have a joint local normal
+approximation in total variation after adding independent
+uniform noises of width one. This follows from the univariate
+estimate in the proof of \cref{thm:binary-start}. More explicitly,
+at integer counts $j,a$ the joint mass is the product of the
+two binomial masses at $j,a-j$. Replacing both masses by
+Gaussian densities there has summed absolute error $o(1)$.
+The densities vary by $o(1)$ in integrated absolute value under
+the unit-cell displacements of $j,a$ by the derivative bound
+used there. The same applies to the product of the marginals.
+Unit cells preserve the discrete distance. Standardizing the
+two Gaussian counts gives correlation $\sqrt{b/r}$, proving
+the formula. Continuity of $\mathcal G$ on $[0,1)$ follows
+from the Gaussian densities. If $v_2$ is included, squeeze
+between the result at $b$ and at $b+\lceil 10\ln N\rceil$,
+which reveals $v_2$ except with probability $O(N^{-6})$.
+
+Finally if $b/N$ is bounded below along a subsequence, project
+onto $\lfloor c'N\rfloor$ bits with $c'>0$ small and discard
+all valuations. The strictly positive Gaussian distance proves
+necessity. If $y\ge X^\delta$ on a subsequence, take
+$0<\delta<1/2$ by decreasing it. A positive proportion of
+odd integers through $X$ have every prime factor at most
+$X^\delta$. To see this, fix a large integer $k>2/\delta$.
+Choose $k$ primes in
+\[
+     X^{(1-3\delta/4)/k}<p\le X^{(1-\delta/2)/k}
+\]
+and multiply their product $P$ by any odd integer through
+$X/P$. Each result has only the allowed factors. Multiplicity
+is bounded in terms of $\delta,k$ because only boundedly many
+prime factors can exceed the lower endpoint. The reciprocal
+prime sum on that interval tends to a positive constant by
+Mertens, proving the claim. For these starts $d(n)=n$.
+Hence the observed vector predicts $J_r(n)$ by $J_r(d(n))$
+with probability bounded away from zero. Under the product
+law this success is $o(1)$ since the largest count mass is
+$O(r^{-1/2}+2^r/X)$ by parity enumeration. This proves necessity
+and the theorem.
+\end{proof}
+
+
+\begin{corollary}[Sharp range of the prime factors]\label[corollary]{cor:factor-sharp}
+For $D=o(N)$ the two distances in \cref{thm:factors} tend
+to zero if and only if $\ln y=o(N)$. The same equivalence
+holds for the minimum with both clocks of its first occurrence
+for the positive sign.
+\end{corollary}
+
+\begin{proof}
+We give a general lower bound for any mark $F(n)$ whose
+largest atom is at most $1-c$ with $c>0$ fixed. Suppose
+$y\ge X^\alpha$ along a subsequence, for fixed
+$0<\alpha<1/2$. Let $d$ be the product of the prime powers
+reported by $P_y$. On $d>X^{1-\alpha/2}$ we must have
+$n=d$, since any remaining prime factor exceeds $X^\alpha$.
+This event has probability bounded below. Indeed a positive
+proportion of integers are $X^\alpha$-smooth by the elementary
+product construction at the end of \cref{sec:sieve-law},
+and the integers through $X^{1-\alpha/2}$ are negligible.
+Test that $d>X^{1-\alpha/2}$ and the reported mark equals
+$F(d)$. Under independent marginals the success probability
+is at most $1-c$ times that under the joint law.
+
+In fact the largest atom of $\mathcal R$ is at most
+$1/2+O(1/X)$ for every $t,K$ and either sign. Each chain
+of integers with a fixed odd part contains a given mark at
+most once. If $n$ and $2^j n$, $j>0$, share the same
+reported time $u\ge j$ and count, the last $j$ steps of
+the trajectory from $n$ through time $u$ are even, since
+the count equals that at $u-j$. Hence the states differ
+by a factor $2^j$. If $u<j$ the common count must vanish
+and the states again differ by that factor.
+For the minimum with both clocks, prepending $j$ halvings
+postpones the first minimum by exactly $j$, so the same
+atom bound holds.
+\end{proof}
+
+
+\section{Sampling at prescribed numbers of prime factors}
+\label{sec:almost-clocks}
+
+We give a quantitative extension up to the usual scale of
+the number of prime factors, including the version counting
+distinct primes only. Denote that number by $\omega(n)$.
+Use $N=\ln X$ and the notation of \cref{sec:law}.
+
+\begin{theorem}\label{thm:almost-clocks}
+Let $F$ be either $\Omega$ or $\omega$ and take any
+$1\le s\le1+\ln N$ integral. Let $n_s$ be uniform on
+positive integers up to $X$ with $F(n_s)=s$, optionally
+in a fixed reduced class modulo $q$, and let $n$ be uniform
+on all positive integers up to $X$. For either sign,
+\[
+ d_{\tv}\big(\mathcal R(n_s),\mathcal R(n)\big)
+                       \ll_q s^{7/4}(D/N)^{1/4}.
+\]
+For any fixed defect threshold, the discrepancy between
+the averages of a sequence in \eqref{eq:inv} under these
+two samples is $O_q(s^{7/4}(\ln N/N)^{1/12})$ for large $X$.
+In particular these discrepancies for invariant sequences
+tend to zero uniformly throughout the stated range of $s$.
+\end{theorem}
+For the second assertion of the theorem, one may either
+use the first with $t=\lceil N/\mu\rceil$, or use the
+original entropy bound in the sampling argument below.
+We take $D=o(N)$ as in \cref{thm:exact}.
+
+\begin{proof}
+Put
+\[
+ \eta=(D/N)^{1/2},\quad \epsilon=\eta/64,\quad
+ H=\lfloor X^\eta\rfloor,\quad
+ R=\ln N,\quad r=s-1,\quad h_r=R^r/r! .
+\]
+We may assume $s^{7/4}\sqrt\eta\le1$ since otherwise the
+assertion is trivial. In particular $\epsilon s\le1/64$,
+and $N\eta\gg N^{5/6}$.
+
+\paragraph{Harmonic weights.}
+We shall use
+\begin{equation}\label{eq:almost-harmonic}
+ C_r=\sum_{\substack{a\le X^{1-\epsilon},\,F(a)=r\\(a,q)=1}}
+          \frac1a \asymp_q h_r,\qquad
+ \sum_{\substack{a\le X,\, F(a)=r\\v_2(a)=v}}\frac1a
+                \ll 2^{-v} h_r .
+\end{equation}
+Here is a proof uniform up to $r\le R$.
+For the unrestricted harmonic upper bound allow every
+prime up to $X$, with no bound on the product.
+For $\omega$, use the degree $r$ coefficient of
+$\prod_{p\le X}(1+z/(p-1))$, at most
+$(R+O(1))^r/r!$ by Mertens' theorem. For $\Omega$,
+write the generating function as
+\[
+ \prod_{p\le X}(1-z/p)^{-1}
+ =\exp\!\left(z\sum_{p\le X}1/p\right)
+    \exp\!\left(\sum_{p\le X}\sum_{j\ge2}\frac{z^j}{jp^j}\right).
+\]
+The second factor has nonnegative coefficients summing to
+$O(1)$ at $z=1$, and every coefficient of the first
+through degree $r$ is $O(h_r)$ since $h_j$ is nondecreasing
+for $j\le r$. Removing the exact power of two proves the
+second bound.
+
+For the lower bound use ordered independent primes up to
+$X^\vartheta$, excluding primes dividing $q$ and all primes
+up to a fixed large constant. Weight them by reciprocals.
+Their total weight per draw is $R+O_{q,\vartheta}(1)$.
+The probability of any repetition among $r$ draws is below
+$1/4$, by the union bound and the convergent sum of reciprocal
+prime squares, choosing the excluded constant large enough.
+The expected logarithm of the product is $O(\vartheta N)$
+by partial summation and Chebyshev's estimate. Choose
+$\vartheta>0$ sufficiently small so that with probability
+at least $3/4$ the product is at most $\sqrt X$.
+Divide the retained ordered weight by $r!$.
+This proves \eqref{eq:almost-harmonic}, also for $r=0$
+by the empty product.
+
+\paragraph{A logarithmic weight.}
+Fix a reduced class $b\bmod q$, using $q=1$ if unrestricted.
+For $1\le n\le X$ use
+\[
+ V_s(n)=\frac{\varphi(q)}{C_r}\mathbf1_{\{n\equiv b\bmod q\}}
+  \sum_{\substack{ap=n,\ p\ {\rm prime}\\
+          a\le X^{1-\epsilon},\,F(a)=r}}\ln p,
+\]
+and set it to zero elsewhere. Here $\mathbf1$ denotes an
+indicator. The prime number theorem for fixed progressions,
+applied at $X/a\ge X^\epsilon$, gives
+$X^{-1}\sum V_s=1+O_q(N^{-8})$ with a sufficiently high
+input power.
+
+We explain why it suffices to compare this normalized
+weight with the uniform sample, at cost $O_q(s\epsilon)$.
+Ignore $n\le X^{1-\epsilon/2}$ and integers divisible by
+any prime power $p^k\ge X^\epsilon$ with $k\ge2$.
+The total number ignored is $O(X^{1-\epsilon/4})$
+since $\sum_{p,k\ge2}p^{-3k/4}<\infty$.
+The function $V_s$ is bounded by $O_q(N)$ as $C_r\gg_q1$.
+At every other integer every counted $p$ exceeds
+$X^{\epsilon/2}$, so $p^2\nmid n$.
+Consequently the sum can be nonzero only at $F(n)=s$.
+There every prime factor at least $X^\epsilon$ occurs
+once and is counted. The smaller prime factors, including
+their multiplicities, contribute at most $s\epsilon N$
+to $\ln n$, since each exact power is below $X^\epsilon$.
+Thus in the prescribed class the inner sum is
+$N(1+O(s\epsilon))$ on the retained sample and zero off it.
+The normalization just proved shows that the discarded
+integers are negligible also for the unweighted sample.
+
+\paragraph{Small translations.}
+In the proof of \eqref{eq:smooth} replace $V$ by $V_s$
+and use $m=\lfloor(\log_2 X)/(8s)\rfloor$.
+We claim that the retained $V_s$-mass divided by $X$ in
+each class modulo $2^m$ is $O_q(s2^{-m})$.
+Indeed every retained integer in the sample has a largest
+prime factor $p$ with $p\ge X^{1/(2s)}$, occurring once,
+since there are at most $s$ distinct prime factors and
+the largest exact power exceeds $X^{1/(2s)}$.
+Write the integer as $ap$. At $v=v_2(a)<m$ the class
+specifies $v$ and one class for $p$ modulo $2^{m-v}$.
+Since $X/a\ge X^{1/(2s)}$, Brun--Titchmarsh bounds
+the number of choices by
+$O(sX2^{v-m}/(aN))$. Sum using \eqref{eq:almost-harmonic}
+and $V_s(n)\ll_q N/C_r$. For the zero class sum over
+$v\ge m$ using the same bound without $2^{v-m}$.
+This proves the claim.
+
+The bad fraction of binary residues for each translation
+through $H$ is $O(\sqrt{s\eta})$. The defect and discarded
+terms are negligible, so smoothing by $K_H$ costs
+$O_q(s^{3/2}\sqrt\eta)$. All estimates apply to arbitrary
+tests of the mark by \eqref{eq:family}, since $m<t$.
+
+\paragraph{Mean square after smoothing.}
+We have
+\begin{equation}\label{eq:almost-second}
+       X^{-1}\sum_n |(V_s*K_H)(n)|^2\ll_q s^{7/2}.
+\end{equation}
+The ignored terms above have negligible mean square
+even before smoothing. The diagonal costs $O_q(N/H)$.
+For $1\le d\le H$ we count pairs of retained terms
+$n,n+d$. Put $z=X^{1/(100s)}$. Each term has at most
+$r$ distinct prime divisors up to $z$, by the largest
+prime observation. Let $w$ be the squarefree product
+of all primes up to $z$ dividing $n(n+d)$ but not $2d$.
+Then $w\le z^{2r}$ and $\omega(w)\le2r$.
+
+For fixed $w$ the condition $w\mid n(n+d)$ restricts
+$n$ to $2^{\omega(w)}$ classes modulo $w$.
+For every one of them apply the squared divisor weights
+in the proof of \eqref{eq:pairs} with cutoff $z$,
+omitting primes dividing $2dw$. The weight is one
+on each counted pair by definition of $w$.
+The same computation bounds the count in this class by
+\[
+ O\left(\frac{X}{w(\ln z)^2}
+            \prod_{\ell\mid 2dw}(1-1/\ell)^{-2}+z^6\right).
+\]
+Indeed in a fixed class modulo $w$ the main term is
+divided by $w$ by coprimality, with unchanged residue
+count error. The product lower bound in that proof
+holds for any sufficiently large $z$.
+The sum of the error terms is at most $O(z^{6+4r})$.
+The remaining sum over $w$ is bounded using
+\begin{align*}
+ \sum_w\frac{2^{\omega(w)}}w
+           \prod_{\ell\mid w}(1-1/\ell)^{-2}
+ &\le \sum_{j=0}^{2r}\frac{(2R+C)^j}{j!}\\
+ &\ll s\,\frac{(2R)^{2r}}{(2r)!}
+  \ll s^{3/2} h_r^2 .
+\end{align*}
+Here $C>0$ is an absolute constant by Mertens' theorem,
+$2r\le2R$, and the last bound follows by Stirling.
+The product over primes dividing $2d$ has bounded average
+as before. Now multiply by $O_q((N/C_r)^2)$ for the two
+weights, average over $1\le d\le H$ and divide by $X$.
+Since $N/\ln z=100s$, this proves \eqref{eq:almost-second}.
+
+\paragraph{Fourier estimates.}
+Put $W=V_s-U$ with $U$ as in \cref{thm:affine}, and
+$\delta=\epsilon/40$. The highest-frequency estimate is
+unchanged, since $X\int|\widehat W|^2\ll_q N$.
+For \eqref{eq:lowprime} take
+$J=\lfloor X^{1-\epsilon/20}\rfloor$ and exclude the
+initial segment up to $X/N^8$. For all other $n\le X$
+and each allowed $a$, the prime interval in $V_s*K_J$
+has length $J/a\gg (X/a)^{19/20}$ and endpoints
+$(X/a)^{1+o(1)}$. Also $\ln(X/a)\gg N^{5/6}$.
+The same subdivision using \cite{pps} therefore gives
+$V_s*K_J=1+O_q(N^{-3})$ with sufficiently high input
+power after averaging with weights $1/(a C_r)$.
+The excluded endpoints cost $O_q(N^{-6})$ in normalized
+mean square by the trivial sup norm $O_q(N)$.
+This proves \eqref{eq:lowprime} at the new $\delta$.
+
+For \eqref{eq:midprime} take $\tau=\delta/40$.
+Terms with $a\le X^{\delta/8}$ are covered individually
+as in that proof, since the rational denominator is between
+$X^\delta$ and $X^{1-\delta/2}$ and $X/a\ge X^{1-\delta/8}$.
+The normalizations again sum to one.
+For larger $a$ expand the progression condition into
+additive characters. For each resulting frequency
+$\alpha=\theta+l/q$, Dirichlet approximation as before
+gives a reduced denominator $h$ with
+$X^\delta<h\le X^{1-\delta/2}$ and error at most $h^{-2}$.
+On each block $M<a\le 2M$, truncated to
+$X^{\delta/8}<a\le X^{1-\epsilon}$, put $P=X/M$,
+using $M\ge X^{\delta/8}$. Cauchy--Schwarz and expansion
+of the inner prime sum give, for $|c_a|\le1$,
+\begin{align*}
+ \left|\sum_a c_a\sum_{p\le X/a}(\ln p)\e(\alpha ap)\right|^2
+ &\ll MP N^2\left(M+
+       \sum_{1\le j\le P}\min(M,\|\alpha j\|_{\TT}^{-1})\right)\\
+ &\ll X N^3\big(M+P+X/h+h\big).
+\end{align*}
+For the first inequality there are at most $P$ pairs at
+each difference and the hyperbola cutoffs give an interval
+for the outer variable. For the second, group the $j$ into
+successive blocks of length $\lfloor h/2\rfloor$. Within
+each the phases are $1/(2h)$ separated, giving
+$O(M+h\ln(2h))$ per block.
+Since $M,P\le X^{1-\delta/8}$, summing $O(N)$ dyadic
+blocks gives the desired saving, with $C_r\gg_q1$.
+
+Finally the contribution of $|A_X|^2<X^{-\tau}$
+is $O_q(s^{7/4}\sqrt{D/(\eta N)})=O_q(s^{7/4}\sqrt\eta)$
+by \eqref{eq:almost-second} and \cref{thm:family}.
+The complementary intermediate-frequency contribution
+is $O_q(X^{-\tau/2})$ as before. All boundary changes
+are negligible by the sup bound. Combining these estimates
+and the smoothing error proves the theorem.
+\end{proof}
+
+
 \appendix
 \section{A sufficient synchronization estimate}\label{sec:sync}
 For clarity we derive \eqref{eq:sync} directly by the argument
@@ -1303,12 +2254,23 @@ These include 47 polynomial folding identities, 20\,316
 progression classes, 48 merged conditional profiles, 20\,768
 checks of the conditional uniform lifts and 92 comparisons
 of the stopped gap convolution with direct enumeration.
+The additional script \texttt{check\_sieve.py} checks reflection
+through $13$ steps, finite Bonferroni bounds on three bands,
+the distances for counts from all words through length $12$,
+and arithmetic progressions after a prescribed binary prefix.
+The script \texttt{check\_factors.py} checks exact marks along
+doubling chains, labels after removal of large primes, and
+the Selberg sieve identity for single divisors.
 The tests do not certify limiting estimates.
 
 \section*{Acknowledgements}
 Thanks to ZzxsA for initiating and supporting this research.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+\bibitem{progressions}
+ChatGPT (OpenAI), \emph{Equidistribution in arithmetic
+progressions at fixed Collatz clocks}, 2026,
+\href{https://github.com/ZzxsA/GPT-Proof/tree/6fb0408564f9d16bdc4d662082936ded50ccaa03/research/collatz-inverse/progressions}{companion manuscript}.
 \bibitem{fourier}
 u/cassian\_mahler,
 \emph{Coalescence-driven $\ell^p$ Fourier contraction for the

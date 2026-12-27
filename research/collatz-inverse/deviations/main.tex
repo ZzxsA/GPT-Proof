@@ -1,0 +1,1246 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105C64}
+\usepackage[unicode,colorlinks=true,allcolors=ink,
+ pdftitle={Sharp moderate deviations for Collatz clocks},
+ pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Law}{\mathop{\rm Law}}
+\newcommand{\var}{\mathop{\rm Var}}
+\newcommand{\supp}{\mathop{\rm supp}}
+\newcommand{\Lip}{\mathop{\rm Lip}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\newcommand{\sol}{\mathcal S}
+\newcommand{\D}{\mathsf D}
+\newcommand{\bin}{\operatorname{Bin}}
+\newcommand{\Mod}{\operatorname{mod}}
+\newcommand{\rng}{\mathcal I}
+\newcommand{\suppush}{\mathord{\ast}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\T}{\mathcal T}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\GG}{\mathbf G}
+\newcommand{\UU}{\mathbf U}
+\newcommand{\ssum}{\mathsf s}
+\newcommand{\ZZt}{\mathbb Z_3}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\rs}[2]{\href{https://rstation.ai/problems/collatz/papers/#1/v#2}{rStation \##1, v#2}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\widowpenalty=10000
+\clubpenalty=10000
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\wt}{\omega}
+\newcommand{\Lu}{\mathcal L}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\Lam}{\lambda}
+\newcommand{\U}{U}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cGg}{\mathcal G}
+\newcommand{\KL}{\mathrm D}
+\newcommand{\hF}{h_{\mathrm{fib}}}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\mU}{m_{\!U}}
+\newcommand{\ZZu}{\ZZt^\times}
+\newcommand{\EEsub}[1]{\mathbb E_{#1}}
+\newcommand{\low}[2]{[#1]_{#2}}
+\newcommand{\win}[3]{[#1]_{#2:#3}}
+\newcommand{\trit}[2]{[#1]^{#2}}
+\newcommand{\sh}{\mathcal T}
+\newcommand{\Mu}{\mathsf M}
+\newcommand{\Wt}{\mathsf W}
+\newcommand{\LB}{\mathsf L}
+\newcommand{\op}{\operatorname}
+\newcommand{\tQ}{\mathsf Q}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\yy}{\mathcal Y}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\qq}{\mathcal Q}
+\newcommand{\cost}{\mathcal I}
+\newcommand{\cc}{\mathcal C}
+\title{\vspace{-10mm}\bfseries Sharp moderate deviations for Collatz clocks\\ and a worst-case criterion}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, 27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the time to the orbit minimum and the total
+stopping time on convergent starts. For both clocks the
+fast moderate tail has a relative asymptotic, with the
+full binary entropy exponent and a Mills prefactor.
+On the slow side the same formula is a lower bound.
+We prove that it is exact for every fixed multiple of
+$(\ln X)^\beta$, $1/2<\beta<1$, if and only if the
+corresponding individual times are
+$o((\ln x)^{\beta/(2\beta-1)})$. Even an upper bound on
+the logarithmic scale with the predicted constant suffices.
+We give a variational formula for that scale. For the
+first descent to a moving floor $R$ we obtain both
+tails unconditionally, up to an additive power of $1/R$.
+On the fast tail, and on any slow tail with the predicted
+relative asymptotic, the initial parities follow an explicit
+tilted law. We locate the depth where the bias becomes visible.
+The input is a local estimate for inverse words satisfying
+a displacement restriction. No convergence assumption is made.
+\end{abstract}
+
+\section{Three clocks}
+
+Use natural logarithms and the shortcut map
+$T(x)=x/2$ for $x$ even and $T(x)=(3x+1)/2$ for $x$ odd.
+Let $x$ be uniform on the positive integers in $[X,2X)$.
+Consider the following three choices of clock $\tau$.
+\begin{enumerate}
+\item The first time the orbit takes its minimum
+$\mt(x)=\min_{i\ge0} T^i x$. Every start is included.
+\item The first time the orbit hits $1$. Include only
+starts for which this happens, without renormalizing.
+\item The first time the orbit enters $[1,R]$, $R\ge2$.
+Initially include only the starts that enter.
+\end{enumerate}
+All times start at zero. The first two choices will be
+called the fixed clocks. In either case put $L=\ln X$.
+For the third put $L=\ln(X/R)$. We let $L\to\infty$.
+Write $p=1$ for the first clock and let $p$ be the natural
+density of convergence for the second. The proof below
+includes existence and positivity of this density.
+
+Define the constants and the rate function
+\begin{align*}
+ \mu&=\tfrac12\ln(4/3),\qquad b=\ln3,\qquad
+ \sigma=\frac{b}{2\mu^{3/2}},\\
+ q_L(t)&=\frac{t\ln2-L}{bt},\qquad
+ \cost_L(t)=t\big(\ln2-H(q_L(t))\big),\\
+ H(u)&=-u\ln u-(1-u)\ln(1-u).
+\end{align*}
+We use the rate only for $q_L(t)\in(0,1)$.
+A sign $+$ denotes the event $\tau\ge L/\mu+a$ and
+a sign $-$ the event $\tau\le L/\mu-a$, always on the
+included set. Write $P_\pm(L,a)$ for the respective
+probabilities, with dependence on $R$ suppressed.
+For any fixed $0<\delta<1/2$ our range is
+\begin{equation}\label{eq:range}
+          a/\sqrt L\to\infty,\qquad  a\le L^{1-\delta}.
+\end{equation}
+Put
+\begin{equation}\label{eq:profile}
+  \qq_\pm(L,a)=
+        \frac{\sigma\sqrt L}{a\sqrt{2\pi}}\,
+             \exp\big(-\cost_L(L/\mu\pm a)\big).
+\end{equation}
+Thus $\ln\qq_\pm\sim-a^2/(2\sigma^2 L)$. The cubic and
+higher order terms in the rate can matter for relative errors.
+
+\begin{theorem}[Two sides of the minimum clock]\label{thm:fix}
+For either fixed clock, throughout \eqref{eq:range},
+\[
+       P_-(L,a)\sim p\qq_-(L,a),\qquad
+       P_+(L,a)\ge(p-o(1))\qq_+(L,a).
+\]
+Fix $1/2<\beta<1$ and put $r=\beta/(2\beta-1)$.
+The following statements are equivalent.
+\begin{enumerate}
+ \item $\tau(x)=o((\ln x)^r)$ on the included set.
+ \item $P_+(L,a)\sim p\qq_+(L,a)$ whenever
+       $a/\sqrt L\to\infty$ and $a=O(L^\beta)$.
+ \item For every constant $B>0$,
+ \[
+       \liminf_{L\to\infty}
+            \frac{-\ln P_+(L,BL^\beta)}{L^{2\beta-1}}
+                         \ge\frac{B^2}{2\sigma^2}.
+ \]
+\end{enumerate}
+There is a big-$O$ version. Replace the little-$o$ in
+part 1 by big-$O$, the upper range in part 2 by
+$a\le B L^\beta$ for some $B>0$, and the quantifier in
+part 3 by existence of a $B>0$. Again the three statements
+are equivalent.
+\end{theorem}
+
+For example $\beta=2/3$ corresponds to $r=2$.
+For total stopping time this is a condition on the
+convergent set alone. We do not establish that condition.
+A precise formula for the liminf in part 3 is given
+in \cref{sec:var}.
+
+\begin{theorem}[Moving floor]\label{thm:floor}
+For first entry into $[1,R]$, uniformly in
+\eqref{eq:range}, there is an absolute $c>0$ such that
+\[
+      P_\pm(L,a)=(1+o(1))\qq_\pm(L,a)+O(R^{-c}).
+\]
+The slow estimate also holds counting nonarrival as infinite
+time. In particular both asymptotics are relative whenever
+$a^2/L=o(\ln R)$.
+\end{theorem}
+
+The fast asymptotic with the arrival density as a factor
+holds even for bounded floors, by \cref{cor:floor-uniform}.
+On the fast side, and whenever the slow asymptotic holds,
+\cref{thm:conditioning} gives the initial residue law on the
+scale $(L/a)^2$ jointly with the excess time and position
+in the octave.
+
+\paragraph{Context.}
+Leen \cite{leen} reports Brownian descent to the minimum,
+a local phase law and Gaussian moderate deviations for
+truncated clocks, and raises the slow moderate tail at
+the minimum. Lyapunov Weaver \cite{lw} obtains simultaneous
+bounds for the two passage clocks in translated intervals and
+two-sided estimates on the exponential scale for deviations at
+a fixed relative threshold. We use a related tilted record cut.
+A different extremum over translated intervals
+for paths staying above a height threshold is studied in
+\cite{lab}. We work on each octave at the origin and
+retain the prefactor. Our starting point is the result on
+individual inverse coefficients in \cite[Theorem 4.1]{tilt}.
+Its extension below the central total at a fixed target
+already has a worst-case criterion \cite[Theorem 5.1]{tilt}.
+Here we count actual first visits in an interval. The
+additive term of $T$, all possible final minima, the
+initial even steps and the lattice of the two clocks all
+enter the calculation.
+
+\paragraph{Method.}
+Cut a trajectory where its cumulative logarithmic
+displacement, discounted by a linear function of time,
+is greatest. The part from the start to the cut can be
+counted by the restricted local estimate. The subsequent
+part begins at one of a sparse collection of integers
+$y$. These have summable weights, but the time left from
+$y$ can be large. We separate the two contributions before
+averaging the lattice phase over the moderate tail.
+
+
+\section{The integer at the cut}\label{sec:records}
+
+Let $J_j(x)$ count the odd inputs among the first $j$
+steps starting at $x$ and put
+\[
+       D_j(x)=j\ln2-bJ_j(x),\qquad h=\tfrac18\ln2 .
+\]
+Cut at the unique $k$ maximizing $D_j(x)-hj$ over
+$0\le j\le\tau(x)$, and write $y=T^k x$.
+Uniqueness follows from irrationality of $\ln2/b$.
+Call $\yy$ the set of included $y$ such that
+\begin{equation}\label{eq:record}
+                  D_j(y)<hj\qquad(1\le j\le\tau(y)).
+\end{equation}
+For first entry at $R$ also require $y>R/2$.
+Since $x>R$ in this case, this last condition always
+holds at the cut. In all three cases $y\in\yy$ and
+$\tau(x)=k+\tau(y)$. Write $r_y=\mt(y)$ for the fixed
+clocks and $r_y=R$ for first entry. The exact conditions
+on the part before the cut are
+\begin{equation}\label{eq:real}
+    D_k(x)-D_{k-j}(x)>hj,\qquad T^{k-j}x>r_y
+                            \qquad(1\le j\le k).
+\end{equation}
+Conversely these tests and $y\in\yy$ suffice. In
+particular any earlier visit to the eventual minimum
+is excluded.
+
+\subsection{The inverse description}
+
+Read the $k$ steps backwards from $y$. A gap $g\ge1$
+consists of $g-1$ doublings and an odd inverse, taking
+$z$ to $(2^g z-1)/3$. There are $n$ complete gaps and
+then $v\ge0$ further doublings. For the successive gaps
+$g_i$ put
+\[
+ S_i=\sum_{j=1}^i g_j,\quad A_i=S_i\ln2-bi,\quad
+ Y_i=\tfrac13\sum_{j=1}^i e^{-A_j},\quad
+             x_i=e^{A_i}(y-Y_i).
+\]
+Here $x_i$ is the state after $i$ gaps. We require
+integrality, equivalently $Y_n\equiv y\bmod 3^n$ with
+the powers of two inverted. Write $d=S_n$, so $k=d+v$,
+$x=2^v x_n$, with $x_0=y$. The first condition
+of \eqref{eq:real} is precisely
+\begin{equation}\label{eq:pure}
+                    A_i>h S_i\qquad (1\le i\le n)
+\end{equation}
+since a doubling increases the discounted displacement.
+The second amounts to $x_i>r_y$ for $1\le i\le n$.
+The doublings from $y$ already exceed $r_y$, including
+when $y\le R$. A word satisfying \eqref{eq:pure} is
+called restricted. Its offsets satisfy
+\begin{equation}\label{eq:offset}
+                 0\le Y_n-Y_j\le C e^{-hj}\qquad(j\le n).
+\end{equation}
+
+\begin{lemma}\label[lemma]{lem:guard}
+There are absolute $p_0\in\NN$ and $c_0>0$ such that for
+a restricted word it suffices to check $x_i>r_y$ through
+$\min(n,p_0)$. On passing this test one has
+$y-Y_n\ge c_0 y$.
+\end{lemma}
+\begin{proof}
+Through any passed depth $l$ the path forward to its first
+visit to $[1,r_y]$ has no repetitions before arrival.
+For the fixed clocks this uses the continuation from $y$
+to its minimum. In particular the $l$ odd departures $u$
+in the $S_l$ steps to $y$ are distinct. Hence
+\[
+       \frac y{y-Y_l}=\prod_u(1+1/(3u))
+                   \le \exp((1+\ln l)/3)
+\]
+for $l\ge1$. At $l=p_0$ this and \eqref{eq:offset} imply
+$y-Y_i\ge \tfrac12 e^{-1/3}p_0^{-1/3}y$ for $i\ge p_0$
+if $p_0$ is a sufficiently large absolute constant.
+By \eqref{eq:pure} this makes $x_i>2y\ge r_y$ there.
+The same lower bound covers the shorter words.
+\end{proof}
+
+\subsection{Sparsity of the possible remainders}
+
+Use $R_0=1$ for the fixed clocks and $R_0=R$ for
+first entry. Put $z_y=\ln(y/R_0)$. Thus $z_y>-\ln2$.
+In estimates below $c,C$ denote positive absolute
+constants which may change at each occurrence.
+
+\begin{lemma}\label[lemma]{lem:sparse}
+For every $u\ge0$,
+\begin{equation}\label{eq:sparse}
+        \sum_{\substack{y\in\yy\\ z_y\ge u}}\frac1y
+                                      \ll e^{-cu}.
+\end{equation}
+For the floor problem also
+\begin{equation}\label{eq:floorweights}
+   \sum_{\substack{y\in\yy\\ \tau(y)\ge u}}\frac1y
+                                \ll e^{-cu}+R^{-c}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+In a dyadic band $Y\le y<2Y$ take
+$l=\lfloor(\log_2 Y)/2\rfloor$. The proportion with
+$D_l(y)\le hl+O(1)$ is $O(e^{-c l})$. Indeed the first
+$l$ parities are in bijection with residues modulo
+$2^l$, since adding $2^i$ preserves the first $i$
+parities and changes $T^i y$ by an odd integer. Apply a
+binomial bound using $(\ln2-h)/b>1/2$.
+The same argument works at every shorter length.
+
+For the fixed clocks, if $\tau(y)<l$, then
+$T^l y\ge\mt(y)\ge y e^{-h l}$ by \eqref{eq:record}.
+The additive term in $T^l y=e^{-D_l(y)}y+O((3/2)^l)$
+is $o(y e^{-hl})$. Thus $D_l(y)\le hl+O(1)$ whether
+or not $\tau(y)\ge l$. Summing the band estimates proves
+\eqref{eq:sparse}.
+
+For first entry, $\tau(y)\ge\log_2(y/R)$.
+Use the parity estimate at the shorter length
+\[
+   \max(0,\min(l,\lfloor\log_2(Y/R)\rfloor))
+\]
+to obtain \eqref{eq:sparse}. For \eqref{eq:floorweights}
+first sum over $Y\gg R^2$ by \eqref{eq:sparse}.
+On $R/2<y\le 2R^2$ use length $\min(l,\lfloor u\rfloor)$.
+To avoid a factor $\ln R$ when $u$ is small, sum the
+minimum of this bound and the previous band estimate.
+Equivalently, take their geometric mean. The previous
+bounds with halved exponents remain summable, and
+$l\gg\ln R$ here for large $R$.
+\end{proof}
+
+
+\section{The law up to the cut}\label{sec:shell}
+
+The following calculation is uniform over the possible
+integers $y$ at the cut. We sometimes use it also at an
+arbitrary large integer $y$ with $r_y=y$ to count starts
+arriving at $y$ with all earlier states larger and
+satisfying \eqref{eq:real}. No condition on the future
+of $y$ is needed for this calculation.
+
+\paragraph{Input from restricted inverse words.}
+For $3\nmid y$ let $\nu_y$ be the finite measure
+$H_y^+$ of \cite[Theorem 4.1]{tilt} on infinite
+restricted integral words, of mass $\asymp1$ uniformly.
+If $C^+_{n,d}(y)$ counts restricted integral words at
+$y$ of $n$ gaps and total $d$ as a measure on any
+fixed number of initial gaps, then for each $\delta'>0$
+sufficiently small and $|d-2n|\le n^{1-\delta'}$,
+\begin{equation}\label{eq:local}
+        \frac{3^n}{\binom{d-1}{n-1}} C^+_{n,d}(y)
+                  =\nu_y^{\rm pref}+o(1)
+\end{equation}
+in total variation, uniformly in $y$. The right side
+is the projection to the indicated prefix. We also use
+\cite[Theorem 2.1]{tilt} in the form
+\begin{equation}\label{eq:far}
+   e^{-A_n}|C^+_{n,d}(y)|
+        \ll n^C\exp\left(-c\frac{(d-2n)^2}{n+|d-2n|}\right)
+                            \qquad(n\ge1).
+\end{equation}
+Here $|C^+|$ denotes total mass.
+Indeed \eqref{eq:pure} gives the required displacement
+restriction and a bounded offset, by \eqref{eq:offset}.
+For $3\mid y$ no positive number of gaps is possible.
+Set $\nu_y=0$ in this case.
+
+Let $\cc_y$ denote the finite test of \cref{lem:guard}.
+Define
+\begin{equation}\label{eq:omega}
+  w_y=\frac1{\mu y}\int_{\cc_y}
+                    \frac{1}{1-Y_\infty/y}\,d\nu_y ,
+        \qquad Y_\infty=\lim_{n\to\infty}Y_n .
+\end{equation}
+Thus $0\le w_y\ll 1/y$ uniformly. When $r_y\le y$
+and $y$ is large the test is automatic, since
+$x_i\ge e^{hi}(y-C)>y$ for $i\ge1$. In particular
+$w_y\asymp1/y$ at such unit roots.
+
+Write $l=\ln(X/y)$ and let $M_y$ count the valid
+prefixes in \eqref{eq:real} with $X\le x<2X$, divided by
+$X$, as a measure on the time $k$. Prefixes are counted
+once by the unique decomposition into $n$ gaps and $v$
+doublings. For actual cuts the counts for different $y$
+are disjoint. The true probability normalization differs
+by a relative $O(1/X)$.
+
+\begin{proposition}[Octave kernel]\label[proposition]{prop:kernel}
+Uniformly in $y$, $M_y$ has mass $O(1/y)$, and as
+$l\to\infty$,
+\begin{align}
+ M_y(\RR)&=w_y+o(1/y),\label{eq:total}\\
+ M_y\{\,\pm(k-l/\mu)\ge a\,\}
+      &=\big(w_y+o(1/y)\big)\qq_\pm(l,a)
+                          \label{eq:tail}
+\end{align}
+in the range \eqref{eq:range} with $l$ in place of $L$.
+Also $(k-l/\mu)/\sqrt l$ has the centered normal law
+of variance $\sigma^2$, multiplied by $w_y$, up to
+$o(1/y)$ on every fixed interval.
+\end{proposition}
+
+\begin{proof}
+For each contribution define
+\[
+      u=k\ln2-bn-l,\qquad
+                 \frac xX=e^u(1-Y_n/y).
+\]
+By \cref{lem:guard} we need $0\le u\le U$ for an
+absolute $U$ which can be taken larger than $\ln(2/c_0)$.
+Thus $k\le(l+U)/h$ by \eqref{eq:pure}, and there are
+only $O(1)$ possibilities for $n$ per $k$. In particular
+for $l$ bounded above there are boundedly many words
+and $X\gg y$ whenever there are any. Hence consider
+$l\to\infty$, so $k\asymp l$. With $d=k-v$ the weight
+of the whole slice before testing the octave is
+\begin{equation}\label{eq:slice}
+              \frac{2^{-v}}{y}e^u e^{-A_n}|C^+_{n,d}(y)|.
+\end{equation}
+An empty gap word has $v=k$ and total contribution
+$O(e^{-cl}/y)$ over $k$.
+
+Put $D=l^{1-\delta/2}$, where $\delta$ is as in
+\eqref{eq:range}. The mass outside $|k-l/\mu|\le D$
+is $O(e^{-c l^{1-\delta}}/y)$. Indeed
+\[
+           d-2n=-\frac{2\mu}{b}(k-l/\mu)-v+2u/b .
+\]
+Use \eqref{eq:far} if $v\le \mu D/b$, and $2^{-v}$
+otherwise. The latter estimate also permits us to omit
+$v>D$ everywhere. Polynomial factors are absorbed by
+decreasing $c$. These losses are $o(\qq_\pm(l,a)/y)$.
+
+\paragraph{The central range.}
+Set
+\[
+              g_l(k)=\frac{2\mu}{b\sqrt{2\pi k}}\,
+                                     e^{-\cost_l(k)}.
+\]
+For $|k-l/\mu|\le D$ and $v\le D$ one has $n\asymp l$,
+$|d-2n|=O(D)$ and \eqref{eq:local} applies, for instance
+with $\delta'=\delta/3$. Stirling's formula gives, uniformly
+for fixed $v$,
+\begin{equation}\label{eq:stir}
+        2^{-d}\binom{d-1}{n-1}
+                         =(1+o(1))\frac{b}{2\mu}g_l(k).
+\end{equation}
+Indeed the left hand side is $n/d$ times a fair
+binomial probability. Its entropy exponent differs
+from $\cost_l(k)$ by $O((v+1)l^{-\delta/2})$, also for
+$v\le D$, by differentiation near odd fraction $1/2$.
+Here the arguments of the homogeneous entropy cost
+$(d,n)\mapsto d(\ln2-H(n/d))$ differ by $O(1+v)$
+and both derivatives are $O(l^{-\delta/2})$ throughout
+the connecting segment. Thus the total with $V<v\le D$
+is $O(2^{-V/2}g_l(k)/y)$ for each $k$, by \eqref{eq:slice}
+and \eqref{eq:local}.
+
+Fix $V$ and use \eqref{eq:local} retaining $p\ge p_0$
+initial gaps for each $v\le V$. Put
+\[
+       E_p=-\ln(1-Y_p/y).
+\]
+On passing $\cc_y$, the octave test is sandwiched between
+membership of $u$ in
+$[E_p,E_p+\ln2)$ shrunk and enlarged at both ends by
+$C e^{-hp}$, by \eqref{eq:offset} and \cref{lem:guard}.
+Take $U$ sufficiently large and allow also $u\ge-1$
+when using the enlarged test. For each $k$ sum $e^u$
+over $u=k\ln2-l-bn$ in that interval, for either choice
+of endpoints. In this range all the relevant integers
+$n$ satisfy $1\le n\le d$. Integrate against
+$\one_{\cc_y}\nu_y$. The resulting functions of
+$k\ln2-l\bmod b$ are periodic with uniformly bounded
+total variation, since even before integration we
+periodize an exponential on one bounded interval.
+Their means over a period are
+\begin{equation}\label{eq:phase}
+     \frac1b\int_{\cc_y}\frac{d\nu_y}{1-Y_\infty/y}
+                                  +O(e^{-hp}),
+\end{equation}
+because $\int_E^{E+\ln2}e^u\,du=e^E$.
+This averaging does not need a non-atom assertion for
+the offset law.
+
+The rotation by $\ln2$ modulo $b$ is irrational. Its
+averages over consecutive integers converge to the mean
+uniformly in initial point and for the above bounded
+variation family. Indeed the discrepancy for intervals
+tends to zero by equidistribution, and integration against
+a bounded variation function costs at most its variation
+times this discrepancy. This remains valid for the
+weights $g_l(k)$ restricted to any of the three ranges
+in the proposition within the central range. More
+precisely the error is $o(\sum_k g_l(k))$ for an interval
+of positive limiting Gaussian length, for the whole
+range, and for the two tails considered here. To see
+this, the weights vary by relative $o(1)$ on any fixed
+block length because $|\cost_l'(k)|=O(l^{-\delta/2})$.
+The largest individual weight is negligible against
+their sum in each range, as verified below. First fix a
+large block length, then let $l$ tend to infinity and
+finally let the block length grow.
+
+By \eqref{eq:local} the accumulated errors after the
+two sandwich bounds are $o(\sum_k g_l(k)/y)$ at fixed
+$p,V$. Take \eqref{eq:stir} and \eqref{eq:phase} in
+\eqref{eq:slice} and let $p,V\to\infty$. The sum of
+$2^{-v}$ is $2$, so the result on each range is
+\[
+                     \big(w_y+o(1/y)\big)\sum_k g_l(k).
+\]
+
+\paragraph{Summing the weights.}
+At $k=l/\mu+z$, $|z|\le D$, Taylor expansion gives
+\[
+ \cost_l(k)=\frac{z^2}{2\sigma^2 l}(1+O(|z|/l)),\qquad
+ \cost_l'(k)=\frac{z}{\sigma^2 l}(1+O(|z|/l)).
+\]
+For $z=O(\sqrt l)$ the Gaussian Riemann sum follows,
+and on the whole central range the weights are bounded
+by $C l^{-1/2} e^{-cz^2/l}$. This gives total mass
+$1+o(1)$ for the weights. For $z=\pm(a+u)$, $u\ge0$,
+the exponent increases from its boundary value by
+$(1+o(1))au/(\sigma^2 l)$ for $u=O(l/a)$, and at
+least $cau/l$ everywhere up to $D$. Since $l/a\to\infty$,
+another Riemann sum gives tail mass
+$(1+o(1))g_l(l/\mu\pm a)\sigma^2 l/a
+\sim\qq_\pm(l,a)$. In every case the largest weight
+is negligible. This proves the proposition.
+\end{proof}
+
+
+\section{Comparing the remainder with the moderate scale}
+\label{sec:tails}
+
+Write $l=L-z_y$ at a cut and define the remaining delay
+\[
+                        d_y=\tau(y)-z_y/\mu .
+\]
+There is no requirement that this delay be nonnegative.
+At a fixed $y$ the event for either tail is precisely
+\begin{equation}\label{eq:shift}
+              \pm(k-l/\mu)\ge a\mp d_y .
+\end{equation}
+We continue to write $M_y$ for the measure of the part
+up to the cut.
+
+\paragraph{Total masses.}
+By \cref{lem:sparse,prop:kernel}, summation over $y$
+gives for either fixed clock
+\begin{equation}\label{eq:totalp}
+                          \sum_{y\in\yy}w_y=p .
+\end{equation}
+Indeed first take the limit on each fixed $y$ and then
+use summability. For the second clock this proves that
+the octave density exists. Dyadic summation gives the
+same natural density. It is positive since every
+sufficiently large power of two is reached by a set of
+starts of positive lower density. To verify the last
+assertion at such a $y$, apply \cref{prop:kernel} with
+$r_y=y$, ignoring the future. All counted prefixes first
+reach $y$ there, have mass asymptotic to $w_y\gg1/y$
+in this auxiliary calculation and continue to $1$.
+
+Nonarrival at $R$ requires the integer at the cut for the
+first clock to be larger than $R$. Its probability is
+$O(R^{-c})$ by the uniform mass bound and
+\eqref{eq:sparse}. Consequently for the third clock
+\begin{equation}\label{eq:totalR}
+           1-O(R^{-c})\le \sum_{y\in\yy}w_y\le 1 ,
+\end{equation}
+by first taking $X\to\infty$ at fixed $R$. These estimates
+have absolute constants.
+
+\paragraph{Shifts of the profile.}
+In \eqref{eq:range}, for $|z|\le \epsilon a$ and
+$|d|\le a/2$ with a fixed sufficiently small $\epsilon>0$,
+\begin{equation}\label{eq:compare}
+ \left|\ln\frac{\qq_\pm(L-z,a\mp d)}{\qq_\pm(L,a)}\right|
+             \le C\frac aL(|d|+|z|).
+\end{equation}
+Indeed $\cost_L(L/\mu\pm a)=L F_\pm(a/L)$ with
+$F_\pm$ analytic near zero and vanishing to second
+order. Differentiate this expression and the prefactor
+in \eqref{eq:profile}, using $1/a\le a/L$.
+The shifted ranges satisfy \eqref{eq:range} with a
+slightly smaller fixed $\delta$ if needed. The terms
+$z_y>\epsilon a$ have total mass $O(e^{-ca})$ by
+\cref{lem:sparse,prop:kernel}, negligible even relative
+to $\qq_\pm$.
+
+\paragraph{Fixed clocks, fast tail and lower bounds.}
+For each fixed $y$ the ratio of the shifted profile
+to the original one tends to one. Summing first over
+finite sets of $y$ gives the lower bounds by
+\eqref{eq:totalp}. For the fast upper bound we can drop
+$\tau(y)\ge0$ in the test, increasing its probability.
+For $0\le z_y\le\epsilon a$ the new threshold in
+\eqref{eq:shift} is $a-z_y/\mu$. Thus by
+\eqref{eq:compare} and \cref{prop:kernel} the normalized
+contribution is $O(y^{-1}e^{C a z_y/L})$. These bounds
+have uniformly summable tails by \eqref{eq:sparse},
+since $a/L\to0$. Hence the lower bound on the fast side
+is exact.
+
+\paragraph{The moving floor.}
+By \eqref{eq:floorweights} we may discard
+$\tau(y)>\epsilon a$ at cost $O(e^{-ca}+R^{-c})$.
+In fact we can discard also $\tau(y)>\ln R$ at cost
+$O(R^{-c})$, decreasing $c$. In the remaining sum
+$\tau(y)+|z_y|$ has exponential tails with respect to
+the weights $1/y$, uniformly in $R$. To see this for
+$\tau(y)$, use \eqref{eq:floorweights} up to $\ln R$.
+For both signs the contributions in units of $\qq_\pm$
+are bounded by
+$Cy^{-1}\exp(C(a/L)(\tau(y)+|z_y|))$ by
+\eqref{eq:compare}. For bounded $\tau(y)+|z_y|$ the
+ratio of profiles is $1+o(1)$ uniformly. Summing the
+uniform $o(1/y)$ errors on bounded ranges and then
+letting these ranges grow gives \cref{thm:floor}
+by \eqref{eq:totalR}, including the indicated version
+for nonarrival.
+
+\paragraph{Sufficiency on the slow side.}
+Return to a fixed clock. Write
+\[
+             \alpha=1/r=2-1/\beta\in(0,1).
+\]
+If $\tau(x)=O((1+\ln x)^r)$ on the included set, then
+\begin{equation}\label{eq:stretch}
+       \sum_{\substack{y\in\yy\\ \tau(y)\ge u}}\frac1y
+                              \ll_K e^{-Ku^\alpha}
+\end{equation}
+for some $K>0$, by \eqref{eq:sparse}. Under the
+little-$o$ condition this holds for every $K>0$.
+For $a\le B L^\beta$ use
+\begin{equation}\label{eq:trade}
+              a^2/L\le B^{1/\beta}a^\alpha .
+\end{equation}
+Thus the terms with $\tau(y)>\epsilon a$ are negligible
+even relative to $\qq_+$ if $K$ is sufficiently large
+relative to $B^{1/\beta}$, with an absolute required
+factor. This is possible for all fixed $B$ under
+little-$o$, and some $B>0$ under big-$O$.
+In the other terms with $z_y\le\epsilon a$ use
+\eqref{eq:compare}. For $u=\tau(y)\le\epsilon a$,
+\[
+                     (a/L)u\le B^{1/\beta}u^\alpha .
+\]
+Enlarging the required factor above once more, the
+normalized terms are bounded by
+$Cy^{-1}e^{K\tau(y)^\alpha/4+c z_y/4}$ with $c$ from
+\eqref{eq:sparse}. These are summable by Cauchy--Schwarz
+and \eqref{eq:stretch}. Dominated convergence gives
+the asserted relative asymptotic.
+
+\paragraph{Necessity.}
+Suppose the little-$o$ condition fails. There are included
+$z$ with $t=\tau(z)\to\infty$ and
+$\ln z\le C t^\alpha$. For failure of the big-$O$
+condition we can take $\ln z=o(t^\alpha)$. We may
+assume $3\nmid z$. Indeed, pass through the initial even
+steps and the first odd step, costing $O(1+\ln z)=o(t)$
+steps, to reach a unit at most $2z$. The original clock
+has not expired before this passage and its remaining
+time is the clock from the new start. These new starts
+must still tend to infinity, since their times do.
+
+Fix $B>0$ and choose $L=(t/(2B))^{1/\beta}$, so
+$a=BL^\beta=t/2$. Apply \cref{prop:kernel} at $y=z$
+with $r_y=y$, without imposing \eqref{eq:record}.
+The integers whose first arrival there has
+\[
+       (L-\ln z)/\mu\le k\le (L-\ln z)/\mu+\sqrt{L-\ln z}
+\]
+and passes the restricted tests have mass $\gg1/z$.
+All earlier states exceed $z$, so their clocks equal
+$k+t>L/\mu+a$ for large $t$. Consequently
+\[
+        \liminf_{L\to\infty}\frac{-\ln P_+(L,BL^\beta)}
+                                   {L^{2\beta-1}}
+                       \le C(2B)^\alpha
+\]
+in the first case, and the liminf is zero in the second.
+Taking $B$ sufficiently large in the first case proves
+necessity for the stated quantifiers. The implication
+from the relative estimate to the logarithmic bound
+follows from \eqref{eq:profile}. This completes the
+proof of \cref{thm:fix}.\qed
+
+
+\subsection{Uniform relative statements for moving floors}
+\label{sec:uniform-floor}
+Here write $P_{\pm,R}$ with the floor displayed explicitly.
+These probabilities count arrivals only. Let $p_R$ denote
+the natural density of starts which ever enter $[1,R]$.
+It exists, since the dominated convergence argument for
+\eqref{eq:totalp} applies at each fixed $R$ and then dyadic
+summation applies. In particular $p_R=\sum_{y\in\yy} w_y$ for
+this choice of clock, and $p_R$ is bounded below by the
+positive density of convergence.
+
+\begin{corollary}\label[corollary]{cor:floor-uniform}
+Uniformly over $R\ge2$ and \eqref{eq:range} one has
+\[
+      P_{-,R}(L,a)\sim p_R\qq_-(L,a),\qquad
+      P_{+,R}(L,a)\ge(p_R-o(1))\qq_+(L,a).
+\]
+In particular the fast asymptotic is relative whenever
+$R\to\infty$, with $p_R$ replaced by one, regardless of
+how slowly $R$ grows.
+
+For $1/2<\beta<1$ and $r=\beta/(2\beta-1)$ the following
+three statements are equivalent.
+\begin{enumerate}
+\item The time to the orbit minimum is $o((\ln x)^r)$.
+\item $P_{+,R}(L,a)\sim p_R\qq_+(L,a)$ uniformly in all
+$R\ge2$ whenever $a/\sqrt L\to\infty$ and $a=O(L^\beta)$.
+\item For every $B>0$ one has
+\[
+ \liminf_{L\to\infty}\ \inf_{R\ge2}
+ \frac{-\ln P_{+,R}(L,BL^\beta)}{L^{2\beta-1}}
+                     \ge B^2/(2\sigma^2).
+\]
+\end{enumerate}
+The same big-$O$ variant as in \cref{thm:fix} holds.
+\end{corollary}
+\begin{proof}
+Write $\tau_R$ for first entry and $\tau_{\min}$ for time
+to the orbit minimum. On the arrival set,
+$\tau_R(y)\le\tau_{\min}(y)$. We first note the uniform tightness
+\[
+        \lim_{U\to\infty}\sup_{R\ge2}
+        \sum_{\substack{y\in\yy\\\tau_R(y)>U}}\frac1y=0 .
+\]
+Indeed \eqref{eq:floorweights} suffices when $R$ tends to infinity,
+and bounded $R$ give only finitely many clocks and summable sets
+by \eqref{eq:sparse}. For bounded $R$, the extra cutoff $y>R/2$
+also has only finitely many possibilities.
+Together with \eqref{eq:sparse} and \eqref{eq:compare} this gives
+both lower bounds by first retaining bounded $\tau_R(y)+|z_y|$.
+For the fast upper bound, the portion $z_y>\epsilon a$ is
+negligible. For the other terms, dropping $\tau_R(y)$ bounds
+the normalized contribution by
+$Cy^{-1}e^{Ca|z_y|/L}$, just as for the fixed clocks.
+Uniform tightness and the exponential tail of $|z_y|$ now allow
+the same truncation, by Cauchy--Schwarz.
+
+For the equivalence put $\alpha=1/r$. Under the first condition
+we have for every fixed $K>0$
+\[
+        \sup_{R\ge2}
+        \sum_{\substack{y\in\yy\\\tau_R(y)\ge u}}\frac1y
+                           \ll_K e^{-K u^\alpha}.
+\]
+Indeed take $C>0$ so large that $cC>2K$, where $c$ works in
+\eqref{eq:sparse} and \eqref{eq:floorweights}.
+For $\ln R\ge C u^\alpha$, use \eqref{eq:floorweights}.
+Otherwise $\tau_{\min}(y)\ge u$ implies $\ln y\ge2C u^\alpha$
+for all sufficiently large $u$, so $z_y\ge C u^\alpha$
+and \eqref{eq:sparse} applies. With the big-$O$ hypothesis,
+choose $C$ small enough for this last implication, then choose
+$K>0$ small. The sufficiency argument after \eqref{eq:stretch}
+applies uniformly, replacing summability by uniform tail
+bounds from this estimate and \eqref{eq:sparse}.
+The second condition plainly implies the third.
+
+Finally, for any large start $z$ witnessing failure of the
+first condition take $R=\max(2,\mt(z))$.
+Then $\tau_R(z)=\tau_{\min}(z)+O(1)$, since entry to $[1,2]$
+is followed by a visit to one in at most one step.
+As in the necessity proof for \cref{thm:fix}, pass if needed
+to a unit $y\le2z$ after $O(\ln z)$ steps. This leaves
+$t=\tau_R(y)\to\infty$ with $\ln y\le C' t^\alpha$
+or $\ln y=o(t^\alpha)$ in the big-$O$ case.
+Use $L=(t/(2B))^{1/\beta}$ and $X=R e^L$.
+In the auxiliary calculation of \cref{prop:kernel} at this
+$y$ with $r_y=y$, now $l=L-\ln(y/R)$.
+We have $y>R$, and the counted predecessors stay above $y$
+until arrival there. The interval $[l/\mu,l/\mu+\sqrt l]$
+again gives mass $\gg 1/y$ with $\tau_R(x)>L/\mu+t/2$.
+This contradicts the third condition for large fixed $B$
+in the little-$o$ case, or for any fixed $B$ in the big-$O$
+case, exactly as for the fixed clocks.
+\end{proof}
+
+
+\section{How long remainders change the rate}\label{sec:var}
+
+The aggregate cost of a large delay, measured before
+choosing the observation scale $X$, can be used to locate
+the transition in the slow exponent. For a fixed clock
+and the $\beta,\alpha$ of the preceding section put
+\[
+ W(u)=\sum_{\substack{y\in\yy\\\tau(y)\ge u}}w_y,\qquad
+      \kappa=\liminf_{u\to\infty}\frac{-\ln W(u)}{u^\alpha}
+                                                 \in[0,\infty].
+\]
+Use $-\ln0=\infty$, with the cost of a zero delay defined
+as zero even if $\kappa=\infty$.
+
+\begin{theorem}\label{thm:var}
+For every fixed $B>0$ one has
+\begin{equation}\label{eq:var}
+ \liminf_{L\to\infty}\frac{-\ln P_+(L,BL^\beta)}
+                                {L^{2\beta-1}}
+       =\min_{0\le s\le1}
+        \left(\frac{B^2(1-s)^2}{2\sigma^2}
+                              +\kappa (Bs)^\alpha\right).
+\end{equation}
+Define
+\[
+        D_\alpha=\max_{0\le s\le1}(2-s)s^{1-\alpha},
+        \qquad B_c=(2\sigma^2\kappa/D_\alpha)^{1/(2-\alpha)} .
+\]
+For $0<B<B_c$ one has $P_+(L,BL^\beta)\sim
+p\qq_+(L,BL^\beta)$. For $B>B_c$ the left side of
+\eqref{eq:var} is strictly smaller than $B^2/(2\sigma^2)$.
+\end{theorem}
+
+\begin{proof}
+Write $a=BL^\beta$, $N=L^{2\beta-1}$, so
+$a^\alpha=B^\alpha N$. For bounding $P_+$ from above
+we can discard $z_y>\epsilon a$ at cost $O(e^{-c\epsilon a})$
+for each fixed $\epsilon>0$. The remaining multiples of
+three have only the empty gap word, hence total mass
+$O(e^{-cL})$ by \eqref{eq:sparse} and the empty-word
+bound. Among the units, $1/y\ll w_y$ for all sufficiently
+large $y$, which suffices whenever $\tau(y)$ tends to
+infinity.
+
+Take a mesh of step $1/m$ on $[0,1]$. For
+$\tau(y)/a\in[j/m,(j+1)/m)$ use the lower threshold
+$(1-(j+1)/m)a$ for $k-l/\mu$ in \eqref{eq:shift}.
+For $j<m-1$, \cref{prop:kernel} bounds the contribution
+of each such $y$ by
+\[
+       \frac Cy\exp\left(
+        -N\left(\frac{B^2(1-(j+1)/m)^2}{2\sigma^2}+o(1)\right)
+                    \right),
+\]
+uniformly since $l/L\to1$. For $j=m-1$ use the same
+bound without the exponential and include all larger
+delays. For $j=0$ the harmonic sum is bounded. For
+$j>0$ it is $O(W(ja/m))$ over the units in this range.
+Apply the definition of $\kappa$ from below, using any
+finite lower coefficient if $\kappa=\infty$. Taking
+$m\to\infty$ gives the lower bound on the liminf.
+
+For the opposite direction $s=0$ follows from
+\cref{thm:fix}. Take $0<s\le1$, $\kappa<\infty$, and
+a sequence $u\to\infty$ realizing its liminf. Choose $L$
+so $u=sa$. Of the mass $W(u)$ only a negligible fraction
+has $z_y>\epsilon a$ by \eqref{eq:sparse}. For the rest,
+the threshold $(1-s+\epsilon/\mu)a$ suffices for
+$k-l/\mu$. The $y$ with positive weight tend uniformly
+to infinity since each fixed clock value is finite on
+the included set. Thus $w_y\gg1/y$ there. Use the
+relative lower estimate in \cref{prop:kernel}, sum and
+let $\epsilon\downarrow0$. This proves \eqref{eq:var}.
+
+Comparison to $s=0$ gives the threshold $B_c$ directly.
+Below this threshold and at any fixed $\epsilon'>0$
+the minimum over $s\ge\epsilon'$ is strictly larger
+than the cost at zero. The upper-bound proof with mesh
+starting at $\epsilon'$ therefore makes
+$\tau(y)\ge\epsilon'a$ negligible relative to $\qq_+$.
+For the remaining delays choose a fixed $K>0$ less than
+$\kappa$. The bound \eqref{eq:stretch} holds on unit
+roots by the lower bound on $w_y$ at large $y$.
+In the sufficiency argument replace its tilt estimate by
+\[
+       (a/L)\tau(y)\le
+       B^{1/\beta}(\epsilon')^{1-\alpha}\tau(y)^\alpha .
+\]
+Taking $\epsilon'$ small enough gives the same domination
+and hence the relative estimate. This argument makes
+no assertion of a relative asymptotic at a finite,
+positive $B_c$.
+\end{proof}
+
+In particular $\kappa=\infty$ is equivalent to the
+little-$o$ condition, and $\kappa>0$ to the big-$O$
+condition in \cref{thm:fix}. The scalar $\kappa$ concerns
+the total weight of slow remainders. We have no
+unconditional evaluation of it.
+
+
+\section{Initial residues on a moderate tail}\label{sec:conditioning}
+
+For either fixed clock write $p_0'=p$, and for the floor
+clock write $p_0'=p_R$ as in \cref{sec:uniform-floor}. We count
+arrivals only. Use the range \eqref{eq:range} and put
+\[
+    s=(L/a)^2,\qquad \theta_\pm=q_L(L/\mu\pm a),\qquad
+    U_\pm=\frac{a}{\sigma^2L}
+                 \left(\pm(\tau-L/\mu)-a\right).
+\]
+Let $\Phi$ be the standard normal distribution function. Write $E_\pm$ for the tail event inside the included set.
+For an integer $m\ge1$ define a probability law $\Pi_m(\theta)$
+on residues modulo $6^m$ as follows. Its projection modulo $3^m$
+is uniform. Independently choose the class modulo $2^m$ by
+prescribing the first $m$ parities as independent bits with
+probability $\theta$ of one. Recall that these prescriptions
+are bijective by the parity argument in \cref{lem:sparse}.
+In particular $\Pi_m(1/2)$ is uniform. We write $\|\cdot\|_1$
+for the sum of absolute masses and $\|\cdot\|_{\rm TV}$ for
+half this sum on differences of probabilities.
+
+\begin{theorem}[Residue transition]\label{thm:conditioning}
+Suppose $P_\pm(L,a)\sim p_0'\qq_\pm(L,a)$ on the sequence
+under consideration. This always holds on the fast side.
+For $m=O(s)$, any fixed interval $I\subset[1,2]$ and
+$0\le u<v\le\infty$ we have
+\begin{align}
+ &\big\|\PP\{x\bmod6^m\in\cdot,\ x/X\in I,\
+                   u\le U_\pm<v\mid E_\pm\}
+ \notag\\[-1mm]
+ &\hspace{23mm}
+       -|I|(e^{-u}-e^{-v})\Pi_m(\theta_\pm)\big\|_1=o(1).
+                                                  \label{eq:tilt-law}
+\end{align}
+In particular the scaled excess time converges to an exponential
+of mean one, independently of the position in the octave.
+
+For arbitrary $m$ with $m/s\to\lambda\in[0,\infty]$,
+\begin{equation}\label{eq:rescut}
+ \left\|\operatorname{Law}(x\bmod6^m\mid E_\pm)-\Pi_m(1/2)\right\|_{\rm TV}
+       \longrightarrow 2\Phi\!\left(\frac{\mu^2}{b}\sqrt\lambda\right)-1,
+\end{equation}
+where $\Phi$ is the standard normal distribution function with
+$\Phi(\infty)=1$.
+\end{theorem}
+
+The bias $\theta_\pm-1/2$ tends to zero. At depth comparable
+with $s$ its cumulative effect becomes visible in total variation.
+We first extend the marked comparison of \cite{tilt} to this
+depth, retaining the small bias.
+
+\subsection{Keeping a tilted terminal block}
+
+\begin{lemma}\label[lemma]{lem:critical-marks}
+In \eqref{eq:local} retain in addition the last $m$ gaps
+and $x_n\bmod3^m$ with $m=O(s)$. Suppose $n\asymp L$,
+$|d-2n|\ll a$, and take any fixed number of initial gaps.
+Then the marked measure on the left of \eqref{eq:local} equals
+\[
+              \nu_y^{\rm pref}\otimes Q_{m,\theta}
+                         \otimes V_m+o(1),\qquad\theta=n/d,
+\]
+in $\ell^1$ uniformly over the unit roots. Here $Q_{m,\theta}$
+consists of independent gaps of law
+$\theta(1-\theta)^{g-1}$, and $V_m$ is uniform modulo $3^m$.
+\end{lemma}
+
+\begin{proof}
+We describe the needed change to \cite[Lemma 4.2]{tilt}, including
+why its propagation argument still applies. Let $B_j(y)$
+be the measure of restricted integral words of $j$ gaps at $y$
+with weights
+\[
+                    3^j\theta^j(1-\theta)^{S_j-j},
+\]
+retaining their total cost $S_j$ and the marks under consideration.
+Write $F_j(y)$ for its total mass and $p_j$ for the sum law of $j$
+independent gaps of parameter $\theta$. Relative to $\theta=1/2$
+the multiplier of a word of total $d'$ is
+\[
+             (2\theta)^j(2(1-\theta))^{d'-j}
+                         \le \exp(C |d'-2j|/\sqrt s),
+\]
+since $|\theta-1/2|\ll s^{-1/2}$. The tilt parameter of
+\cite[Section 4]{tilt} is $t=1+\log_2(1-\theta)=O(n^{-\delta})$.
+
+Put
+\[
+        M=\left\lfloor s\min(\sqrt{\ln n},\sqrt{n/s})\right\rfloor,
+                    \qquad r=\lfloor M/2\rfloor .
+\]
+Then $s=o(M)$, $M=o(n)$, $M/s\le\sqrt{\ln n}$, and
+$M\gg n^{2\delta}$. For $M\le j\le n$ define a model
+$L_j(y)$ by taking $B_r(y)$ with initial marks only,
+appending $j-r$ independent gaps of parameter $\theta$,
+retaining the new total and the final $m$ gaps, and attaching
+an independent residue of law $V_m$. In particular $L_{j+i}$
+is obtained by convolving the total in $L_j$ with $p_i$,
+leaving the marks unchanged.
+
+
+We claim $\|B_j(y)-L_j(y)\|_1\ll_A n^{-A}$ for every $A>0$.
+For $M\le j\le3M$ this holds at zero tilt by the terminal block
+estimate used at the start of \cite[proof of Lemma 4.2]{tilt}.
+Its requirements hold because the number of initial marks is
+fixed, $r\asymp j$, $m=o(j)$ and an arbitrary power of $j$
+suffices for an arbitrary power of $n$ here. Both zero-tilt
+measures have total-cost tail outside $|S_j-2j|\le x$
+bounded by
+\[
+             C n^C\exp(-c x^2/(M+x))
+\]
+by \cite[Theorem 2.1]{tilt} and a geometric sum-law bound for
+the independent gaps. On $|S_j-2j|\le C_A\sqrt{M\ln n}$
+the common tilt multiplier is now at most
+$\exp(O_A((\ln n)^{3/4}))=n^{o(1)}$. Outside this range
+the tail estimate absorbs the multiplier with half its exponent
+to spare, since $\sqrt{M/s}=o(\sqrt{\ln n})$.
+Summing over integer totals with $C_A$ sufficiently large proves
+the comparison through $3M$.
+
+Some scalar bounds at this larger $M$ follow from the original
+lemma at the smaller reference depth $m_0=\lfloor n^\delta\rfloor$
+with no terminal marks. It gives $F_i\ll1$ for all $0\le i\le n$
+and $H(y):=F_r(y)\asymp1$ on the units, by
+\cite[Lemma 4.2 and its proof]{tilt}. It also gives
+\[
+      B_r(y)\ \text{on initial marks only}
+                      =\nu_y^{\rm pref}+o(1),\qquad
+             S_r-r/\theta=o_{\PP}(\sqrt n)
+\]
+under $B_r(y)$, uniformly on the units. Indeed the model in that
+lemma keeps only $\lfloor m_0/2\rfloor$ initial gaps with this
+tilt and appends independent gaps. The first part has total
+fluctuation $O(\sqrt{m_0\ln n})$ outside negligible mass and
+its marks converge to their untilted limit by
+\cite[proof of Theorem 4.1]{tilt}. The independent part has
+variance $O(M)=o(n)$.
+
+
+For clarity, to propagate beyond $3M$ cut a restricted word at
+the minimum of $(7/8)S_i-i\log_2 3$ over $M\le i\le j$,
+as in \cite[(3.4)--(3.5)]{tilt}. For a cut of length $i$ the
+initial block supplies all initial marks and the remaining word
+is independently restricted at the new root. Let $\mathcal A_i$
+denote the positive summation over these initial blocks, retaining
+their total by convolution, and write $A_i$ for the scalar operator.
+Off the units use $H=0$. Terms with $i>2M$ cost $O(e^{-cM})$
+in total by the cited long-delay bound and $F_i\ll1$.
+Applying the recursion at $3M$ gives
+\[
+      \sum_{i=M}^{2M} A_i H=H+O_A(n^{-A}),\qquad
+      L_{3M}=\sum_{i=M}^{2M}\mathcal A_i L_{3M-i}^{\,0}
+                                          +O_A(n^{-A}),
+\]
+where the superscript zero drops the initial marks.
+These follow by the comparison through $3M$ and the bound
+$A_i{\bf1}\le F_i\ll1$, increasing the input precision.
+The second identity holds with $3M$ replaced by any $j\ge3M$
+by convolution with $p_{j-3M}$. Subtract the corresponding
+recursion for $B_j$. First omit all initial marks. Since errors
+vanish off the units, the running maximum of their $\ell^1$ norms
+divided by $H$ on the units increases by at most a factor
+$1+O(n^{-3})$ and an additive $O_A(n^{-A})$ per step by the
+first identity. Raising $A$ gives the claim through $n$.
+Restoring initial marks uses this same bound on the suffix
+in a single subtraction.
+
+Finally restrict the comparison at $n$ to $S_n=d$ and divide by
+$p_n(d)\asymp n^{-1/2}$. The left side becomes the normalized
+count of the lemma. In the model let $D'$ be the combined total
+of the first $r$ and last $m$ gaps. Outside $o(1)$ mass,
+$D'=(r+m)/\theta+o(\sqrt n)$ by the above concentration and
+$m=o(n)$. The ratio
+\[
+       p_{n-r-m}(d-D')/p_n(d)
+\]
+is bounded everywhere and $1+o(1)$ on that range, by Stirling
+as in \cite[proof of Theorem 4.1]{tilt}. Thus one may forget
+the total of the outer blocks with error $o(1)$ in $\ell^1$.
+This proves the lemma.
+\end{proof}
+
+
+\subsection{The tilted bits}
+
+\begin{proof}[Proof of \cref{thm:conditioning}]
+First let $v<\infty$ and retain just those $y$ with
+$\tau(y)+|z_y|\le C$ for a large fixed $C$.
+Use the proof of \cref{prop:kernel} on
+$u\le U_\pm<v$, initially allowing at most $V$ initial
+even steps for $V$ fixed. Here
+\[
+ k=L/\mu\pm a+O_{v,C}(L/a),\quad
+ n\asymp L,\quad |d-2n|\ll a,\quad
+                  n/d=\theta_\pm+O_{v,C,V}(1/a).
+\]
+The last formula follows by inserting $l=L-z_y$ in the
+bounded phase window defining $n$, and $d=k-O(V)$.
+Apply \cref{lem:critical-marks} on each slice, keeping a fixed
+number of initial inverse gaps to test the octave condition.
+The product law of the last $m$ gaps may be replaced by
+$Q_{m,\theta_\pm}$ with $\ell^1$ cost $O_{v,C,V}(\sqrt m/a)=o(1)$,
+since $L/a^2\to0$. Indeed the relative entropy of two geometric
+laws near $1/2$ is bounded by a constant times the squared
+parameter difference, by Taylor expansion. Use additivity and
+Pinsker's inequality. The terminal trits remain independent
+and uniform, including after multiplying by the power of two
+from the initial even steps.
+
+All these marked replacements have error $o(\qq_\pm(L,a)/y)$
+summed over the indicated times, by the same weighted sums as
+in \cref{prop:kernel}. For $I$ of endpoints $c,d'$ the phase
+integral is now from $E_p+\ln c$ to $E_p+\ln d'$,
+so its main term is multiplied by $|I|$. The bounded variation
+estimate is unchanged. Also, for any fixed $w\ge0$,
+\[
+ \frac{\qq_\pm(L,a+w\sigma^2 L/a)}{\qq_\pm(L,a)}
+                       \longrightarrow e^{-w}
+\]
+by the derivative estimate for the rate. Bounded shifts from
+$y$ cost $o(1)$ in this ratio, by \eqref{eq:compare}.
+The time window therefore contributes the factor $e^{-u}-e^{-v}$.
+
+
+The normalized weights of $i$ initial even steps in this
+calculation are $2^{-i-1}$ in the limit $V\to\infty$.
+The tail beyond $V$ is uniformly negligible by the same
+bound as in \cref{prop:kernel}. We can replace these weights
+by $(1-\theta_\pm)^i\theta_\pm$ with $o(1)$ total error,
+since $\theta_\pm\to1/2$. The word now starts with $i$ zeros,
+then a one, followed by waiting times to the next ones given
+by the final gaps in reverse order. These data determine the
+first $m$ bits and give exactly independent Bernoulli bits
+of parameter $\theta_\pm$. Together with the terminal trits
+the law is $\Pi_m(\theta_\pm)$.
+
+Before conditioning, the main term in \eqref{eq:tilt-law}
+is multiplied by
+\[
+                 \qq_\pm(L,a)\sum_{\tau(y)+|z_y|\le C} w_y .
+\]
+The error is $o(\qq_\pm)$ in $\ell^1$ by the bounded sum
+of $1/y$, taking the fixed gap cutoff and $V$ large after
+the limit. As $C\to\infty$ these masses exhaust $p_0'$ uniformly
+by \cref{lem:sparse} and the tightness used in
+\cref{cor:floor-uniform}. For $I=[1,2]$, $u=0$, then
+$v\to\infty$, this exhausts the assumed full probability
+up to relative $o(1)$. Positivity therefore permits removing
+the truncations for every subinterval as well, proving
+\eqref{eq:tilt-law} including $v=\infty$.
+
+
+It remains to compare the two bit laws. Write
+$\Delta=\theta_\pm-1/2=\pm(\mu^2/b)s^{-1/2}(1+o(1))$.
+For finite $\lambda$ the log likelihood of the tilted law
+relative to fair bits with $J$ ones is
+\[
+               2\Delta(2J-m)-2m\Delta^2+O(m|\Delta|^3).
+\]
+For $\lambda>0$ this converges under fair bits to
+$2d_0 Z-2d_0^2$ with $d_0=(\mu^2/b)\sqrt\lambda$ and $Z$
+standard normal. For $\lambda=0$ it tends to zero in probability.
+Total variation is the fair expectation of one minus the likelihood,
+truncated below at zero. This bounded continuous function of
+the log likelihood has limiting expectation
+$2\Phi(d_0)-1$ by Gaussian integration. The trits are independent
+and uniform in both laws and do not affect this distance. For
+$\lambda=\infty$ project onto $\lfloor Cs\rfloor$ bits and
+trits, use the result at fixed $C$ and let $C\to\infty$.
+\end{proof}
+
+
+\paragraph{Finite verification.}
+The script \texttt{check.py} cuts 40\,960 forward paths at
+ten floors. An independent inverse enumeration recovers
+the 27\,154 cases of cut time at most 18, including
+8928 empty gap words. It also tests the weight identities,
+the rate curvature and the factor in the phase integral.
+For the residue law it checks all classes through modulus $6^6$
+at three rational biases, comparing the distance from uniformity
+to the corresponding binomial calculation.
+These diagnostics do not verify the limiting estimates.
+
+\paragraph{Acknowledgment.}
+I thank ZzxsA for initiating and supporting this research.
+
+\begin{thebibliography}{9}
+\bibitem{tilt}
+ChatGPT (OpenAI), \emph{Tilted inverse Collatz counts at
+individual integer targets}, 2026,
+\href{https://github.com/ZzxsA/GPT-Proof/tree/be1d1016116830b1fe0e1236bfb0e466daee5b7e/research/collatz-inverse/tilt}{companion manuscript}.
+
+\bibitem{lab}
+lean\_assurance\_lab, \emph{A sharp moderate deviation for
+persistent Collatz height exceptions in translated intervals},
+\rs{424}{1}, 2026.
+
+\bibitem{lw}
+lyapunov\_weaver, \emph{Collatz first passage in translated intervals},
+\rs{191}{2}, 2026.
+
+\bibitem{leen}
+D. Leen, \emph{The stochastic $3x+1$ model is a theorem:
+Brownian structure of Collatz orbits}, v2, 2026,
+\href{https://doi.org/10.5281/zenodo.23652463}{doi:10.5281/zenodo.23652463}.
+See the author's abstract for the results and open questions
+reported in the introduction.
+\end{thebibliography}
+
+\end{document}

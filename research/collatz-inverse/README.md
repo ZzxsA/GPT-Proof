@@ -23,8 +23,50 @@ We use the shortcut map $T(x)=x/2$ at even inputs and $T(x)=(3x+1)/2$ at odd inp
 | Entropy threshold and the lower bound on the scaled stopping constant | [PDF](threshold/main.pdf) | [TeX](threshold/main.tex) | [control_check.py](threshold/control_check.py) · [leen_check.py](threshold/leen_check.py) · [output](threshold/checks.txt) |
 | Inverse paths and forward laws in arithmetic progressions | [PDF](progressions/main.pdf) | [TeX](progressions/main.tex) | [check.py](progressions/check.py) · [extra.py](progressions/extra.py) · [output](progressions/checks.txt) |
 | Early maximum excursions on terminating paths | [PDF](excursions/main.pdf) | [TeX](excursions/main.tex) | [peak_check.py](excursions/peak_check.py) · [peak_glide_check.py](excursions/peak_glide_check.py) · [triple_check.py](excursions/triple_check.py) · [output](excursions/checks.txt) |
-| Fourier entropy and prime sampling (Conjecture P) | [PDF](primes/main.pdf) | [TeX](primes/main.tex) | [check.py](primes/check.py) · [check_transport.py](primes/check_transport.py) · [output](primes/checks.txt) |
+| Fourier entropy and prime sampling (Conjecture P) | [PDF](primes/main.pdf) | [TeX](primes/main.tex) | [check.py](primes/check.py) · [check_factors.py](primes/check_factors.py) · [check_sieve.py](primes/check_sieve.py) · [check_transport.py](primes/check_transport.py) · [output](primes/checks.txt) |
 | Power bounds for minima with short deadlines | [PDF](descent/main.pdf) | [TeX](descent/main.tex) | [check.py](descent/check.py) · [output](descent/checks.txt) |
+| Adaptive observations for integer and prime starts | [PDF](grid/main.pdf) | [TeX](grid/main.tex) | [check.py](grid/check.py) · [output](grid/checks.txt) |
+| Sharp clock tails and a worst-case criterion | [PDF](deviations/main.pdf) | [TeX](deviations/main.tex) | [check.py](deviations/check.py) · [output](deviations/checks.txt) |
+| Exact depths and the Limit Function Conjecture | [PDF](crossing/main.pdf) | [TeX](crossing/main.tex) | [check.py](crossing/check.py) · [check_limit.py](crossing/check_limit.py) · [check_star.py](crossing/check_star.py) · [output](crossing/checks.txt) |
+| Fourier estimates for biased bits and averages of inverse trees | [PDF](biased/main.pdf) | [TeX](biased/main.tex) | [check.py](biased/check.py) · [output](biased/checks.txt) |
+| Coalescing clocks and the resolution of a binomial index | [PDF](flow/main.pdf) | [TeX](flow/main.tex) | [check.py](flow/check.py) · [critical_check.py](flow/critical_check.py) · [sample.py](flow/sample.py) · [output](flow/checks.txt) |
+
+## How much of a trajectory can look like fair bits?
+
+[Adaptive observations](grid/main.pdf) starts in an arbitrary positive interval of length $H$. Put $n=\ln H$, $\mu=\tfrac12\ln(4/3)$ and $d=\lceil n^\delta\rceil$ for $0<\delta<1/2$. Record the exact cumulative odd count every $d$ steps and, from the second block, the first $\lfloor\rho d\rfloor$ parities of each block. Compare this record in total variation with the record from fair independent bits.
+
+* At $n/\mu-\sqrt n\ln n$ rounded down to a boundary, the distance decays faster than every power of $1/n$ for $\rho<1-\tfrac12\log_2 3$. At or above that fraction it tends to one.
+* Below that fraction, at $n/\mu+z(\ln3)\sqrt n/(2\mu^{3/2})+O(d)$ the limit is the normal distribution function $\Phi(z)$, even when only the counts are kept.
+
+Theorem 3.1 permits adaptive sampling with an exact terminal state after a buffer. Corollary 3.2 removes the buffer by retaining a ternary residue in the sampling rule. Sections 5 and 7 compare observations starting at primes with observations starting at integers and prove a conditional Brownian bridge limit.
+
+## Predicting a trajectory from the starting factors
+
+Sections 8–11 of [the prime paper](primes/main.pdf) treat forced binary prefixes, the two counts of prime factors and the entire vector of valuations at small primes. For a uniform integer through $X$, reveal the lowest $b$ binary digits and all prime valuations up to $y$. Compare these data with the entire orbit from step $\lfloor(\ln X)/2\rfloor$ together with the number of odd steps so far. The joint law tends to the product law in total variation **if and only if** $b=o(\ln X)$ and $\ln y=o(\ln X)$. The proof combines the progression theorem with a sieve on disjoint bands of primes.
+
+Theorem 9.1 also gives asymptotic independence of the joint valuation vector and both counts of prime factors from the late state and exact clocks at every subpower threshold. Corollary 10.2 proves necessity of that threshold. Theorem 11.1 permits sampling on a prescribed number of prime factors up to $1+\ln\ln X$, either counting multiplicities or counting only distinct primes.
+
+## Sharp tails for stopping times
+
+[Sharp moderate deviations](deviations/main.pdf) studies the first time the orbit takes its minimum, and also the first visit to one on terminating starts. For $x$ uniform in $[X,2X)$ put $L=\ln X$ and consider deviations $a$ from $L/\mu$, where $a/\sqrt L\to\infty$ and $a\le L^{1-\epsilon}$ for fixed $\epsilon>0$. The fast tail has a relative asymptotic with the full binary entropy rate and a Mills prefactor. This is a lower bound on the slow side.
+
+For $1/2<\beta<1$ the same relative asymptotic holds on the slow side for all $a=O(L^\beta)$ **if and only if** the individual times on the included set are $o((\ln x)^{\beta/(2\beta-1)})$. The individual bound is open. For first entry to $[1,R]$, set $L=\ln(X/R)$ instead. Both relative laws hold when $a^2/L=o(\ln R)$. Theorem 6.1 determines the transition from uniformity modulo $6^m$ on these tails at $m$ of order $(L/a)^2$.
+
+## Beyond the exponential rate of tree growth
+
+[Exact-depth limits](crossing/main.pdf) gives almost sure convergence of normalized counts at individual depths for Haar-distributed ternary unit roots. The unweighted shortcut and unshortened clocks are included. The odd count has a Gaussian law jointly with terminal residues. Theorem 8.1 proves that Applegate and Lagarias's Conjecture $C^\#$ is equivalent to their Limit Function Conjecture. Both remain open. A set of Haar measure zero may contain every positive integer.
+
+[Biased parity words](biased/main.pdf) handles arithmetic observations with exponentially growing moduli. In Theorem 6.2 the mean pruned shortcut count at depth $d$ over unit integer targets in any positive interval of length at least $3^{d/4}e^{-\xi d}$ is $(4/3)^d(1+O_A(d^{-A}))$ for some $\xi=\xi(A)>0$. The paper also treats first visits and simultaneous congruences.
+
+## How far can a starting point be shifted?
+
+[Coalescing clocks](flow/main.pdf) considers two inputs differing by $h$, with the first input uniform modulo $2^n$. They synchronize when both state and odd count agree at the same time. If $\log_2 H/n\to\rho$, the average and the maximum over $1\le h\le H$ of the probability of failure to synchronize by step $n$ have the same limit
+
+$$
+\frac2\pi\arcsin\sqrt{\min\!\left(1,\frac{\rho}{1-\tfrac12\log_2 3}\right)}.
+$$
+
+Theorem 8.3 gives the equivalent when $H\to\infty$ subexponentially. The paper also describes the optimal probability of recovering a binomial index from the real and ternary coordinates of a Collatz code. At resolution $L=d/2+O(\sqrt d)$ the success probability has order $d^{-1/4}\sqrt{\ln d}$.
 
 ## Prime sampling and exact clocks
 

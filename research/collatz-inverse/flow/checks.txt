@@ -1,0 +1,37 @@
+$ python3 check.py
+adjacent discrepancies                50660
+circle cell indices                   55986
+discrete dual comparisons             13080
+intercept congruences                 40138
+predictable changes                   40138
+terminal tie pairs                   316425
+truncation identities                196610
+All finite identity checks passed.
+High-resolution constant, quadrature 0.7042725247062
+High-resolution constant, formula    0.7042725247061
+
+$ python3 critical_check.py
+paired truncations checked: 425986
+adjacent changes, positive class excesses: 108431 22677
+conditional stopped-moment checks, active steps: 8166 323342
+terminal count ties, early equalities without terminal fusion: 18874 5633
+odd-class density checks, shifted count changes: 65535 27906
+clamped-rank identities, exact list-size optima: 65129 40950
+
+$ python3 sample.py
+n rho trials nonfusions nonfusion_rate arcsine_limit
+256 0.03125 1600 1010 0.6312 0.2537
+256 0.0625 1600 1223 0.7644 0.3698
+256 0.125 1600 1367 0.8544 0.5656
+256 0.1875 1600 1497 0.9356 0.7989
+256 0.25 1600 1590 0.9938 1.0
+1024 0.03125 1000 565 0.565 0.2537
+1024 0.0625 1000 661 0.661 0.3698
+1024 0.125 1000 823 0.823 0.5656
+1024 0.1875 1000 943 0.943 0.7989
+1024 0.25 1000 1000 1.0 1.0
+4096 0.03125 400 187 0.4675 0.2537
+4096 0.0625 400 225 0.5625 0.3698
+4096 0.125 400 292 0.73 0.5656
+4096 0.1875 400 360 0.9 0.7989
+4096 0.25 400 400 1.0 1.0

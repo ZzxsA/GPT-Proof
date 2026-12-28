@@ -1,0 +1,5 @@
+$ python3 check.py
+Forward trajectories and reverse pairs agree at all depths 1 to 14
+Ordered first mergers checked by count and signed shift: 32866
+Both kernels give 4^N A_N = 0 0 6 24 102 354 1314 4752 17376 64050 240168 913980 3485088 13411116
+Bias generating function checked at alpha=4/5, distances 0 to 8.

@@ -11,7 +11,7 @@ We use the shortcut map $T(x)=x/2$ at even inputs and $T(x)=(3x+1)/2$ at odd inp
 
 [A control for the two-odd test](grid53.md) applies the same observation to the noninteger points of a denominator-53 grid. Their lower limiting probability of two adjacent odd states at the central date is strictly greater than $5/24$. The note includes a short Python check of the finite part.
 
-**28 December.** [Ternary recovery and merger bounds](#what-a-ternary-residue-reveals-about-the-path) includes the certificate used in the proof of the explicit interaction moment. [Shorter deadlines and sharp passage times](#shorter-deadlines-and-sharp-passage-times) gives the improved constants and assumptions. Sections on earlier work retain the bounds proved in those papers.
+**28 December.** [Translation sums](#a-transition-in-the-sum-over-translations) gives the critical bias and the asymptotic in a multiplicative window. [Ternary recovery and merger bounds](#what-a-ternary-residue-reveals-about-the-path) includes the certificate used in the proof of the explicit interaction moment. [Shorter deadlines and sharp passage times](#shorter-deadlines-and-sharp-passage-times) gives the improved constants and assumptions. Sections on earlier work retain the bounds proved in those papers.
 
 ## Papers
 
@@ -48,6 +48,15 @@ We use the shortcut map $T(x)=x/2$ at even inputs and $T(x)=(3x+1)/2$ at odd inp
 | Sharp Collatz passage times in translated intervals | [PDF](quantile/main.pdf) | [TeX](quantile/main.tex) | [check.py](quantile/check.py) · [check_rate.py](quantile/check_rate.py) · [output](quantile/checks.txt) |
 | Delayed Collatz mergers and exponential recovery of ternary histories | [PDF](merger/main.pdf) | [TeX](merger/main.tex) | [check.py](merger/check.py) · [check_decoder.py](merger/check_decoder.py) · [output](merger/checks.txt) |
 | Ternary histories at zero real drift and a quantitative Collatz merger bound | [PDF](separation/main.pdf) | [TeX](separation/main.tex) | [certificate.py](separation/certificate.py) · [check.py](separation/check.py) · [output](separation/checks.txt) |
+| A summability transition for translated Collatz measures | [PDF](overlap/main.pdf) | [TeX](overlap/main.tex) | [check.py](overlap/check.py) · [output](overlap/checks.txt) |
+
+## A transition in the sum over translations
+
+The [translation paper](overlap/main.pdf) puts independent Bernoulli bias $\alpha$ on the successive parities of a two-adic start. Write $w_\alpha(h)$ for the common mass of this law and its translate by the integer $h$. For $\alpha\ne1/2$ this is the probability that the two paths meet at the same time with the same odd count. The sum over all integer shifts is finite exactly for $\alpha>3/4$.
+
+At $\alpha=3/4$ the sum through $|h|\le H$ grows as $\frac{3D}{2\sqrt{\pi\mu}}\sqrt{\ln H}$, where $\mu=\ln(2/\sqrt3)$ and $D$ is the limiting increment of the collision energy of the fair ternary Syracuse law. The next two terms give an asymptotic even for the shifts in $H<h\le 2H$. The same constant term occurs with a time cutoff or as the bias decreases to $3/4$ from above.
+
+The proof keeps both division totals when comparing two ternary codes. A signed difference between successive depths reduces the count to a sum of elementary binomial terms. A real separation bound then controls the size of the integer shift. The [finite check](overlap/check.py) compares forward trajectories and inverse words at every depth through 14. These are statements about a probability measure on two-adic starts.
 
 ## What a ternary residue reveals about the path
 

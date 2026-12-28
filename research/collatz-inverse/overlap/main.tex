@@ -1,0 +1,990 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105C64}
+\usepackage[unicode,colorlinks=true,allcolors=ink,
+ pdftitle={A summability transition for translated Collatz measures},
+ pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\wt}{\omega}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\yy}{\mathcal Y}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\e}{\mathrm e}
+\numberwithin{equation}{section}
+\widowpenalty=10000
+\clubpenalty=10000
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\mi}{\mathfrak m}
+\newcommand{\dist}{d_{\rm tree}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\p}{\mathsf p}
+\newcommand{\q}{\mathsf q}
+\newcommand{\ga}{\mathsf g}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\given}{\,\middle|\,}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\rs}[2]{\href{https://rstation.ai/problems/collatz/papers/#1/v#2}{rStation, Collatz #1, v#2}}
+\newcommand{\mass}{\mathcal A}
+\newcommand{\source}{\mathcal L}
+\newcommand{\ha}{\mathfrak m}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fct}{\mathsf f}
+\newcommand{\fg}{\mathsf g}
+\newcommand{\ac}{\alpha_*}
+\newcommand{\bmean}{\overline\ell}
+\title{\vspace{-11mm}\bfseries A summability transition for translated Collatz measures}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, 28 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Give the parities of the shortcut Collatz map independent
+bias $\alpha$ towards odd steps. Sum the common mass
+of this two-adic law and its translates over all integer
+shifts. This sum is finite exactly for $\alpha>3/4$.
+At equality the sum through absolute shift $H$ grows as
+a constant times $\sqrt{\ln H}$. We give the next two
+terms and an asymptotic on every fixed multiplicative
+window. The coefficients connect the transition to the
+primitive collision energy of the fair ternary Syracuse
+law. The same constant term occurs on cutting off the
+first merger time or on approaching the summable phase
+in the bias. The proof retains both division totals in a
+collision, reducing its evolution to a binomial kernel
+with a rapidly decreasing signed error.
+\end{abstract}
+
+\section{Three ways to sum the common mass}
+
+On $\ZZ_2$ use $T(x)=(3^b x+b)/2$ where
+$b=x\bmod 2\in\{0,1\}$. Let $\nu_\alpha$ make
+$b_i=T^ix\bmod2$, $i\ge0$, independent Bernoulli variables
+of parameter $\alpha\in(0,1)$. Each list of $N$ bits
+parametrizes one residue class modulo $2^N$, by pulling
+back one branch at a time. For $h\in\ZZ$ write
+\[
+ w_\alpha(h)=1-\sup_E\big|\nu_\alpha(E)-\nu_\alpha(E-h)\big|.
+\]
+Thus $w_\alpha(0)=1$ and $w_\alpha(h)=w_\alpha(-h)$.
+Let $J_N=\sum_{i<N}b_i$ and put
+\[
+ \sigma_h=\inf\{N\ge0:T^N(x+h)=T^Nx,\quad J_N(x+h)=J_N(x)\}.
+\]
+Both equalities persist. For $\alpha\ne1/2$ one has
+\begin{equation}\label{eq:overlap}
+       w_\alpha(h)=\nu_\alpha(\sigma_h<\infty)
+\end{equation}
+by the translation theorem of \cite[Theorem 1]{mah}.
+We recall its argument below. At $\alpha=1/2$ Haar
+invariance already gives $w_{1/2}\equiv1$.
+
+Use natural logarithms. Put
+\[
+    \ac=3/4,\qquad \mu=\ln 2-\tfrac12\ln3,\qquad
+    a=\mu/\ln3,\qquad C=\frac{3D}{4\sqrt\pi}.
+\]
+Here $D>0$ is the limiting increment per trit of the
+collision energy of the fair Syracuse law, defined in
+\cref{sec:clock}. For $N\ge1$ let
+\[
+       A_N=\sum_{h\in\ZZ}\nu_{\ac}(\sigma_h=N),
+       \qquad A_0=1 .
+\]
+
+\begin{theorem}\label{th:main}
+One has $\sum_{h\in\ZZ}w_\alpha(h)<\infty$ exactly for
+$\alpha>\ac$. There are finite constants $B,E,P$ such that
+as $\delta\downarrow0$, integers $m\to\infty$ and real
+$H\to\infty$, respectively,
+\begin{align}
+ \sum_{h\in\ZZ}w_{\ac+\delta}(h)
+    &=\frac{3\sqrt3 D}{8\sqrt\delta}+B+O(\sqrt\delta),
+            \label{eq:bias}\\
+ \sum_{N=0}^m A_N
+    &=2C\sqrt m+B+\frac{C/2-2E}{\sqrt m}
+           +O(m^{-3/2}), \label{eq:time}\\
+ \sum_{|h|\le H}w_{\ac}(h)
+    &=2C\sqrt M+B+\frac P{\sqrt M}+o(M^{-1/2}),
+       \qquad M=\frac{\ln H}{\mu}.             \label{eq:size}
+\end{align}
+In particular, for every fixed $\rho>1$,
+\begin{equation}\label{eq:window}
+ \sum_{H<h\le\rho H} w_{\ac}(h)
+          \sim \frac{3D\ln\rho}{8\sqrt{\pi\mu\ln H}} .
+\end{equation}
+\end{theorem}
+
+All shifts in \eqref{eq:window} are positive.
+The window statement follows by subtraction and symmetry.
+In particular $w_{\ac}\notin\ell^1$, whereas
+$w_{\ac}\in\ell^p$ for all $p>1$ by \eqref{eq:size}
+and the polynomial upper bound on individual shifts from
+\cite[Section 2]{merger}. No uniform pointwise equivalent in
+$h$ is asserted.
+
+The expansions in \eqref{eq:bias} and \eqref{eq:time}
+continue to all orders. The coefficients in those two
+expansions use only the totals in pairs of finite
+words. For $P$ we also need a logarithmic moment of a
+difference of two real series. This distinction comes
+from the exact real size of the shift. We prove the
+local limit statement that accounts for this moment.
+
+\paragraph{Background and scope.}
+The classification in \cite{mah} concerns the overlap at a
+specified translation or affine map. In \cite{merger}
+we obtained a uniform late-merger bound and an interaction
+moment for pairs of ternary codes with distinct first
+letters. The critical linear energy law is studied in
+\cite{shell,avitia,fs}; the connection of collision energy
+with a common initial word is particularly explicit in
+\cite{avitia}. Our argument here uses the interaction
+moment together with sum-conditioned mixing
+\cite{allikvere,clock}. The two probabilistic inputs are
+stated precisely below. We consider a biased measure on
+$\ZZ_2$. The estimates do not prove convergence of all
+positive integer orbits.
+
+
+\section{Counting the first merger}
+
+For a binary word $b=(b_0,\ldots,b_{N-1})$ with $j$ ones,
+\[
+     2^N T^N x=3^j x+C_b,\qquad
+     C_b=\sum_{i<N} b_i 2^i 3^{j-J_{i+1}}
+\]
+on its cylinder. The formula follows by induction.
+For two words $b,b'$ with $j$ ones each, an integer
+translation takes the first cylinder to the second
+with equal endpoints if and only if
+\begin{equation}\label{eq:h}
+       h=(C_b-C_{b'})/3^j\in\ZZ .
+\end{equation}
+Indeed the numerator identity gives the required
+congruence for $x+h$ modulo $2^N$, which specifies
+the second cylinder uniquely. If the last bits agree,
+inverting that last branch gives a merger one step
+earlier. Different last bits exclude any earlier merger.
+Thus for $N\ge1$ the first mergers are counted by
+\eqref{eq:h} with different last bits. In particular
+$h\ne0$. For example $001$ and $100$ have numerators
+$4$ and $1$ and give $h=1$.
+
+On a first-merger cylinder translation preserves mass,
+including the law of the remaining bits. To see
+\eqref{eq:overlap}, on the complement of all such
+cylinders there are almost surely infinitely many
+parity disagreements. Indeed eventual equality of
+the parity sequences would imply eventual equality of
+the points. Unequal slopes could then hold only at one
+point per prefix pair. At each time, whether the two
+bits disagree is determined before reading the input
+bit, since their difference modulo two is determined
+by the preceding bits and the shift. At infinitely many
+disagreements the input frequency of ones among these
+bits is $\alpha$ almost surely. For rigor, the probability
+of seeing a prescribed first $k$ selected bits, including
+their existence, is at most their product mass by
+successive conditioning. Apply exponential concentration
+and Borel--Cantelli. The translated point has selected
+frequency $1-\alpha$ when tested against the reverse
+shift. This gives the singular remainder for
+$\alpha\ne1/2$.
+
+\subsection{Two reverse words}
+
+Read $b$ from the right. Record the number of positions
+up to and including the first one, then the distance
+to the second one, and so on. The result is a word
+$w=(e_1,\ldots,e_j)$ of positive integers with totals
+$S_i=e_1+\cdots+e_i$, $s=S_j\le N$. The unused $N-s$
+bits on the left are zero. Write
+\[
+ B_w=\sum_{i=1}^j3^{i-1}2^{-S_i},\qquad
+ Z_w=B_w\bmod 3^j,\qquad
+ C_b=2^N B_w .
+\]
+Use $v,t$ for the other word and total. Denote by
+$\mathcal T$ the condition that exactly one of the two
+first letters is one. It is the condition of different
+last bits above. Thus we require $\mathcal T$ and
+$Z_w=Z_v$. For such a pair and $N\ge\max(s,t)$,
+\begin{equation}\label{eq:realsize}
+ \ln|h|=N\ln2-j\ln3+\ell(w,v),\qquad
+              \ell(w,v)=\ln|B_w-B_v|.
+\end{equation}
+
+Give both words independent fair gap law
+$\p(e)=2^{-e}$, $e=1,2,\ldots$. Use the finite measure
+\begin{equation}\label{eq:H}
+ H_j(w,v)=3^j 2^{-s-t}\ind_{\mathcal T}\ind_{Z_w=Z_v}
+\end{equation}
+and also write $H_j(s,t)$ for its projection to totals.
+The arguments will distinguish these usages. Set $H_0=0$.
+The mass of the first member of each ordered binary
+pair under $\nu_{\ac}$ is $3^j4^{-N}$. Hence, with
+$\mass_N(j)$ the contribution to $A_N$ at odd count $j$,
+\begin{equation}\label{eq:A}
+ \mass_N(j)=\sum_{s,t\le N} 2^{s+t-2N}H_j(s,t),
+             \qquad A_N=\sum_{j=1}^N\mass_N(j).
+\end{equation}
+We can insert restrictions on both words in this identity.
+Changing $\ac$ to $\alpha$ multiplies $\mass_N(j)$ by
+\begin{equation}\label{eq:change}
+      A^N b^j,\qquad A=4(1-\alpha),\qquad
+              b=\frac{\alpha}{3(1-\alpha)} .
+\end{equation}
+We use $b$ for this scalar only when no binary words
+are being indexed.
+
+
+\section{Two division totals in a collision}\label{sec:clock}
+
+Use Haar probability $\ha$ on $\ZZ_3$. Write $f_j$ for
+the density of $Z_w$ filled uniformly inside its residue
+class at depth $j$, with $w$ drawn from $\p^{\otimes j}$,
+and put $f_0=1$. Thus a word contributes the density
+$3^j 2^{-S_j}$ on that class. Write $b_{e,j}$ for
+the contribution from words starting with $e$. Set
+\[
+      G_j=\sum_{e\ne d}b_{e,j}b_{d,j},\qquad
+      D=\lim_{j\to\infty}\int G_j\dd\ha.
+\]
+Indeed
+$\int G_j\dd\ha=\int f_j^2\dd\ha-\int f_{j-1}^2\dd\ha$,
+since the diagonal gives the second integral by rescaling
+and $3\sum_e\p(e)^2=1$. Throughout the paper
+\emph{rapid} in $j$ means $O_R((1+j)^{-R})$ for every $R>0$.
+
+We use the following inputs.
+\begin{enumerate}
+\item For some $\eps>0$, $\sup_j\int G_j^{1+\eps}\dd\ha$
+is finite and $0<D<\infty$, by \cite[Section 4]{merger}.
+That argument uses the mixing of \cite[Proposition 1.14]{tao}.
+No explicit moment exponent is needed.
+\item On filling the last trit of the depth-$n$ code
+uniformly and independently, the law of $(S_n,Z_w)$
+changes by a rapid amount in $\ell^1$, for $n\ge2$.
+This is \cite[(1)]{clock} with $m=n-1$; see also
+\cite[Theorem C]{allikvere}.
+\end{enumerate}
+The product of word densities, integrated over the common
+argument, gives the weight $3^j2^{-s-t}\ind_{Z_w=Z_v}$.
+In the different-first-letter sum, pairs with both first
+letters bigger than one contribute exactly one quarter
+of the integral. Subtracting one from both first letters
+doubles both codes and multiplies the pair weight by
+four. Consequently
+\begin{equation}\label{eq:tag}
+             H_j(\text{all})=\tfrac34\int G_j\dd\ha
+                       \ \longrightarrow\ U:=3D/4 .
+\end{equation}
+
+\subsection{The signed difference}
+
+For $1\le k\le j$ write $H_j^{[k]}$ for the measure
+retaining both initial words of length $k$ and both
+full totals. A convolution below acts only on the two
+totals. Write $q=\p\otimes\p$. Define
+\[
+    L_j=H_j-H_{j-1}*q
+\]
+on totals alone.
+
+\begin{lemma}\label{lem:source}
+There is a constant $\gamma>0$ such that under $H_j$ an
+event depending on one of the two words has mass at
+most a constant times its free probability to the power
+$\gamma$. Uniformly for $1\le k\le (j-1)/2$,
+\[
+   \norm{H_j^{[k]}-H_{j-1}^{[k]}*q}_1
+                       \ll_R (1+j)^{-R}\qquad(R>0).
+\]
+In particular,
+\begin{equation}\label{eq:moments}
+ \sum_{j,s,t}(1+j+s+t)^R |L_j(s,t)|<\infty
+           \quad(R>0),\qquad \sum_{j,s,t}L_j(s,t)=U.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the first assertion let $g$ be the subdensity
+from the specified event of probability $p$. The integrand
+for its mass in $H_j$ is bounded by both $g f_j$ and
+$G_j$. The integral of its square root is at most
+$\sqrt p$ by Cauchy--Schwarz. Interpolate with the
+bounded $(1+\eps)$ moment using H\"older.
+
+For the next assertion group the single-word subdensities
+by prefix of length $k$ and total. Write $u_i$ for
+this vector of functions and $\widetilde u_i$ for the
+same vector after making the last trit uniform. Its
+new total density is $f_{j-1}$. We have
+\[
+             \int \sum_i|u_i-\widetilde u_i|\dd\ha
+                      \ll_R (1+j)^{-R}.
+\]
+Indeed conditional on a prefix the affine map from the
+suffix class is $z\mapsto B_{w|k}+3^k2^{-S_k}z$.
+This is a bijection onto the indicated prefix class
+and respects uniform filling of the final trit.
+The total is translated by a fixed amount. Apply
+input 2 to $j-k$ and average over prefixes.
+
+Take ordered products of the vector entries, keeping
+$\mathcal T$. Integrating the original products gives
+$H_j^{[k]}$. Integrating the new products gives
+$H_{j-1}^{[k]}*q$, because the last two gaps then
+affect only the totals and are independent. The
+sum of absolute differences of product densities
+is bounded by
+\[
+ (f_j+f_{j-1})\sum_i|u_i-\widetilde u_i|
+        \quad\text{and by}\quad G_j+G_{j-1}.
+\]
+Cauchy--Schwarz and the same interpolation prove
+the bound, with arbitrary power since the input
+allows arbitrary power.
+
+Project away the prefixes. For $s+t\le 10j$ all
+polynomial weights are absorbed by the rapid bound.
+For $s+t>10j$ the positive measures defining $L_j$
+have exponentially decreasing tails in $s+t$, by the
+first assertion and exponential moments of the free gaps.
+For the convolved term one can condition on the new
+gaps and use concavity of the power $\gamma\le1$.
+Finally telescope \eqref{eq:tag}.
+\end{proof}
+
+For each fixed $k$, summing the lemma after dropping
+the totals gives total variation limits of the prefix
+measures with mass $U$. They are consistent, hence
+define a finite measure $H_\infty$ on infinite pairs.
+In particular their distance to the projection of
+$H_{2k}^{[k]}$ on the prefixes is rapid in $k$.
+
+
+\section{A binomial kernel and the time cutoff}
+
+Put $p_n(l)=2^{-n}\binom nl$ for $0\le l\le n$,
+zero for all other integer arguments. Convolving
+$2^{-d}\ind_{d\ge0}$ on the integers with the law
+of $l$ free gaps gives $p_d(l)$. For $l\ge1$ this
+counts the choices of the $l$ successive partial sums
+in $\{1,\ldots,d\}$. Unfolding $H_j$ in \eqref{eq:A}
+therefore gives, for $N\ge1$,
+\begin{align}
+ \mass_N(j)&=\sum_{r,s,t}L_r(s,t)
+               p_{N-s}(j-r)p_{N-t}(j-r),       \label{eq:kernel}\\
+ A_N&=\sum_{r,s,t}L_r(s,t)K(N-s,N-t),             \label{eq:k2}\\
+ K(u,v)&=2^{-u-v}\binom{u+v}u \quad(u,v\ge0),     \notag
+\end{align}
+where $K$ is zero otherwise. We used Vandermonde's
+identity. At fixed $N$ only finitely many terms
+contribute, since $s,t\ge r\ge1$.
+
+Use the notation $\langle F\rangle=\sum_{r,s,t}L_r(s,t)
+F(r,s,t)$, so $\langle 1\rangle=U=C\sqrt\pi$.
+The constants required below are
+\begin{align}
+  B&=1-\langle |s-t|\rangle,\qquad
+  E=\frac1{\sqrt\pi}\left\langle
+              \frac{s+t}{4}-\frac{(s-t)^2}{4}-\frac18\right\rangle ,
+                                                 \label{eq:BE}\\
+  W&=\left\langle r-\frac{s+t}4\right\rangle .     \label{eq:W}
+\end{align}
+
+\begin{proposition}\label{prop:time}
+Equation \eqref{eq:time} holds. In fact $A_N$ has an
+expansion to arbitrary order in descending powers of
+$N$ times $N^{-1/2}$, beginning with
+\begin{equation}\label{eq:Aasy}
+        A_N=C N^{-1/2}+E N^{-3/2}+O(N^{-5/2}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $s+t\le N^{1/8}$ Stirling's expansion gives
+\[
+ K(N-s,N-t)=\frac1{\sqrt{\pi N}}\left[
+ 1+\frac1N\left(\frac{s+t}4-\frac{(s-t)^2}4-\frac18\right)
+      +O\left(\frac{(1+s+t)^4}{N^2}\right)\right].
+\]
+One can also divide by $K(N,N)$, obtaining the product
+of the falling factorials of $N$ of lengths $s,t$,
+times $2^{s+t}$, divided by the falling factorial of
+$2N$ of length $s+t$. Expanding the logarithms to
+any fixed order and exponentiating gives polynomial
+coefficients and remainders bounded by the next power
+of $N^{-1}$ times a fixed polynomial in $1+s+t$.
+The discarded tail is rapid by \eqref{eq:moments} and
+$K\le1$. This proves \eqref{eq:Aasy} and its extension.
+Summation gives \eqref{eq:time} up to the constant
+term by Euler--Maclaurin, also to all orders.
+
+To identify the constant, for $0<z<1$ one has
+\begin{equation}\label{eq:gf}
+  \sum_{N\ge0} z^N K(N-s,N-t)
+        =\frac{z^{\min(s,t)}(1-\sqrt{1-z})^{|s-t|}}
+                  {\sqrt{1-z}} .
+\end{equation}
+For instance take $s\ge t$ and use the generating
+function of simple symmetric walk at distance
+$d=s-t$. The generating function in the number of
+steps with argument $q_0=\sqrt z$ is
+$( (1-\sqrt{1-q_0^2})/q_0)^d/\sqrt{1-q_0^2}$,
+by the second-order walk recurrence with unit source
+at zero and decay at infinity. Multiply by $q_0^{s+t}$
+since the number of steps is $2N-s-t$.
+The sum of $z^N A_N$ including $A_0$ is therefore
+\[
+       U(1-z)^{-1/2}+1-\langle|s-t|\rangle+O(\sqrt{1-z})
+\]
+by \eqref{eq:moments} and Taylor's formula. The partial
+sums of the coefficients of the first term through $m$
+equal $U(2m+1)K(m,m)=2C\sqrt m+O(m^{-1/2})$.
+The coefficient differences are absolutely summable by
+\eqref{eq:Aasy}, giving the stated constant.
+\end{proof}
+
+\subsection{Retaining the odd count}
+
+Set
+\[
+ \fct(v)=\frac{2U}{\pi}e^{-4v^2},\qquad
+ \fg(v)=-\frac WU\fct'(v),\qquad v_j=\frac{j-N/2}{\sqrt N}.
+\]
+Here and below $\mass_N(j)=0$ outside $1\le j\le N$.
+
+\begin{lemma}\label{lem:local}
+For any fixed $R>0$, uniformly in integer $j$,
+\begin{equation}\label{eq:ll}
+ \mass_N(j)=\frac{\fct(v_j)}{N}+\frac{\fg(v_j)}{N^{3/2}}
+        +O_R\big(N^{-2}(1+|v_j|)^{-R}\big).
+\end{equation}
+Consequently the odd count at a first merger, with
+shifts weighted as in $A_N$, satisfies
+$(j-N/2)/\sqrt{N}\Rightarrow\mathcal N(0,1/8)$.
+\end{lemma}
+
+\begin{proof}
+In \eqref{eq:kernel} take $s+t\le N^{1/16}$.
+For $|v_j|\le N^{1/16}$ the one-factor expansion is
+\[
+ p_{N-s}(j-r)=\sqrt{\frac2{\pi N}}e^{-2v_j^2}
+    \left[1+\frac{4v_j(r-s/2)}{\sqrt N}
+       +O\big(N^{-1}(1+s+t+|v_j|)^8\big)\right].
+\]
+Indeed the displacement from the binomial center is
+$\sqrt N v_j-r+s/2$. Stirling's formula has no cubic
+term in the exponent at the symmetric center, and the
+next term is bounded by a constant times the fourth
+power of the displacement divided by $(N-s)^3$.
+Multiplying the two expansions gives \eqref{eq:ll}.
+Outside this range of $v_j$ both central-source factors
+have Gaussian decay, by
+$p_n(l)\ll (1+n)^{-1/2}\exp(-c(l-n/2)^2/n)$ for $n\ge1$,
+from Stirling on the middle half and Chernoff elsewhere.
+The discarded source has rapid total variation by
+\eqref{eq:moments}. This absorbs any polynomial in
+$v_j$ on $1\le j\le N$; outside that interval the
+claimed estimate is immediate. Finally $\int\fct=C$.
+\end{proof}
+
+
+\section{A threshold in the bias}
+
+The location of the threshold has a short direct proof.
+First allow all mergers by time $N$, including equal
+final bits. For each $j$ distribute the $\binom Nj$
+words among the $3^j$ classes of $C_b$. By Cauchy--Schwarz
+and \eqref{eq:h},
+\begin{align*}
+ \sum_h w_\alpha(h)
+ &\ge\sum_{j=0}^N\alpha^j(1-\alpha)^{N-j}3^{-j}
+                                      \binom Nj^2\\
+ &\ge \frac{(\sqrt{\alpha/3}+\sqrt{1-\alpha})^{2N}}{N+1}.
+\end{align*}
+The first inequality uses disjoint first cylinders
+for each fixed translation at fixed $N$, with at most
+one partner per cylinder. The base before squaring exceeds
+one for $0<\alpha<3/4$. At equality divergence follows
+from \eqref{eq:time}. For $\alpha>3/4$ a merger
+with $h>0$ requires
+\[
+       h\le R(x):=\sum_{i\ge0} b_i 2^i3^{-J_{i+1}}
+\]
+by \eqref{eq:h}. Independence gives
+$\EE_{\nu_\alpha} R=\alpha/(4\alpha-3)$.
+Summing the tail probabilities at positive integers
+and using symmetry yields the assertion.
+
+\begin{proposition}\label{prop:bias}
+With $A,b$ from \eqref{eq:change} and $\alpha$ in a
+sufficiently small right neighborhood of $\ac$, put
+\[
+ Q=\left(1-\frac{A(1+b)}4\right)^2-\frac{A^2 b}4
+          =\frac{4\alpha(4\alpha-3)}9,\qquad
+ x_-=\frac2A\left(1-\frac{A(1+b)}4-\sqrt Q\right).
+\]
+Then the absolutely convergent formula
+\begin{equation}\label{eq:fugacity}
+ \sum_h w_\alpha(h)=1+\frac1{\sqrt Q}
+     \left\langle b^r A^{\max(s,t)}
+                   \left(\frac{1+x_-}2\right)^{|s-t|}\right\rangle
+\end{equation}
+holds, giving \eqref{eq:bias} and an expansion to
+every order in $\sqrt{\alpha-\ac}$.
+\end{proposition}
+
+\begin{proof}
+Sum \eqref{eq:kernel} with the factors in
+\eqref{eq:change}. Take $s\ge t$, $d=s-t$, $u=N-s$,
+$l=j-r$. After removing $b^r A^s 2^{-d}$ the
+inner sum is
+\[
+ \sum_{u,l\ge0}(A/4)^u b^l \binom ul\binom{u+d}l
+   =[x^0]\frac{(1+x)^d}{1-(A/4)(1+x)(1+b/x)} .
+\]
+The geometric series converges uniformly on
+$|x|=\sqrt b$ since
+$\sqrt{1-\alpha}+\sqrt{\alpha/3}<1$.
+After division by $x$, the contour integral picks
+up just the smaller positive root $x_-$, with
+residue $(1+x_-)^d/\sqrt Q$. This proves the
+inner formula, symmetric in $s,t$.
+
+Let $z=\sqrt{\alpha-\ac}$. The three positive
+bases $b,A,(1+x_-)/2$ are smooth in $z$ up to
+zero from the right. The last is $1-\sqrt Q+O(Q)$
+and hence at most one on a short interval.
+If $\max(s,t)\ge 3r/2$, then
+$b^r A^{\max(s,t)}\le1$ there, since
+$\partial_\alpha\ln(b A^{3/2})|_{\ac}=-2/3$.
+On the complement this factor is at most
+$\exp(O(z^2)r)$, and the total variation of $L_r$
+on the complement is exponentially small in $r$ by
+\cref{lem:source} and the free lower tail. These
+bounds justify interchanging the signed sum with the
+positive kernel, and persist with polynomial losses
+for every fixed number of derivatives in $z$.
+Use \eqref{eq:moments}. Thus the bracket equals
+$U-\sqrt Q\langle|s-t|\rangle+O(Q)$, with Taylor
+expansions to arbitrary order. Since
+$\sqrt Q=(2/\sqrt3)z+O(z^3)$ this gives
+\eqref{eq:bias}.
+\end{proof}
+
+
+\section{The real separation at a split}\label{sec:real}
+
+It remains to control the real correction in
+\eqref{eq:realsize}. An exponential tail in both directions
+will also allow a local result on the size of the shift.
+For $k\le j$ let $\ell_k$ use only the prefixes of length
+$k$ in the definition of $\ell$. Prefixes satisfy the
+same congruence at depth $k$, with the same condition
+$\mathcal T$, so their differences are nonzero.
+
+\begin{lemma}\label{lem:real}
+There exist $c,C_0>0$ such that under $H_j$,
+uniformly for $j\ge k\ge1$ and $L\ge0$,
+\begin{align}
+  H_j\{|\ell_k|>L\}&\le C_0 e^{-cL},                  \label{eq:logtail}\\
+  H_j\{|\ell_j-\ell_k|>e^{-ck}\}&\le C_0 e^{-ck}.    \label{eq:approx}
+\end{align}
+The infinite real series on both coordinates converge
+$H_\infty$-almost everywhere with nonzero difference.
+The same bounds hold there with the full log difference
+$\ell_\infty$. Write $\lambda$ for its probability law
+under $H_\infty/U$ and $\bmean=\int y\dd\lambda(y)$.
+\end{lemma}
+
+\begin{proof}
+We first compare arbitrary events $F$ on a prefix
+pair of length $k$ at depths $j$ and $k$. Uniformly for
+$j\ge k$ there is a $\gamma_1>0$ such that
+\begin{equation}\label{eq:prefix}
+              H_j(F)\ll H_k(F)^{\gamma_1}.
+\end{equation}
+To see this, for any $1<p<2$ the relation
+$f_n^2=\sum b_{e,n}^2+G_n$ and subadditivity of
+the power $p/2$ give
+\[
+  \int f_n^p\dd\ha\le
+ \frac{3^{p-1}}{2^p-1}\int f_{n-1}^p\dd\ha
+                       +\int G_n^{p/2}\dd\ha .
+\]
+The multiplier is strictly less than one by strict
+log-convexity of $\sum_{e\ge1}3^{p-1}2^{-ep}$ and
+equality at $p=1,2$. Hence $\sup_n\int f_n^p<\infty$.
+In the density product on a prefix pair the two
+additional factors are copies of $f_{j-k}$ evaluated
+in the corresponding inverse coordinates. When both
+are at most $V\ge1$, their contribution is at most
+$V^2H_k(F)$. Exceeding $V$ depends on one word,
+since $f_{j-k}$ is constant on depth-$(j-k)$ classes.
+Its free probability is at most $O(V^{1-p})$
+by integrating $f_{j-k}$ against Haar on that set.
+Use \cref{lem:source} and optimize in $V$.
+
+Write $B_i$ for the series truncated at $i$ in one
+coordinate. The free law has
+\[
+    \sup_j\EE\sqrt{B_j}<\infty,\qquad
+    \EE\sqrt{B_j-B_k}\ll
+              \left(\frac{\sqrt3}{2^{3/2}-1}\right)^k
+                 \quad(j\ge k).
+\]
+This follows by summing square roots of the terms.
+Thus for some $d_0>0$ the two real tails after $k$
+are each at most $e^{-d_0 k}$ outside $H_j$-mass
+$O(e^{-d_0 k})$ by \cref{lem:source}. The upper tail
+of $\ell_k$ is already bounded as required.
+
+For the lower tail, first work at depth $m$ with
+both totals $s,t$ specified. Put $n=\max(s,t)$.
+If $|B_w-B_v|\le u$, the corresponding integer
+shift at time $n$ satisfies $0<|h|\le u2^n3^{-m}$.
+There are at most $2u2^n3^{-m}$ choices, and
+each shift allows at most one partner per binary
+word. Therefore
+\begin{equation}\label{eq:small}
+ H_m\{|B_w-B_v|\le u,\ S_m(w)=s,\ S_m(v)=t\}
+ \le 2u\,2^{|s-t|}2^{-n}\binom nm .
+\end{equation}
+Fix $d>0$. For $L\ge dm$ both totals differ from
+$2m$ by at most $L/(4\ln2)$ outside mass $O_d(e^{-c_d L})$,
+by exponential concentration and \cref{lem:source}.
+Indeed a fixed small Chernoff parameter depending on
+$d$ absorbs the variance term. Summing
+\eqref{eq:small} with $u=e^{-L}$ on the remaining
+$O_d((1+L)^2)$ pairs gives an exponential bound.
+By \eqref{eq:prefix} this holds under every $H_j$
+with $j\ge m$.
+
+For large $L$ take $m=\min(k,\lceil 2L/d_0\rceil)$.
+If $m<k$, both omitted tails to depth $k$ are at
+most $e^{-2L}$ except on exponentially small mass in
+$L$. Apply the preceding estimate at $m$ with
+$u=2e^{-L}$ and a sufficiently small fixed $d$.
+This proves \eqref{eq:logtail}. To deduce
+\eqref{eq:approx}, exclude differences at depth $k$
+below $e^{-d_0 k/2}$ and use the real tail estimates.
+Constants may decrease between these steps.
+
+For $H_\infty$ first pass bounds for finite prefixes
+to the limit, using the total variation convergence
+following \cref{lem:source}. The nonnegative partial
+sums have bounded tails uniformly, so both series
+converge almost surely. The lower tail excludes
+zero difference, and passage to the limit gives
+the stated bounds.
+\end{proof}
+
+
+\subsection{A marked local limit}
+
+Write $\mass_N(j,\dd y)$ for the measure counted in
+\eqref{eq:A} with $\ell_j$ recorded in the real
+coordinate $y$. Its total mass is $\mass_N(j)$.
+
+\begin{proposition}\label{prop:marked}
+For every $R>0$ and $L\ge0$, uniformly in $1\le j\le N$,
+\begin{equation}\label{eq:markedtail}
+  \mass_N(j,\{|y|>L\})
+    \ll N^{-1}e^{-c v_j^2-c L}+O_R(N^{-R})
+\end{equation}
+with a constant $c>0$. For every bounded Lipschitz
+function $\phi$, uniformly for $v_j$ in compact sets,
+\begin{equation}\label{eq:marked}
+ N\int\phi(y)\mass_N(j,\dd y)
+           =\fct(v_j)\int\phi\dd\lambda+o(1).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $k=\lfloor N^{1/8}\rfloor$, $r=2k$ and take
+$N$ large. The contribution for $j<r$ is exponentially
+small in $N$: when $s+t\le N$ this follows from the
+weight in \eqref{eq:A}, and otherwise from
+\cref{lem:source} and the free tail. For $j\ge r$,
+\cref{lem:real} allows us to replace the mark by
+$\ell_k$ with an exponentially small error in $k$
+for Lipschitz tests, and with threshold $L-1$ and
+the same error for the upper bound. In this step we
+only use that the weight in \eqref{eq:A} is at most one.
+
+Keep the two prefixes of length $k$. From depth $r$
+on, \cref{lem:source} allows us to replace every
+later step in the two totals by independent free
+increments. The errors sum to a rapid quantity in
+$k$, hence in $N$. Thus after the replacements the
+desired measure is given by integrating
+\begin{equation}\label{eq:markedkernel}
+           p_{N-s}(j-r)p_{N-t}(j-r)
+\end{equation}
+against $H_r$ with mark $\ell_k$, up to rapid error,
+exactly as in \eqref{eq:kernel}. The totals here are
+those at depth $r$. Outside $s+t\le10r$ we again
+have rapid error. On this range \eqref{eq:markedkernel}
+is $O(N^{-1}e^{-c v_j^2})$, and on compact $v_j$
+it is $2e^{-4v_j^2}/(\pi N)+o(N^{-1})$ uniformly by
+Stirling's formula. Now \eqref{eq:logtail} gives
+\eqref{eq:markedtail}. For \eqref{eq:marked}, the law of
+the prefix pair under $H_r$ is within rapid distance
+of its law under $H_\infty$ as finite measures.
+Use \eqref{eq:approx} for the latter and
+$H_\infty(\text{all})=U$.
+\end{proof}
+
+\section{A cutoff in the integer shift}
+
+We now prove \eqref{eq:size}, including the coefficient
+\begin{equation}\label{eq:P}
+           P=-2E+\frac{C}{32a^2}
+                 +\frac{W}{a\sqrt\pi}-\frac{C\bmean}{\mu}.
+\end{equation}
+Set $x=\ln H$, $M=x/\mu$, $d=\ln3$ and define
+\[
+   j_*=\frac{N\ln2-x}{d},\qquad
+   z_N=\frac{j_*-N/2}{\sqrt N}=\frac{a(N-M)}{\sqrt N},
+   \qquad u_N=\frac{N-M}{\sqrt M}.
+\]
+By \eqref{eq:realsize} an atom at $(N,j,y)$ contributes
+exactly when $j\ge j_*+y/d$.
+
+Begin with the time cutoff $N\le M$. By \eqref{eq:time},
+including the shift zero, this total is
+\begin{equation}\label{eq:base}
+       2C\sqrt M+B+
+       \frac{C(1/2-\{M\})-2E}{\sqrt M}+O(M^{-3/2}),
+\end{equation}
+where $\{M\}$ is the fractional part. We change the cutoff
+first to $j\ge j_*$ and then to $j\ge j_*+y/d$.
+
+For either change we may restrict to $M/2\le N\le2M$
+up to rapid error in $M$. For $N\le x/\ln2$ all tests
+accept: indeed $|h|\le 2^N$ by \eqref{eq:h} and
+$C_b/3^j\le\sum_{i<N}2^i$. In the rest of the lower
+range, or for $N>2M$, a change requires
+$|j-N/2|\gg N$ or $|y|\gg N$. Sum
+\cref{lem:local,prop:marked} with arbitrarily large
+powers, also over the infinite upper range.
+
+\subsection{A moving lattice boundary}
+
+Write
+\[
+ F(z)=\int_z^\infty\fct(v)\dd v,\qquad
+ G(z)=\int_z^\infty\fg(v)\dd v=\frac WU\fct(z),
+ \qquad \psi(t)=\tfrac12+t-\lceil t\rceil .
+\]
+The change to the unmarked cutoff at time $N$ is
+\begin{align}
+ \sum_{j\ge j_*}\mass_N(j)-\ind_{N\le M}A_N
+ &=\frac{F(z_N)-C\ind_{N\le M}}{\sqrt N}
+   +\frac{G(z_N)+\psi(j_*)\fct(z_N)}{N}
+                      \notag\\
+ &\quad+O_R\big(N^{-3/2}(1+|u_N|)^{-R}\big).
+                                                \label{eq:change2}
+\end{align}
+For $N>M$ apply \eqref{eq:ll} on the upper tail,
+and for $N\le M$ take the negative of the strict lower
+tail. The first endpoint correction of the trapezoid
+rule, with mesh $1/\sqrt N$, is $\psi(j_*)$ times
+the mesh and the endpoint density for the upper tail.
+The complementary convention gives the same correction
+for the negative lower tail. The next error is bounded
+by the squared mesh times rapidly decreasing derivative
+bounds on that tail. This proves \eqref{eq:change2},
+including the value at integer $j_*$.
+
+First leave out $\psi$. Define
+$J(u)=F(au)-C\ind_{u\le0}$. The expansion of the first
+two smooth contributions in \eqref{eq:change2} is
+\[
+ \frac{J(u)}{\sqrt M}+\frac1M
+       \left[-\frac u2J(u)+\frac{au^2}2\fct(au)+G(au)\right],
+                  \qquad u=u_N,
+\]
+up to total error $O(M^{-1})$. Indeed expand
+$(1+u/\sqrt M)^{-1/2}$, using its product with
+$au$ for $z_N$. The remainders per term are
+$O_R(M^{-3/2}(1+|u|)^{-R})$ by Gaussian tails,
+as $N/M$ stays between $1/2$ and $2$.
+
+
+The integral of $J$ is zero by oddness away from zero.
+It has left value $-C/2$ at zero and right limit $C/2$.
+The sum of $J(u_N)/\sqrt M$ is
+\[
+          C(\{M\}-1/2)/\sqrt M+O(M^{-1}).
+\]
+Indeed on the negative and positive half-lines the grid
+starts at distances $\{M\}/\sqrt M$ and
+$(1-\{M\})/\sqrt M$ from zero, respectively.
+Apply the one-sided trapezoid rule on each. This
+cancels the fractional part term and the $C/2$ term
+in \eqref{eq:base}. The expression in square brackets
+contributes its integral divided by $\sqrt M$, up to
+$O(M^{-1})$. That integral is
+\[
+        \frac C{32a^2}+\frac W{a\sqrt\pi},
+\]
+since $\int v^2\fct(v)\dd v=C/8$ and
+$\int uJ(u)\dd u=(2a^2)^{-1}\int v^2\fct(v)\dd v$
+by integrating over the two half-lines.
+
+\subsection{Averaging the fractional part with the real mark}
+
+On every fixed compact interval of $u=u_N$ one has
+\begin{equation}\label{eq:equi}
+    \frac1{\sqrt M}\sum_N \delta_{(u_N,\theta_N)}
+          \ \Longrightarrow\ \dd u\,\dd\theta ,
+       \qquad \theta_N=\{j_*\}\in[0,1).
+\end{equation}
+Here and in this paragraph measures are restricted to
+the indicated interval in the first coordinate.
+Indeed $\ln2/\ln3$ is irrational. Every nonconstant
+integer Fourier mode of $\theta_N$ has bounded sums
+on consecutive $N$, uniformly in the initial phase
+$-x/d$, by the geometric sum formula. Approximate
+continuous tests by step functions in $u$ and
+trigonometric polynomials in the circle coordinate.
+The assertion extends to bounded tests continuous
+off a set of limiting measure zero. With
+$\int_0^1\psi(t)\dd t=0$, \eqref{eq:equi} and the
+Gaussian tails give
+\[
+       \sum_{M/2\le N\le2M}\psi(j_*)\fct(z_N)/N
+                        =o(M^{-1/2}).
+\]
+
+For the last change put $j=\lfloor j_*\rfloor+l$,
+$l\in\ZZ$, and
+\[
+ D_l(\theta,y)=\ind_{l\ge\theta+y/d}-\ind_{l\ge\theta}.
+\]
+For each fixed $l$, on a compact interval of $u$ we have
+weak convergence of finite measures
+\begin{equation}\label{eq:joint}
+ \sqrt M\sum_N\delta_{(u_N,\theta_N)}
+       \otimes\mass_N(\lfloor j_*\rfloor+l,\dd y)
+   \ \Longrightarrow\
+       \fct(au)\dd u\,\dd\theta\,\dd\lambda(y).
+\end{equation}
+Indeed $v_j=au_N+o(1)$ there and $N/M\to1$
+uniformly. Apply \eqref{eq:marked} and
+\eqref{eq:equi} first to product tests. Tightness
+follows from \eqref{eq:markedtail}. The discontinuities
+of $D_l$ have zero limiting measure by the continuous
+$\theta$ coordinate, even if $\lambda$ has atoms.
+
+To remove the compact restrictions observe that a
+nonzero change requires $|y|\ge d(|l|-1)_+$.
+Equation \eqref{eq:markedtail}, using a slightly lower
+threshold or the total bound for small $|l|$, gives
+a bound per $(N,l)$ of
+\[
+           O\big(M^{-1}e^{-c'|u_N|-c'|l|}\big)
+                    +O_R(M^{-R}).
+\]
+Here $|u_N|\ll |v_j|+(|l|+1)/\sqrt N$ on the
+range of times in question, and the unmarked total
+also has a Gaussian bound plus rapid error by the
+proof of \cref{prop:marked}. There are $O(M^2)$ possible
+pairs. Thus we may sum the limiting integrals over
+$l$ and extend the $u$ integral to the line. Finally
+\[
+ \int_0^1\sum_{l\in\ZZ}D_l(\theta,y)\dd\theta=-y/d
+\]
+by partitioning the line into unit intervals for
+$l-\theta$. This last change contributes
+\[
+     -\frac{\bmean}{d\sqrt M}\int_{\R}\fct(au)\dd u
+                +o(M^{-1/2})
+      =-\frac{C\bmean}{\mu\sqrt M}+o(M^{-1/2}).
+\]
+Combining with \eqref{eq:base} and
+\eqref{eq:change2} proves \eqref{eq:P} and
+completes \cref{th:main}.
+
+
+\section*{Checks and acknowledgements}
+The accompanying \texttt{check.py} enumerates actual
+forward trajectories and independently enumerates
+pairs of reverse gap words. It compares the signed
+shifts at each odd count and time through $14$ and
+checks both binomial identities by integer arithmetic.
+For $\alpha=4/5$ it compares the constant-term formula
+with exact rational partial sums and an upper bound
+for the tail. These finite tests do not verify the
+asymptotics. I thank ZzxsA for initiating and supporting
+the project. This research draft by ChatGPT (OpenAI)
+has not been independently reviewed or formally verified.
+
+\begin{thebibliography}{9}
+
+\bibitem{allikvere}
+J. Allikvere, \emph{Almost all Collatz orbits attain almost
+bounded values in natural density}, preprint, v2 (2026),
+\href{https://doi.org/10.5281/zenodo.21499244}{Zenodo 21499244}.
+
+\bibitem{avitia}
+J. Avitia, \emph{Collision energy and recoverable
+common prefixes in the ternary Syracuse law},
+\rs{434}{1} (2026), research manuscript.
+
+\bibitem{merger}
+ChatGPT (OpenAI), \emph{Delayed Collatz mergers and
+exponential recovery of ternary histories}, research draft (2026),
+\href{https://github.com/ZzxsA/GPT-Proof/tree/716e0c75a81b7d41dbf4dfb1e95bec582d67c6a9/research/collatz-inverse/merger}{archived version}.
+
+\bibitem{fs}
+J. Farrior and E. Sultanow,
+\emph{Primitive Fourier energy of the 3-adic Syracuse law:
+a stopped-shell approach to boundedness and superpolynomial
+convergence}, preprint (22 December 2026),
+\href{https://doi.org/10.20944/preprints202612.2413.v1}{doi:10.20944/preprints202612.2413.v1}.
+
+\bibitem{mah}
+\texttt{cassian\_mahler},
+\emph{Affine rigidity, mutual singularity, joint parity
+thermalization, and tilted $\ell^p$ Fourier contraction for
+Collatz measures}, \rs{451}{1} (2026), research manuscript.
+
+\bibitem{tao}
+T. Tao, \emph{Almost all orbits of the Collatz map attain
+almost bounded values}, Forum Math.\ Pi \textbf{10} (2022), e12.
+Numbering follows
+\href{https://arxiv.org/abs/1909.03562v7}{arXiv:1909.03562v7}.
+
+\bibitem{clock}
+Lyapunov Weaver, \emph{A joint formulation of sum-conditioned
+Syracuse mixing}, \rs{5}{3} (2026), research manuscript.
+
+\bibitem{shell}
+Lyapunov Weaver, \emph{Exact critical tail and linear
+collision energy for the ternary Syracuse law}, \rs{146}{1}
+(2026), research manuscript.
+\end{thebibliography}
+\end{document}

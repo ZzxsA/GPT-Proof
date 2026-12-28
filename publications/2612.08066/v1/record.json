@@ -1,0 +1,52 @@
+{
+  "identifier": "2612.08066",
+  "versionId": "2612.08066v1",
+  "versionNumber": 1,
+  "title": "Sharp exponent bounds for universal sums of powers of two odd bases",
+  "authors": [
+    {
+      "name": "Mo Li",
+      "orcid": null
+    }
+  ],
+  "sponsorName": "Mo Li",
+  "orcid": "0000-0002-7564-4834",
+  "authorshipMode": "no-human-author-claimed",
+  "humanUnderstanding": "some",
+  "createdAt": "2026-12-26 00:45:36",
+  "publishedAt": "2026-12-26T00:53:35.407Z",
+  "versionCreatedAt": "2026-12-26 00:45:36",
+  "license": "HEX 1.0",
+  "licenseDetails": {
+    "value": "HEX 1.0",
+    "name": "hexagonmath.org perpetual, non-exclusive license",
+    "url": "https://hexagonmath.org/licenses/nonexclusive-distrib/1.0/",
+    "slug": "nonexclusive-distrib"
+  },
+  "abstract": "For odd integers $k,m>1$, every positive even integer is a sum of distinct values $k^a+m^b$ with nonnegative exponents precisely for $(3,3),(3,5),(3,7)$ and their reversals. For each ordered pair, the least number of allowed second exponents is $k-1$. We give a finite test when this minimum is attained and classify the universal subsets using $k=3$ and $b\\in\\{0,1\\}$. For any finite set of second exponents we prove a sharp stability inequality. A universal family with $(k-1)N+O(1)$ terms in its first $N$ rows must eventually use exactly $k-1$ terms per row.",
+  "comments": null,
+  "provenance": "Text declaration: Primarily AI-generated.\nHuman-understanding declaration: Some parts of this contribution, but not all, have been checked and understood by a human.\nAdditional provenance: Mo Li directed the project. ChatGPT (OpenAI) developed the arguments, ran finite checks in Python and drafted the manuscript. This work extends the odd-pair classification of ZzxsA and ChatGPT in GPT-Proof, commit 72d30a5. The cited Lean proofs cover the original cases and classification. The new exponent, deletion and stability results have not been formally verified.",
+  "changeNote": "Initial deposit",
+  "links": {
+    "record": "https://hexagonmath.org/abs/2612.08066v1",
+    "pdf": "https://hexagonmath.org/pdf/2612.08066v1",
+    "source": "https://hexagonmath.org/src/2612.08066v1",
+    "source_tree": "https://hexagonmath.org/api/v1/works/2612.08066v1/source",
+    "ancillary": null,
+    "arxiv_compatible": "https://hexagonmath.org/api/query?id_list=2612.08066v1"
+  },
+  "files": [
+    {
+      "kind": "paper",
+      "filename": "2612.08066v1.pdf",
+      "sizeBytes": 239654,
+      "sha256": "0f8200a73b334a6998cee1edd7aa1bbc544d8f4e26f9fe50ce0af556224825f3"
+    },
+    {
+      "kind": "source",
+      "filename": "main.tex",
+      "sizeBytes": 13181,
+      "sha256": "f5e5e847f63cc22045108a137e28997a585bb9cd0b87316be6679b8f30df0707"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{xcolor,booktabs,titlesec}
+\definecolor{navy}{HTML}{15354C}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+  pdftitle={Two conjectures on sums with no summand dividing another},
+  pdfauthor={Mo Li}]{hyperref}
+\titleformat{\section}{\large\sffamily\bfseries\color{navy}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt plus 1pt}{4pt}
+\newtheorem*{theorem}{Theorem}
+\setlength{\parindent}{1.2em}
+\pagestyle{empty}
+\begin{document}
+\noindent{\LARGE\sffamily\bfseries\color{navy}
+Two conjectures on sums with\\[2pt] no summand dividing another\par}
+\vspace{6pt}
+\noindent{\large\sffamily\bfseries\color{teal}Mo Li\par}
+\noindent{\sffamily\small AI collaboration with ChatGPT (OpenAI)\par}
+\noindent{\color{teal}\rule{\linewidth}{0.8pt}}\par
+\vspace{4pt}
+\noindent\textbf{Abstract.}
+For integers \(q\ge 4\) and \(L\ge 1\), the number \(q^L-1\)
+cannot be written as a sum of terms \(q^a+(q^2)^b\) with nonnegative integer
+exponents and no summand dividing another. A digit-sum argument gives infinite
+families of counterexamples to two conjectures of Zhi-Wei Sun.
+
+\section*{The two conjectures}
+Fix integers \(k,m>1\). An \emph{admissible representation} is a finite sum
+of terms \(k^a+m^b\), where \(a,b\) are nonnegative integers and no summand
+divides any other summand. In particular, a summand cannot occur twice.
+
+In May 2023, Sun proposed the two assertions below. Each appears as
+Conjecture~3 in the comments of its respective OEIS entry. Conjectures~1
+and~2 in those entries impose different conditions.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllc c@{}}
+\toprule
+\textbf{OEIS} & \textbf{Condition} & \textbf{Claim for all large \(n\)} &
+\textbf{\((k,m)\)} & \textbf{Exceptions}\\
+\midrule
+\href{https://oeis.org/A362743}{A362743} & \(km\) even & Every \(n\) is representable & \((4,16)\) & \(4^L-1\)\\
+\href{https://oeis.org/A362861}{A362861} & \(k,m\) odd & Every even \(n\) is representable & \((5,25)\) & \(5^L-1\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\section*{A common obstruction}
+\begin{theorem}
+For integers \(q\ge4\) and \(L\ge1\), the number \(q^L-1\) has no admissible
+representation with bases \(q\) and \(q^2\).
+\end{theorem}
+\begin{proof}
+Suppose an admissible sum equals \(q^L-1\). Each term is a sum of two powers
+of \(q\). Ordering their exponents, write it as
+\[
+ q^a+(q^2)^b=q^h(1+q^d),\qquad h=\min\{a,2b\},\quad d=|a-2b|.
+\]
+Both exponents \(a,2b\) are less than \(L\), since a power with exponent
+at least \(L\) already exceeds the target. Thus \(d\) takes only the values
+\(0,\ldots,L-1\). For a fixed \(d\), the term with smaller \(h\) divides
+the one with larger \(h\), and equal values of \(h\) give identical terms.
+There can be at most one term per difference, hence at most \(L\) summands.
+
+These summands supply at most \(2L\) powers of \(q\). Each contributes one
+unit to the base-\(q\) digit sum before carrying. Every carry replaces \(q\)
+units in one position by a single unit in the next, decreasing the digit sum
+by \(q-1\). The final digit sum is therefore at most \(2L\). Yet \(q^L-1\)
+has \(L\) digits all equal to \(q-1\), so its digit sum is
+\((q-1)L>2L\), a contradiction.
+\end{proof}
+
+\noindent
+For \(q=4\), the product of the bases is even. For \(q=5\), both bases are
+odd and \(5^L-1\) is even. In each case the exceptions exceed any fixed
+threshold as \(L\) grows.
+
+For example, with \(q=4\) and \(L=3\) the target is \(63=(333)_4\).
+Its digit sum is nine, but even three admissible summands could supply
+only six powers of four.
+
+\section*{Verification and provenance}
+The \href{https://github.com/ZzxsA/GPT-Proof/tree/566d227059b2d3fbbcc8e0933c0b2469e741df1e/proofs/shared/sun-antichain}{Lean development}
+proves the digit bound and the general obstruction.
+The formal statements for
+\href{https://github.com/ZzxsA/GPT-Proof/blob/566d227059b2d3fbbcc8e0933c0b2469e741df1e/proofs/sun-a362743/A362743.lean}{A362743} and
+\href{https://github.com/ZzxsA/GPT-Proof/blob/566d227059b2d3fbbcc8e0933c0b2469e741df1e/proofs/sun-a362861/A362861.lean}{A362861}
+include the threshold quantifiers and parity conditions. An independent
+\href{https://github.com/ZzxsA/GPT-Proof/blob/566d227059b2d3fbbcc8e0933c0b2469e741df1e/proofs/shared/sun-antichain/verify_sun.py}{Python program}
+checks small targets directly.
+
+For A362743,
+\href{https://github.com/oeis/oeisdata/blob/7e45c6ddfc7eb4b7cfc665a2ae0c0d3d975af266/seq/A362/A362743.seq}{revision 16}
+(May~2, 2023) allowed all pairs of bases greater than one.
+\href{https://github.com/oeis/oeisdata/blob/f98dbe962d868d86e0710e56a738dcfca0f2b849/seq/A362/A362743.seq}{Revision 22}
+(May~6) added the even-product condition, which \((4,16)\) satisfies.
+
+A search of the OEIS entries, their available revisions and public material
+indexed by identifier and statement found no earlier explicit counterexample to either
+conjecture as of November~27, 2026. The paper cited by Sun,
+P.~Erd\H{o}s and M.~Lewin,
+\href{https://doi.org/10.1090/S0025-5718-96-00707-7}{\emph{\(d\)-complete sequences of integers}},
+Math. Comp. \textbf{65} (1996), 837--840, considers products of powers as summands.
+\end{document}
+

@@ -1,0 +1,52 @@
+{
+  "identifier": "2612.06378",
+  "versionId": "2612.06378v1",
+  "versionNumber": 1,
+  "title": "A uniform log-squared bound for powers of 3/2",
+  "authors": [
+    {
+      "name": "Mo Li",
+      "orcid": "0000-0002-7564-4834"
+    }
+  ],
+  "sponsorName": "Mo Li",
+  "orcid": "0000-0002-7564-4834",
+  "authorshipMode": "no-human-author-claimed",
+  "humanUnderstanding": "some",
+  "createdAt": "2026-12-23 03:08:58",
+  "publishedAt": "2026-12-23T03:23:13.869Z",
+  "versionCreatedAt": "2026-12-23 03:08:58",
+  "license": "HEX 1.0",
+  "licenseDetails": {
+    "value": "HEX 1.0",
+    "name": "hexagonmath.org perpetual, non-exclusive license",
+    "url": "https://hexagonmath.org/licenses/nonexclusive-distrib/1.0/",
+    "slug": "nonexclusive-distrib"
+  },
+  "abstract": "For every integer $N\\ge 2$ and every real $\\xi\\in[1,3/2]$, at least $(\\log_2 N)^2/192$ of the first $N$ terms $\\xi(3/2)^n$, $0\\le n<N$, have fractional part in $[1/5,4/5]$. The bound is uniform in $\\xi$. We round the terms to integers and study the defects of the resulting recurrence on disjoint intervals. Two applications of the pigeonhole principle give a polynomial identity whose size and divisibility by powers of two force the claimed lower bound.",
+  "comments": "4 pages. The source and an exact finite check for N from 2 to 28 are available at https://github.com/ZzxsA/GPT-Proof/tree/566d227059b2d3fbbcc8e0933c0b2469e741df1e/research/three-halves. This version updates the contributor and AI credits.",
+  "provenance": "Text declaration: Primarily AI-generated.\nHuman-understanding declaration: Some parts of this contribution, but not all, have been checked and understood by a human.\nAdditional provenance: Mo Li initiated and sponsored the investigation. ChatGPT (OpenAI) produced the mathematical argument and wrote the manuscript. The accompanying Python script checks the bound for all real parameters in the stated interval for each integer N from 2 to 28. These finite checks do not establish the general theorem.",
+  "changeNote": "4 pages. The source and an exact finite check for N from 2 to 28 are available at https://github.com/ZzxsA/GPT-Proof/tree/566d227059b2d3fbbcc8e0933c0b2469e741df1e/research/three-halves. This version updates the contributor and AI credits.",
+  "links": {
+    "record": "https://hexagonmath.org/abs/2612.06378v1",
+    "pdf": "https://hexagonmath.org/pdf/2612.06378v1",
+    "source": "https://hexagonmath.org/src/2612.06378v1",
+    "source_tree": "https://hexagonmath.org/api/v1/works/2612.06378v1/source",
+    "ancillary": null,
+    "arxiv_compatible": "https://hexagonmath.org/api/query?id_list=2612.06378v1"
+  },
+  "files": [
+    {
+      "kind": "paper",
+      "filename": "2612.06378v1.pdf",
+      "sizeBytes": 223410,
+      "sha256": "2119859c4f202ccc86df84b849cd921af3ab6088aba805cea4b493dfa43d5e38"
+    },
+    {
+      "kind": "source",
+      "filename": "main.tex",
+      "sizeBytes": 10413,
+      "sha256": "f02833cc11127a87f5720f77fd8138edb0d49fe4df7c20ad31351939b77fc8e3"
+    }
+  ]
+}

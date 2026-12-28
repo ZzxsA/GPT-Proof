@@ -2,6 +2,12 @@
 
 **ZzxsA and ChatGPT (OpenAI)**
 
+**[Research catalogue · 研究目录](CATALOG.md)**　/　[Hexagon versions · 投稿归档](publications/README.md)　/　[Submission policy · 投稿规则](CONTRIBUTING.md)
+
+Browse [network coding](topics/network-coding/README.md), [Fourier transforms and I/O](topics/complexity/README.md), [sums of powers](topics/additive-number-theory/README.md), [Collatz dynamics](topics/collatz/README.md), [graphs](topics/graph-theory/README.md), [codes](topics/coding-theory/README.md), [sequences](topics/other-conjectures/README.md) and [consensus](topics/consensus/README.md).
+
+The [version archive](publications/README.md) pairs each Hexagon preprint with the cited Git snapshot. The original proof index follows below.
+
 ## Proof index
 
 The table collects counterexamples. The sections below it also index proved conjectures and constructive answers. For the Harkness sequence, $a(n)$ is the least positive period. For graphs, θ is the fewest cliques needed to cover all vertices and b is the fewest rounds needed to burn the graph.

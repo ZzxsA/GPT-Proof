@@ -1,0 +1,304 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=27mm,top=27mm,bottom=26mm,headheight=15pt,headsep=12pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{23203F}
+\definecolor{link}{HTML}{514098}
+\usepackage[colorlinks=true,citecolor=link,linkcolor=link,urlcolor=link,
+  pdftitle={Sparse complete sets of sums of two powers of an odd base},pdfauthor={Mo Li}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Sparse complete sets of sums of two powers}
+\fancyhead[R]{\small Mo Li}
+\fancyfoot[C]{\thepage}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Sparse complete sets\\[2pt]of sums of two powers of an odd base\par}
+\vspace{8pt}
+{\large Mo Li}\hspace{.9em}{\small\color{ink}26 December 2026}
+\end{center}
+\begin{abstract}
+For odd $b\ge5$, let $B_b$ consist of the integers $(b^a+b^j)/2$ with $0\le j\le a$. Among subsets of $B_b$ whose finite subset sums contain all sufficiently large integers, the optimal counting function is $(b-2)\log_b x+O(1)$. We attain it while preserving every subset sum of $B_b$. Equality up to bounded error forces exactly $b-2$ terms at each sufficiently large leading exponent. In base five we recover the fourteen exceptions in OEIS A362861 and show that restricting $j$ to $0,1,2,3$ creates infinitely many further gaps. Adjoining the single value $625$ repairs all of them.
+\end{abstract}
+\section{How many summands must be kept?}
+For an odd integer $b\ge5$, put
+\[
+ h(a,j)=\frac{b^a+b^j}{2},\qquad
+ R_a=\{h(a,j):0\le j\le a\},\qquad B_b=\bigcup_{a\ge0}R_a .
+\]
+We use nonnegative integer exponents. The rows $R_a$ are disjoint and
+ordered, with minimum $u_a=(b^a+1)/2$ and maximum $b^a$.
+Write $\mathrm{FS}(C)$ for the sums of finite subsets of $C$, including
+the empty sum. Call $C$ \emph{complete} if $\mathrm{FS}(C)$ contains all
+sufficiently large integers. Multiplying by two recovers the original
+problem about even integers and distinct summands $b^a+b^j$.
+
+Kerr, Sun and Huang \cite[Theorem~1.6]{fiveKSH} prove completeness for
+all pairs of bases, which includes $B_b$ as the equal-base case.
+We ask how sparse a subfamily can be while remaining complete.
+Here the smaller exponent may grow with the larger one. A companion
+note \cite{fiveComp} studies a finite set of second exponents and
+requires representation of every positive integer.
+
+\begin{theorem}\label{five:main}
+For every complete $C\subseteq B_b$,
+\[
+ |C\cap[1,x]|\ge (b-2)\log_b x-O_{b,C}(1).
+\]
+The bound is attained up to a bounded additive error even under the
+requirement $\mathrm{FS}(C)=\mathrm{FS}(B_b)$.
+A complete $C$ satisfies $|C\cap[1,x]|=(b-2)\log_b x+O(1)$
+if and only if $|C\cap R_a|=b-2$ for all sufficiently large $a$.
+\end{theorem}
+
+\subsection*{Lower bound and rigidity}
+Let $p_a=|C\cap R_a|$, and put $e_a=\max\{p_a-(b-2),0\}$
+and $d_a=\max\{(b-2)-p_a,0\}$. For every sufficiently large $s$ the
+integer $(b^s-1)/2$ must be representable using only rows $a<s$.
+Bounding the contribution of the smaller powers in each row by the
+whole geometric sum gives
+\[
+ b^s-1\le\sum_{a<s}\left(p_a b^a+\sum_{j=0}^a b^j\right)
+ \le\sum_{a<s} b^a\left(p_a+\frac{b}{b-1}\right).
+\]
+Substitute $p_a=b-2+e_a-d_a$ and sum the constant part to obtain
+\[
+ \sum_{a<s}(d_a-e_a)b^a\le\frac{b^s-1}{(b-1)^2}.
+\]
+For $t=s-1$ with $d_t>0$, we have $e_t=0$ and $d_t\ge1$. Hence
+\[
+ \left(1-\frac{b}{(b-1)^2}\right)d_t
+ \le d_t-\frac{b}{(b-1)^2}
+ \le\sum_{a<t} e_a b^{a-t}.
+\]
+The inequality between the two ends also holds when $d_t=0$.
+Sum over sufficiently large $t<m$ and use
+$\sum_{i\ge1} b^{-i}=1/(b-1)$. This yields
+\[
+ \sum_{t<m}d_t\le
+ \frac{b-1}{b^2-3b+1}\sum_{a<m} e_a+O_{b,C}(1).
+\]
+The coefficient is strictly less than one. Thus $\sum_{a<m}p_a$
+is at least $(b-2)m-O_{b,C}(1)$, and bounded excess over $(b-2)m$
+forces both $\sum e_a$ and $\sum d_a$ to be finite.
+Since $|C\cap[1,b^{m-1}]|=\sum_{a<m}p_a$, monotonicity gives the
+claim for general $x$. The converse follows by counting rows directly.
+
+\subsection*{A construction attaining the bound}
+Suppose the subset sums from rows $a<s$ cover an interval of $W\ge u_s$
+consecutive integers, where $s\ge b-3$. Keep all rows below $s$.
+In every row $a\ge s$ keep $u_a$, $b^a$, and any $b-4$ other elements.
+A fresh summand $c$ no larger than the current interval length extends
+that length by $c$, by adjoining the translate of the interval by $c$.
+In row $a$, starting with length at least $u_a$, first use $u_a$.
+The new length is at least $2u_a>b^a$, allowing the rest of the row.
+The final length is at least
+\[
+ (b-2)u_a+b^a\ge u_{a+1}.
+\]
+Induction covers every integer from the left endpoint onwards.
+If that endpoint is at most $u_s$, every smaller attainable sum
+already uses only rows below $s$.
+
+Here is an explicit starting interval. Take $r=b-1$, $s=4r$ and
+$L=(b^s-1)/2$. For $L\le n\le 2L$, write
+$2n-(b^s-1)=\sum_{i=0}^{s-1}f_i b^i$ in base $b$ and set
+$c_i=r+f_i$. Then
+\[
+ 2n=\sum_{i=0}^{s-1}c_i b^i,\qquad r\le c_i\le 2r .
+\]
+The sum of the $c_i$ is even since $b$ is odd. We realize them as
+degrees in a simple graph. Indeed, for the decreasing rearrangement
+$z_1\ge\cdots\ge z_s$, the Erd\H{o}s--Gallai inequalities \cite{fiveEG}
+are
+\[
+ \sum_{i=1}^k z_i\le k(k-1)+\sum_{i=k+1}^s\min\{k,z_i\}
+ \qquad(1\le k\le s).
+\]
+For $k\le r$ the right side is $k(s-1)\ge 2rk$. For $k>r$ the
+right side minus the left is at least
+$k^2-(3r+1)k+4r^2\ge(k-2r)^2$.
+Label the vertices by the original indices. Each edge $\{i,j\}$ with
+$i>j$ contributes $h(i,j)$, and their sum is $n$. All these summands
+are distinct. Thus $[L,2L]$ gives $L+1=u_s$ consecutive attainable
+integers, completing the construction and the proof of
+Theorem~\ref{five:main}. The use of degrees here is related to the
+bipartite realizations for coprime bases in \cite[Section~4]{fiveKSH}.
+
+\clearpage
+\section{The fourteen exceptions in base five}
+Sun's Conjecture~1(i) in OEIS A362861 \cite{fiveOEIS} concerns
+bases five and three. For proofs of both assertions see
+\cite{fiveGH,fiveKR,mrtea,spencer}. A further proof in \cite{fiveCert} uses the same
+fifteen starting terms. We give the finite calculation explicitly
+to start the sparse construction at row five. Throughout this
+section $b=5$.
+
+\begin{proposition}\label{five:exceptions}
+Keeping all rows $a<5$ and only $h(a,0),h(a,j_a),h(a,a)$ in each
+row $a\ge5$, with arbitrary $0<j_a<a$, preserves all subset sums
+of $B_5$. The missing positive integers are exactly
+\[
+ E=\{2,7,10,11,12,27,35,50,51,52,55,60,135,255\}.
+\]
+\end{proposition}
+
+\begin{proof}
+The first five rows have only fifteen elements.
+The following complete Python calculation checks the required interval
+and its lower exceptions. After each update, $S$ contains exactly the
+previous sums and their translates by the current term.
+\begingroup\small
+\begin{verbatim}
+S = {0}
+for a in range(5):
+    for j in range(a + 1):
+        c = (5**a + 5**j) // 2
+        S = S | {x + c for x in S}
+E = sorted(set(range(2088)) - S)
+assert E == [2,7,10,11,12,27,35,50,51,52,55,60,135,255]
+\end{verbatim}
+\endgroup
+The interval $[256,2087]$ has length $1832\ge u_5=1563$.
+The construction above applies, and all further terms exceed $255$.
+\end{proof}
+
+For the ternary assertion, expand $n$ in base three.
+A digit $1$ in position $i$ contributes $3^i+3^i$ to $2n$,
+and a digit $2$ contributes $3^i+3^{i+1}$. Distinct positions
+give distinct terms since the exact powers of three dividing them
+are different.
+
+\subsection*{The smaller exponent}
+The three-term construction uses the diagonal $h(a,a)$ in every
+large row. Restricting the smaller exponent instead leads to a
+different threshold.
+
+\begin{theorem}\label{five:small}
+Let $D=\{h(a,j):0\le j\le a,\ j\le3\}$. Then
+$\mathrm{FS}(D)$ misses infinitely many positive integers, whereas
+$\mathrm{FS}(D\cup\{625\})=\mathrm{FS}(B_5)$.
+Thus $4$ is the least $m$ for which the restriction $j\le m$
+preserves completeness.
+\end{theorem}
+
+\begin{proof}
+The sum of the elements of $D$ in rows $a<s$ is
+\[
+ T_s=\frac{5^s-1}{2}+78(s-3)\qquad(s\ge4).
+\]
+Indeed $T_4=390$ and each subsequent row adds $2\cdot5^s+78$
+when passing from $s$ to $s+1$.
+Set $n_4=255$ and $n_{s+1}=T_{s+1}-n_s$.
+We claim $78(s-2)\le n_s<u_s$ and $n_s\notin\mathrm{FS}(D)$.
+This holds for $s=4$ by Proposition~\ref{five:exceptions}.
+The bounds at stage $s$ imply
+\[
+ 2\cdot5^s+78(s-2)\le n_{s+1}\le u_{s+1}-1 .
+\]
+Any representation of $n_{s+1}$ must therefore use rows below
+$s+1$. Its complement in those rows of $D$ would represent $n_s$,
+a contradiction. The missed integers are unbounded.
+
+Adjoining $625=h(4,4)$ supplies the full first five rows.
+For $a\ge5$ the four available terms extend the interval as before.
+After using $u_a$ the other three fit, and the resulting length
+is at least $5u_a\ge u_{a+1}$.
+\end{proof}
+
+\clearpage
+\subsection*{Which exponents are forced?}
+In fact, any set of allowed smaller exponents preserving all subset
+sums must contain $0,1,2,3,4$. For $j=0,1,2,3$, omitting $h(j,j)$
+leaves the rows through $j$ with total weight $0,4,37,265$,
+respectively. The next integer in each case is attainable by
+Proposition~\ref{five:exceptions} and is smaller than $u_{j+1}$.
+If $4$ is forbidden,
+the available rows below $5$ are contained in $D$, so they miss
+$n_5=1463<u_5$. Conversely, allowing all five exponents suffices by
+Theorem~\ref{five:small}.
+
+This distinguishes two optimization problems. To preserve all attainable
+sums with a fixed list of smaller exponents, the unique shortest list is
+$\{0,1,2,3,4\}$. To minimize the number of distinct summands used up to
+$x$, the three-element rows in Proposition~\ref{five:exceptions} do
+better by allowing the diagonal exponent to grow. For instance, at
+$x=5^t$ with $t\ge5$, using all terms from the fixed list gives
+$15+5(t-4)$ choices, whereas Proposition~\ref{five:exceptions}
+uses $15+3(t-4)$.
+
+\paragraph{Comparison with earlier constructions.}
+Bergelson and Simmons~\cite[Theorem~1.11]{fiveBS} already give a complete
+subset of $B_b$ of logarithmic growth. Take $c_d=(b^d+1)/2$ for
+$0\le d\le 4b-5$. We have $c_0=1$, and the $c_d$ are distinct and
+coprime to $b$, so their logarithms to base $b$ are distinct modulo one.
+Their theorem applies to $\{b^j c_d:j\ge0,\ 0\le d\le 4b-5\}$.
+This gives $(4b-4)\log_b x+O_b(1)$ terms up to $x$.
+Theorem~\ref{five:main} gives the optimal coefficient $b-2$ and
+characterizes the row sizes at equality up to bounded error.
+
+In base five the construction for $D\cup\{625\}$ is implicit in
+Krgrocon's Lean proof~\cite{fiveKR}. The lemma \texttt{five\_seed} uses
+the first five rows, and \texttt{five\_five} invokes \texttt{complete\_fixed}
+to extend them with four columns. Theorem~\ref{five:small} shows that
+omitting $625$ leaves infinitely many gaps.
+
+\paragraph{Provenance.}
+Mo Li directed the project. ChatGPT (OpenAI) developed the arguments,
+performed computational checks using Python and drafted the text.
+The Lean developments cited above concern the original base-five and base-three assertions. The sparsity and exponent bounds are proved here without formal verification.
+\begingroup
+\footnotesize
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}
+\bibitem{fiveEG}
+P.~Erd\H{o}s and T.~Gallai,
+\href{https://www.renyi.hu/~p_erdos/1961-05.pdf}{Gr\'afok el\H{o}\'irt fok\'u pontokkal},
+\emph{Mat. Lapok} \textbf{11} (1961), 264--274.
+\bibitem{fiveKSH}
+B.~Kerr, Z.-W.~Sun and J.~Huang,
+\emph{On complete sets in additive combinatorics},
+\href{https://hexagonmath.org/2612.07910v1}{Hexagon 2612.07910v1} (2026).
+\bibitem{fiveOEIS}
+Z.-W.~Sun, \href{https://oeis.org/A362861}{OEIS A362861},
+Conjecture~1(i), 5 May 2023.
+\bibitem{fiveGH}
+ZzxsA and ChatGPT (OpenAI),
+\emph{Distinct sums of two powers of the same base},
+\href{https://github.com/ZzxsA/GPT-Proof/tree/ca5dfdf0b3b2eb9c19e1b473c025acf3785cecc2/proofs/sun-a362861-1i}{GPT-Proof, commit \texttt{ca5dfdf}}, 27 November 2026.
+\bibitem{fiveKR}
+Krgrocon (with Codex), \emph{Zhi-Wei Sun's fixed-base distinct-summand conjectures
+in OEIS A362861}, \href{https://lefttosolve.com/p/oeis-a362861}{Left to Solve},
+\href{https://github.com/lefttosolve2/open-math-agents/pull/27022}{Lean proof},
+28 November 2026.
+\bibitem{fiveCert}
+ChatGPT (OpenAI), \emph{A finite certificate for the exceptions in
+OEIS A362861},
+\href{https://github.com/globalskymail-ctrl/oeis-proofs/blob/35c0bc4f91626bd20a7652d5e2e50df88322abcf/proofs/A360000-A369999/A362861.pdf}{OEIS proofs, A362861},
+30 November 2026.
+\bibitem{fiveComp}
+M.~Li, \emph{Sharp exponent bounds for universal sums of powers of two odd bases}, \href{https://hexagonmath.org/2612.08066v1}{Hexagon 2612.08066v1} (2026).
+\bibitem{fiveBS}
+V.~Bergelson and D.~Simmons,
+\href{https://doi.org/10.4064/aa8221-10-2016}{New examples of complete sets, with connections to a Diophantine theorem of Furstenberg},
+\emph{Acta Arith.} \textbf{177} (2017), 101--131.
+\bibitem{mrtea}
+mrtea7300-netizen,
+\href{https://github.com/mrtea7300-netizen/resolved-open-conjectures/blob/bb8c016e6924e196f43530a8a6690e2a635d90c7/proofs/A362861/README.md}{A362861: Complete Lean 4 proof of Conjecture 1(i) and Conjecture 1(ii) (first part)},
+GitHub, \texttt{bb8c016}, 27 November 2026.
+\bibitem{spencer}
+EricSpencer00 (with Claude Opus 5.5),
+\href{https://github.com/HorneSci/oeis-proofs/blob/edaf348e4496629256974523f0d1b8668bb81633/proofs.md}{Proof of Sun's conjectures in OEIS A362743 and A362861},
+Theorem~2, HorneSci/oeis-proofs, \texttt{edaf348}, 28 November 2026.
+\end{thebibliography}
+\endgroup
+
+\end{document}

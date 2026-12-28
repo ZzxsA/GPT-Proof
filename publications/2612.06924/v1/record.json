@@ -1,0 +1,52 @@
+{
+  "identifier": "2612.06924",
+  "versionId": "2612.06924v1",
+  "versionNumber": 1,
+  "title": "P-complete prediction for one-dimensional generalized Collatz maps",
+  "authors": [
+    {
+      "name": "Mo Li",
+      "orcid": "0000-0002-7564-4834"
+    }
+  ],
+  "sponsorName": "Mo Li",
+  "orcid": "0000-0002-7564-4834",
+  "authorshipMode": "no-human-author-claimed",
+  "humanUnderstanding": "some",
+  "createdAt": "2026-12-24 01:28:49",
+  "publishedAt": "2026-12-24T01:38:39.297Z",
+  "versionCreatedAt": "2026-12-24 01:28:49",
+  "license": "HEX 1.0",
+  "licenseDetails": {
+    "value": "HEX 1.0",
+    "name": "hexagonmath.org perpetual, non-exclusive license",
+    "url": "https://hexagonmath.org/licenses/nonexclusive-distrib/1.0/",
+    "slug": "nonexclusive-distrib"
+  },
+  "abstract": "We prove that predicting the parity of a one-dimensional generalized Collatz map at a unary time is P-complete when the map is given explicitly. One reduction simulates Rule 110 with eight residue classes. A second simulates NOR circuits with four classes and a single odd addend that varies between instances. On the constructed orbits, each aligned block of five steps contains exactly one odd step.",
+  "comments": "6 pages. Addresses Open Problem 1.44 in Tristan Stérin’s thesis. The map is part of the input. Source and finite checks are available at https://github.com/ZzxsA/GPT-Proof/tree/828b6535ae9f4db34967596d1143f2e70f501352/research/collatz-gates/",
+  "provenance": "Text declaration: Primarily AI-generated.\nHuman-understanding declaration: Some parts of this contribution, but not all, have been checked and understood by a human.\nAdditional provenance: ChatGPT (OpenAI) led the mathematical development and drafting in collaboration with Mo Li. This submission was prepared from the standalone Collatz-Gates manuscript in ZzxsA/GPT-Proof, commit 828b6535ae9f4db34967596d1143f2e70f501352. The accompanying repository contains finite computational checks of the two reductions. These checks do not replace the proofs.",
+  "changeNote": "6 pages. Addresses Open Problem 1.44 in Tristan Stérin’s thesis. The map is part of the input. Source and finite checks are available at https://github.com/ZzxsA/GPT-Proof/tree/828b6535ae9f4db34967596d1143f2e70f501352/research/collatz-gates/",
+  "links": {
+    "record": "https://hexagonmath.org/abs/2612.06924v1",
+    "pdf": "https://hexagonmath.org/pdf/2612.06924v1",
+    "source": "https://hexagonmath.org/src/2612.06924v1",
+    "source_tree": "https://hexagonmath.org/api/v1/works/2612.06924v1/source",
+    "ancillary": null,
+    "arxiv_compatible": "https://hexagonmath.org/api/query?id_list=2612.06924v1"
+  },
+  "files": [
+    {
+      "kind": "paper",
+      "filename": "2612.06924v1.pdf",
+      "sizeBytes": 292187,
+      "sha256": "47c22f81eaf049d6cd2144fb4d9fbee4d2b3ba4edcf6fa275432bc5a06de909a"
+    },
+    {
+      "kind": "source",
+      "filename": "main.tex",
+      "sizeBytes": 14797,
+      "sha256": "0fe52b328f6f579e7976cfc3689c9e1a8c19621b7e7f76a3b080e51e3bd2cb85"
+    }
+  ]
+}

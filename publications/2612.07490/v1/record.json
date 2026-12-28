@@ -1,0 +1,52 @@
+{
+  "identifier": "2612.07490",
+  "versionId": "2612.07490v1",
+  "versionNumber": 1,
+  "title": "Two conjectures on sums with no summand dividing another",
+  "authors": [
+    {
+      "name": "Mo Li",
+      "orcid": "0000-0002-7564-4834"
+    }
+  ],
+  "sponsorName": "Mo Li",
+  "orcid": "0000-0002-7564-4834",
+  "authorshipMode": "no-human-author-claimed",
+  "humanUnderstanding": "some",
+  "createdAt": "2026-12-25 01:23:42",
+  "publishedAt": "2026-12-25T01:38:20.765Z",
+  "versionCreatedAt": "2026-12-25 01:23:42",
+  "license": "HEX 1.0",
+  "licenseDetails": {
+    "value": "HEX 1.0",
+    "name": "hexagonmath.org perpetual, non-exclusive license",
+    "url": "https://hexagonmath.org/licenses/nonexclusive-distrib/1.0/",
+    "slug": "nonexclusive-distrib"
+  },
+  "abstract": "For integers \\(q\\ge 4\\) and \\(L\\ge 1\\), the number \\(q^L-1\\) cannot be written as a sum of terms \\(q^a+(q^2)^b\\) with nonnegative integer exponents and no summand dividing another. A digit-sum argument gives infinite families of counterexamples to two conjectures of Zhi-Wei Sun.",
+  "comments": null,
+  "provenance": "Text declaration: Primarily AI-generated.\nHuman-understanding declaration: Some parts of this contribution, but not all, have been checked and understood by a human.\nAdditional provenance: ChatGPT (OpenAI) led the preparation of this manuscript from the proof jointly credited to ZzxsA (Mo Li) and ChatGPT in ZzxsA/GPT-Proof, commit 566d227059b2d3fbbcc8e0933c0b2469e741df1e, directory proofs/shared/sun-antichain/. The manuscript links to the Lean formalization of the mathematical obstruction and to separate Python checks of small cases. Mo Li has checked and understood parts of the contribution. No claim of complete human verification of the manuscript or the Lean development is made.",
+  "changeNote": "Initial deposit",
+  "links": {
+    "record": "https://hexagonmath.org/abs/2612.07490v1",
+    "pdf": "https://hexagonmath.org/pdf/2612.07490v1",
+    "source": "https://hexagonmath.org/src/2612.07490v1",
+    "source_tree": "https://hexagonmath.org/api/v1/works/2612.07490v1/source",
+    "ancillary": null,
+    "arxiv_compatible": "https://hexagonmath.org/api/query?id_list=2612.07490v1"
+  },
+  "files": [
+    {
+      "kind": "paper",
+      "filename": "2612.07490v1.pdf",
+      "sizeBytes": 159312,
+      "sha256": "5edf82ef18a338a96a309cd4dfc791ec7bda34d4e621b518b0bad9bc09e009e3"
+    },
+    {
+      "kind": "source",
+      "filename": "main.tex",
+      "sizeBytes": 5370,
+      "sha256": "ad8930b6c375145a79a8624e24503a33130b9ebf6b6bb0fde0f28334c9680f91"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "identifier": "2612.08386",
+  "versionId": "2612.08386v1",
+  "versionNumber": 1,
+  "title": "All-pairs linear communication on graphs of growing degree",
+  "authors": [
+    {
+      "name": "Mo Li",
+      "orcid": "0000-0002-7564-4834"
+    },
+    {
+      "name": "Ziwei Hong",
+      "orcid": null
+    }
+  ],
+  "sponsorName": "Mo Li",
+  "orcid": "0000-0002-7564-4834",
+  "authorshipMode": "no-human-author-claimed",
+  "humanUnderstanding": "some",
+  "createdAt": "2026-12-26 12:54:04",
+  "publishedAt": "2026-12-26T13:08:33.295Z",
+  "versionCreatedAt": "2026-12-26 12:54:04",
+  "license": "HEX 1.0",
+  "licenseDetails": {
+    "value": "HEX 1.0",
+    "name": "hexagonmath.org perpetual, non-exclusive license",
+    "url": "https://hexagonmath.org/licenses/nonexclusive-distrib/1.0/",
+    "slug": "nonexclusive-distrib"
+  },
+  "abstract": "On a graph with $n$ terminals, arbitrary relays and maximum degree $D$, linear exchange requires $\\Omega(\\sqrt{1+\\log n/\\log(2D)})$ scalar transmissions per demand symbol over every field. A stronger lower bound charges each endpoint by the square root of the logarithm of its neighbour’s position in a local ordering. It holds even for the Zariski closure of the signed matrix comparison for local linear equations. The proof transports first moments in flag spaces by a variable shift on each wire, then uses a supporting hyperplane to convert a pair-entropy inequality into a placement. For designed graphs we determine the power of the logarithm in the volume and in the number of vertices needed to attain the exact minimum peak. A tight case is equivalent to the existence of a finite projective plane. We also give bounds for independent demands with unequal terminal weights.",
+  "comments": "Research draft. Public source: https://github.com/ZzxsA/GPT-Proof/tree/566d227059b2d3fbbcc8e0933c0b2469e741df1e/research/exchange",
+  "provenance": "Text declaration: Primarily AI-generated.\nHuman-understanding declaration: Some parts of this contribution, but not all, have been checked and understood by a human.\nAdditional provenance: Mo Li and Ziwei Hong are the human contributors. The manuscript credits mathematical and drafting collaboration with ChatGPT (OpenAI). This deposit uses the linked public research draft; its mathematical content is unchanged.",
+  "changeNote": "Research draft. Public source: https://github.com/ZzxsA/GPT-Proof/tree/566d227059b2d3fbbcc8e0933c0b2469e741df1e/research/exchange",
+  "links": {
+    "record": "https://hexagonmath.org/abs/2612.08386v1",
+    "pdf": "https://hexagonmath.org/pdf/2612.08386v1",
+    "source": "https://hexagonmath.org/src/2612.08386v1",
+    "source_tree": "https://hexagonmath.org/api/v1/works/2612.08386v1/source",
+    "ancillary": null,
+    "arxiv_compatible": "https://hexagonmath.org/api/query?id_list=2612.08386v1"
+  },
+  "files": [
+    {
+      "kind": "paper",
+      "filename": "2612.08386v1.pdf",
+      "sizeBytes": 489201,
+      "sha256": "044dbff415ed85537691b6ec096a759355c9c92dff0715e74537dc5d35c28e84"
+    },
+    {
+      "kind": "source",
+      "filename": "main.tex",
+      "sizeBytes": 102198,
+      "sha256": "17f9595eb47f51485fcc51789a6603221960957140084bb9e68a6addf7f53273"
+    }
+  ]
+}

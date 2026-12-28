@@ -1,0 +1,310 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=27mm,top=27mm,bottom=26mm,headheight=15pt,headsep=12pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{23203F}
+\definecolor{link}{HTML}{514098}
+\usepackage[colorlinks=true,citecolor=link,linkcolor=link,urlcolor=link,
+  pdftitle={Sharp exponent bounds for universal sums of powers of two odd bases},pdfauthor={Mo Li}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Universal sums of powers of two odd bases}
+\fancyhead[R]{\small Mo Li}
+\fancyfoot[C]{\thepage}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Sharp exponent bounds for universal\\[2pt]sums of powers of two odd bases\par}
+\vspace{8pt}
+{\large Mo Li}\hspace{.9em}{\small\color{ink}26 December 2026}
+\end{center}
+\begin{abstract}
+For odd integers $k,m>1$, every positive even integer is a sum of distinct values $k^a+m^b$ with nonnegative exponents precisely for $(3,3),(3,5),(3,7)$ and their reversals. For each ordered pair, the least number of allowed second exponents is $k-1$. We give a finite test when this minimum is attained and classify the universal subsets using $k=3$ and $b\in\{0,1\}$. For any finite set of second exponents we prove a sharp stability inequality. A universal family with $(k-1)N+O(1)$ terms in its first $N$ rows must eventually use exactly $k-1$ terms per row.
+\end{abstract}
+\section{Universal pairs and their indispensable summands}
+
+For odd integers \(k,m\ge3\), put
+\[
+ S(k,m)=\{(k^a+m^b)/2:a,b\in\mathbb Z_{\ge0}\}.
+\]
+Call a set of positive integers \emph{universal} if every positive integer
+is a sum of a finite subset of it. Each numerical value is available only
+once, even when it has several representations. Division by two converts
+Sun's question about all positive even integers into universality.
+
+Sun asked about \((3,7)\) in the first assertion of Conjecture~1(ii)
+in OEIS A362861~\cite{pairSun}. The other assertion, concerning
+\((3,5)\), imposes a nondivisibility condition that we do not address.
+Kerr, Sun and Huang~\cite[Theorem~1.6]{pairKSH} prove that every \(S(k,m)\)
+represents all sufficiently large integers. Their Example~1.1 proves
+universality for \((3,5)\). The classification and its Lean proof were
+posted in~\cite{pairRepo}. A separate Lean development~\cite{pairLean}
+also proves the cases \((3,3)\) and \((3,7)\). For another formal proof
+using two second exponents for \((3,7)\), see \cite{pairTurtle}.
+We determine the least number of second exponents needed for each
+\emph{ordered} pair. We also identify the indispensable summands when
+\(k=3\) and \(b\le1\) and quantify the cost of varying the number of
+summands at successive first exponents. For the related question of
+eventual representation with equal bases and unrestricted exponents,
+see the companion note \cite{pairComp}.
+
+Write \(c_a=(3^a+1)/2\), \(d=(m-1)/2\) and
+\[
+ U_m=\{c_a,c_a+d:a\ge0\},\qquad
+ V_m=\{c_a,c_a+d:0\le a\le2\}.
+\]
+Thus \(U_m\) uses just \(b=0,1\) in \(S(3,m)\).
+
+\begin{theorem}\label{pairUniversal}
+For \(k\le m\), the set \(S(k,m)\) is universal exactly for the pairs
+\((3,3),(3,5),(3,7)\). In each case a subset of \(U_m\) is universal
+if and only if it contains \(U_m\setminus V_m\) and at least one
+of the indicated sets in the third column.
+\[
+\begin{array}{ccl}\toprule
+m&V_m&\text{Minimal initial sets}\\ \midrule
+3&\{1,2,3,5,6\}&\{1,2,3,5,6\}\\
+5&\{1,2,3,4,5,7\}&\{1,2,3,4,5\},\ \{1,2,3,7\},\ \{1,2,4,7\}\\
+7&\{1,2,4,5,8\}&\{1,2,4,8\}\\ \bottomrule
+\end{array}
+\]
+Consequently \(U_3,U_5,U_7\) have precisely \(1,7,2\) universal
+subsets, respectively.
+\end{theorem}
+
+\begin{proof}
+If \(k\ge5\), only \(1\) is available up to \(2\).
+If \(k=3\) and \(m\ge9\), only \(1,2\) are available up to \(4\).
+These observations exclude all other pairs. Using only \(b=0\)
+likewise misses \(4\) for each of the three surviving pairs.
+
+We use the interval argument of Brown~\cite{pairBrown}.
+If subset sums cover the integers from \(0\) to \(s\), adding a fresh
+value \(x\le s+1\) extends coverage through \(s+x\), by adjoining the
+translated interval. Each initial set in the table covers through its sum
+by this test in increasing order. Each sum is at least \(13=c_3-1\).
+For \(a\ge3\) the next two values are \(c_a,c_a+d\) in increasing order,
+since \(c_{a+1}-c_a=3^a>d\), and \(\max V_m<c_3\).
+Starting with coverage through \(s\ge c_a-1\), both additions pass the
+test, and \(s+2c_a+d\ge c_{a+1}-1\) since \(c_{a+1}=3c_a-1\).
+This proves sufficiency.
+
+For necessity, the chosen initial values must represent \(1,\ldots,13\),
+so they include \(1,2\). For \(m=3\), representing \(4\) forces \(3\),
+and reaching \(13\) forces both \(5,6\). For \(m=7\), representing \(4\)
+forces \(4\), and reaching \(13\) forces \(8\). For \(m=5\), omitting
+\(7\) forces all five smaller values by their sum. If \(7\) is retained,
+representing \(4\) requires \(3\) or \(4\). This gives the table and,
+for \(m=5\), exactly \(1+3\cdot2=7\) choices.
+
+Finally, for \(a\ge3\) the sum of \emph{all} distinct values before
+\(c_{a+1}\) is
+\[
+ \sum_{i=0}^a(2c_i+d)-e_m
+ = c_{a+1}-1+(a+1)(1+d)-e_m,
+ \qquad(e_3,e_5,e_7)=(2,0,5).
+\]
+Here \(e_m\) removes the repeated initial value, if present.
+The excess \((a+1)(1+d)-e_m\) is less than \(c_a\).
+Indeed, at \(a=3\) the excesses are \(6,12,11\), all below \(14\),
+and thereafter they grow by at most \(4\) while \(c_a\) grows by
+\(3^a\). Omitting either value at index \(a\) therefore makes
+\(c_{a+1}-1\) unreachable.
+\end{proof}
+
+\section{The minimum number of second exponents}
+
+We now distinguish the two orders of the bases. Fix a pair
+\[
+ (k,m)\in\{(3,3),(3,5),(3,7),(5,3),(7,3)\}.
+\]
+For a finite nonempty set \(E\) of nonnegative integers put
+\[
+ U_{k,m}(E)=\{(k^a+m^b)/2:a\in\mathbb Z_{\ge0},\ b\in E\},
+ \qquad h_a=(k^a+1)/2.
+\]
+
+\begin{theorem}\label{pairColumns}
+The least cardinality of \(E\) for which \(U_{k,m}(E)\) is universal
+is \(k-1\). The choice \(E=\{0,\ldots,k-2\}\) attains the minimum.
+\end{theorem}
+
+\begin{proof}
+Suppose \(U_{k,m}(E)\) is universal. Representing \(h_n-1\) uses
+only first exponents below \(n\). Counting even repeated values gives
+\[
+ k^n-1\le |E|\frac{k^n-1}{k-1}+n\sum_{b\in E}m^b .
+\]
+Divide by \(k^n-1\) and let \(n\) tend to infinity.
+
+For sufficiency take \(E=\{0,\ldots,k-2\}\).
+Theorem~\ref{pairUniversal} handles \(k=3\).
+For the two remaining pairs, the distinct values at \(a=0,1,2\) are
+\[
+\begin{array}{clr}\toprule
+(k,m)&\text{Initial values}&\text{Sum}\\ \midrule
+(5,3)&1,2,3,4,5,7,13,14,16,17,26&108\\
+(7,3)&1,2,4,5,8,14,17,25,26,29,38,41,44,65,122,125,146&712\\ \bottomrule
+\end{array}
+\]
+Each entry is at most one plus the sum of its predecessors.
+Thus the subset sums fill the integers from zero up to the indicated
+sum, which is at least \((k^3+m^{k-2})/2\).
+For \(a\ge3\) each row of \(k-1\) terms exceeds the preceding row,
+since \(m^{k-2}-1<(k-1)k^{a-1}\). Starting with coverage through
+\((k^a+m^{k-2})/2\), we may adjoin every value of row \(a\) by the
+interval test. Their sum is at least \((k-1)k^a/2\), giving coverage
+through \((k^{a+1}+m^{k-2})/2\) as required.
+\end{proof}
+
+\clearpage
+\section{A sharp bound for variable row sizes}
+
+Let \(A\subseteq U_{k,m}(E)\) be universal. Assign each value in
+\(A\) to a single pair of exponents giving it. Let \(r_a\) count the
+values assigned to first exponent \(a\), and put
+\(K_N=\sum_{a=0}^{N-1} r_a\) and \(M=\sum_{b\in E}m^b\).
+
+\begin{theorem}\label{pairSharp}
+For every \(N\ge1\),
+\[
+ K_N\ge (k-1)N+\frac{k-1}{k+1}\sum_{a=0}^{N-1}|r_a-(k-1)|
+               -2k\left(1+\frac{M}{k-1}\right).
+\]
+For each ordered pair the coefficient \((k-1)/(k+1)\) is best possible
+over finite \(E\), even with an arbitrary additive constant depending
+on \(k,m,E\). Either \(r_a=k-1\) for all sufficiently large \(a\),
+or \(K_N-(k-1)N\to+\infty\).
+\end{theorem}
+
+\begin{proof}
+For \(n\ge0\) put
+\[
+ D_n=k^{-n}\sum_{a<n}r_ak^a-1,\qquad
+ D_n^-=\max\{-D_n,0\}.
+\]
+The target \(h_n-1\) uses only indices \(a<n\), each contributing
+at most \(M\) to the sum of the terms \(m^b\). Thus
+\[
+ k^n-1\le\sum_{a<n}r_ak^a+nM,\qquad
+ D_n^-\le k^{-n}(1+nM).
+\]
+Write \(x_a=r_a-(k-1)=kD_{a+1}-D_a\).
+Using \(|x_a|\le k|D_{a+1}|+|D_a|\) yields
+\[
+ (k+1)x_a-(k-1)|x_a|
+ \ge 2k(D_{a+1}-D_a)-2(k-1)(kD_{a+1}^-+D_a^-).
+\]
+Sum over \(0\le a<N\). The first term telescopes to
+\(2k(D_N-D_0)\ge0\), while
+\((k-1)\sum_{n\ge0}D_n^-\le k+kM/(k-1)\).
+Division by \(k+1\) proves the bound. The dichotomy follows from
+the integrality of the \(r_a\).
+
+For sharpness take \(E=\{0,\ldots,2k-2\}\). Choose \(J\ge3\)
+with \(k^J>m^{2k-2}\). For \(a<J\) take the distinct values with
+\(b=0,\ldots,k-2\). They cover through \(h_J-1\) by
+Theorem~\ref{pairColumns}, since larger indices cannot contribute
+to these targets. Starting at \(a=J\), take all \(2k-1\) terms
+in row \(a\), then the \(k-2\) terms with \(b=0,\ldots,k-3\) in
+row \(a+1\). Repeat these choices in successive pairs of rows.
+
+The rows starting at \(J\) are disjoint from all earlier rows used,
+as \(m^{2k-2}-1<(k-1)k^a\) for \(a\ge J\) and
+\(m^{k-2}-1<(k-1)k^{J-1}\). Each such row \(i\) lies in
+\([h_i,2h_i)\) and contains \(h_i\). Starting with coverage through
+\(h_a-1\), we can adjoin \(h_a\) and then the rest of its row by
+the interval test. This extends coverage through \(2kh_a-1\ge
+2h_{a+1}-1\). The next row extends it through at least
+\(kh_{a+1}-1\ge h_{a+2}-1\). This proves universality.
+Each successive pair contributes \(k-1\) to \(K_N-(k-1)N\)
+and \(k+1\) to the absolute deviation sum, proving sharpness.
+\end{proof}
+\clearpage
+\section{A finite test at the minimum}
+
+The preceding estimate implies that with exactly \(k-1\) allowed
+second exponents a universal set can omit only finitely many values.
+For \(A=U_{k,m}(E)\) the second condition below is automatic, so
+the first gives a finite test for the exponent set \(E\).
+
+\begin{proposition}
+Let \(|E|=k-1\), let \(M=\sum_{b\in E}m^b\), and choose an integer
+\(J\ge1\) with \(k^J>(J+1)M\). For \(A\subseteq U_{k,m}(E)\) the
+following two conditions together are equivalent to universality.
+\begin{enumerate}
+\item The values in \(A\) from rows \(a<J\) represent every integer
+      from \(1\) through \(h_J-1\).
+\item For every \(a\ge J\), all \(k-1\) values of row \(a\) belong to \(A\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The first condition is necessary since later rows begin at or above
+\(h_J\). For \(a\ge J\) we have \(k^a>(a+1)M\), by induction.
+If one value in row \(a\) is missing, then even counting all other
+values in rows \(0,\ldots,a\) with multiplicity, twice their sum is at most
+\[
+ (k-1)\sum_{i=0}^a k^i+(a+1)M-k^a
+ < k^{a+1}-1.
+\]
+Thus \(h_{a+1}-1\) cannot be represented.
+
+Conversely the first condition forces \(0\in E\), since the value
+\(1\) is necessary. For \(a\ge J\) we have
+\((k-1)k^{a-1}>M\), so row \(a\) is disjoint from all earlier rows.
+It contains \(h_a\) and lies in \([h_a,2h_a)\).
+Starting with coverage through \(h_a-1\), adjoin \(h_a\), then the other
+\(k-2\) terms. Coverage reaches at least \(kh_a-1\ge h_{a+1}-1\).
+Induction completes the proof.
+\end{proof}
+
+\paragraph{Provenance.}
+Mo Li directed the project. ChatGPT (OpenAI) developed the arguments,
+performed computational checks using Python and drafted the text.
+The cited Lean proofs cover the original cases and the classification of pairs. The deletion criterion, general exponent bound and stability theorem are proved here without formal verification.
+\begingroup
+\small
+\begin{thebibliography}{9}
+\bibitem{pairBrown}
+J.~L. Brown, Jr., Note on complete sequences of integers,
+\emph{Amer. Math. Monthly} \textbf{68} (1961), 557--560.
+\href{https://doi.org/10.2307/2311150}{doi:10.2307/2311150}.
+
+\bibitem{pairKSH}
+B. Kerr, Z.-W. Sun and J. Huang, On complete sets in additive
+combinatorics, \href{https://hexagonmath.org/2612.07910v1}{Hexagon
+2612.07910v1}, 25 December 2026.
+
+\bibitem{pairLean}
+Krgrocon (with Codex), \texttt{oeis-a362861}, Lean proofs including
+\texttt{SunFixedOdd.three\_seven}, Left to Solve,
+\href{https://github.com/lefttosolve2/open-math-agents/pull/27022}{pull request 27022},
+28 November 2026.
+
+\bibitem{pairSun}
+Z.-W. Sun, \href{https://oeis.org/A362861}{OEIS A362861},
+Conjecture~1, 5 May 2023.
+
+\bibitem{pairRepo}
+ZzxsA and ChatGPT, Which pairs of odd bases represent every positive even
+integer?, \emph{GPT-Proof},
+\href{https://github.com/ZzxsA/GPT-Proof/tree/72d30a567a58ba9c09bab053755bee9230bf35c8/proofs/sun-a362861-1ii}{commit 72d30a5},
+27 November 2026.
+\bibitem{pairTurtle}
+Smart-turtle, \href{https://github.com/Smart-turtle/oeis-lean-proofs/blob/c643bab3bc8938f78615e80677dbe76261a69d70/A362861.lean}{\texttt{A362861.lean}}, \texttt{oeis-lean-proofs}, commit \texttt{c643bab},
+5 December 2026.
+\bibitem{pairComp}
+M.~Li, \emph{Sparse complete sets of sums of two powers of an odd base}, companion manuscript, 2026.
+\end{thebibliography}
+\endgroup
+
+\end{document}

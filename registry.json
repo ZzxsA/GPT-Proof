@@ -1,0 +1,1480 @@
+{
+  "schema": 1,
+  "repository": "ZzxsA/GPT-Proof",
+  "topics": {
+    "network-coding": {
+      "title": "Network coding · 网络编码",
+      "focus": "全对交换、广播与三度网络",
+      "guide": "全对交换给出线性通信下界，可沿其引用读到复杂度专题中的 I/O 结果。广播的指标是完成时间，三度网络草稿比较指定点对的编码与路由速率。这三种任务应分别引用。"
+    },
+    "complexity": {
+      "title": "Fourier transforms and I/O · 计算复杂度",
+      "focus": "缓存、傅里叶变换与转置",
+      "guide": "先读 Fourier 研究笔记，再看两条不同的约束。DFT 稿研究固定块宽下的缓存容量，局部读取稿讨论时间窗口。双块宽转置稿把同一条访存轨迹放在两种块宽下比较。"
+    },
+    "additive-number-theory": {
+      "title": "Sums of powers · 加法数论",
+      "focus": "孙智伟猜想、完备集与表示数",
+      "guide": "互异表示只要求加数数值不同。互不整除表示还要求任意两项之间没有整除关系。两篇奇底数预印本扩展了早期互异表示结果，旧 Lean 证书的适用范围见各版贡献说明。分类稿和精确例外稿共用部分方法，归在一起阅读并分别保留原文。"
+    },
+    "collatz": {
+      "title": "Collatz dynamics · Collatz 动力系统",
+      "focus": "预测、逆路径、停时与观测",
+      "guide": "广义映射的输入复杂度和固定映射的轨道统计分开阅读。逆路径系列按问题分组，每份手稿保留原题名和独立入口。组内归类不意味着独立投稿。正整数 Collatz 猜想仍然开放。"
+    },
+    "graph-theory": {
+      "title": "Graph theory · 图论",
+      "focus": "图离散度、最短路、燃烧数与反例",
+      "guide": "三个 AutoGraphForge 例子来自相同的搜索思路。每个命题保留自己的反例、参数和核验证书，搜索程序作为一项共享工具。"
+    },
+    "coding-theory": {
+      "title": "Coding theory · 编码理论",
+      "focus": "自正交 MDS 码与交空间维数",
+      "guide": "分别标记偶数域证书、全域分类笔记及奇数域部分结果。有限参数的计算不能替代一般证明。旧分支上的分类稿用不可变的提交链接引用。"
+    },
+    "other-conjectures": {
+      "title": "Sequences and number theory · 数列与其他数论问题",
+      "focus": "幂的小数部分、OEIS、生成函数与有限引理",
+      "guide": "Kimberling 的特例、实参数区间和比值极限按依赖关系排列。Bala 的两个数列是同一个幂级数同余式的特例。Hankel 矩阵和稀疏级数的材料只核验有限引理。Harkness 证明曾位于仓库根目录，可追溯到 [2026-11-26 的原稿](https://github.com/ZzxsA/GPT-Proof/blob/fcc2e5b1a688677b5ad1723534bf124a343ef1cf/PROOF.md)。"
+    },
+    "consensus": {
+      "title": "Distributed consensus · 分布式共识",
+      "focus": "相关观测下的零错误拜占庭共识",
+      "guide": "合作稿件的署名与形式化证明的贡献声明分别见原稿和研究说明。此处仅收录公开仓库内的资料。"
+    }
+  },
+  "works": [
+    {
+      "id": "exchange",
+      "topic": "network-coding",
+      "section": "",
+      "kind": "preprint",
+      "status": "locked",
+      "title": "All-pairs linear communication on graphs of growing degree",
+      "scope": "允许任意中继的全对线性交换下界、峰值与顶点预算。",
+      "path": "research/exchange/exchange.pdf",
+      "first_path_commit": "566d227059b2d3fbbcc8e0933c0b2469e741df1e",
+      "committed_at": "2026-12-22T09:13:19Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/exchange/exchange.tex"
+      },
+      "hexagon": {
+        "id": "2612.08386",
+        "publishedAt": "2026-12-26T13:08:33.295Z",
+        "cited_commit": "566d227059b2d3fbbcc8e0933c0b2469e741df1e",
+        "cited_tree_oids": {
+          "research/exchange": "d6be05bdb92147ccf5117436cd1d12391e4b3fdd"
+        },
+        "relationship": "Hexagon 版调整排版、作者信息与 AI 协作说明。",
+        "versions": [
+          {
+            "id": "2612.08386v1",
+            "versionCreatedAt": "2026-12-26 12:54:04",
+            "sha256": {
+              "paper.pdf": "044dbff415ed85537691b6ec096a759355c9c92dff0715e74537dc5d35c28e84",
+              "main.tex": "17f9595eb47f51485fcc51789a6603221960957140084bb9e68a6addf7f53273",
+              "record.json": "3d229894510c7dda76206adb1457743535b946ca3c4092daacbffab06b601374"
+            }
+          }
+        ],
+        "protected_at_commit": "6629872de7729919463c60ded05014de89038950",
+        "protected_sha256": {
+          "research/exchange/exchange.pdf": "e1c65e408b18897259e312c51c0df500a4d95c6a393a41a7914491055dad6a5f",
+          "research/exchange/exchange.tex": "afa102bbbb1703ef4b1d008ccc7dc30bb0fcb5881ae35fbfdfb418652c1c76ff"
+        }
+      }
+    },
+    {
+      "id": "broadcast",
+      "topic": "network-coding",
+      "section": "",
+      "kind": "draft",
+      "status": "research",
+      "title": "Unbounded coding gains for broadcast completion time",
+      "scope": "构造广播完成时间中编码相对转发的无界优势。另附中文证明和有限情形的 Lean 核验。",
+      "path": "research/broadcast/Broadcast.pdf",
+      "first_path_commit": "d47fd220738f44a8ce278fedda08fee81cd29057",
+      "committed_at": "2026-12-21T14:47:08Z",
+      "related": [],
+      "materials": {
+        "Guide": "research/broadcast/README.md",
+        "中文": "research/broadcast/Broadcast-CN.pdf",
+        "Example": "research/broadcast/Seven-CN.pdf"
+      }
+    },
+    {
+      "id": "subcubic",
+      "topic": "network-coding",
+      "section": "",
+      "kind": "draft",
+      "status": "research",
+      "title": "A logarithmic coding gap in linear-size networks of maximum degree three",
+      "scope": "在 Cao 构造的前提下，研究三度、线性规模及对数编码优势能否同时达到。",
+      "path": "research/drafts/01-subcubic-networks.pdf",
+      "first_path_commit": "d3d9e4aa706b7fa08cb42aa65cbcb31fa29bb03a",
+      "committed_at": "2026-12-27T10:42:30Z",
+      "related": [],
+      "pinned_commit": "d3d9e4aa706b7fa08cb42aa65cbcb31fa29bb03a",
+      "pinned_sha256": "7850c7d1195ec3c8d20993b3d01b05e1c870eba8e7f4b2a2142aa9d053971c0e"
+    },
+    {
+      "id": "fourier-notes",
+      "topic": "complexity",
+      "section": "",
+      "kind": "note",
+      "status": "research",
+      "title": "Fourier follow-ups and proof notes",
+      "scope": "两条 Fourier 研究路线及其共同的通信下界。作为研究背景引用。",
+      "path": "research/fourier-followups/README.md",
+      "first_path_commit": "2fd2b032ba7fc7e9588286c7836607ac575578c2",
+      "committed_at": "2026-12-26T11:08:26Z",
+      "related": [
+        "exchange"
+      ]
+    },
+    {
+      "id": "dft-cache",
+      "topic": "complexity",
+      "section": "",
+      "kind": "draft",
+      "status": "follow_up",
+      "title": "Cache Size and the I/O Complexity of Exact Fourier Transforms",
+      "scope": "精确循环 DFT 的外存传输次数、保留信息下界及宽矩阵转置。",
+      "path": "research/dft-cache/dft-cache.pdf",
+      "first_path_commit": "e942610fcd43a74397184e6aa1f7a485b1c29709",
+      "committed_at": "2026-12-27T08:26:16Z",
+      "related": [
+        "exchange",
+        "fourier-notes"
+      ],
+      "materials": {
+        "Checks": "research/dft-cache/README.md"
+      }
+    },
+    {
+      "id": "fourier-capacity",
+      "topic": "complexity",
+      "section": "",
+      "kind": "draft",
+      "status": "research",
+      "title": "Memory capacity and local read counts for exact Fourier transforms",
+      "scope": "通过 Fourier 子矩阵秩刻画重叠时间窗口中的读取次数与容量选择。",
+      "path": "research/fourier-capacity/fourier-capacity.pdf",
+      "first_path_commit": "7953ad9494b81253aa358a7aaaeb104e0193ef7d",
+      "committed_at": "2026-12-27T04:48:39Z",
+      "related": [
+        "fourier-notes"
+      ],
+      "materials": {
+        "Checks": "research/fourier-capacity/README.md"
+      }
+    },
+    {
+      "id": "two-scales",
+      "topic": "complexity",
+      "section": "",
+      "kind": "draft",
+      "status": "follow_up",
+      "title": "A two-scale lower bound for coded transposition",
+      "scope": "固定标量轨迹下的双块宽联合下界。重点是允许域上线性混合后仍要付出的代价。",
+      "path": "research/drafts/04-coded-transposition.pdf",
+      "first_path_commit": "d3d9e4aa706b7fa08cb42aa65cbcb31fa29bb03a",
+      "committed_at": "2026-12-27T10:42:30Z",
+      "related": [
+        "exchange",
+        "dft-cache"
+      ],
+      "pinned_commit": "d3d9e4aa706b7fa08cb42aa65cbcb31fa29bb03a",
+      "pinned_sha256": "11711099649b7b9df469e3267051533efc45815f86a9bb3c1f16d33021c20531"
+    },
+    {
+      "id": "sun-antichain",
+      "topic": "additive-number-theory",
+      "section": "",
+      "kind": "preprint",
+      "status": "locked",
+      "title": "Two conjectures on sums with no summand dividing another",
+      "scope": "用同一数位和障碍反驳 A362743 与 A362861 的猜想 3。",
+      "path": "proofs/shared/sun-antichain/PROOF.md",
+      "first_path_commit": "6fca035478914cc0c63bd54ded94b92aadb91299",
+      "committed_at": "2026-11-27T01:39:25Z",
+      "related": [],
+      "materials": {
+        "A362743": "proofs/sun-a362743/README.md",
+        "A362861": "proofs/sun-a362861/README.md"
+      },
+      "hexagon": {
+        "id": "2612.07490",
+        "publishedAt": "2026-12-25T01:38:20.765Z",
+        "cited_commit": "566d227059b2d3fbbcc8e0933c0b2469e741df1e",
+        "cited_tree_oids": {
+          "proofs/shared/sun-antichain": "ad0100978a1f6d2e8295bb914f7a7c7a2455cdf0",
+          "proofs/sun-a362743": "09738964b3e7058b37deaa0c2b77108fd32008c2",
+          "proofs/sun-a362861": "099cacc345f630aad3d8fed70a1c7a7c9ad410d5"
+        },
+        "relationship": "Git 是共同证明及两组证书，Hexagon 是合并表述的一页论文。",
+        "versions": [
+          {
+            "id": "2612.07490v1",
+            "versionCreatedAt": "2026-12-25 01:23:42",
+            "sha256": {
+              "paper.pdf": "5edf82ef18a338a96a309cd4dfc791ec7bda34d4e621b518b0bad9bc09e009e3",
+              "main.tex": "ad8930b6c375145a79a8624e24503a33130b9ebf6b6bb0fde0f28334c9680f91",
+              "record.json": "383cacdcf254bdf556a3a1b4b139fb14c0e51861da049615f25563990515ff8d"
+            }
+          }
+        ],
+        "protected_at_commit": "6629872de7729919463c60ded05014de89038950",
+        "protected_sha256": {
+          "proofs/shared/sun-antichain/DigitCost.lean": "f5b782a29ea11bf1ee17dd96162512c09efba282da71a6476e7b239fb15eda19",
+          "proofs/shared/sun-antichain/PROOF.md": "ed7eeb4fa71834cc56372195c383bf55a11499feae66c549320a5ef3532bd307",
+          "proofs/shared/sun-antichain/SunAntichain.lean": "75f481fefcacaee58516136ac528a1088f888c7e350fb1cd0ceeed83729770fd",
+          "proofs/shared/sun-antichain/verify_sun.py": "4d58dfb7a2c0f268fb11cf7e6e307f3a9270b67e077e3aaa6551a0a5c9767e9b",
+          "proofs/sun-a362743/A362743.lean": "d377ef5c92abc09bb47db09fb800c5eff4ba5bd0ad0da82134c062ef465d007d",
+          "proofs/sun-a362743/README.md": "d1c8c51748b7b794aa188c9831e1de9fddac9652b806804e75e91d1dc3d4e49b",
+          "proofs/sun-a362861/A362861.lean": "390125045b772b4ebcfdd401bbb475b565f3a83027d5c6f2ab51557dbcda0b97",
+          "proofs/sun-a362861/README.md": "7b99f4e4436e208fbee537f949c50c9aeec85d467838108f06d52182e1b516f1"
+        }
+      }
+    },
+    {
+      "id": "sun-sparse",
+      "topic": "additive-number-theory",
+      "section": "",
+      "kind": "preprint",
+      "status": "locked",
+      "title": "Sparse complete sets of sums of two powers of an odd base",
+      "scope": "同一奇底数的稀疏完备集、最优渐近计数和五进制例外。",
+      "path": "proofs/sun-a362861-1i/README.md",
+      "first_path_commit": "ca5dfdf0b3b2eb9c19e1b473c025acf3785cecc2",
+      "committed_at": "2026-11-27T03:06:55Z",
+      "related": [],
+      "hexagon": {
+        "id": "2612.08065",
+        "publishedAt": "2026-12-26T00:53:28.359Z",
+        "cited_commit": "ca5dfdf0b3b2eb9c19e1b473c025acf3785cecc2",
+        "cited_tree_oids": {
+          "proofs/sun-a362861-1i": "15289b49e7dea6290c17813a209adb905d53f7c2"
+        },
+        "relationship": "从 A362861 猜想 1(i) 的早期结果扩展到稀疏性与指数界。旧 Lean 证书只覆盖早期结论。当前 README 有更新，证明与代码和引用快照一致。",
+        "versions": [
+          {
+            "id": "2612.08065v1",
+            "versionCreatedAt": "2026-12-26 00:44:46",
+            "sha256": {
+              "paper.pdf": "56fd5d20c87d20662623a06e74926aca3286c79a1f2defada290449f9b70db31",
+              "main.tex": "04a833132ba85fdec23e32706790a2f063d1453714f174139d048113d3bf31b0",
+              "record.json": "c552eba8604f739cfb530b080bdc097021cbbafa8a0f198cb9a40fcf15e87fa9"
+            }
+          },
+          {
+            "id": "2612.08065v2",
+            "versionCreatedAt": "2026-12-26 06:11:11",
+            "sha256": {
+              "paper.pdf": "bb4ec29edcbf2a0fb844ebdc2640d8f4d765a422626a66287da20e6b3c852739",
+              "main.tex": "c270e72728d8a8d5e803a717aa343ab27916c6235f7bf88c930b10b548587cd9",
+              "record.json": "6b22cdc12e42698a65b7dac7c73dfffa08999d6d8cade2bf158a07c525402594"
+            }
+          }
+        ],
+        "protected_at_commit": "6629872de7729919463c60ded05014de89038950",
+        "protected_sha256": {
+          "proofs/sun-a362861-1i/FiveCharacterization.lean": "b81d88f3b8858ab786f4d4beacc220099347e2651df92e86aa94e3e4963b1b87",
+          "proofs/sun-a362861-1i/FiveCoverage.lean": "6395935c43e00d2266e499170e6c9816aed59eb24836a8b027a55963c902e816",
+          "proofs/sun-a362861-1i/README.md": "1e705dbfc5da346f3c69c37879cf060e26062e640b0adc90641e6e155c6c708b",
+          "proofs/sun-a362861-1i/SeedFive.lean": "b847227d0a0cb8b8932b8a6da6117fd1b0d48997fbbed2d8133f16ed34d085f2",
+          "proofs/sun-a362861-1i/Ternary.lean": "77bd3a1fa47e26b888889f648f80ee6fd11533c3e4db907b8d04343455253b70",
+          "proofs/sun-a362861-1i/verify_seed.py": "9e9392f08a82642d86c8e611646284de3ba65aaa9dc084c2032179f5a24bfb9f"
+        }
+      }
+    },
+    {
+      "id": "sun-pairs",
+      "topic": "additive-number-theory",
+      "section": "",
+      "kind": "preprint",
+      "status": "locked",
+      "title": "Sharp exponent bounds for universal sums of powers of two odd bases",
+      "scope": "覆盖所有正偶数的奇底数对、第二指数的最少取值数和稳定性。",
+      "path": "proofs/sun-a362861-1ii/README.md",
+      "first_path_commit": "72d30a567a58ba9c09bab053755bee9230bf35c8",
+      "committed_at": "2026-11-27T04:45:13Z",
+      "related": [
+        "sun-sparse"
+      ],
+      "hexagon": {
+        "id": "2612.08066",
+        "publishedAt": "2026-12-26T00:53:35.407Z",
+        "cited_commit": "72d30a567a58ba9c09bab053755bee9230bf35c8",
+        "cited_tree_oids": {
+          "proofs/sun-a362861-1ii": "043a0419823719843bf55c5cf56a1b519e7323c5"
+        },
+        "relationship": "从 A362861 猜想 1(ii) 前半及奇底数分类扩展到指数、删项和稳定性问题。旧 Lean 证书只覆盖早期结论。当前 README 有更新，证明与代码和引用快照一致。",
+        "versions": [
+          {
+            "id": "2612.08066v1",
+            "versionCreatedAt": "2026-12-26 00:45:36",
+            "sha256": {
+              "paper.pdf": "0f8200a73b334a6998cee1edd7aa1bbc544d8f4e26f9fe50ce0af556224825f3",
+              "main.tex": "f5e5e847f63cc22045108a137e28997a585bb9cd0b87316be6679b8f30df0707",
+              "record.json": "170b7d6e6e99a2ad1165451c5238d85c9f277e20e1d5c8deb18a99ea29ce9629"
+            }
+          },
+          {
+            "id": "2612.08066v2",
+            "versionCreatedAt": "2026-12-26 06:11:24",
+            "sha256": {
+              "paper.pdf": "13a7c57015e94683e77fa8c993a24910865324c21bc2a96ea41013fd028a5587",
+              "main.tex": "0941eb47dfef3048aa5e786af5c3dd1291a74d4536c49796e34cf1edf5886733",
+              "record.json": "7802e2a78dd17536bfa028f777d61cda742535075472ec047828fbc20fe64635"
+            }
+          }
+        ],
+        "protected_at_commit": "6629872de7729919463c60ded05014de89038950",
+        "protected_sha256": {
+          "proofs/sun-a362861-1ii/Classification.lean": "72ef0ac7285d847cf204f8c1c1e19252629cdebf6e492c93eb7a51e1724d08c5",
+          "proofs/sun-a362861-1ii/Obstructions.lean": "4c1f20db0faf3344f05e8683de45ca9d422c4c991e7f102faed5d0ac867380a8",
+          "proofs/sun-a362861-1ii/README.md": "c565601ee3552e6af1f81672aa71facd9f2959829905438687d36a36ce5e63f8",
+          "proofs/sun-a362861-1ii/ThreeSeven.lean": "58807afc47e4e9ae6e2c9ae67d1383f4949002f2f9ed974107eb6392b9f4d135",
+          "proofs/sun-a362861-1ii/verify_pairs.py": "f114b9206505daf8878d2ea068d116f375df2e434940dc637fc21f56278268e5"
+        }
+      }
+    },
+    {
+      "id": "primitive",
+      "topic": "additive-number-theory",
+      "section": "",
+      "kind": "draft",
+      "status": "follow_up",
+      "title": "Which pairs of bases admit primitive sums of two powers?",
+      "scope": "互不整除表示的底数分类、计数与 (4,8) 的最后例外。",
+      "path": "research/drafts/S-primitive-sums.pdf",
+      "first_path_commit": "d3d9e4aa706b7fa08cb42aa65cbcb31fa29bb03a",
+      "committed_at": "2026-12-27T10:42:30Z",
+      "related": [
+        "sun-antichain",
+        "sun-pairs"
+      ],
+      "pinned_commit": "d3d9e4aa706b7fa08cb42aa65cbcb31fa29bb03a",
+      "pinned_sha256": "96bd7e173596413a42e0ca197728d3ac901a71e9ef65996b6dfa40239b2b4274"
+    },
+    {
+      "id": "exceptions",
+      "topic": "additive-number-theory",
+      "section": "",
+      "kind": "draft",
+      "status": "follow_up",
+      "title": "Two exact exception sets and short primitive sums of powers",
+      "scope": "(4,5) 与 (3,5) 的互不整除表示、精确例外和短表示。与 S 稿共用部分方法。",
+      "path": "research/drafts/E-exact-exceptions.pdf",
+      "first_path_commit": "d3d9e4aa706b7fa08cb42aa65cbcb31fa29bb03a",
+      "committed_at": "2026-12-27T10:42:30Z",
+      "related": [
+        "sun-antichain",
+        "sun-pairs",
+        "primitive"
+      ],
+      "pinned_commit": "d3d9e4aa706b7fa08cb42aa65cbcb31fa29bb03a",
+      "pinned_sha256": "7af17ad74d989dd229a5d32a2cd59ce42144f8f54d0cab4d1a2341e4709f05d8"
+    },
+    {
+      "id": "collatz-gates",
+      "topic": "collatz",
+      "section": "",
+      "kind": "preprint",
+      "status": "locked",
+      "title": "P-complete prediction for one-dimensional generalized Collatz maps",
+      "scope": "映射作为输入时，一元时间下的广义 Collatz 奇偶预测。",
+      "path": "research/collatz-gates/Collatz-Gates.pdf",
+      "first_path_commit": "828b6535ae9f4db34967596d1143f2e70f501352",
+      "committed_at": "2026-12-23T12:53:10Z",
+      "related": [],
+      "materials": {
+        "Checks": "research/collatz-gates/README.md"
+      },
+      "hexagon": {
+        "id": "2612.06924",
+        "publishedAt": "2026-12-24T01:38:39.297Z",
+        "cited_commit": "828b6535ae9f4db34967596d1143f2e70f501352",
+        "cited_tree_oids": {
+          "research/collatz-gates": "5ac7cb5cf9f8545b566cb942664ff5bc2cd28aaa"
+        },
+        "relationship": "Hexagon 版增补摘要，调整署名、页眉与文档信息。",
+        "versions": [
+          {
+            "id": "2612.06924v1",
+            "versionCreatedAt": "2026-12-24 01:28:49",
+            "sha256": {
+              "paper.pdf": "47c22f81eaf049d6cd2144fb4d9fbee4d2b3ba4edcf6fa275432bc5a06de909a",
+              "main.tex": "0fe52b328f6f579e7976cfc3689c9e1a8c19621b7e7f76a3b080e51e3bd2cb85",
+              "record.json": "3e99aab1bc02f315f15312965837076964db350537fa2bc0727816d2977dbf12"
+            }
+          }
+        ],
+        "protected_at_commit": "6629872de7729919463c60ded05014de89038950",
+        "protected_sha256": {
+          "research/collatz-gates/Collatz-Gates.pdf": "d5a7b5f4344f1607fb3c9adbd87c3417c34c51927eccb06e5aeb07b26be5aef5",
+          "research/collatz-gates/Collatz-Gates.tex": "f9bbe12cfda4679bcaff31ab76aefb3f60fd5326525be31ecd1e9e5ecbcaca53",
+          "research/collatz-gates/README.md": "795bce7e5540c87f03cc11fdc827695d2e2d55ac305a83e9e284bb0618f78311",
+          "research/collatz-gates/check_gates.py": "7172005d5dd186f4f7f541b2cc7faf04675d4b1520864e4106181ff8145a2701",
+          "research/collatz-gates/check_rule.py": "03b48ac65085fd354a94076cad9eaf39e375b8ada4bae1436bd1a1dc621c8f6f"
+        }
+      }
+    },
+    {
+      "id": "collatz-prediction",
+      "topic": "collatz",
+      "section": "",
+      "kind": "draft",
+      "status": "research",
+      "title": "Finite Collatz prediction and the appearance of new primes",
+      "scope": "固定映射的有限奇偶预测、新素数首次出现与通信界。",
+      "path": "research/collatz-prediction/collatz-prediction.pdf",
+      "first_path_commit": "d3df7d1d5b67c2b669f6321ade8c35f827feb351",
+      "committed_at": "2026-12-23T05:16:21Z",
+      "related": [
+        "collatz-gates"
+      ],
+      "materials": {
+        "Guide": "research/collatz-prediction/README.md",
+        "中文": "research/collatz-prediction/overview-zh.md"
+      }
+    },
+    {
+      "id": "inverse-growth",
+      "topic": "collatz",
+      "section": "Inverse trees · 逆树与增长",
+      "kind": "draft",
+      "status": "research",
+      "title": "Uniform exponential growth of Collatz inverse trees",
+      "scope": "逆树一致指数增长与 Applegate–Lagarias 猜想 C 的候选证明。",
+      "path": "research/collatz-inverse/growth/main.pdf",
+      "first_path_commit": "be1d1016116830b1fe0e1236bfb0e466daee5b7e",
+      "committed_at": "2026-12-27T03:48:39Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/growth/main.tex",
+        "Checks": "research/collatz-inverse/growth/"
+      }
+    },
+    {
+      "id": "inverse-caps",
+      "topic": "collatz",
+      "section": "Inverse trees · 逆树与增长",
+      "kind": "draft",
+      "status": "research",
+      "title": "An oscillation in capped Collatz trees and its disappearance at true height",
+      "scope": "截断逆树中的振荡及真实高度修正。",
+      "path": "research/collatz-inverse/caps/main.pdf",
+      "first_path_commit": "196d3fe1b57e81ad3bffdb4ecbc9f8e1568623b9",
+      "committed_at": "2026-12-27T03:01:44Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/caps/main.tex",
+        "Checks": "research/collatz-inverse/caps/"
+      }
+    },
+    {
+      "id": "inverse-tilt",
+      "topic": "collatz",
+      "section": "Inverse trees · 逆树与增长",
+      "kind": "draft",
+      "status": "research",
+      "title": "Tilted inverse Collatz counts at individual integer targets",
+      "scope": "单一目标的倾斜逆计数与首次访问。",
+      "path": "research/collatz-inverse/tilt/main.pdf",
+      "first_path_commit": "be1d1016116830b1fe0e1236bfb0e466daee5b7e",
+      "committed_at": "2026-12-27T03:48:39Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/tilt/main.tex",
+        "Checks": "research/collatz-inverse/tilt/"
+      }
+    },
+    {
+      "id": "inverse-fourier",
+      "topic": "collatz",
+      "section": "Inverse trees · 逆树与增长",
+      "kind": "draft",
+      "status": "research",
+      "title": "Fourier decay at individual Collatz roots",
+      "scope": "逐根 Fourier 衰减。",
+      "path": "research/collatz-inverse/fourier/main.pdf",
+      "first_path_commit": "196d3fe1b57e81ad3bffdb4ecbc9f8e1568623b9",
+      "committed_at": "2026-12-27T03:01:44Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/fourier/main.tex",
+        "Checks": "research/collatz-inverse/fourier/"
+      }
+    },
+    {
+      "id": "inverse-decoding",
+      "topic": "collatz",
+      "section": "Inverse trees · 逆树与增长",
+      "kind": "draft",
+      "status": "research",
+      "title": "Decoding Collatz inverse paths from their real and ternary sums",
+      "scope": "由实数和三进制和恢复逆路径。",
+      "path": "research/collatz-inverse/decoding/main.pdf",
+      "first_path_commit": "196d3fe1b57e81ad3bffdb4ecbc9f8e1568623b9",
+      "committed_at": "2026-12-27T03:01:44Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/decoding/main.tex",
+        "Checks": "research/collatz-inverse/decoding/"
+      }
+    },
+    {
+      "id": "inverse-crossing",
+      "topic": "collatz",
+      "section": "Inverse trees · 逆树与增长",
+      "kind": "draft",
+      "status": "research",
+      "title": "Exact-depth limits and a Gaussian law for almost every ternary Collatz tree",
+      "scope": "精确深度极限及三进制树的高斯律。",
+      "path": "research/collatz-inverse/crossing/main.pdf",
+      "first_path_commit": "6087574a5f6ac6c75e420442bc44e4f041f38937",
+      "committed_at": "2026-12-27T06:42:35Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/crossing/main.tex",
+        "Checks": "research/collatz-inverse/crossing/"
+      }
+    },
+    {
+      "id": "inverse-threshold",
+      "topic": "collatz",
+      "section": "Inverse trees · 逆树与增长",
+      "kind": "draft",
+      "status": "research",
+      "title": "The entropy threshold for Collatz inverse paths",
+      "scope": "逆路径的熵阈值和尺度化停时常数的下界。",
+      "path": "research/collatz-inverse/threshold/main.pdf",
+      "first_path_commit": "ef36d4a3a632e2bcdad063a6b463dcb84e61bbd9",
+      "committed_at": "2026-12-27T04:46:50Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/threshold/main.tex",
+        "Checks": "research/collatz-inverse/threshold/"
+      }
+    },
+    {
+      "id": "inverse-digits",
+      "topic": "collatz",
+      "section": "Sampling and observations · 抽样与观测",
+      "kind": "draft",
+      "status": "research",
+      "title": "One digit of a Collatz product",
+      "scope": "从乘积中观察一个数位。",
+      "path": "research/collatz-inverse/digits/main.pdf",
+      "first_path_commit": "be1d1016116830b1fe0e1236bfb0e466daee5b7e",
+      "committed_at": "2026-12-27T03:48:39Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/digits/main.tex",
+        "Checks": "research/collatz-inverse/digits/"
+      }
+    },
+    {
+      "id": "inverse-progressions",
+      "topic": "collatz",
+      "section": "Sampling and observations · 抽样与观测",
+      "kind": "draft",
+      "status": "research",
+      "title": "Equidistribution in arithmetic progressions at fixed Collatz clocks",
+      "scope": "固定时钟下的等差数列抽样。",
+      "path": "research/collatz-inverse/progressions/main.pdf",
+      "first_path_commit": "6fb0408564f9d16bdc4d662082936ded50ccaa03",
+      "committed_at": "2026-12-27T05:35:38Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/progressions/main.tex",
+        "Checks": "research/collatz-inverse/progressions/"
+      }
+    },
+    {
+      "id": "inverse-primes",
+      "topic": "collatz",
+      "section": "Sampling and observations · 抽样与观测",
+      "kind": "draft",
+      "status": "research",
+      "title": "Fourier entropy and prime sampling for Collatz orbits",
+      "scope": "素数抽样、Fourier 熵与猜想 P。",
+      "path": "research/collatz-inverse/primes/main.pdf",
+      "first_path_commit": "751501d307616037c878d61f57e92b5e90d58fc8",
+      "committed_at": "2026-12-27T06:17:56Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/primes/main.tex",
+        "Checks": "research/collatz-inverse/primes/"
+      }
+    },
+    {
+      "id": "inverse-grid",
+      "topic": "collatz",
+      "section": "Sampling and observations · 抽样与观测",
+      "kind": "draft",
+      "status": "research",
+      "title": "Adaptive observations and prime starts for Collatz trajectories",
+      "scope": "整数与素数起点的自适应观测。",
+      "path": "research/collatz-inverse/grid/main.pdf",
+      "first_path_commit": "6087574a5f6ac6c75e420442bc44e4f041f38937",
+      "committed_at": "2026-12-27T06:42:35Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/grid/main.tex",
+        "Checks": "research/collatz-inverse/grid/"
+      }
+    },
+    {
+      "id": "inverse-parity",
+      "topic": "collatz",
+      "section": "Sampling and observations · 抽样与观测",
+      "kind": "draft",
+      "status": "research",
+      "title": "One parity at the critical Collatz time",
+      "scope": "临界时刻的单步奇偶性。",
+      "path": "research/collatz-inverse/parity/main.pdf",
+      "first_path_commit": "894a3d7ad4ef18d8d618b38c5b32e2d6cef20812",
+      "committed_at": "2026-12-27T07:04:42Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/parity/main.tex",
+        "Checks": "research/collatz-inverse/parity/"
+      }
+    },
+    {
+      "id": "inverse-window",
+      "topic": "collatz",
+      "section": "Sampling and observations · 抽样与观测",
+      "kind": "draft",
+      "status": "research",
+      "title": "The odd count at the critical Collatz time",
+      "scope": "临界时刻的累计奇数步数。",
+      "path": "research/collatz-inverse/window/main.pdf",
+      "first_path_commit": "894a3d7ad4ef18d8d618b38c5b32e2d6cef20812",
+      "committed_at": "2026-12-27T07:04:42Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/window/main.tex",
+        "Checks": "research/collatz-inverse/window/"
+      }
+    },
+    {
+      "id": "inverse-profiles",
+      "topic": "collatz",
+      "section": "Sampling and observations · 抽样与观测",
+      "kind": "draft",
+      "status": "research",
+      "title": "Critical Collatz parity and the distribution of logarithmic corrections",
+      "scope": "临界奇偶性和对数修正项的分布。",
+      "path": "research/collatz-inverse/profiles/main.pdf",
+      "first_path_commit": "f4fb2a62c3caab3bcbb08c9f2a28a85d0fc229d9",
+      "committed_at": "2026-12-27T11:49:17Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/profiles/main.tex",
+        "Checks": "research/collatz-inverse/profiles/"
+      }
+    },
+    {
+      "id": "inverse-mechanical",
+      "topic": "collatz",
+      "section": "Sampling and observations · 抽样与观测",
+      "kind": "draft",
+      "status": "research",
+      "title": "Twisted residue sums for mechanical Collatz itineraries",
+      "scope": "机械路径的扭曲剩余和。",
+      "path": "research/collatz-inverse/mechanical/main.pdf",
+      "first_path_commit": "f4fb2a62c3caab3bcbb08c9f2a28a85d0fc229d9",
+      "committed_at": "2026-12-27T11:49:17Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/mechanical/main.tex",
+        "Checks": "research/collatz-inverse/mechanical/"
+      }
+    },
+    {
+      "id": "inverse-deviations",
+      "topic": "collatz",
+      "section": "Descent and clocks · 下降与停时",
+      "kind": "draft",
+      "status": "research",
+      "title": "Sharp moderate deviations for Collatz clocks",
+      "scope": "时钟的精细中偏差。",
+      "path": "research/collatz-inverse/deviations/main.pdf",
+      "first_path_commit": "6087574a5f6ac6c75e420442bc44e4f041f38937",
+      "committed_at": "2026-12-27T06:42:35Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/deviations/main.tex",
+        "Checks": "research/collatz-inverse/deviations/"
+      }
+    },
+    {
+      "id": "inverse-descent",
+      "topic": "collatz",
+      "section": "Descent and clocks · 下降与停时",
+      "kind": "draft",
+      "status": "research",
+      "title": "Power bounds for Collatz minima with short deadlines",
+      "scope": "短时限下轨道最小值的幂次界。",
+      "path": "research/collatz-inverse/descent/main.pdf",
+      "first_path_commit": "751501d307616037c878d61f57e92b5e90d58fc8",
+      "committed_at": "2026-12-27T06:17:56Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/descent/main.tex",
+        "Checks": "research/collatz-inverse/descent/"
+      }
+    },
+    {
+      "id": "inverse-barrier",
+      "topic": "collatz",
+      "section": "Descent and clocks · 下降与停时",
+      "kind": "draft",
+      "status": "research",
+      "title": "Explicit exponents for Collatz descent in logarithmic time",
+      "scope": "对数时间内下降的显式指数。",
+      "path": "research/collatz-inverse/barrier/main.pdf",
+      "first_path_commit": "f4fb2a62c3caab3bcbb08c9f2a28a85d0fc229d9",
+      "committed_at": "2026-12-27T11:49:17Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/barrier/main.tex",
+        "Checks": "research/collatz-inverse/barrier/"
+      }
+    },
+    {
+      "id": "inverse-excursions",
+      "topic": "collatz",
+      "section": "Descent and clocks · 下降与停时",
+      "kind": "draft",
+      "status": "research",
+      "title": "Early maximum excursions on terminating Collatz paths",
+      "scope": "最终终止轨道的早期最大偏移。",
+      "path": "research/collatz-inverse/excursions/main.pdf",
+      "first_path_commit": "6fb0408564f9d16bdc4d662082936ded50ccaa03",
+      "committed_at": "2026-12-27T05:35:38Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/excursions/main.tex",
+        "Checks": "research/collatz-inverse/excursions/"
+      }
+    },
+    {
+      "id": "inverse-carry",
+      "topic": "collatz",
+      "section": "Descent and clocks · 下降与停时",
+      "kind": "draft",
+      "status": "research",
+      "title": "Carries and successive records in Collatz descent",
+      "scope": "二进制进位和连续下降记录。",
+      "path": "research/collatz-inverse/carry/main.pdf",
+      "first_path_commit": "13bcd870438ffa3f9aa2c059cb115b739ad219b7",
+      "committed_at": "2026-12-28T03:26:36Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/carry/main.tex",
+        "Checks": "research/collatz-inverse/carry/"
+      }
+    },
+    {
+      "id": "inverse-quantile",
+      "topic": "collatz",
+      "section": "Descent and clocks · 下降与停时",
+      "kind": "draft",
+      "status": "research",
+      "title": "Sharp Collatz passage times in translated intervals",
+      "scope": "平移区间中的首次通过时间。",
+      "path": "research/collatz-inverse/quantile/main.pdf",
+      "first_path_commit": "13bcd870438ffa3f9aa2c059cb115b739ad219b7",
+      "committed_at": "2026-12-28T03:26:36Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/quantile/main.tex",
+        "Checks": "research/collatz-inverse/quantile/"
+      }
+    },
+    {
+      "id": "inverse-floor",
+      "topic": "collatz",
+      "section": "Descent and clocks · 下降与停时",
+      "kind": "draft",
+      "status": "research",
+      "title": "Explicit Collatz descent below a fixed power of two",
+      "scope": "降至固定二次幂以下的显式估计。",
+      "path": "research/collatz-inverse/floor/main.pdf",
+      "first_path_commit": "176c1f9f4b6a648752428cef612b7bf0e3342c36",
+      "committed_at": "2026-12-28T06:30:38Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/floor/main.tex",
+        "Checks": "research/collatz-inverse/floor/"
+      }
+    },
+    {
+      "id": "inverse-obstruction",
+      "topic": "collatz",
+      "section": "Descent and clocks · 下降与停时",
+      "kind": "draft",
+      "status": "research",
+      "title": "A lower bound for a finite Collatz screening test",
+      "scope": "有限前缀和步数筛选法的下界。",
+      "path": "research/collatz-inverse/obstruction/main.pdf",
+      "first_path_commit": "3dcd369f6dcb41d3e95aca6983681f8c8f070729",
+      "committed_at": "2026-12-28T06:38:45Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/obstruction/main.tex",
+        "Checks": "research/collatz-inverse/obstruction/"
+      }
+    },
+    {
+      "id": "inverse-landing",
+      "topic": "collatz",
+      "section": "Entry and landing · 首次进入与落点",
+      "kind": "draft",
+      "status": "research",
+      "title": "First landings of Collatz paths from integers and primes",
+      "scope": "整数与素数起点的首次落点。",
+      "path": "research/collatz-inverse/landing/main.pdf",
+      "first_path_commit": "f4fb2a62c3caab3bcbb08c9f2a28a85d0fc229d9",
+      "committed_at": "2026-12-27T11:49:17Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/landing/main.tex",
+        "Checks": "research/collatz-inverse/landing/"
+      }
+    },
+    {
+      "id": "inverse-entrance",
+      "topic": "collatz",
+      "section": "Entry and landing · 首次进入与落点",
+      "kind": "draft",
+      "status": "research",
+      "title": "First entry for Collatz at integer resolution",
+      "scope": "整数分辨率下的首次进入。",
+      "path": "research/collatz-inverse/entrance/main.pdf",
+      "first_path_commit": "8ec30b4792e6d6ae7a7cf8b95ad1adc3e04dcbb7",
+      "committed_at": "2026-12-27T12:59:05Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/entrance/main.tex",
+        "Checks": "research/collatz-inverse/entrance/"
+      }
+    },
+    {
+      "id": "inverse-resolution",
+      "topic": "collatz",
+      "section": "Entry and landing · 首次进入与落点",
+      "kind": "draft",
+      "status": "research",
+      "title": "A ternary cutoff for the last gaps before Collatz entry",
+      "scope": "进入前最后间隔的三进制分辨阈值。",
+      "path": "research/collatz-inverse/resolution/main.pdf",
+      "first_path_commit": "8ec30b4792e6d6ae7a7cf8b95ad1adc3e04dcbb7",
+      "committed_at": "2026-12-27T12:59:05Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/resolution/main.tex",
+        "Checks": "research/collatz-inverse/resolution/"
+      }
+    },
+    {
+      "id": "inverse-unbounded",
+      "topic": "collatz",
+      "section": "Entry and landing · 首次进入与落点",
+      "kind": "draft",
+      "status": "research",
+      "title": "The logarithmic loss in Collatz landing bounds",
+      "scope": "落点上界中的对数损失。",
+      "path": "research/collatz-inverse/unbounded/main.pdf",
+      "first_path_commit": "8ec30b4792e6d6ae7a7cf8b95ad1adc3e04dcbb7",
+      "committed_at": "2026-12-27T12:59:05Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/unbounded/main.tex",
+        "Checks": "research/collatz-inverse/unbounded/"
+      }
+    },
+    {
+      "id": "inverse-clock",
+      "topic": "collatz",
+      "section": "Collisions and decoding · 合流与解码",
+      "kind": "draft",
+      "status": "research",
+      "title": "Collisions at one time in the Collatz map",
+      "scope": "固定时刻的轨道碰撞。",
+      "path": "research/collatz-inverse/clock/main.pdf",
+      "first_path_commit": "be1d1016116830b1fe0e1236bfb0e466daee5b7e",
+      "committed_at": "2026-12-27T03:48:39Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/clock/main.tex",
+        "Checks": "research/collatz-inverse/clock/"
+      }
+    },
+    {
+      "id": "inverse-flow",
+      "topic": "collatz",
+      "section": "Collisions and decoding · 合流与解码",
+      "kind": "draft",
+      "status": "research",
+      "title": "Coalescing clocks and the resolution curve for a Collatz code",
+      "scope": "合流时钟与编码分辨曲线。",
+      "path": "research/collatz-inverse/flow/main.pdf",
+      "first_path_commit": "6087574a5f6ac6c75e420442bc44e4f041f38937",
+      "committed_at": "2026-12-27T06:42:35Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/flow/main.tex",
+        "Checks": "research/collatz-inverse/flow/"
+      }
+    },
+    {
+      "id": "inverse-split",
+      "topic": "collatz",
+      "section": "Collisions and decoding · 合流与解码",
+      "kind": "draft",
+      "status": "research",
+      "title": "Recovering common Collatz predecessors from a ternary residue",
+      "scope": "由三进制剩余恢复共同前驱。",
+      "path": "research/collatz-inverse/split/main.pdf",
+      "first_path_commit": "8ec30b4792e6d6ae7a7cf8b95ad1adc3e04dcbb7",
+      "committed_at": "2026-12-27T12:59:05Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/split/main.tex",
+        "Checks": "research/collatz-inverse/split/"
+      }
+    },
+    {
+      "id": "inverse-merger",
+      "topic": "collatz",
+      "section": "Collisions and decoding · 合流与解码",
+      "kind": "draft",
+      "status": "research",
+      "title": "Delayed Collatz mergers and exponential recovery of ternary histories",
+      "scope": "延迟合流与三进制历史的指数恢复。",
+      "path": "research/collatz-inverse/merger/main.pdf",
+      "first_path_commit": "716e0c75a81b7d41dbf4dfb1e95bec582d67c6a9",
+      "committed_at": "2026-12-28T04:41:15Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/merger/main.tex",
+        "Checks": "research/collatz-inverse/merger/"
+      }
+    },
+    {
+      "id": "inverse-separation",
+      "topic": "collatz",
+      "section": "Collisions and decoding · 合流与解码",
+      "kind": "draft",
+      "status": "research",
+      "title": "Ternary histories at zero real drift and a quantitative Collatz merger bound",
+      "scope": "零实漂移下的三进制历史和合流定量界。",
+      "path": "research/collatz-inverse/separation/main.pdf",
+      "first_path_commit": "716e0c75a81b7d41dbf4dfb1e95bec582d67c6a9",
+      "committed_at": "2026-12-28T04:41:15Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/separation/main.tex",
+        "Checks": "research/collatz-inverse/separation/"
+      }
+    },
+    {
+      "id": "inverse-biased",
+      "topic": "collatz",
+      "section": "Collisions and decoding · 合流与解码",
+      "kind": "draft",
+      "status": "research",
+      "title": "Exponential moduli for Collatz parity numerators",
+      "scope": "带偏奇偶记录的指数模数。",
+      "path": "research/collatz-inverse/biased/main.pdf",
+      "first_path_commit": "6087574a5f6ac6c75e420442bc44e4f041f38937",
+      "committed_at": "2026-12-27T06:42:35Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/biased/main.tex",
+        "Checks": "research/collatz-inverse/biased/"
+      }
+    },
+    {
+      "id": "inverse-overlap",
+      "topic": "collatz",
+      "section": "Collisions and decoding · 合流与解码",
+      "kind": "draft",
+      "status": "research",
+      "title": "A summability transition for translated Collatz measures",
+      "scope": "平移测度求和的相变。",
+      "path": "research/collatz-inverse/overlap/main.pdf",
+      "first_path_commit": "d5e2be8d9a4a925e6391a22ee11096712c45ff3d",
+      "committed_at": "2026-12-28T04:56:22Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/overlap/main.tex",
+        "Checks": "research/collatz-inverse/overlap/"
+      }
+    },
+    {
+      "id": "inverse-spine",
+      "topic": "collatz",
+      "section": "Visit densities · 访问密度",
+      "kind": "draft",
+      "status": "research",
+      "title": "Large Syracuse densities and the last shared inverse step",
+      "scope": "高 Syracuse 密度与共享的最后逆步。",
+      "path": "research/collatz-inverse/spine/main.pdf",
+      "first_path_commit": "4775a0f77b1d4e230eebdf9cbe7d4fe84738bfbb",
+      "committed_at": "2026-12-28T05:21:30Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/spine/main.tex",
+        "Checks": "research/collatz-inverse/spine/"
+      }
+    },
+    {
+      "id": "inverse-targets",
+      "topic": "collatz",
+      "section": "Visit densities · 访问密度",
+      "kind": "draft",
+      "status": "research",
+      "title": "Power thresholds for visiting integer Collatz targets",
+      "scope": "访问整数目标的幂次阈值。",
+      "path": "research/collatz-inverse/targets/main.pdf",
+      "first_path_commit": "4775a0f77b1d4e230eebdf9cbe7d4fe84738bfbb",
+      "committed_at": "2026-12-28T05:21:30Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/targets/main.tex",
+        "Checks": "research/collatz-inverse/targets/"
+      }
+    },
+    {
+      "id": "inverse-isolation",
+      "topic": "collatz",
+      "section": "Visit densities · 访问密度",
+      "kind": "draft",
+      "status": "research",
+      "title": "Spacing and affine relations among large Collatz visiting densities",
+      "scope": "高访问密度的间距与仿射关系。",
+      "path": "research/collatz-inverse/isolation/main.pdf",
+      "first_path_commit": "89468d91b451c8cc4e80cded7446db2495c3dfbe",
+      "committed_at": "2026-12-28T05:44:59Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/isolation/main.tex",
+        "Checks": "research/collatz-inverse/isolation/"
+      }
+    },
+    {
+      "id": "inverse-cluster",
+      "topic": "collatz",
+      "section": "Visit densities · 访问密度",
+      "kind": "draft",
+      "status": "research",
+      "title": "The orbit near a large Collatz visiting density",
+      "scope": "高访问密度附近的轨道。",
+      "path": "research/collatz-inverse/cluster/main.pdf",
+      "first_path_commit": "89468d91b451c8cc4e80cded7446db2495c3dfbe",
+      "committed_at": "2026-12-28T05:44:59Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/cluster/main.tex",
+        "Checks": "research/collatz-inverse/cluster/"
+      }
+    },
+    {
+      "id": "inverse-grid53",
+      "topic": "collatz",
+      "section": "Notes and data · 附注与计算",
+      "kind": "note",
+      "status": "research",
+      "title": "A control for the two-odd test on the denominator-53 grid",
+      "scope": "分母 53 网格的两奇数步对照，单列为推论。",
+      "path": "research/collatz-inverse/grid53.md",
+      "first_path_commit": "9b7f04e492209645212a574974cd17e08a703ddf",
+      "committed_at": "2026-12-27T13:02:49Z",
+      "related": [
+        "inverse-parity",
+        "inverse-profiles"
+      ]
+    },
+    {
+      "id": "inverse-conditional",
+      "topic": "collatz",
+      "section": "Notes and data · 附注与计算",
+      "kind": "note",
+      "status": "research",
+      "title": "A nine-date test for pairs off the known Collatz cycle",
+      "scope": "尚未进入已知循环的轨道上，九个时刻的加权条件检验及其有限计算。所需的渐近上界仍未证明。",
+      "path": "research/collatz-inverse/conditional/README.md",
+      "first_path_commit": "a9ebc5d85f670edf9812e3c3d6a9e33c9e372614",
+      "committed_at": "2026-12-28T06:56:58Z",
+      "related": [
+        "inverse-parity",
+        "inverse-profiles"
+      ],
+      "materials": {
+        "Data": "research/collatz-inverse/conditional/integers.tsv"
+      }
+    },
+    {
+      "id": "inverse-grid-data",
+      "topic": "collatz",
+      "section": "Notes and data · 附注与计算",
+      "kind": "note",
+      "status": "research",
+      "title": "Exact grid comparisons through date 144",
+      "scope": "整数与分母 53 网格上截至第 144 步的计数，分别列出全体及循环外样本。",
+      "path": "research/collatz-inverse/grid-data/README.md",
+      "first_path_commit": "6629872de7729919463c60ded05014de89038950",
+      "committed_at": "2026-12-28T06:59:33Z",
+      "related": [
+        "inverse-grid53",
+        "inverse-conditional"
+      ],
+      "materials": {
+        "Data": "research/collatz-inverse/grid-data/comparison.tsv"
+      }
+    },
+    {
+      "id": "clark-dispersion",
+      "topic": "graph-theory",
+      "section": "",
+      "kind": "proof",
+      "status": "research",
+      "title": "Clark's extremal graph-dispersion conjecture",
+      "scope": "Clark 猜想 4.4 中的星图极值。",
+      "path": "proofs/clark-dispersion/README.md",
+      "first_path_commit": "45d3bebd21306f9e4e63f4cbd45b0352043f3c70",
+      "committed_at": "2026-11-27T06:24:35Z",
+      "related": []
+    },
+    {
+      "id": "larson-van-cleemput-periphery",
+      "topic": "graph-theory",
+      "section": "",
+      "kind": "proof",
+      "status": "research",
+      "title": "A ten-vertex counterexample to the periphery bound",
+      "scope": "外围顶点界的十顶点反例。",
+      "path": "proofs/larson-van-cleemput-periphery/README.md",
+      "first_path_commit": "35357bfd368ac0d709c63c18a8c1d56255987cfd",
+      "committed_at": "2026-11-27T06:02:10Z",
+      "related": []
+    },
+    {
+      "id": "knor-geodesics-14",
+      "topic": "graph-theory",
+      "section": "",
+      "kind": "proof",
+      "status": "research",
+      "title": "More geodesics than the uniform three-vertex layers",
+      "scope": "问题 14 的构造及最短路径条数改进。",
+      "path": "proofs/knor-geodesics-14/README.md",
+      "first_path_commit": "6fca035478914cc0c63bd54ded94b92aadb91299",
+      "committed_at": "2026-11-27T01:39:25Z",
+      "related": []
+    },
+    {
+      "id": "agf-1656",
+      "topic": "graph-theory",
+      "section": "",
+      "kind": "proof",
+      "status": "research",
+      "title": "AutoGraphForge #1656 · Claw-free regular graphs",
+      "scope": "无爪正则图，23 阶圈。",
+      "path": "proofs/agf-1656/README.md",
+      "first_path_commit": "903e68bac4f9a083568ac2828b488618b55dd020",
+      "committed_at": "2026-11-27T01:00:15Z",
+      "related": [
+        "graph-search"
+      ]
+    },
+    {
+      "id": "agf-2256",
+      "topic": "graph-theory",
+      "section": "",
+      "kind": "proof",
+      "status": "research",
+      "title": "AutoGraphForge #2256 · Graphs of maximum degree three or less",
+      "scope": "最大度至多三，33 阶圈。",
+      "path": "proofs/agf-2256/README.md",
+      "first_path_commit": "903e68bac4f9a083568ac2828b488618b55dd020",
+      "committed_at": "2026-11-27T01:00:15Z",
+      "related": [
+        "graph-search"
+      ]
+    },
+    {
+      "id": "agf-2618",
+      "topic": "graph-theory",
+      "section": "",
+      "kind": "proof",
+      "status": "research",
+      "title": "AutoGraphForge #2618 · Eulerian graphs",
+      "scope": "欧拉图，41 阶圈。",
+      "path": "proofs/agf-2618/README.md",
+      "first_path_commit": "903e68bac4f9a083568ac2828b488618b55dd020",
+      "committed_at": "2026-11-27T01:00:15Z",
+      "related": [
+        "graph-search"
+      ]
+    },
+    {
+      "id": "graph-search",
+      "topic": "graph-theory",
+      "section": "",
+      "kind": "tool",
+      "status": "research",
+      "title": "Graph counterexample search",
+      "scope": "候选不等式、图搜索和可复现证书。",
+      "path": "counterexamples/README.md",
+      "first_path_commit": "2823399c850461a801ab5b0fc64b96ad5c5626e5",
+      "committed_at": "2026-11-26T13:52:21Z",
+      "related": []
+    },
+    {
+      "id": "liu-self-orthogonal-mds",
+      "topic": "coding-theory",
+      "section": "",
+      "kind": "proof",
+      "status": "research",
+      "title": "A counterexample to Shu Liu's Conjecture 1",
+      "scope": "Shu Liu 猜想 1 的 q = 16 反例和 Lean 证书。",
+      "path": "proofs/liu-self-orthogonal-mds/README.md",
+      "first_path_commit": "35357bfd368ac0d709c63c18a8c1d56255987cfd",
+      "committed_at": "2026-11-27T06:02:10Z",
+      "related": []
+    },
+    {
+      "id": "hyperoval",
+      "topic": "coding-theory",
+      "section": "",
+      "kind": "note",
+      "status": "research",
+      "title": "Euclidean self-orthogonal hyperoval codes in even characteristic",
+      "scope": "偶特征下的分类论证，连同已有工作阅读。",
+      "path": "proofs/liu-self-orthogonal-mds/CLASSIFICATION.md",
+      "first_path_commit": "ee3c2f00e27661f260a8772f28dc013931c0be12",
+      "committed_at": "2026-11-27T05:57:53Z",
+      "related": [
+        "liu-self-orthogonal-mds"
+      ],
+      "pinned_commit": "cccb8382153a000584eba0db344a33d0fb0b21ce",
+      "pinned_sha256": "f7f891c02800478dbf8f3f5fe1f78cb1f0d7cfef0fd490217115b896883f5553"
+    },
+    {
+      "id": "liu-odd-self-orthogonal-mds",
+      "topic": "coding-theory",
+      "section": "",
+      "kind": "proof",
+      "status": "research",
+      "title": "The odd-field self-orthogonal MDS conjecture",
+      "scope": "Shu Liu 猜想 2 的部分结果，含奇素数域及九元域。",
+      "path": "proofs/liu-odd-self-orthogonal-mds/README.md",
+      "first_path_commit": "45d3bebd21306f9e4e63f4cbd45b0352043f3c70",
+      "committed_at": "2026-11-27T06:24:35Z",
+      "related": [
+        "liu-self-orthogonal-mds"
+      ]
+    },
+    {
+      "id": "huang-fang-fu-mds",
+      "topic": "coding-theory",
+      "section": "",
+      "kind": "proof",
+      "status": "research",
+      "title": "A missing case in a statement on MDS code intersections",
+      "scope": "Huang、Fang、Fu 关于交空间维数的命题修正。",
+      "path": "proofs/huang-fang-fu-mds/README.md",
+      "first_path_commit": "35357bfd368ac0d709c63c18a8c1d56255987cfd",
+      "committed_at": "2026-11-27T06:02:10Z",
+      "related": []
+    },
+    {
+      "id": "three-halves",
+      "topic": "other-conjectures",
+      "section": "",
+      "kind": "preprint",
+      "status": "locked",
+      "title": "A uniform log-squared bound for powers of 3/2",
+      "scope": "(3/2) 的幂远离整数的次数有一致对数平方下界。",
+      "path": "research/three-halves/three-halves.pdf",
+      "first_path_commit": "06c1778b6250c96d5fcc2e0f1482a7a55d35a1c0",
+      "committed_at": "2026-12-18T23:49:45Z",
+      "related": [],
+      "materials": {
+        "中文": "research/three-halves/PROOF.zh-CN.md",
+        "Checks": "research/three-halves/README.md"
+      },
+      "hexagon": {
+        "id": "2612.06378",
+        "publishedAt": "2026-12-23T03:23:13.869Z",
+        "cited_commit": "566d227059b2d3fbbcc8e0933c0b2469e741df1e",
+        "cited_tree_oids": {
+          "research/three-halves": "5b3dd63d399a89bbc6b7f2070602a44fb891be7c"
+        },
+        "relationship": "Hexagon 版更新署名、贡献说明及页眉。首次路径提交早于 Hexagon 引用的快照。",
+        "versions": [
+          {
+            "id": "2612.06378v1",
+            "versionCreatedAt": "2026-12-23 03:08:58",
+            "sha256": {
+              "paper.pdf": "2119859c4f202ccc86df84b849cd921af3ab6088aba805cea4b493dfa43d5e38",
+              "main.tex": "f02833cc11127a87f5720f77fd8138edb0d49fe4df7c20ad31351939b77fc8e3",
+              "record.json": "3e7df5c05fedac68ade6a03013c994421ab7b9e7890919038da32b5bd978fd38"
+            }
+          }
+        ],
+        "protected_at_commit": "6629872de7729919463c60ded05014de89038950",
+        "protected_sha256": {
+          "research/three-halves/PROOF.zh-CN.md": "bc17797b13eff36994accb95bb5c118e9e7abe530638bd1f017f0126d589db95",
+          "research/three-halves/README.md": "15fa71660cf61d3cb1ecc239b5d1f5d1b9e52e353132dd521590eba9fb7b48a3",
+          "research/three-halves/three-halves.pdf": "168b0e4bd7990a478313ec552af14e3d295a16e101ef3cc6478c651165bd34ab",
+          "research/three-halves/three-halves.tex": "430444874013cb226c0d97b97d09175f058d93f6360fd209934f341f51a10b03",
+          "research/three-halves/verify.py": "750f428a989ef5685510ee67c9aad2831f9302cdd60097eb44d8e08baa9fc132"
+        }
+      }
+    },
+    {
+      "id": "harkness-period",
+      "topic": "other-conjectures",
+      "section": "",
+      "kind": "proof",
+      "status": "research",
+      "title": "Harkness period conjecture · OEIS A353890",
+      "scope": "A353890 的周期公式与 n = 29 的反例。",
+      "path": "proofs/harkness-period/README.md",
+      "first_path_commit": "903e68bac4f9a083568ac2828b488618b55dd020",
+      "committed_at": "2026-11-27T01:00:15Z",
+      "related": []
+    },
+    {
+      "id": "cicuttin-farey",
+      "topic": "other-conjectures",
+      "section": "",
+      "kind": "proof",
+      "status": "research",
+      "title": "Cicuttin's Farey alignment conjecture",
+      "scope": "A363321 中 Farey 序列的网格对齐问题。",
+      "path": "proofs/cicuttin-farey/README.md",
+      "first_path_commit": "45d3bebd21306f9e4e63f4cbd45b0352043f3c70",
+      "committed_at": "2026-11-27T06:24:35Z",
+      "related": []
+    },
+    {
+      "id": "bala-congruences",
+      "topic": "other-conjectures",
+      "section": "",
+      "kind": "proof",
+      "status": "research",
+      "title": "Bala's shift congruence for an exponential family",
+      "scope": "A361281 与 A293013 的统一移位同余式。",
+      "path": "proofs/bala-congruences/README.md",
+      "first_path_commit": "45d3bebd21306f9e4e63f4cbd45b0352043f3c70",
+      "committed_at": "2026-11-27T06:24:35Z",
+      "related": []
+    },
+    {
+      "id": "kimberling-a289261",
+      "topic": "other-conjectures",
+      "section": "",
+      "kind": "proof",
+      "status": "research",
+      "title": "Strict increase of OEIS A289261",
+      "scope": "A289261 的 r = 13/8 特例。",
+      "path": "proofs/kimberling-a289261/README.md",
+      "first_path_commit": "35357bfd368ac0d709c63c18a8c1d56255987cfd",
+      "committed_at": "2026-11-27T06:02:10Z",
+      "related": []
+    },
+    {
+      "id": "kimberling-a078140",
+      "topic": "other-conjectures",
+      "section": "",
+      "kind": "proof",
+      "status": "research",
+      "title": "Kimberling's interval for strict increase",
+      "scope": "A078140 相关倒数幂级数严格递增的完整参数区间。",
+      "path": "proofs/kimberling-a078140/README.md",
+      "first_path_commit": "35357bfd368ac0d709c63c18a8c1d56255987cfd",
+      "committed_at": "2026-11-27T06:02:10Z",
+      "related": [
+        "kimberling-a289261"
+      ]
+    },
+    {
+      "id": "kimberling-a289245",
+      "topic": "other-conjectures",
+      "section": "",
+      "kind": "proof",
+      "status": "research",
+      "title": "Strict growth of the shifted reciprocal floor series",
+      "scope": "A289245 平移问题和系数增长。",
+      "path": "proofs/kimberling-a289245/README.md",
+      "first_path_commit": "45d3bebd21306f9e4e63f4cbd45b0352043f3c70",
+      "committed_at": "2026-11-27T06:24:35Z",
+      "related": [
+        "kimberling-a078140"
+      ]
+    },
+    {
+      "id": "kimberling-ratio",
+      "topic": "other-conjectures",
+      "section": "",
+      "kind": "note",
+      "status": "research",
+      "title": "The ratio limit and the optimal growth factor",
+      "scope": "比值极限和最优一致增长因子 5/3。",
+      "path": "proofs/kimberling-a078140/RATIO.md",
+      "first_path_commit": "ee3c2f00e27661f260a8772f28dc013931c0be12",
+      "committed_at": "2026-11-27T05:57:53Z",
+      "related": [
+        "kimberling-a078140"
+      ],
+      "pinned_commit": "cccb8382153a000584eba0db344a33d0fb0b21ce",
+      "pinned_sha256": "4ab0c7fd1a96394323bf6878fd8e5b39fc6b69ebd7446f5c5d689954910d3505",
+      "materials": {
+        "Check": "proofs/kimberling-a078140/verify_optimal_growth.py"
+      }
+    },
+    {
+      "id": "lacunary-hankel",
+      "topic": "other-conjectures",
+      "section": "",
+      "kind": "proof",
+      "status": "research",
+      "title": "Two finite proofs for lacunary series and digit Hankel matrices",
+      "scope": "阶乘截断与 Hankel 矩阵的两个有限引理。",
+      "path": "research/lacunary-hankel/README.md",
+      "first_path_commit": "880c893a257b649ae8280647a9910ef2c2610d59",
+      "committed_at": "2026-12-20T03:30:11Z",
+      "related": []
+    },
+    {
+      "id": "it-bft",
+      "topic": "consensus",
+      "section": "",
+      "kind": "draft",
+      "status": "research",
+      "title": "Zero-error Byzantine consensus from correlated observations",
+      "scope": "相关观测下的容量、轮数及局部检验。部分特例有 Lean 证明。",
+      "path": "research/it-bft/paper/main.pdf",
+      "first_path_commit": "6e817ac63a35d49708398081b062facb7671594a",
+      "committed_at": "2026-12-23T12:56:59Z",
+      "related": [],
+      "materials": {
+        "Guide": "research/it-bft/README.md",
+        "中文": "research/it-bft/README.zh-CN.md",
+        "TeX": "research/it-bft/paper/main.tex",
+        "Grid": "research/it-bft/paper/grid.pdf",
+        "Pair tests": "research/it-bft/paper/pair-tests.pdf"
+      }
+    }
+  ]
+}

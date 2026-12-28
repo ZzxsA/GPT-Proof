@@ -1,0 +1,52 @@
+{
+  "identifier": "2612.08065",
+  "versionId": "2612.08065v2",
+  "versionNumber": 2,
+  "title": "Sparse complete sets of sums of two powers of an odd base",
+  "authors": [
+    {
+      "name": "Mo Li",
+      "orcid": null
+    }
+  ],
+  "sponsorName": "Mo Li",
+  "orcid": "0000-0002-7564-4834",
+  "authorshipMode": "no-human-author-claimed",
+  "humanUnderstanding": "some",
+  "createdAt": "2026-12-26 00:44:46",
+  "publishedAt": "2026-12-26T00:53:28.359Z",
+  "versionCreatedAt": "2026-12-26 06:11:11",
+  "license": "HEX 1.0",
+  "licenseDetails": {
+    "value": "HEX 1.0",
+    "name": "hexagonmath.org perpetual, non-exclusive license",
+    "url": "https://hexagonmath.org/licenses/nonexclusive-distrib/1.0/",
+    "slug": "nonexclusive-distrib"
+  },
+  "abstract": "For odd $b\\ge5$, let $B_b$ consist of the integers $(b^a+b^j)/2$ with $0\\le j\\le a$. Among subsets of $B_b$ whose finite subset sums contain all sufficiently large integers, the optimal counting function is $(b-2)\\log_b x+O(1)$. We attain it while preserving every subset sum of $B_b$. Equality up to bounded error forces exactly $b-2$ terms at each sufficiently large leading exponent. In base five we recover the fourteen exceptions in OEIS A362861 and show that restricting $j$ to $0,1,2,3$ creates infinitely many further gaps. Adjoining the single value $625$ repairs all of them.",
+  "comments": "Added references and clarified how the results relate to earlier constructions. The theorem statements and proofs are unchanged.",
+  "provenance": "Text declaration: Primarily AI-generated.\nHuman-understanding declaration: Some parts of this contribution, but not all, have been checked and understood by a human.\nAdditional provenance: Mo Li directed the project. ChatGPT (OpenAI) developed the arguments, ran finite checks in Python and drafted the manuscript. This work extends the base-five and base-three results of ZzxsA and ChatGPT in GPT-Proof, commit ca5dfdf. The cited Lean proofs cover the original cases. The new sparsity and exponent results have not been formally verified.",
+  "changeNote": "Added references and clarified how the results relate to earlier constructions. The theorem statements and proofs are unchanged.",
+  "links": {
+    "record": "https://hexagonmath.org/abs/2612.08065v2",
+    "pdf": "https://hexagonmath.org/pdf/2612.08065v2",
+    "source": "https://hexagonmath.org/src/2612.08065v2",
+    "source_tree": "https://hexagonmath.org/api/v1/works/2612.08065v2/source",
+    "ancillary": null,
+    "arxiv_compatible": "https://hexagonmath.org/api/query?id_list=2612.08065v2"
+  },
+  "files": [
+    {
+      "kind": "paper",
+      "filename": "2612.08065v2.pdf",
+      "sizeBytes": 332216,
+      "sha256": "bb4ec29edcbf2a0fb844ebdc2640d8f4d765a422626a66287da20e6b3c852739"
+    },
+    {
+      "kind": "source",
+      "filename": "main.tex",
+      "sizeBytes": 13761,
+      "sha256": "c270e72728d8a8d5e803a717aa343ab27916c6235f7bf88c930b10b548587cd9"
+    }
+  ]
+}

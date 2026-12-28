@@ -1,0 +1,26 @@
+name: Check research catalogue
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  catalogue:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare archive and research files with the previous registry
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python3 -B tools/catalog.py check --history --base "${BASE_SHA:-HEAD}"
+      - name: Test catalogue safeguards and links
+        run: python3 -B tools/test_catalog.py

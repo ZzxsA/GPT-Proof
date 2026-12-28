@@ -1,0 +1,52 @@
+{
+  "identifier": "2612.08066",
+  "versionId": "2612.08066v2",
+  "versionNumber": 2,
+  "title": "Sharp exponent bounds for universal sums of powers of two odd bases",
+  "authors": [
+    {
+      "name": "Mo Li",
+      "orcid": null
+    }
+  ],
+  "sponsorName": "Mo Li",
+  "orcid": "0000-0002-7564-4834",
+  "authorshipMode": "no-human-author-claimed",
+  "humanUnderstanding": "some",
+  "createdAt": "2026-12-26 00:45:36",
+  "publishedAt": "2026-12-26T00:53:35.407Z",
+  "versionCreatedAt": "2026-12-26 06:11:24",
+  "license": "HEX 1.0",
+  "licenseDetails": {
+    "value": "HEX 1.0",
+    "name": "hexagonmath.org perpetual, non-exclusive license",
+    "url": "https://hexagonmath.org/licenses/nonexclusive-distrib/1.0/",
+    "slug": "nonexclusive-distrib"
+  },
+  "abstract": "For odd integers $k,m>1$, every positive even integer is a sum of distinct values $k^a+m^b$ with nonnegative exponents precisely for $(3,3),(3,5),(3,7)$ and their reversals. For each ordered pair, the least number of allowed second exponents is $k-1$. We give a finite test when this minimum is attained and classify the universal subsets using $k=3$ and $b\\in\\{0,1\\}$. For any finite set of second exponents we prove a sharp stability inequality. A universal family with $(k-1)N+O(1)$ terms in its first $N$ rows must eventually use exactly $k-1$ terms per row.",
+  "comments": "Added references and clarified how the results relate to earlier constructions. The theorem statements and proofs are unchanged.",
+  "provenance": "Text declaration: Primarily AI-generated.\nHuman-understanding declaration: Some parts of this contribution, but not all, have been checked and understood by a human.\nAdditional provenance: Mo Li directed the project. ChatGPT (OpenAI) developed the arguments, ran finite checks in Python and drafted the manuscript. This work extends the odd-pair classification of ZzxsA and ChatGPT in GPT-Proof, commit 72d30a5. The cited Lean proofs cover the original cases and classification. The new exponent, deletion and stability results have not been formally verified.",
+  "changeNote": "Added references and clarified how the results relate to earlier constructions. The theorem statements and proofs are unchanged.",
+  "links": {
+    "record": "https://hexagonmath.org/abs/2612.08066v2",
+    "pdf": "https://hexagonmath.org/pdf/2612.08066v2",
+    "source": "https://hexagonmath.org/src/2612.08066v2",
+    "source_tree": "https://hexagonmath.org/api/v1/works/2612.08066v2/source",
+    "ancillary": null,
+    "arxiv_compatible": "https://hexagonmath.org/api/query?id_list=2612.08066v2"
+  },
+  "files": [
+    {
+      "kind": "paper",
+      "filename": "2612.08066v2.pdf",
+      "sizeBytes": 332559,
+      "sha256": "13a7c57015e94683e77fa8c993a24910865324c21bc2a96ea41013fd028a5587"
+    },
+    {
+      "kind": "source",
+      "filename": "main.tex",
+      "sizeBytes": 13798,
+      "sha256": "0941eb47dfef3048aa5e786af5c3dd1291a74d4536c49796e34cf1edf5886733"
+    }
+  ]
+}

@@ -50,6 +50,8 @@ $$
 
 Indeed the other cyclic lower bound improves the escaping-path bound by $5/29-1/6=1/174$ before multiplication by $1/2$. This strengthens the statement since $W\ge w$. It still uses the limiting inputs from the companion drafts.
 
+[Exact counts at twelve dates](grid-data/README.md) compare the integer and noninteger grids, with the contributions from the two specified cycles tabulated separately.
+
 ## Finite part
 
 This Python 3 check uses exact integers for the cycle, the product comparison and the endpoint convention. It does not verify the limiting inputs.

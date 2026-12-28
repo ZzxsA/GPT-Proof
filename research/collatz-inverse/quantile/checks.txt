@@ -1,0 +1,12 @@
+$ python3 check.py
+Translated starts / crossings / records at horizon: 6612 5128 54
+Odd residue classes matching fair labels over a full period: 33
+
+$ python3 check_rate.py
+Exact reweightings: 29920
+Rate identity and nine pairs of derivative checks passed
+Cubic inverse series and positive cubic sign verified
+log-rate deficit at coefficient equality, M=10^20: 4.25268E+5
+log-rate deficit at coefficient equality, M=10^30: 4.25484E+9
+log-rate deficit at coefficient equality, M=10^40: 4.25490E+13
+log-rate deficit at coefficient equality, M=10^50: 4.25491E+17

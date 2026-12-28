@@ -1,0 +1,25 @@
+$ python3 check.py
+Local rate certified on 27 intervals, maximum depth 7
+Intercept coefficient below .48109 and ninth exponent below .9348
+C = 7 gamma = .00125 certified on 22 intervals
+C = 7.1 gamma = .0038 certified on 18 intervals
+C = 7.5 gamma = .013 certified on 15 intervals
+C = 8 gamma = .023 certified on 12 intervals
+C = 9 gamma = .038 certified on 12 intervals
+C = 10 gamma = .0485 certified on 12 intervals
+C = 11 gamma = .055 certified on 10 intervals
+C = 12 gamma = .0598 certified on 10 intervals
+C = 13 gamma = 1/16 certified on 12 intervals
+C = 14 gamma = .0642 certified on 12 intervals
+C = 15 gamma = .065 certified on 11 intervals
+C = 15.5 gamma = .06517 certified on 11 intervals
+C = 16 gamma = .065205 certified on 8 intervals
+
+$ python3 check_norm.py
+Both norm polynomials verified through degree 12
+16 frequency intervals and 10522 bias rectangles verified
+
+$ python3 check_words.py
+Sign products checked: 149796
+Admissible words in the split tests: 341 2014 825 1029
+Record segments, positive and zero durations: 523 9674

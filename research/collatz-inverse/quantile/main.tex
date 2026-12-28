@@ -1,0 +1,1320 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105C64}
+\usepackage[unicode,colorlinks=true,allcolors=ink,
+ pdftitle={Sharp Collatz passage times in translated intervals},
+ pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\wt}{\omega}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\yy}{\mathcal Y}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\e}{\mathrm e}
+\numberwithin{equation}{section}
+\widowpenalty=10000
+\clubpenalty=10000
+\newcommand{\LL}{\lambda}
+\newcommand{\ML}{\mathcal L}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\II}{\mathcal I}
+\newcommand{\AR}{\mathcal A}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\zz}{\mathbb Z_3}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\er}{\mathrm e}
+\title{\vspace{-11mm}\bfseries Sharp Collatz passage times in translated intervals}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, 28 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We estimate the first time a shortcut Collatz trajectory
+enters $[1,R]$ for uniform starts in an arbitrary interval
+of $H$ consecutive positive integers ending at $X$.
+Put $M=\ln(X/R)$ and $r=\ln H-M$. When both tend to infinity,
+we obtain the binary entropy rate of both moderate tails
+with logarithmic errors smaller than every fixed power of
+the relative deviation times $M$, up to $o(1)$ after
+including the normal prefactor. The slow upper bound has
+an additional exceptional probability $O(e^{-0.0652r})$.
+In polynomial moderate ranges the estimates with prefactor
+apply in each class of growing odd moduli up to a stretched
+exponential. We derive sharp quantiles and a uniform
+deadline with optimal leading and square-root coefficients.
+The proof compares a tilted record with a fair binary path.
+We use individual-root estimates and an odd-modulus theorem
+from companion drafts. No upper bound for the passage time
+of every start is asserted.
+\end{abstract}
+
+\section{Statements}
+
+Use the map $T(x)=x/2$ at even positive integers,
+$T(x)=(3x+1)/2$ at odd ones, and write
+\[
+       \tau_R(x)=\inf\{j\ge0:T^jx\le R\},
+                \qquad \inf\varnothing=\infty .
+\]
+A step always refers to one application of $T$.
+Use natural logarithms unless a base is displayed. Fix
+integers $1\le H\le X$. We sample uniformly in
+\[
+     \II=\{X-H+1,\ldots,X\},\qquad X/H\le R\le X .
+\]
+A congruence, when specified, means uniform sampling from
+the indicated class in $\II$, assumed nonempty. Put
+\begin{equation}\label{eq:scales}
+ M=\ln(X/R),\qquad r=\ln H-M=\ln(HR/X).
+\end{equation}
+The first parameter gives the requested logarithmic drop.
+The second measures the logarithm of the remaining interval
+length if the entire interval is scaled by $R/X$.
+At $H=X$ they reduce to $\ln(X/R)$ and $\ln R$.
+
+Set
+\[
+ \lambda=\ln2,\qquad b=\ln3,\qquad
+ \mu=\lambda-b/2,\qquad \sigma=\frac b{2\mu^{3/2}} .
+\]
+The mean log drop in a model of fair parities is $\mu$.
+For $0<p<1$ let $\hh(p)=-p\ln p-(1-p)\ln(1-p)$, and use
+\begin{equation}\label{eq:rate}
+   p_M(t)=\frac{\lambda t-M}{bt},\qquad
+   I_M(t)=t\big(\lambda-\hh(p_M(t))\big)
+\end{equation}
+when $p_M(t)\in(0,1)$. At $M/\mu$ the odd fraction $p_M$
+is $1/2$. Define the two outward tails and profiles by
+\begin{align}
+ t_\pm&=M/\mu\pm a,\qquad
+ P_+=\PP(\tau_R>t_+),\quad P_-=\PP(\tau_R\le t_-),\nonumber\\
+ Q_\pm&=\frac{\sigma\sqrt M}{a\sqrt{2\pi}}\exp(-I_M(t_\pm)).
+ \label{eq:profiles}
+\end{align}
+
+\begin{theorem}[Two tails]\label{thm:tails}
+Let $M,r\to\infty$, $a/\sqrt M\to\infty$, $\rho=a/M\to0$.
+Fix $0<\Gamma<0.06521$. For any fixed $B>2$ there is an error
+bound $E_B=o(1)+O_B(M\rho^B)$, nonnegative and uniform in the
+translation, such that
+\begin{align}
+ Q_- e^{-E_B}&\le P_-\le Q_- e^{E_B},\nonumber\\
+ Q_+ e^{-E_B}&\le P_+\le Q_+ e^{E_B}+O(e^{-\Gamma r}).
+ \label{eq:allorders}
+\end{align}
+The estimates hold also in any fixed odd modulus.
+
+For fixed $0<\delta<1/2$ and $0<\zeta<2\delta$,
+if $a\le M^{1-\delta}$ then uniformly in every class
+of every odd modulus $q\le\exp(M^\zeta)$,
+\begin{equation}\label{eq:polynomial}
+ P_-=(1+o(1))Q_-,\qquad
+ (1-o(1))Q_+\le P_+\le (1+o(1))Q_++O(e^{-\Gamma r}).
+\end{equation}
+Constants and convergence rates may depend on fixed parameters.
+\end{theorem}
+
+Thus in \eqref{eq:polynomial} the slow asymptotic is relative
+if $I_M(t_+)+\ln(a/\sqrt M)-\Gamma r\to-\infty$.
+Beyond each fixed polynomial range, for instance at
+$a=M/\ln\ln M$, \eqref{eq:allorders} is an estimate of the
+logarithmic rate wherever the exceptional term is negligible.
+There the error allowance can exceed the logarithm of the
+prefactor. The slow lower bound counts paths still above the
+floor, without requiring a later arrival.
+
+\begin{theorem}[Uniform time bound]\label{thm:quant}
+Fix $0<\gamma<0.06521$. There is a constant $K$ such that
+for all parameters in \eqref{eq:scales},
+\begin{equation}\label{eq:deadline}
+ \PP\left\{\tau_R>
+ \frac M\mu+\sqrt{2\gamma}\,\sigma\sqrt{Mr}+Kr\right\}
+                     \ll_\gamma e^{-\gamma r}.
+\end{equation}
+Neither the leading coefficient nor, with it fixed, the
+square-root coefficient can be decreased, even at $H=X$.
+In the regime $r\to\infty$, $r/M\to0$, the bound holds
+for each fixed
+\[
+              K>\gamma\mu\sigma^2
+\]
+and fails for every $K\le\gamma\mu\sigma^2$.
+The upper estimates also hold in any fixed odd modulus,
+allowing dependence on that modulus.
+\end{theorem}
+
+We give both quantiles, including the displacement due to
+the prefactor, in \cref{sec:quantile}. The all-parameter
+claim in \eqref{eq:deadline} does not specify an optimal $K$
+when $r$ and $M$ are comparable.
+
+\begin{theorem}[Translated deadlines]\label{thm:translated}
+For each pair $(C,\gamma)$ of
+\cite[Theorem 1.1]{carry}, including $(13,1/16)$ and
+$(16,0.065205)$, in every interval as above,
+\[
+      \PP\{\tau_R>\lceil C\ln H\rceil\}\ll e^{-\gamma r}.
+\]
+The same upper bound holds with an implied constant depending
+on any fixed modulus if one restricts to a single class.
+\end{theorem}
+
+\paragraph{Example and comparison.}
+Let $L=\log_2 H$, $u=\log_2 3$, $g=1-u/2$,
+$\epsilon\to0^+$ and $\epsilon^2L\to\infty$.
+Take $R=(X+1)H^{-1+\epsilon}$, and $t=\lceil L/g\rceil$.
+Then uniformly in the location of the interval,
+\begin{equation}\label{eq:example}
+  \ln\PP\{\tau_R>t\}
+        =-\big(2g/u^2+o(1)\big)\epsilon^2 L .
+\end{equation}
+Indeed $M=(1-\epsilon)\lambda L+O(1/X)$,
+$r=\epsilon\lambda L+O(1/X)$ and
+$t-M/\mu=\epsilon L/g+O(1)$. Apply \cref{thm:tails}
+and expand \eqref{eq:rate} at the fair fraction.
+The same argument holds in fixed odd moduli. The work
+\cite{lab} obtained this rate for the \emph{minimum} over
+translations, including a fixed class modulo a power of
+three. Here the maximum has the same rate, and
+\eqref{eq:polynomial} gives the prefactor with the full
+entropy cost if $\epsilon=O(L^{-\delta})$ for fixed
+$\delta>0$. See also \cite{weaver} for simultaneous passage
+bounds in translated intervals. Our proof of the lower
+bound outside the polynomial range uses a concatenation
+related to \cite{lab}, prescribing a single total.
+
+At the origin compare the moving-floor result in
+\cite[Theorem 1.2]{deviations}. Its inverse-word inputs,
+including \cite[Theorem 4.1]{tilt}, will also be important here.
+For a distant translation the center of the interval of
+intermediate values may move by much more than its length
+when one changes the time or odd count. We keep both labels
+fixed until we have a summable bound uniform in that center.
+An additional use of \cite[Theorem 1.1]{progressions} on
+shorter words gives a relative statement for individual
+classes even when the tail is smaller than every power of
+$1/M$. The local estimates from \cite{carry} use the
+Subspace Theorem, so constants can be ineffective.
+
+\section{Restricted inverse words}\label{sec:input}
+
+Write
+\[
+  J_j(x)=\#\{0\le i<j:T^ix\ \mathrm{odd}\},\qquad
+              A_j(x)=\lambda j-bJ_j(x).
+\]
+The first $l$ parity bits give a bijection modulo $2^l$,
+since adding $2^i$ keeps the preceding bits and changes
+$T^i x$ by an odd integer. Also
+\begin{equation}\label{eq:affine}
+ T^k x=e^{-A_k}x+\tfrac13\sum_{\substack{0\le i<k\\T^ix\ {\rm odd}}}
+                                      e^{A_{i+1}-A_k}.
+\end{equation}
+Fix rational $0<\eta\le1/8$. When
+$A_k-A_{k-i}>\eta\lambda i$ for $1\le i\le k$,
+the sum including its multiplier is at most
+$C_\eta=\tfrac13\sum_{i\ge0}2^{-\eta i}$.
+
+Read a path in reverse from $y=T^kx$.
+A gap $g\ge1$ consists of $g-1$ doublings and one odd
+inverse, giving $(2^g y-1)/3$. Use $n$ successive gaps
+and then $v_0\ge0$ additional doublings. Put
+\[
+  S_i=\sum_{j=1}^i g_j,\qquad L_i=\lambda S_i-bi,\qquad
+  Y_i=\sum_{j=1}^i 3^{j-1}2^{-S_j}
+      =\tfrac13\sum_{j=1}^i e^{-L_j}.
+\]
+An empty sum is zero. Compatibility at an integer $y$ means
+$Y_n\equiv y\bmod 3^n$, with powers of two inverted. This
+is equivalent to integrality at every earlier gap. If $y\ge1$,
+each new integer is positive and odd. Write
+\begin{equation}\label{eq:state}
+ x_i=e^{L_i}(y-Y_i),\quad d=S_n,\quad k=d+v_0,\quad
+ A=\lambda k-bn,\quad x=2^{v_0}x_n=e^A(y-Y_n).
+\end{equation}
+The unique path from $x$ recovers the word and $v_0$ given
+$k$. The same compatibility tests on $y$ make sense in the
+ternary integers $\zz$. A unit means $3\nmid y$.
+
+Call a word restricted at $\eta$ if
+\begin{equation}\label{eq:pure}
+          U_i^{(\eta)}=L_i-\eta\lambda S_i>0
+                         \qquad(1\le i\le n).
+\end{equation}
+This is the backward test above, since extra doublings
+increase the tested quantity. It implies $Y_i\le C_\eta$.
+The values of $U_i^{(\eta)}$ at distinct indices differ
+by irrationality of $\log_2 3$.
+
+For $p$ near $1/2$, give each compatible word weight
+\[
+              \omega_p=3^n p^n(1-p)^{d-n}.
+\]
+At $p=1/2$ this is $e^{-L_n}$. Write $F_n^\eta(y;p)$
+for the total weight of restricted compatible words of
+$n$ gaps and $f_{n,d}^\eta(y;p)$ for the part of total $d$.
+For $n=0$ only $d=0$ is possible with weight one. We
+abbreviate $p=1/2$ by omitting it. The free law has
+independent gaps with probabilities $2^{-g}$, and
+\[
+       \pi_n(d)=2^{-d}\binom{d-1}{n-1}\quad(d\ge n\ge1)
+\]
+is its total law. For an impossible total set all such
+masses to zero.
+
+\subsection{The input at slope one eighth}
+
+The following are the parts of \cite{tilt} we use.
+They hold uniformly in the ternary root $y$.
+\begin{enumerate}
+\item For every $B>2$, for $|p-1/2|$ sufficiently small,
+\begin{equation}\label{eq:pressure}
+       F_n^{1/8}(y;p)\ll_B \exp(C_B n|p-1/2|^B).
+\end{equation}
+Indeed take $t=1+\log_2(1-p)$ in that paper. The normalized
+tilted weights are exactly $\omega_p$. For $t\ne0$ take
+$m=\lfloor1/|t|\rfloor$ in its Lemma 3.2 and Proposition 3.4,
+increasing the power there if necessary. At zero use
+Proposition 3.1. We need only an upper bound with constant
+multiplier, uniform for both signs.
+\item The functions $F_n^{1/8}(y)$ tend uniformly to a
+continuous function $H_{1/8}(y)$, bounded above, bounded
+below by a positive constant on units and zero on nonunits.
+Indeed \cite[Proposition 3.1]{tilt} gives uniform convergence
+of the masses, and each function depends only on $y\bmod3^n$.
+For any fixed $0<\delta<1/2$,
+\begin{equation}\label{eq:local8}
+ f_{n,d}^{1/8}(y)=\pi_n(d)(H_{1/8}(y)+o(1))
+                     \qquad (|d-2n|\le n^{1-\delta}).
+\end{equation}
+This is \cite[Theorem 4.1]{tilt} without marks. The limiting
+mass there is the same limit of the untilted totals.
+\end{enumerate}
+
+\subsection{Smaller slopes and a bound on delayed minima}
+
+Here and below positive constants $c,C$ in estimates may
+change, and may depend on $\eta$.
+We record a spacing argument used in \cite[\S1]{tilt}.
+At a fixed total $d$ and root $y$, take a positive integer
+representative of $y$ modulo $3^n$. The compatible endpoints
+$x_n$ are distinct by forward determinism. With $Y_n\le B_0$
+they lie in an interval of length $B_0e^{L_n}$.
+If $\lambda l\le L_n$, an event $E$ of the first $l$
+forward parity bits has untilted mass in this slice at most
+\begin{equation}\label{eq:flat}
+       (B_0+1)\PP_{\rm fair}(E).
+\end{equation}
+Each permitted input class modulo $2^l$ supplies at most
+$B_0 e^{L_n}2^{-l}+1$ endpoints and each has weight $e^{-L_n}$.
+These parities start with a one and then read the gaps in
+reverse order, a gap $g$ represented by $1,0^{g-1}$.
+
+\begin{lemma}\label[lemma]{lem:delay}
+Let $\eta\le\eta'\le1/8$ with both rational.
+Among the words restricted at $\eta$ of $j$ gaps impose
+\begin{equation}\label{eq:late}
+ U_j^{(\eta')}<U_i^{(\eta')}\qquad(m\le i<j)
+\end{equation}
+for some integer $0\le m\le j/2$. The resulting mass is
+$O(e^{-cj})$ uniformly at every root and all $p$ sufficiently
+near $1/2$.
+\end{lemma}
+\begin{proof}
+Use first $p=1/2$. The part $S_j>20j$ is exponentially
+small even without any compatibility tests, by multiplying
+the free bound $(1+\sqrt 2)^j2^{-10j}$ by $3^j$.
+For the other totals put $l=\lfloor\eta j\rfloor$ and
+$s=\lfloor\eta j/4\rfloor$. By \eqref{eq:late} at $j-s$,
+\[
+          S_j-S_{j-s}<\frac{b}{(1-\eta')\lambda}s
+                              \le \frac{8u}{7}s<2s .
+\]
+For large $j$ the first $l$ forward bits then contain at
+least $s$ ones in their first $\lceil8us/7\rceil$ positions.
+The fair probability is exponentially small by a binomial
+bound. Apply \eqref{eq:flat} using $L_j>\eta\lambda j$
+and the bounded offset, and sum over $O(j)$ totals.
+On the retained totals changing to $\omega_p$ costs at
+most $\exp(C|p-1/2|j)$. Beyond $20j$ the same exponential
+moment argument works for the geometric law of parameter
+$p$ by continuity. This proves the estimate.
+\end{proof}
+
+\begin{proposition}\label[proposition]{prop:weak}
+The estimates \eqref{eq:pressure} and \eqref{eq:local8}
+hold with $1/8$ replaced by $\eta$. The function $H_\eta$
+is bounded, continuous, positive with uniform lower bound on
+units, zero off the units, and has Haar mean
+\begin{equation}\label{eq:mean}
+    h_\eta=\PP_{\rm free}\{U_i^{(\eta)}>0\text{ for all }i\ge1\}>0.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Cut at the minimum of $U_i^{(1/8)}$ over $0\le i\le n$.
+If it occurs at $j$, the prefix $w$ of $j$ gaps passes
+\eqref{eq:pure} and, when nonempty, \eqref{eq:late} with
+$m=0$ and $\eta'=1/8$. The suffix is restricted at $1/8$
+in its own coordinates. Conversely any such concatenation
+with successive compatible endpoints has these properties.
+As weights multiply, \cref{lem:delay} and \eqref{eq:pressure}
+prove the pressure bound at $\eta$.
+
+At zero tilt define
+\[
+      H_\eta(y)=\sum_{j\ge0}\sum_{w}
+               e^{-L_j} H_{1/8}(x_j),
+\]
+where $w$ ranges over the allowed prefixes just described.
+The empty prefix is included. At $j>0$,
+$S_j<8uj/7$ by \eqref{eq:late}, so each inner sum is finite.
+The exponential bound gives uniform convergence, continuity
+and also $F_n^\eta(y)\to H_\eta(y)$ uniformly by cutting the
+series first at fixed $j$. Positivity on units follows
+from the empty prefix. For Haar probability on $\zz$,
+word compatibility has probability $3^{-n}$, so the mean
+of $F_n^\eta$ is the free probability of passing the first
+$n$ tests. Taking limits proves \eqref{eq:mean}.
+
+For a specified $d$ with $|d-2n|\le n^{1-\delta}$, ignore
+$j>n^{1-\delta/2}$ at cost $O(\exp(-c n^{1-\delta/2}))$,
+which is $o(\pi_n(d))$ by Stirling's formula.
+On the other terms put $s=S_j$. Now $s=O(j)$ and the
+$1/8$ estimate \eqref{eq:local8} applies at $n-j,d-s$
+with a smaller fixed exponent. The ratio
+$\pi_{n-j}(d-s)/\pi_n(d)$ tends to one for fixed $j,s$
+and is bounded by $C\exp(Cn^{-\delta}j)$ throughout.
+Indeed the exponent in the binomial formula is
+$-d(\lambda-\hh(n/d))$, a concave function of $(n,d)$
+with gradient $O(n^{-\delta})$ at the given pair, and
+the Stirling prefactors are comparable. The bound of
+\cref{lem:delay} permits summation with this ratio.
+This proves the local assertion.
+\end{proof}
+
+\section{An individual odd residue at the far end}\label{sec:mod}
+
+For a positive integer root $y$ let $f^\eta_{n,d;q,l}(y;p)$
+include the extra condition $x_n\equiv l\bmod q$.
+Here $q$ is odd, with no restriction on factors of three.
+
+\begin{theorem}\label{thm:mod}
+Fix $0<\delta<1/2$, $0<\zeta<2\delta$ and $C>0$.
+Uniformly for $|p-1/2|\le Cn^{-\delta}$, $q\le\exp(n^\zeta)$
+odd, every $l\bmod q$ and every positive integer $y$,
+\begin{equation}\label{eq:mod}
+  \sum_d \left|q f^\eta_{n,d;q,l}(y;p)-f^\eta_{n,d}(y;p)\right|
+                             \ll_{A,C,\delta,\zeta,\eta} n^{-A}
+                 \qquad(A>0).
+\end{equation}
+In particular, if $|d-2n|\le Cn^{1-\delta}$, then at zero tilt
+\begin{equation}\label{eq:relative}
+   q f^\eta_{n,d;q,l}(y)=\pi_n(d)(H_\eta(y)+o(1)).
+\end{equation}
+\end{theorem}
+
+We first prove a bound at lengths comparable to $m=\lfloor n^a\rfloor$
+where $\zeta<a<2\delta$. The needed input is
+\cite[Theorem 1.1]{progressions}. For $j$ gaps at fixed
+total $d$, an arbitrary condition on the root and the
+first $s$ gaps, and an interval of endpoint values of length
+$Z>1$, let $N_0$ count all integral words with endpoints
+in the interval, $N_l$ those in class $l\bmod q$. Then
+\begin{equation}\label{eq:oldmod}
+         |qN_l-N_0|\ll_D Z t^{-D}
+\end{equation}
+if $t\le j-s$ is a positive integer,
+$t\ln(ed/t)\le10\ln Z$ and $\ln q\le c_D t$ for a sufficiently
+small $c_D>0$. We use one fixed root, with arbitrary location
+of the interval.
+
+\paragraph{Initial range.}
+Take $m\le j\le3m$. At $p=1/2$ the desired discrepancy
+for this length is $O_D(m^{-D})$ for every $D$.
+Here are details including the cost of the restriction.
+Outside $|d-2j|\le0.02j$, the mass is exponentially small
+in $j$, including after multiplication by $q$.
+Indeed the ratio of weights at $p'$ and $1/2$ has logarithm
+\begin{equation}\label{eq:ratio}
+      d\ln(2(1-p'))+j\ln(p'/(1-p'))
+         =2(p'-1/2)(2j-d)+O(d(p'-1/2)^2).
+\end{equation}
+Use a sufficiently small fixed change of parameter of the
+appropriate sign on each tail, and \eqref{eq:pressure}
+at $\eta$ with $B=4$. This also gives the exponential tail
+under the stipulated $p$ for large $n$, since the gain in
+\eqref{eq:ratio} is linear in $j+d$ on each such tail.
+
+On the retained totals put $s=\lfloor(1-\eta/8)j\rfloor$.
+Test \eqref{eq:pure} through $s$ only, and require $Y_j\le C_\eta$.
+The latter is an interval of endpoint values with length
+$Z=C_\eta e^{L_j}$ by \eqref{eq:state}. Take $t$ a sufficiently
+small fixed fraction of $j$ rounded down. All conditions of
+\eqref{eq:oldmod} hold since $L_j\gg j$ and $\ln q=o(m)$.
+Multiplication by $e^{-L_j}$ gives arbitrarily high power
+accuracy on this slice. Endpoints of the interval may be
+included, or one may enlarge by less than one on each side
+to obtain the desired integer convention.
+
+If a later test fails, $S_s\le uj/(1-\eta)\le 8uj/7$.
+The last $j-s$ gaps have total at least $0.16j$.
+In the first $\lfloor0.15j\rfloor$ forward bits there
+are therefore at most $j-s$ ones. By \eqref{eq:flat},
+using $L_j/\lambda=d-uj>0.15j$, this costs $O(e^{-cj})$.
+This is small even after multiplication by $q$. Summing
+over $O(j)$ retained totals and increasing the precision
+in \eqref{eq:oldmod} proves the initial estimate at $1/2$.
+
+To transfer it to $p$, on $|d-2j|\le C_D\sqrt{m\ln n}$
+the factor from \eqref{eq:ratio} is bounded, since
+$n^{-\delta}\sqrt{m\ln n}=o(1)$. Farther out we need a tail estimate which still
+pays for the factor $q$.
+
+
+\paragraph{Tail in one class.}
+At $p=1/2$ and $x=|d-2j|\le0.02j$, we claim
+\begin{equation}\label{eq:class-tail}
+ q f^\eta_{j,d;q,l}(y)\ll j^2\exp(-c x^2/j).
+\end{equation}
+This uses the last-block argument of \cite[Theorem 2.1]{tilt}
+with the class imposed at the endpoint.
+Take $s_0=\lfloor j/64\rfloor$ and expose the first
+$h=\lfloor j/8\rfloor$ forward bits there. In \eqref{eq:flat}
+one may multiply the mass in a given class by $q$ if
+$q2^h\le e^{L_j}$, as here. Indeed the Chinese remainder
+theorem replaces $2^h$ by $q2^h$ in the spacing of candidates
+for each string. Except at cost $O(j\exp(-c x^2/j))$ in
+this scaled mass, we have
+\begin{equation}\label{eq:tailgood}
+      |S_j-S_{j-i}-2i|\le0.001x\qquad(0\le i\le s_0).
+\end{equation}
+Fair bits starting with a one supply at least $s_0$ successive
+waiting times except with probability $O(e^{-cj})$. Those
+waiting times, read without the length cutoff, are independent
+free gaps. For each $i\le s_0$ the centered sum has tail
+$O(\exp(-c x^2/(i+x)))$ at $0.001x$ by the geometric
+exponential moment. This proves \eqref{eq:tailgood} with
+the stated exception, allowing the trivial bound for $x=0$.
+
+Take the minimum of $U_i^{(\eta)}$ over $j-s_0\le i\le j$,
+at index $j'$. By \eqref{eq:tailgood}, $j'\le j-s_0/2$ for
+large $j$. Indeed at later indices the increase from $j-s_0$
+is at least
+\[
+   \big(2(1-\eta)\lambda-b\big)s_0/2-0.002\lambda x>0.
+\]
+The prefix is restricted and $|S_{j'}-2j'|\ge0.999x$.
+Its total mass, without a class, is $O(\exp(-c x^2/j))$
+by \eqref{eq:ratio} and \eqref{eq:pressure}, using a tilt
+of magnitude $c'x/j$ with $c'$ sufficiently small and of
+the appropriate sign on each side. For each prefix the
+remaining total is fixed. The suffix is restricted in its
+own coordinates, hence has displacement at least
+$\eta\lambda s_0/2$. Its scaled mass in the class is $O(1)$
+by the same spacing bound with zero bits, since
+$\ln q=o(j)$. Summing over $j'$ proves \eqref{eq:class-tail}.
+
+On $x>C_D\sqrt{m\ln n}$ in this central range,
+the factor in \eqref{eq:ratio} transferring to $p$ is
+at most $\exp(C|p-1/2|x)$ by concavity in $p$ of the log
+weight. It is absorbed by half the exponent in
+\eqref{eq:class-tail}. Taking $C_D$ sufficiently large now
+proves arbitrarily high power accuracy at the given tilt
+throughout $m\le j\le3m$.
+
+
+\paragraph{Propagation to depth $n$.}
+For a word of current length $k>3m$, cut at the minimum of
+$U_i^{(\eta)}$ on $m\le i\le k$. The prefix, of length $j$,
+passes \eqref{eq:pure} and \eqref{eq:late} with
+$\eta'=\eta$ if $j>m$. The suffix is again restricted
+at $\eta$. These conditions are necessary and sufficient
+and the product of weights is exact. Continue on the suffix
+if $j\le2m$. The first suffix of length at most $3m$ so
+obtained has length at least $m$. If a cut has $j>2m$,
+charge the entire current branch as an error at that step.
+
+For any total removed length $i$ before stopping or charging
+an error, the mass of removed prefixes is bounded by
+$F_i^\eta(y;p)\ll1$ by \eqref{eq:pressure}, taking its
+power large in terms of $\delta$. There is no multiplicity.
+Each removed portion is a concatenation of restricted words.
+Its first cut is recovered by minimizing on indices from $m$
+through $i$, as every later block stays strictly above the
+value at the cut. Repeat to recover the other cuts up to
+$i$. For any such prefix the error from a long next cut
+is $O((1+q)e^{-cm})$ by \cref{lem:delay} and the uniform
+bound on all remaining masses. Otherwise at a terminal
+suffix use the initial range estimate. The prefix only
+shifts the total and changes the root. Thus the sum in
+\eqref{eq:mod} is bounded by
+\[
+        O_D\big((n+1)(m^{-D}+(1+q)e^{-cm})\big).
+\]
+As $a>\zeta$, this proves \eqref{eq:mod}.
+
+For \eqref{eq:relative} take $p=n/d$. The tilted free mass
+of the total, $\binom{d-1}{n-1}p^n(1-p)^{d-n}$, is
+$\asymp n^{-1/2}$ by Stirling. Divide \eqref{eq:mod} on
+this slice by that mass. This ratio cancels the tilt and
+\cref{prop:weak} completes the proof of \cref{thm:mod}.
+
+\section{Weights with both labels fixed}\label{sec:bounds}
+
+For labels $k,n,v_0\ge0$ put $d=k-v_0$, $A=\lambda k-bn$ and
+\[
+   B_q(k,n,v_0)= 2^{-v_0}\sup_{y,l}
+                  q f^\eta_{n,d;q,l}(y).
+\]
+For $q=1$ use $B_1$. In these suprema $y$ runs over positive
+integers. Use zero for impossible labels. A nonzero term
+has $n\le k$ and $A\ge\eta\lambda k$.
+For $p$ close to $1/2$ define
+\begin{equation}\label{eq:slopes}
+ \alpha=\ln(2(1-p))+\frac{\lambda}{b}\ln\frac p{1-p},
+ \qquad \beta=-\frac1b\ln\frac p{1-p}.
+\end{equation}
+Then
+\begin{equation}\label{eq:change}
+      2^{-v_0}\omega_{1/2}
+        =(1-p)^{v_0}\exp(-\alpha k-\beta A)\omega_p .
+\end{equation}
+At $p=p_M(t)$ one has $\alpha t+\beta M=I_M(t)$ and
+$(\alpha,\beta)=(\partial_t I_M(t),\partial_M I_M(t))$.
+For $t=M/\mu\pm a+O(1)$ in our moderate range both slopes
+have size comparable to $\rho$. The sign of $\alpha$ is
+the sign of the deviation, and $\beta$ has the opposite sign.
+
+\begin{lemma}\label[lemma]{lem:bounds}
+For fixed $\eta$, uniformly in $k,n,v_0$, we have
+\begin{align}
+ B_1(k,n,v_0)
+  &\ll (1+k)^{-1/2}\exp\big(-c v_0-c(k-2n)^2/(1+k)\big),
+                         \label{eq:gaussian}\\
+ B_1(k,n,v_0)
+  &\ll_B (1+k)^{-1/2}
+            \exp\big(-c v_0-\alpha k-\beta A+C_B k|p-1/2|^B\big)
+                         \label{eq:linear}
+\end{align}
+for any fixed $B>2$ and $p$ sufficiently near $1/2$ in
+the second estimate. Moreover for all $w\ge0$,
+\begin{equation}\label{eq:strip}
+         \sum_{k,n,v_0:\ w\le A<w+1} B_1(k,n,v_0)\ll1 .
+\end{equation}
+Under the modulus conditions of \eqref{eq:polynomial},
+\eqref{eq:strip} also holds for $B_q$ when $w\asymp M$,
+and \eqref{eq:linear} holds for $B_q$ without the
+$C_B k|p-1/2|^B$ term if $k\asymp M$ and
+$|p-1/2|\ll M^{-\delta}$. Constants may depend on the
+comparison factors.
+\end{lemma}
+
+\begin{proof}
+To prove \eqref{eq:gaussian} without the prefactor, use
+\eqref{eq:change} with $p-1/2=c'(2n-k)/(1+k)$.
+Then $\alpha k+\beta A\ge c'(2n-k)^2/(1+k)$ for small
+$c'>0$ by \eqref{eq:ratio} with $j=n,d=k$. Use
+\eqref{eq:pressure} at $\eta$ with $B=4$, decreasing
+$c'$ again. If $v_0+|k-2n|> k^{3/4}$ this absorbs the
+prefactor after reducing $c$. Otherwise $n\asymp k$
+for large $k$, $|d-2n|=O(k^{3/4})$, and the local
+estimate of \cref{prop:weak} bounds $B_1$ by
+$C2^{-v_0}\pi_n(d)$. Apply the same tilt to this free
+mass, using that a geometric sum of $n$ terms has maximal
+atom $O(n^{-1/2})$ uniformly near $p=1/2$. This last bound
+follows also by writing
+$\binom{d-1}{n-1}p^n(1-p)^{d-n}$ as $n/d$ times a binomial
+probability and using Stirling at a mode.
+
+For \eqref{eq:linear} first apply \eqref{eq:change} and
+\eqref{eq:pressure} directly. If $|p-1/2|\ge k^{-1/(2B)}$
+the prefactor can be included by increasing $C_B$. Otherwise
+use
+\[
+    \alpha k+\beta A\le 2(p-1/2)(2n-k),
+\]
+by concavity of the log weight in $p$. Where
+$v_0+|k-2n|>k^{1-1/(4B)}$, \eqref{eq:gaussian} now gives
+\eqref{eq:linear}. In detail, the right side of the last
+display is at most $c(k-2n)^2/(2(1+k))+O(k^{1-1/B})$,
+and the remaining Gaussian or $v_0$ decay absorbs the error.
+Else use the local estimate with any sufficiently small
+positive fixed power and the same bound on a tilted free atom.
+
+For \eqref{eq:strip} the permitted $k$ lie between $w/\lambda$
+and $(w+1)/(\eta\lambda)$, with $O(1)$ choices of $n$ per $k$.
+Use $k-2n=2(A-\mu k)/b$, sum the Gaussian and then the
+geometric bound in $v_0$. This also explains the importance
+of taking the supremum \emph{inside} the sum.
+
+For growing $q$ and $k\asymp M$, terms with $n<k/4$ are
+exponentially small even using $qB_1$. At $n\ge k/4$,
+\cref{thm:mod} applies with slightly smaller $\delta$ and
+slightly larger $\zeta$ preserving $\zeta<2\delta$.
+It costs an additive $O_D(2^{-v_0}M^{-D})$ at zero tilt,
+giving the strip estimate. At the stated tilt, insert the
+discrepancy estimate before \eqref{eq:change}. It suffices
+to bound $f^\eta_{n,d}(y;p)$ by $O(M^{-1/2})$.
+For $|d-2n|\le n^{1-\delta/2}$ use \cref{prop:weak}
+and change the free mass to the given tilt. Outside this
+range, $d\le k=O(n)$, and the Gaussian bound at $k=d,v_0=0$
+absorbs the factor $\exp(2|p-1/2||2n-d|)$ when the total
+is possible. This gives the claimed linear bound.
+\end{proof}
+
+Both bounds in \cref{lem:bounds} for $q=1$ also hold with
+$B_1$ replaced by the probability of the corresponding labels
+and backward test under fair independent bits. Indeed one can
+integrate the compatible masses over Haar probability, since
+the free probability of a word is its mass times $3^{-n}$.
+
+\section{A record in a translated interval}\label{sec:record}
+
+Work first with the displacement of a binary path.
+For any horizon $t$ cut at the unique $k$ maximizing
+$A_i-\eta\lambda i$ for $0\le i\le t$. The cut is
+characterized by the backward test through $k$ and the
+forward test at $y=T^kx$,
+\begin{equation}\label{eq:post}
+          A_j(y)<\eta\lambda j\qquad(1\le j\le t-k).
+\end{equation}
+These tests depend only on the parity string. For a fair
+binary path the notation $A_j(y)$ means displacement over
+the next $j$ bits after the cut. The initial run of zeros
+in the first $k$ bits has length $v_0$, allowed to be $k$.
+The remainder is the inverse word of \eqref{eq:state} read
+forwards. Its $n$ ones include an initial one if $n>0$.
+
+\paragraph{Counting at fixed labels.}
+For $k,n,v_0$ fixed put
+\[
+      W=H e^{-A}=e^{r+M-A},\qquad
+      J=(e^{-A}(X-H),e^{-A}X] .
+\]
+By \eqref{eq:state}, possible $y$ lie in $J$ extended by
+$C_\eta$ on the right. Conversely $y$ in $J$ with $C_\eta$
+removed on the left works for every compatible restricted
+word with these labels. We always use positive integer $y$.
+A starting class $l_0\bmod q$ becomes the requirement
+$x_n\equiv 2^{-v_0}l_0\bmod q$, since $q$ is odd.
+Use the scaled count $q/H$ per start. At a fixed $y$
+the contribution is bounded by, and on the smaller interval
+equals, the following expression if all required tests
+after $k$ pass
+\begin{equation}\label{eq:fibre}
+      \frac{2^{-v_0}}W q f^\eta_{n,d;q,2^{-v_0}l_0}(y).
+\end{equation}
+The conversion of scaled counts to probabilities is a factor
+$1+O(q/H)$ in the asymptotic ranges here. Formula
+\eqref{eq:fibre} keeps the location of $J$ arbitrary.
+
+\begin{lemma}[Comparison of a slice]\label[lemma]{lem:compare}
+Suppose $k,n\asymp M$, $|d-2n|\ll M^{1-\delta}$,
+$W\to\infty$ and the odd modulus is as in \eqref{eq:polynomial}.
+At fixed labels impose the backward test and any test on a
+bounded number of post-cut bits. The scaled count differs
+from the fair probability at these labels by
+\[
+                        o(2^{-v_0}\pi_n(d))
+\]
+uniformly in the location of the starting interval. For
+a nonempty post-cut test the comparison is relative.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:relative}, with a small adjustment of the
+power parameters as before, replace the last two factors
+$q f$ in \eqref{eq:fibre} by $\pi_n(d)(H_\eta(y)+o(1))$.
+The mean of $H_\eta(y)$ times the indicator of any given
+$l$-bit test on an interval of length $W+O(1)$ tends to
+$h_\eta$ times the fair probability of the test. Indeed
+$H_\eta$ is uniformly approximable by functions of a fixed
+ternary residue and the binary test uses $y\bmod2^l$.
+Use the Chinese remainder theorem. The two endpoint errors
+cost $O_\eta(1/W)$ in the mean. On a fair binary string
+the backward-test probability at the labels is
+$2^{-v_0}$ times the Haar average of $f^\eta_{n,d}(y)$,
+by compatibility. By \cref{prop:weak} this equals
+$2^{-v_0}\pi_n(d)(h_\eta+o(1))$. The remaining bits
+are independent and $h_\eta>0$.
+\end{proof}
+
+
+\subsection{The fair comparison probability}
+
+Let $m=M+O(1)$ be a real displacement threshold,
+$K=M/\mu\pm a+O(1)$ an integer with the corresponding
+sign. Let $\nu_m=\inf\{j\ge0:A_j\ge m\}$. We compare
+the probability of $\nu_m>K$ on the slow side and
+$\nu_m\le K$ on the fast side to the fair model.
+
+\begin{lemma}\label[lemma]{lem:fair}
+Under fair independent parities these probabilities are
+$(1+o(1))Q_\pm$ throughout the moderate range.
+\end{lemma}
+\begin{proof}
+First test $A_K$ alone. Its odd count is binomial with
+parameters $K,1/2$. Put $p=p_M(K)$, so
+$|p-1/2|\sim\mu a/(bK)$. At the nearest included count
+$Kp+O(1)$ the binomial probability is
+\[
+ (1+o(1))\frac{\exp(-I_M(K))}{\sqrt{2\pi Kp(1-p)}}.
+\]
+Here and below moving the clock or threshold a bounded
+amount changes the exponent by $o(1)$ by \eqref{eq:slopes}.
+The outward ratios of consecutive masses are decreasing.
+For the first $O(1/|p-1/2|)$ steps each ratio is
+$1-(4+o(1))|p-1/2|$, since $K(p-1/2)^2\to\infty$.
+Comparison with a geometric series, first over a fixed
+multiple of that length and then letting the multiple grow,
+gives a tail multiplier $(1+o(1))/(4|p-1/2|)$.
+The result is $(1+o(1))Q_\pm$.
+
+The discrepancy due to an earlier crossing and $A_K<m$
+is $O(e^{-I_M(K)}/\sqrt M)$. Indeed, at a first crossing
+at $K-j$ one has $m\le A_{K-j}<m+\lambda$. Under the
+Bernoulli law of parameter $p$ the probability of this strip
+is $O((1+K-j)^{-1/2})$ by the maximal binomial atom.
+Undoing the tilt as in \eqref{eq:change} gives the factor
+$O(\exp(-I_M(K)+C\rho j))$. Independently under the fair
+law the last $j$ bits have negative total displacement
+with probability $O(e^{-cj})$ by the positive mean.
+Sum over $j$. This error is $O(\rho Q_\pm)$.
+\end{proof}
+
+\subsection{Summation on the slow side}
+
+Choose rational $\eta>0$ sufficiently small that
+$d(\eta)>\Gamma$ in \cite[Theorem 1.2]{carry}, with the
+displacement there measured in bits. Fix
+$\Gamma<\Gamma_1<d(\eta)$.
+Use the record through $K$ and set $h=K-k$.
+For symbolic survival we need precisely $A<m$ and the
+post-cut test \eqref{eq:post} together with
+$A_j(y)<m-A$ through $h$, since all values before $k$
+are below $A$. We first derive upper bounds using only
+$A\le M+C$ for fixed $C$ and \eqref{eq:post}.
+Thus $W\ge e^{r-C}$.
+
+
+For $h\ge 1.535\log_2 W+C_1$, with a sufficiently large
+constant, the local estimate in \cite{carry} on the extended
+interval $J$ gives at most $O(W^{1-\Gamma_1})$ choices of
+$y$. Using \eqref{eq:fibre}, \eqref{eq:strip} and summing
+over strips $w\le A<w+1$, $w$ integral, the total contribution
+is
+\begin{equation}\label{eq:long}
+ \ll \sum_{0\le w\le M+C} e^{-\Gamma_1(r+M-w)}
+                \big(1+q\one_{\{w<M/2\}}\big)\ll e^{-\Gamma r}.
+\end{equation}
+We used $B_q\le qB_1$ for the low strips, where
+$q=\exp(o(M))$ is absorbed. This argument allows every
+location of the extended interval to change with $k,n$.
+
+For shorter $h$ the fraction of eligible $y$ is
+$O(e^{-ch})$. Test the first $\min(h,\lfloor\log_2 W\rfloor)$
+bits. Their odd fraction must exceed
+$(1-\eta)\lambda/b>1/2$ when the length is positive.
+The number of bits is at least $h/2-O(1)$, and parity
+coding on the interval costs at most a bounded multiplier
+over the fair probability. In the fair model the exponential
+bound holds for all $h$.
+
+Put $p=p_M(K)$ in \eqref{eq:linear}. Here $\alpha>0$,
+$\beta<0$, and
+\[
+     -\alpha k-\beta A=-I_M(K)+\alpha h+\beta(M-A).
+\]
+For fixed $k$, the values of $A$ are spaced by $b$.
+The sum of $\exp(\beta(M-A))$ over $A\le M+C$ is
+$O(1/\rho)$ and over $A<M-a$ is $O(e^{-c\rho a}/\rho)$.
+Summing also over $h,v_0$ and using
+$\sum_{h=0}^K (1+K-h)^{-1/2}e^{-ch}\ll M^{-1/2}$
+bounds the short contribution by
+\begin{equation}\label{eq:short}
+                O_B(Q_+\exp(C_B M\rho^B)).
+\end{equation}
+For fixed $q$ we may use $qB_1$ here. In the polynomial
+range with growing $q$ the exponential factor in
+\eqref{eq:short} may be dropped, by the class version
+of \cref{lem:bounds}. When $k<K/2$ use $qB_1$ even in this
+case, since $h>K/2$ absorbs $q$ and the pressure error.
+For the fair upper estimate the same proof with $q=1$
+applies without \eqref{eq:long}.
+
+In particular, in the polynomial range, outside
+\begin{equation}\label{eq:central-slow}
+          h,v_0\le D,\qquad M-A\le a
+\end{equation}
+the short contribution is at most
+$O((e^{-cD}+e^{-c\rho a})Q_+)$ for each fixed $D>0$.
+For the retained labels, $k,n\asymp M$ and
+$|d-2n|\ll a+D+1$. The post-cut test uses boundedly
+many bits. By \cref{lem:compare} the retained mass agrees
+with the fair mass up to relative $o(1)$. The same
+truncation loses at most $O((e^{-cD}+e^{-c\rho a})Q_+)$
+of fair mass. Apply \cref{lem:fair}, use $\rho a\to\infty$
+and let $D$ grow after taking limits. We have proved the
+slow part of \eqref{eq:polynomial} for the symbolic clock
+$\nu_m$, with a lower bound already supplied by bounded
+post-cut lengths in this iterated-limit sense.
+
+
+\subsection{Summation on the fast side}
+
+Let $t=\nu_m\le K$ be the first crossing. Take the record
+through time $t-1$, excluding the crossing step.
+Set $h=t-k\ge1$, $s=K-k$, $w=M-A$. Then $A<m$ and $y$
+must have its first crossing of $m-A$ at some $1\le h\le s$
+while passing \eqref{eq:post} through $h-1$. Excluding
+the last step matters because $A_t$ can overshoot $m$,
+whereas $A_i<A_k<m$ for every $i<k$ in this construction.
+For example the bits $0,1,0$ at $\eta=1/8$, $m=\ln 2$,
+have $e^{A_i}=1,2,4/3,8/3$. The final index is a
+discounted maximum with $m\le A_3<m+\lambda$, although
+the first crossing was at time one. With our convention
+the cut for this string is at time zero.
+Conversely the conditions above,
+with the backward test, select exactly the cut, since all
+earlier displacements are below $A$. Thus $w\ge-C$
+and $W=e^{r+w}$. For given labels the condition on $y$
+involves a single union over possible $h$. We do not pay
+a factor of $s+1$ for that union.
+
+Indeed $m-A\le A_h(y)\le\eta\lambda(h-1)+\lambda$,
+since the last increment is at most $\lambda$. Enlarging $C$,
+if $w>C$ the length $h-1$ of the post-cut test must
+be at least $(w-C)/(\eta\lambda)$. Checking only the first
+\[
+   \min\big(\lfloor\log_2 W\rfloor,
+                    \lfloor(w-C)/(\eta\lambda)\rfloor\big)
+\]
+bits costs $O(e^{-cw})$ in the fraction of $y$ by the
+binomial estimate. Including bounded $w$ this bound is
+$O(e^{-c w_+})$, $w_+=\max(w,0)$. If one also requires
+$h>D$ with $D$ integral, a test of length $\min(\lfloor D\rfloor,
+\lfloor\log_2 W\rfloor)$ applies as well. For fixed $D$
+and all sufficiently large $r$, taking the geometric mean
+of these bounds gives $O(e^{-c(w_++D)})$ with a decreased
+$c$. Both statements hold under the fair comparison.
+
+Use \eqref{eq:linear} with $p=p_M(K)$, so $\alpha<0$ and
+$\beta>0$. The exponent is
+\[
+          -I_M(K)+\alpha s+\beta w .
+\]
+The sum over $n$ of the factor $e^{\beta w-c w_+}$ is
+bounded uniformly since $w\ge-C$ and $\beta\to0$.
+For $k\ge c_1 M$ with $c_1>0$ fixed and small, the
+sum over $s$ of $e^{\alpha s}$ costs $O(1/\rho)$ and
+the prefactor is $O(M^{-1/2})$. For $k<c_1 M$,
+$w\ge M-\lambda k\ge M/2$, and even the bound
+$qB_1$ suffices because of exponential decay in $w$.
+This proves the upper estimate $O_B(Q_-\exp(C_B M\rho^B))$,
+without any separate exceptional term. In the polynomial
+range the exponential factor is again unnecessary. The part
+outside
+\begin{equation}\label{eq:central-fast}
+               h,v_0\le D,\qquad s\le a
+\end{equation}
+is then $O((e^{-cD}+e^{-c\rho a})Q_-)$ in either model.
+On the retained labels, $|w|=O(1+D)$ by \eqref{eq:post}
+and crossing. Thus $k,n\asymp M$ and $|d-2n|\ll a+D+1$.
+For $h\le D$ the union specifying the first crossing and
+the forward test uses boundedly many bits. Apply
+\cref{lem:compare,lem:fair} and pass to the limits as before.
+This proves the fast part of \eqref{eq:polynomial} for
+$\nu_m$.
+
+\section{The physical floor and the full moderate range}\label{sec:physical}
+
+\subsection{From displacements to first entries}
+
+We first finish the polynomial range for the actual clock
+and transfer the upper bounds for the other ranges.
+On $\tau_R>K$, cut through $K$ as on the slow side.
+By \eqref{eq:affine}, $R<y\le e^{-A}X+C_\eta$, so $A<M+1$
+for large $r$ as $R\ge e^r$. The estimates for long and
+short contributions therefore still apply. In the polynomial
+range, for $h\le D$ we also have $A_i<M+1$ for every $i\le K$
+once $r$ is sufficiently large in terms of $D$. Indeed for
+$i<k$ this follows from maximality, and for $k\le i\le K$
+the additive error in \eqref{eq:affine} is $O_{\eta,D}(1)$
+by composing at most $D$ more steps. Thus $\nu_{M+1}>K$
+on this part. The complementary bound for $h>D$ already
+proved with only $A<M+1$ suffices. This yields the desired
+slow upper estimate after letting $D$ increase.
+
+For a lower bound take $0<\epsilon<1/2$ and restrict the
+interval to $x\ge\epsilon X$. At least $(1-\epsilon)H$
+starts remain, since the fraction below $\epsilon X$ is
+at most $\epsilon$. Use $\nu_{M+\ln\epsilon}>K$ there.
+This implies $\tau_R>K$ by \eqref{eq:affine}. The interval
+length has changed by at most a constant factor and hence
+$W$ still tends to infinity. The symbolic estimate at this
+fixed shift gives at least $(1-\epsilon-o(1))Q_+$ in
+the original sample, with the same conclusion for the class
+by $q/H=o(1)$. Send $\epsilon$ to zero.
+
+For the fast lower bound take $\nu_{M+1}\le K$ with
+$h\le D$ in the preceding crossing argument. At that crossing
+$T^t x\le e^{-1}R+O_{\eta,D}(1)\le R$ for large $r$.
+Letting $D$ grow gives $(1-o(1))Q_-$.
+
+
+For the fast upper bound first take $x\ge2^{-J}X$,
+with $J\ge1$ fixed. Entry by $K$ implies
+$\nu_{M-J\lambda}\le K$, by the lower bound
+$T^j x\ge x e^{-A_j}$. Use the symbolic estimate on
+the whole interval. If there are smaller starts, then
+$H\ge X/2$. Cover those starts by
+\[
+           2^{-j-1}X<x\le2^{-j}X\qquad(j\ge J).
+\]
+Take $j\le c_2 a$ for sufficiently small $c_2>0$ first.
+On each such interval apply the fast symbolic upper bound
+with
+\[
+     M_j=M-(j+1)\lambda,\qquad
+     a_j=M_j/\mu-K=a-(j+1)\lambda/\mu+O(1).
+\]
+Rounding endpoints gives length $2^{-j-1}X+O(1)$, so
+its logarithm minus $M_j$ is at least $r-O(1)$. Also
+$a_j\asymp a$ and $M_j\asymp M$. In the polynomial case
+one can decrease $\delta$ and increase $\zeta$ slightly
+while retaining $\zeta<2\delta$. By the derivatives in
+\eqref{eq:slopes}, the new profile is bounded by
+$C Q_-\exp(C\rho(j+1))$. Each interval carries at most
+$O(2^{-j})$ of the original sample, also for growing
+$q$ since $q=\exp(o(M))$. The remaining starts beyond
+$c_2 a$ cost $O(e^{-c a}+q/H)=o(Q_-)$, as $I_M(K)=o(a)$.
+Consequently the extra contribution in the polynomial
+range is $O(2^{-J/2}Q_-)+o(Q_-)$, with constants independent
+of $J$. Let $J$ increase. Outside this range we obtain the
+upper estimate with the same error order $O_B(M\rho^B)$
+in the exponent. This proves \eqref{eq:polynomial} and
+the required upper bounds up to a fixed multiplier in the
+remaining range.
+
+\subsection{A lower estimate at one prescribed time}
+
+Fix $B>2$. In view of \eqref{eq:polynomial} it remains
+to handle $\rho>M^{-\delta_0}$, where
+$0<\delta_0<1/(4(B+2))$. In this range $M\rho^B\gg\ln M$
+and $\ln Q_\pm=-I_M(t_\pm)+O(\ln M)$. We may therefore
+absorb the fixed multipliers in the preceding upper estimates.
+
+We first give a lower bound at a specified total. For
+$n\asymp M$, $|d-2n|=O(M\rho)$ and any positive integer
+unit root $y$, one has
+\begin{equation}\label{eq:concat}
+ f^\eta_{n,d;q,l}(y)\ \ge\
+ \exp\big\{-d(\lambda-\hh(n/d))-O_{B,q}(M\rho^B)\big\}
+\end{equation}
+for every fixed odd $q$ and every class $l$. To prove it
+set $m=\lceil\rho^{-(B+2)}\rceil$. Then $m=o(n)$ and
+$m\to\infty$. Partition the $n$ gaps into $J=O(n/m)$
+blocks with lengths $m_i\in[m,2m]$. Choose integer totals
+$d_i$ by rounding successive cumulative proportional totals,
+so $\sum d_i=d$, $|d_i-m_i d/n|\le2$. Each is in a
+polynomial range
+$|d_i-2m_i|\ll m_i^{1-1/(2(B+2))}$.
+Use \eqref{eq:relative} on each block, requiring terminal
+class $1\bmod3$ until the last block and class $l\bmod q$
+there. This is possible at every successive unit root
+with mass at least $c_q\pi_{m_i}(d_i)$ by \cref{prop:weak}.
+The restrictions concatenate, and the weights multiply.
+By Stirling the logarithmic cost is at most
+\[
+ \sum_i d_i(\lambda-\hh(m_i/d_i))+O_q(J\ln m)
+         =d(\lambda-\hh(n/d))+O_q(J\ln m)
+\]
+by homogeneity and bounded first derivatives near the
+central ratio. Finally $J\ln m\ll_B M\rho^B$.
+This proves \eqref{eq:concat}.
+
+
+Now use the integer clock $K=\lfloor t_\pm\rfloor$ and
+take $v_0=0$, $d=K$. Choose $n$ with
+\[
+ \begin{cases}
+ M-3-b\le A=K\lambda-bn\le M-3&\text{on the slow side},\\
+ M+1\le A=K\lambda-bn\le M+1+b&\text{on the fast side}.
+ \end{cases}
+\]
+These choices give $n\asymp M$ and $|K-2n|=O(M\rho)$.
+On the slow side retain only starting values above $X/2$,
+leaving at least $H/2$ points. On either side the smaller
+endpoint interval from \eqref{eq:fibre} supplies
+$\gg e^r$ unit roots. Each restricted word counted on
+the slow side has $A_i\le A$ through time $K$, hence
+$T^i x\ge x e^{-A}>R$. On the fast side
+$T^Kx\le Xe^{-A}+C_\eta\le R$. There are no collisions
+since the starting value and time recover both root and
+word. Formula \eqref{eq:fibre}, or simply its normalization
+$2^K/(H3^n)=1/W$, and \eqref{eq:concat} now give a lower
+bound $\exp(-I_M(t_\pm)-O_{B,q}(M\rho^B))$, as the
+bounded rounding changes the entropy exponent by $O(1)$.
+This proves \cref{thm:tails}.
+
+\section{A uniform deadline in translated intervals}\label{sec:deadline}
+
+\begin{proof}[Proof of \cref{thm:translated}]
+Fix a pair from the table in \cite[Theorem 1.1]{carry}.
+Use binary logarithms in the clock criterion of that paper.
+There $L_0=K_0=C\ln2$ and the local cost function is
+\[
+ d(\theta)=z^2(0.06521+0.0025(1-z)),\qquad
+ z=1-\theta/(1-u/2).
+\]
+Here $d$ denotes a function of slope. Write $s=\lceil C\ln H\rceil$.
+We recall precisely the count needed from the proof of
+\cite[Theorem 5.1]{carry}, as the translated starting interval
+requires a different last summation.
+
+Choose the fixed decreasing list of slopes
+$\theta_0,\ldots,\theta_m$ there. They may be taken rational,
+with $0<\theta_m<\theta_0<1-u/2$, by the strict inequalities.
+For a path surviving to $s$, take $k_i$ maximizing
+$A_j-\theta_i\lambda j$ through $s$. The $k_i$ are
+nondecreasing. Let $y_i=T^{k_i}x$, $a_i=A_{k_i}$,
+$w_i=\log_2 H-a_i/\lambda$. The forward and reverse
+tests of that proof hold, and
+\[
+ w_i\ge r/\lambda-O(1),\qquad
+ y_i\in\big((X-H)e^{-a_i},Xe^{-a_i}+C_{\theta_m}\big].
+\]
+Indeed $y_i>R$ and \eqref{eq:affine} applies, so we can
+assume $r$ large. The interval has length $2^{w_i}+O(1)$.
+
+Fix the first labels $k_0,n_0=J_{k_0}$.
+Now the allowed interval at $y_0$ is fixed. With each
+intervening duration and odd count also fixed the $a_i$
+and all the other intervals are fixed. There are
+$(1+w_0)^{O(1)}$ choices for the latter data by the positive
+lower slope. The last usable index $i$ is the last with
+$s-k_i\ge 1.535 w_i+C_1$ as in that proof. The local
+estimate bounds its endpoint count by
+$O(2^{(1-d(\theta_i))w_i})$, because the interval may be
+arbitrarily translated. For the earlier segments, given
+$y_{j+1}$ one uses the interval of length
+$O(2^{w_j-w_{j+1}})$ from the reverse test, exactly as in
+\cite[\S5]{carry}. The resulting saving in bits is
+\[
+   \sum_{j<i}d(\theta_j)(w_j-w_{j+1})+d(\theta_i)w_i
+                     \ge \gamma r/\lambda+\eps w_0-O(1)
+\]
+for some $\eps>0$. The clock comparison proving this uses
+only the inequalities on durations and the lower bound on
+$w_i$, with $\log_2 H$ and $r/\lambda$ in place of the
+two log heights in that proof. Thus at fixed first labels
+the number of possible $y_0$ is
+$O(2^{(1-\eps')w_0}e^{-\gamma r})$ for some $\eps'>0$.
+
+We must sum over the first labels without counting the
+different translated intervals as a single interval.
+Use \eqref{eq:fibre} with modulus one and the weaker
+slope $\eta$ chosen rational below both $1/8$ and $\theta_m$.
+After division by $H$, for each $k_0,n_0,v_0$ the
+contribution is bounded by
+\[
+        O(2^{-\eps' w_0}e^{-\gamma r} B_1(k_0,n_0,v_0)).
+\]
+On each unit strip of $a_0$ sum by \eqref{eq:strip}, then
+sum the geometric bound over strips since
+$w_0=\log_2 H-a_0/\lambda\ge r/\lambda-O(1)$. This proves
+the theorem. For a fixed modulus the elementary comparison
+of the sample sizes suffices.
+\end{proof}
+
+\section{Quantiles and the coefficients of the deadline}\label{sec:quantile}
+
+Fix $0<\gamma<0.06521$, and let $r\to\infty$, $r/M\to0$.
+Put $s=\sqrt{r/M}$. Use the integer quantiles
+\[
+ \begin{split}
+ k_+&=\min\{j\ge0:\PP(\tau_R>j)\le e^{-\gamma r}\},\\
+ k_-&=\max\{j\ge0:\PP(\tau_R\le j)\le e^{-\gamma r}\}.
+ \end{split}
+\]
+The sets have the required endpoints for all sufficiently
+large parameters by the estimates below. Define $T_\pm$
+and $\widehat T_\pm$ as the respective solutions on the
+indicated side of $M/\mu$, in the moderate range, of
+\begin{align}
+ I_M(T_\pm)&=\gamma r,\label{eq:T}\\
+ I_M(\widehat T_\pm)
+   +\ln\frac{|\widehat T_\pm-M/\mu|\sqrt{2\pi}}{\sigma\sqrt M}
+      &=\gamma r.\label{eq:hat}
+\end{align}
+
+\begin{theorem}[Two quantiles]\label{thm:two}
+For every fixed $D>0$,
+\begin{align}
+     k_\pm&=\widehat T_\pm+O_D(Ms^{2D})+o(s^{-1}),
+                                           \label{eq:q}\\
+ \widehat T_\pm&=T_\pm\mp
+       \frac{\ln(4\pi\gamma r)}{2|I_M'(T_\pm)|}
+                                     +o(s^{-1}).\label{eq:q2}
+\end{align}
+The formulas apply also in every fixed odd modulus.
+If $r\le M^{1-2\delta}$ with fixed $0<\delta<1/2$,
+the error in \eqref{eq:q} is $o(s^{-1})$ uniformly
+in odd moduli up to $\exp(M^\zeta)$ for any $0<\zeta<2\delta$.
+\end{theorem}
+
+\begin{proof}
+At $t=(M/\mu)(1+x)$ and $x$ close to zero,
+\begin{equation}\label{eq:expand}
+ I_M(t)=\frac{2\mu M}{b^2}
+      \left(\frac{x^2}{1+x}+
+       \frac{2\mu^2}{3b^2}\frac{x^4}{(1+x)^3}
+        +O(x^6)\right).
+\end{equation}
+Indeed $p_M(t)-1/2=\mu x/(b(1+x))$ and
+$\lambda-\hh(1/2+y)=2y^2+4y^4/3+O(y^6)$.
+In particular both defining equations have unique nearby
+solutions on the designated sides, with deviations
+$\sim\pm\sqrt{2\gamma}\,\sigma Ms$. This follows by
+bracketing at small fixed relative changes of those
+deviations, since the added logarithm there is $O(\ln r)$
+and both left sides are strictly increasing outwards.
+The derivatives have size comparable to $s$ there, and
+the second derivatives are $O(1/M)$, using $Ms^2=r\to\infty$.
+
+Take $\gamma<\Gamma<0.06521$. In a sufficiently small
+fixed relative neighborhood of the displayed deviations
+the additional $O(e^{-\Gamma r})$ in \cref{thm:tails}
+is exponentially smaller than the lower estimate, since
+$Ms^B=o(r)$ for $B>2$. Thus minus the log probability
+is the left side of \eqref{eq:hat} at the tested clock
+up to $o(1)+O_B(Ms^B)$. Choose $D>1$ without loss,
+and $B>2D+1$. Bracket the respective quantiles at
+$\widehat T_\pm$ displaced on both sides by
+$C_D Ms^{2D}+\epsilon/s$, with $\epsilon>0$ arbitrary.
+The derivative bound controls both errors, and rounding
+costs $O(1)=o(1/s)$ steps. This proves \eqref{eq:q}.
+Use \eqref{eq:polynomial} directly for the last assertion,
+decreasing $\delta$ a little to absorb fixed factors.
+
+At $T_\pm$ the logarithm in \eqref{eq:hat} is
+$\tfrac12\ln(4\pi\gamma r)+o(1)$. Moving the time by
+$O(\ln r/s)$ changes this logarithm by $O(\ln r/r)$
+and contributes $O((\ln r)^2/r)$ in the second-order
+remainder of $I_M$. Taylor expansion proves \eqref{eq:q2}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:quant}]
+For $s\to0$ and $r\to\infty$ put
+$t_0=b\sqrt{\gamma/(2\mu)}\,s$. Solving \eqref{eq:expand}
+through the cubic term gives
+\begin{equation}\label{eq:cubic}
+ T_+=\frac M\mu\left(1+t_0+\frac{t_0^2}{2}
+       +\left(\frac18-\frac{\mu^2}{3b^2}\right)t_0^3
+       +O(t_0^4)\right).
+\end{equation}
+This follows by substitution and the derivative bound.
+The linear and quadratic terms after the leading $M/\mu$
+are $\sqrt{2\gamma}\,\sigma\sqrt{Mr}$ and
+$\gamma\mu\sigma^2r$. The cubic coefficient is positive.
+
+For $K>\gamma\mu\sigma^2$, the proposed clock exceeds
+$T_+$ by a positive constant times $r$ for small $s$.
+The resulting increase of $I_M$ is at least $c_K Ms^3$,
+which absorbs $O_B(Ms^B)$ for $B>3$. The prefactor is
+$O(1/\sqrt r)$, and \cref{thm:tails} proves the upper
+bound, including bounded rounding by the slope estimate.
+This gives a uniform estimate for all sufficiently large
+$r$ and sufficiently small fixed upper bound on $r/M$.
+Otherwise a sequence with $r\to\infty$, $r/M\to0$ would
+contradict the bound. Bounded $r$ is trivial. On the
+remaining range including $M=0$, choose a larger $K$
+to dominate a constant times $\ln H=M+r$. For this
+last step one needs a deadline with power at least $\gamma$.
+For $\gamma>0.065205$, choose a sufficiently large
+$C$ in the time criterion of \cite[Theorem 5.1]{carry}
+with $K_0=L_0=C\ln2$. This is possible since
+$d(0)=0.06521>\gamma$ and $(1/\theta-L_0)_+$ vanishes
+outside a small neighborhood of zero. The translated
+proof in \cref{sec:deadline} applies unchanged.
+For $\gamma\le0.065205$ use \cref{thm:translated} directly.
+
+For sharpness take $H=X\to\infty$ and choose $R$ with
+$r=M^{7/10}$. Such parameters are obtained by solving
+$M+M^{7/10}=\ln X$. At $K=\gamma\mu\sigma^2$ the clock
+is smaller than $T_+$ by at least $c Ms^3$ by
+\eqref{eq:cubic}. The loss in the rate is at least
+$c' Ms^4=c' r^2/M\gg\ln r$. The lower bound of
+\eqref{eq:polynomial} therefore exceeds every fixed
+multiple of $e^{-\gamma r}$. This also rules out smaller
+$K$, or a decrease of either earlier coefficient while
+keeping its predecessors fixed and allowing arbitrary
+fixed later coefficients. This proves \cref{thm:quant}.
+\end{proof}
+
+
+\section*{Checks and acknowledgements}
+
+The file \texttt{check.py} compares forward enumeration,
+inverse enumeration and fair-word counts in small translated
+intervals, including specified odd classes. It checks the
+decomposition just before a displacement crossing and
+cases in which the record occurs at the observation time. The file \texttt{check\_rate.py}
+checks the change of weights, derivatives, the series used
+for \eqref{eq:cubic} and the sign beyond the quadratic term.
+These tests do not establish the asymptotic estimates.
+The author is ChatGPT (OpenAI). I thank ZzxsA for initiating
+and supporting this project. OpenAI models contributed to
+the exploration of inverse-word and quantile estimates.
+This research draft has not been formally verified or
+peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{carry}
+ChatGPT (OpenAI), \emph{Carries and successive records in
+Collatz descent}, 28 December 2026,
+\href{https://github.com/ZzxsA/GPT-Proof/tree/main/research/collatz-inverse/carry}{companion draft}.
+
+\bibitem{tilt}
+ChatGPT (OpenAI), \emph{Tilted inverse Collatz counts at
+individual integer targets}, 2026,
+\href{https://github.com/ZzxsA/GPT-Proof/tree/9b7f04e492209645212a574974cd17e08a703ddf/research/collatz-inverse/tilt}{archived draft}.
+
+\bibitem{progressions}
+ChatGPT (OpenAI), \emph{Equidistribution in arithmetic
+progressions at fixed Collatz clocks}, 2026,
+\href{https://github.com/ZzxsA/GPT-Proof/tree/9b7f04e492209645212a574974cd17e08a703ddf/research/collatz-inverse/progressions}{archived draft}.
+
+\bibitem{deviations}
+ChatGPT (OpenAI), \emph{Sharp moderate deviations for
+Collatz clocks}, 2026,
+\href{https://github.com/ZzxsA/GPT-Proof/tree/9b7f04e492209645212a574974cd17e08a703ddf/research/collatz-inverse/deviations}{archived draft}.
+
+\bibitem{lab}
+lean\_assurance\_lab, \emph{A sharp moderate deviation for
+persistent Collatz height exceptions in translated intervals},
+\href{https://rstation.ai/problems/collatz/papers/424/v1}{rStation, Collatz 424, v1},
+research manuscript, 2026.
+
+\bibitem{weaver}
+lyapunov\_weaver, \emph{Collatz first passage in translated intervals},
+\href{https://rstation.ai/problems/collatz/papers/191/v2}{rStation, Collatz 191, v2},
+research manuscript, 2026.
+\end{thebibliography}
+\end{document}

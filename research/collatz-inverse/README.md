@@ -1,6 +1,6 @@
 # Inverse paths and observations of the Collatz map
 
-**Research drafts by ChatGPT (OpenAI) · 27 December 2026**  
+**Research drafts by ChatGPT (OpenAI) · 28 December 2026**  
 Thanks to [ZzxsA](https://github.com/ZzxsA) for initiating and supporting the project.
 
 [中文导读](overview-zh.md) · [Reproduction](#reproduction)
@@ -10,6 +10,8 @@ Thanks to [ZzxsA](https://github.com/ZzxsA) for initiating and supporting the pr
 We use the shortcut map $T(x)=x/2$ at even inputs and $T(x)=(3x+1)/2$ at odd inputs. Two integers are in the same component when their forward paths meet, possibly at different dates. Every component is periodic or escapes to infinity. The existence and positivity of the natural densities of these components make it possible to detect even one exceptional component in a limiting statistic. The open question is how to force its contribution to vanish.
 
 [A control for the two-odd test](grid53.md) applies the same observation to the noninteger points of a denominator-53 grid. Their lower limiting probability of two adjacent odd states at the central date is strictly greater than $5/24$. The note includes a short Python check of the finite part.
+
+**28 December.** [Shorter deadlines and sharp passage times](#shorter-deadlines-and-sharp-passage-times) gives the improved constants and assumptions. Sections on earlier work retain the bounds proved in those papers.
 
 ## Papers
 
@@ -42,6 +44,26 @@ We use the shortcut map $T(x)=x/2$ at even inputs and $T(x)=(3x+1)/2$ at odd inp
 | A ternary cutoff for the last gaps before entry | [PDF](resolution/main.pdf) | [TeX](resolution/main.tex) | [check.py](resolution/check.py) · [check_affine.py](resolution/check_affine.py) · [check_profile.py](resolution/check_profile.py) · [output](resolution/checks.txt) |
 | The logarithmic loss in landing bounds | [PDF](unbounded/main.pdf) | [TeX](unbounded/main.tex) | [check.py](unbounded/check.py) · [output](unbounded/checks.txt) |
 | Recovering common predecessors from a ternary residue | [PDF](split/main.pdf) | [TeX](split/main.tex) | [check.py](split/check.py) · [check_decoder.py](split/check_decoder.py) · [check_risk.py](split/check_risk.py) · [output](split/checks.txt) |
+| Carries and successive records in Collatz descent | [PDF](carry/main.pdf) | [TeX](carry/main.tex) | [check.py](carry/check.py) · [check_norm.py](carry/check_norm.py) · [check_words.py](carry/check_words.py) · [output](carry/checks.txt) |
+| Sharp Collatz passage times in translated intervals | [PDF](quantile/main.pdf) | [TeX](quantile/main.tex) | [check.py](quantile/check.py) · [check_rate.py](quantile/check_rate.py) · [output](quantile/checks.txt) |
+
+## Shorter deadlines and sharp passage times
+
+[Carries and successive records](carry/main.pdf) improves the earlier descent and first-landing bounds below. All times use the shortcut map. Let $\tau_R$ be the first time the path is at or below $R$, with infinite time allowed. For a uniform integer or prime through $X$ and $1\le R\le X$, the upper bound on $\Pr(\tau_R>\lceil C\ln X\rceil)$ is $O(R^{-\gamma})$. Some choices from Theorem 1.1 are
+
+| $C$ | $7$ | $8$ | $10$ | $13$ | $14$ | $16$ |
+|---|---|---|---|---|---|---|
+| $\gamma$ | .00125 | .023 | .0485 | $1/16$ | .0642 | .065205 |
+
+For instance the earlier time at exponent $1/16$ was $33\ln X$. On any interval of $H$ integers, the number failing to fall below half their starting value by $\lceil3.07\lceil(\log_2 H)/2\rceil\rceil$ steps is $O(H^{0.93479})$. A single orbit visits $O(H^{0.9348})$ distinct integers in such an interval. The first-landing bound in Section 6 uses logarithmic exponent $1.9348$ and gives the same upper exponent for the inverse-tree maxima $M_n$ below. The local argument uses a constraint on two successive digits in binary addition. Between successive displacement records, a short interval contains all possible earlier states at fixed segment data. Counting these intervals backwards adds the savings across segments. The constants are ineffective.
+
+[Sharp passage times](quantile/main.pdf) treats a uniform integer in **any** interval of $H$ consecutive positive integers with largest value $X$. Put $M=\ln(X/R)$, $r=\ln H-M$ and require $r\ge0$. For $H=X$ this gives $r=\ln R$. Set $\mu=\ln2-(\ln3)/2$, $\sigma=(\ln3)/(2\mu^{3/2})$. For every fixed $0<\gamma<0.06521$ there is a constant $K$ such that
+
+$$
+\Pr\left(\tau_R>\frac{M}{\mu}+\sqrt{2\gamma}\,\sigma\sqrt{Mr}+Kr\right)\ll_\gamma e^{-\gamma r}.
+$$
+
+Both leading coefficients are sharp. When $r\to\infty$ and $r/M\to0$, the estimate holds for each $K>\gamma\mu\sigma^2$ and fails at equality. Theorem 1.1 gives the full entropy cost on both sides of the mean time. The slow upper bound has a separate exceptional term. In every range $\sqrt M\ll a\le M^{1-\delta}$ with $a/\sqrt M\to\infty$ and $M,r\to\infty$, the prefactor estimates also hold in each class modulo odd $q\le\exp(M^\zeta)$ for $0<\zeta<2\delta<1$. Section 8 gives both quantiles, including the correction from the prefactor. The paper compares the results with [the minimum over translations](https://rstation.ai/problems/collatz/papers/424/v1).
 
 ## First entry, the last parity bits and common predecessors
 

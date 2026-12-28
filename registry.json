@@ -697,6 +697,24 @@
       }
     },
     {
+      "id": "inverse-erasure",
+      "topic": "collatz",
+      "section": "Sampling and observations · 抽样与观测",
+      "kind": "draft",
+      "status": "follow_up",
+      "title": "A sharp exponent for loss of an initial congruence in Collatz iteration",
+      "scope": "在每个余数类至少有 2ⁿ 个样本、模数只含固定有限组奇素因子时，给出第 n 步的总变差分界指数 log₂(2/√3)。临界区间留待研究。",
+      "path": "research/collatz-inverse/erasure/main.pdf",
+      "first_path_commit": "faec824c5cfcb341ea5875eb0409305f879ed3a7",
+      "committed_at": "2026-12-28T08:18:00Z",
+      "related": [
+        "inverse-progressions"
+      ],
+      "materials": {
+        "TeX": "research/collatz-inverse/erasure/main.tex"
+      }
+    },
+    {
       "id": "inverse-deviations",
       "topic": "collatz",
       "section": "Descent and clocks · 下降与停时",

@@ -11,7 +11,7 @@ We use the shortcut map $T(x)=x/2$ at even inputs and $T(x)=(3x+1)/2$ at odd inp
 
 [A control for the two-odd test](grid53.md) applies the same observation to the noninteger points of a denominator-53 grid. Their lower limiting probability of two adjacent odd states at the central date is strictly greater than $5/24$. The note includes a short Python check of the finite part.
 
-**28 December.** [Spacing and local peaks](#spacing-and-local-peaks) gives the two-sided law around a large target. [Visiting densities](#integer-targets-with-many-visitors) includes the power ranges for integer targets and a test based on their ternary digits. [Translation sums](#a-transition-in-the-sum-over-translations) gives the critical bias and the asymptotic in a multiplicative window. [Ternary recovery and merger bounds](#what-a-ternary-residue-reveals-about-the-path) includes the certificate used in the proof of the explicit interaction moment. [Shorter deadlines and sharp passage times](#shorter-deadlines-and-sharp-passage-times) gives the improved constants and assumptions. Sections on earlier work retain the bounds proved in those papers.
+**28 December.** [Fixed thresholds](#explicit-bounds-at-fixed-thresholds) gives the proof inputs and a finite test for the density of convergence. [Spacing and local peaks](#spacing-and-local-peaks) gives the two-sided law around a large target. [Visiting densities](#integer-targets-with-many-visitors) includes the power ranges for integer targets and a test based on their ternary digits. [Translation sums](#a-transition-in-the-sum-over-translations) gives the critical bias and the asymptotic in a multiplicative window. [Ternary recovery and merger bounds](#what-a-ternary-residue-reveals-about-the-path) includes the certificate used in the proof of the explicit interaction moment. [Shorter deadlines and sharp passage times](#shorter-deadlines-and-sharp-passage-times) gives the improved constants and assumptions. Sections on earlier work retain the bounds proved in those papers.
 
 ## Papers
 
@@ -53,6 +53,21 @@ We use the shortcut map $T(x)=x/2$ at even inputs and $T(x)=(3x+1)/2$ at odd inp
 | Power thresholds for visiting integer Collatz targets | [PDF](targets/main.pdf) | [TeX](targets/main.tex) | [check.py](targets/check.py) · [output](targets/checks.txt) |
 | Spacing and affine relations among large Collatz visiting densities | [PDF](isolation/main.pdf) | [TeX](isolation/main.tex) | [check.py](isolation/check.py) · [check_lines.py](isolation/check_lines.py) · [output](isolation/checks.txt) |
 | The orbit near a large Collatz visiting density | [PDF](cluster/main.pdf) | [TeX](cluster/main.tex) | [check.py](cluster/check.py) · [output](cluster/checks.txt) |
+| Explicit Collatz descent below a fixed power of two | [PDF](floor/main.pdf) | [TeX](floor/main.tex) | [audit.py](floor/audit.py) · [check.py](floor/check.py) · [output](floor/checks.txt) |
+
+## Explicit bounds at fixed thresholds
+
+Let $p_R$ be the natural density of positive integers that ever visit a value strictly below $2^R$. Time zero counts and there is no deadline. The [fixed-threshold paper](floor/main.pdf) obtains these strict lower bounds with the same densities on every fixed arithmetic progression.
+
+| $R$ | 334 | 335 | 350 | 386 | 416 | 448 | 524 | 640 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Lower bound | 50.51% | 52.20% | 71.61% | 91.80% | 97.05% | 99.00% | 99.90% | 99.970% |
+
+The [public Lean sources of Rahil Banthia](https://github.com/anotb/collatz-density-local/tree/13d5a77337e26bec24e11c0b70c441deddf3a15c/Level/Descent) give $p_{386}>51.405\%$. Using his full-band transfer directly gives $p_{344}>51.26\%$ with the new estimates. The displayed table retains two further source conditions in that proof. The method follows a last minimum as its slope varies. At the first failure of an upper bound only a narrow interval of excess odd counts can contribute. First visits to prescribed deficits control the lower side. The last step shares the affine correction among distinct earlier states and tests nine more parity bits using the high digits.
+
+The [rational certificate](floor/check.py) checks 18 bounds. A [second script](floor/audit.py) runs a backward check on the tail sums at three thresholds for all 121 margins. Our additions have not been formalized in Lean. A [separate overview by Banthia](https://github.com/anotb/collatz-density/tree/7c2ce7463fe6704c93c3d4f45f4f603062c4c1d4) lists a stronger analytic estimate of $p_{406}>99.9004710\%$, which the draft does not use.
+
+Section 10 gives a finite sufficient test for $p_1>1/2$. Take odd integers $z$ in $[2^{20},2^{416})$ prime to three for which $43J_i(z)>27i$ at each $1\le i\le L$ and no visit to 1 occurs through time $B$. Here $J_i$ is the number of odd departures in the first $i$ shortcuts. Remove any starts independently certified to converge. It suffices for the remaining sum of reciprocals to be at most $3.12\cdot10^{-8}$ for some finite $L,B$. Establishing this last inequality is open.
 
 ## Spacing and local peaks
 

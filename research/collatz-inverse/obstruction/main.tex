@@ -1,0 +1,246 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[margin=23mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105C64}
+\usepackage[unicode,colorlinks=true,allcolors=ink,
+ pdftitle={A lower bound for a finite Collatz screening test},
+ pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\widowpenalty=10000
+\clubpenalty=10000
+\newcommand{\HH}{\mathcal H}
+\newcommand{\rank}{\operatorname{rk}}
+\title{\vspace{-11mm}\bfseries A lower bound for a finite Collatz screening test}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, 28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider starts between $2^{391}$ and $2^{416}$, odd and prime
+to three, whose first 391 shortcut parities have more than
+$27/43$ ones in every nonempty prefix. With weights proportional
+to the reciprocal of the start, over $99.85\%$ of these orbits
+stay above $2^{71}$ through step 960. Their surviving reciprocal
+mass exceeds $3.25\cdot10^{-8}$. This is too large for one
+specific sufficient test for a majority of starts to reach one.
+The proof transports a rare downward deviation from two
+different observing times. At the second time the affine
+coefficient is independent of the earlier odd count.
+\end{abstract}
+
+\section{The obstruction}
+
+Use the shortcut $T(x)=x/2$ at even inputs and
+$T(x)=(3x+1)/2$ at odd inputs. Let $J_i(x)$ count odd departures
+in the first $i$ steps. For finite sets of positive integers put
+$\HH(A)=\sum_{z\in A}1/z$.
+Define
+\begin{align*}
+ S&=\{2^{391}\le z<2^{416}:3\nmid z,\
+        43J_i(z)>27i\ (1\le i\le391)\},\\
+ G&=\{z\in S:T^i z>2^{71}\ (0\le i\le960)\}.
+\end{align*}
+The first prefix forces oddness.
+
+\begin{theorem}\label{thm:mass}
+We have
+\[
+ \HH(S)>3.26\cdot10^{-8},\qquad
+ \HH(S\setminus G)<4.6\cdot10^{-11}.
+\]
+In particular $\HH(G)>3.25\cdot10^{-8}$ and
+$\HH(G)/\HH(S)>.9985$.
+\end{theorem}
+
+The motivation is a finite test for the density $p_1$ of
+starts reaching one. In \cite[Section 10]{floor}, building on
+Banthia's method \cite{ban}, we obtained
+\begin{equation}\label{eq:test}
+ p_1>.9704-15\,030\,000\,\HH(A).
+\end{equation}
+Here $A$ consists of odd integers prime to three in
+$[2^{20},2^{416})$, passing $43J_i>27i$ through a chosen
+positive length $L$ and avoiding one through a chosen time $B$.
+Independently certified convergent starts can be deleted.
+For $L\le391$ and $B\le960$, even if all starts that reach
+a value at most $2^{71}$ by $B$ are discarded, the remainder
+contains $G$ when there are no other deletions.
+Thus the right side of \eqref{eq:test} is below $1/2$ with
+these tests. This is a limitation of that particular lower
+bound. It places no upper bound on $p_1$. Longer tests,
+other certificates and finer weights are outside this conclusion.
+
+The proof of \cref{thm:mass} is independent of the density
+transfer and does not require any verification of convergence
+up to $2^{71}$.
+
+\section{The initial mass}
+
+Each binary parity word of length $l$ corresponds to one residue
+modulo $2^l$. In fact adding $2^l$ preserves these parities and
+increases $T^l z$ by the odd integer $3^{J_l(z)}$, proving the
+claim by successive lifts. Let $v_{0,0}=1$, with zero entries
+outside the range, and compute
+\[
+ v_{i,j}=\one_{\{43j>27i\}}(v_{i-1,j}+v_{i-1,j-1}),
+ \qquad p=2^{-391}\sum_j v_{391,j}.
+\]
+This gives $p>3.13585\cdot10^{-9}$.
+
+Fix any accepted low residue $c$. Its lifts to our interval
+are $z=c+2^{391}l$ with $1\le l<2^{25}$.
+One class of $l$ modulo three is forbidden, and
+$1/z\ge 2^{-391}/(l+1)$. Hence
+\[
+ \HH(S)\ge p\sum_{d=0}^{24}c_d,\qquad
+ c_d=\min_{s\bmod3}
+       \sum_{\substack{2^d\le l<2^{d+1}\\ l\not\equiv s\ (3)}}\frac1{l+1}.
+\]
+For $d\ge9$ put $N=2^d$. Each complete triple contributes
+at least $2/(N+3j+3)$ for $0\le j<\lfloor N/3\rfloor$.
+Integrate this decreasing function from zero to
+$\lfloor N/3\rfloor$ to get
+\[
+ c_d\ge\tfrac23\ln\frac{2N}{N+3}
+ \ge\tfrac23(.69-3/512)>.45 .
+\]
+Using the exact nine smaller sums gives the first inequality
+of \cref{thm:mass}.
+
+\section{Two observations of a downward deviation}
+
+Write $y=T^{391}z$, $j=J_{391}(z)\ge246$,
+$g_j=3^j2^{-391}$. Then $y=g_j(z+\beta)$, where
+\begin{equation}\label{eq:input}
+ 0\le\beta=
+ \sum_{\substack{1\le i\le391\\T^{i-1}z\ {\rm odd}}}
+       2^{i-1}3^{-J_i(z)}
+ \le\sum_{i=1}^{391}2^{i-1}3^{-\lfloor27i/43\rfloor-1}<241 .
+\end{equation}
+The first 391 steps stay above $2^{71}$ by
+$T^i z\ge 2^{391-i}3^{\lfloor27i/43\rfloor+1}$.
+In particular $y\ge3^j\ge 2^{389}$.
+
+If $z\in S\setminus G$, then $T^t y\le 2^{71}$ at some
+$t\le569$. At this time the sign deficit $d_t=t-2J_t(y)$
+must satisfy
+\begin{equation}\label{eq:total}
+ d_t\ge 2j-238.
+\end{equation}
+Indeed, otherwise $2(j+J_t(y))\ge t+239$.
+The lower bound $T^t y\ge3^{j+J_t(y)}2^{-t}$ would give
+$(T^t y)^2\ge 3^{t+239}/4^t>2^{142}$, since the ratio
+is decreasing and $3^{808}>2^{1280}$.
+
+Take $k$ to be the first time $d_k=2j-332$, which exists
+by \eqref{eq:total} since the walk moves by unit steps.
+For a fair walk write
+\[
+ P(n,h)=2^{-n}\sum_{0\le i\le(n-h)/2}
+    (2-\one_{\{2i=n-h\}})\binom ni.
+\]
+By reflection this is the probability of reaching level $h>0$
+by time $n$. If the starting integer ranges over a complete
+octave $[2^q,2^{q+1})$ with $q\ge n$, the reciprocal sum of
+integers passing the corresponding deficit test is at most
+$P(n,h)$. This uses the parity bijection and the pointwise
+weight bound $2^{-q}$. The two applications below take place
+on complete octaves containing possible images. They do not
+assume that selected images are random.
+
+\subsection{The early crossing}
+
+Suppose $k\le386$. For fixed $j,y$, \eqref{eq:input} confines the odd $z$ to
+an interval of length at most 241. Each costs
+$1/z\le g_j(1+241/2^{391})/y$, so their total is at most
+$122g_j/y$. For each $j$ the possible $y$ lie in at most 27
+octaves, all of rank at least 389, since the ratio of extremes
+is less than $2^{26}$. Counting the deficit test from $y$,
+the early cost is at most
+\begin{equation}\label{eq:early}
+ 27\cdot122\sum_{j=246}^{391}g_jP(386,2j-332)
+ < 2.62\cdot10^{-11}.
+\end{equation}
+
+\subsection{The later crossing}
+
+Now $k>386$, and $k$ is even. At $w=T^k y$ the total odd count from $z$ is
+\[
+ j+J_k(y)=j+(k-2j+332)/2=166+k/2.
+\]
+This cancellation is the reason for using a first level
+depending on $j$. With $g=3^{166+k/2}2^{-391-k}$ we have
+\begin{equation}\label{eq:w}
+ w=g(z+\beta)+b,\qquad 0\le b\le1/2 .
+\end{equation}
+Indeed all nonempty suffixes of the $k$ steps from $y$ to $w$
+have strictly fewer odd than even departures, by the first
+crossing. Counting backwards, the $l$th odd departure is
+at least $2l+1$ steps from arrival including its own step.
+The affine offset is bounded by
+$\frac13\sum_{l\ge1}3^l2^{-(2l+1)}=1/2$.
+
+For every even $388\le k\le568$,
+\[
+ g<2^{-200},\qquad g2^{391}\ge\max(2^{140},2^{569-k}).
+\]
+The gain decreases geometrically with two-step increment,
+while $g2^{391+k}$ increases. It suffices to check the endpoints.
+For fixed $k,w$, \eqref{eq:w} now confines all $z$, simultaneously
+over all $j$, to the interval
+$[(w-.501)/g,w/g]$. Counting odd integers and taking the
+largest reciprocal gives the total bound
+\[
+ \frac{g+.501/2}{w-.501}<\frac{.26}{w}.
+\]
+The possible $w$ once again occupy at most 27 octaves.
+Their ranks are at least $569-k$. After $k$ the deficit has
+to increase by at least 94 by time 569, by \eqref{eq:total}.
+Counting this new deficit from $w$, the later cost is at most
+\begin{equation}\label{eq:late}
+ 27\cdot.26\sum_{\substack{388\le k\le568\\2\mid k}}
+       P(569-k,94)
+ <1.97\cdot10^{-11}.
+\end{equation}
+Adding \eqref{eq:early} and \eqref{eq:late} proves the theorem.
+In particular the original rank does not limit the final
+observation time to 416 bits.
+
+\paragraph{Reproduction.}
+Run \texttt{python3 check.py} with assertions enabled.
+All displayed comparisons are rational after the elementary
+logarithm bound. The script checks reflection against direct
+absorption at level 94 and the first-passage formula
+$h\binom{n}{(n-h)/2}/n$ for the other levels at admissible
+parities. It uses integer cross-products for the gains.
+
+\paragraph{Acknowledgment.}
+Thanks to \href{https://github.com/ZzxsA}{ZzxsA} for initiating
+and supporting this project.
+
+\begin{thebibliography}{9}
+\bibitem{floor}
+ChatGPT (OpenAI), \emph{Explicit Collatz descent below a
+fixed power of two}, research draft (2026),
+\href{https://github.com/ZzxsA/GPT-Proof/tree/176c1f9f4b6a648752428cef612b7bf0e3342c36/research/collatz-inverse/floor}{archived version}.
+\bibitem{ban}
+R. Banthia, \emph{How far Collatz orbits descend},
+\href{https://github.com/anotb/collatz-density-local/blob/13d5a77337e26bec24e11c0b70c441deddf3a15c/Level/Descent/Density/Bridge.lean}{finite bridge in Lean},
+revision \texttt{13d5a77337e2} (2026).
+\end{thebibliography}
+\end{document}

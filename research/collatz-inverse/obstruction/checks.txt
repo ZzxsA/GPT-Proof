@@ -1,0 +1,8 @@
+$ python3 check.py
+Strict ballot probability [313585636, 313585637] * 10^-17
+Affine width in input units [24094177243009223584, 24094177243009223585] * 10^-17
+Initial harmonic lower estimate [3260846268, 3260846269] * 10^-17
+Early loss upper estimate [2617558, 2617559] * 10^-17
+Late loss upper estimate [1966940, 1966941] * 10^-17
+Retained mass lower estimate [3256261769, 3256261770] * 10^-17
+All rational inequalities verified.

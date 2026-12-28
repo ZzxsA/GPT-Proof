@@ -11,7 +11,7 @@ We use the shortcut map $T(x)=x/2$ at even inputs and $T(x)=(3x+1)/2$ at odd inp
 
 [A control for the two-odd test](grid53.md) applies the same observation to the noninteger points of a denominator-53 grid. Their lower limiting probability of two adjacent odd states at the central date is strictly greater than $5/24$. The note includes a short Python check of the finite part.
 
-**28 December.** [Fixed thresholds](#explicit-bounds-at-fixed-thresholds) gives the proof inputs and a finite test for the density of convergence. [Spacing and local peaks](#spacing-and-local-peaks) gives the two-sided law around a large target. [Visiting densities](#integer-targets-with-many-visitors) includes the power ranges for integer targets and a test based on their ternary digits. [Translation sums](#a-transition-in-the-sum-over-translations) gives the critical bias and the asymptotic in a multiplicative window. [Ternary recovery and merger bounds](#what-a-ternary-residue-reveals-about-the-path) includes the certificate used in the proof of the explicit interaction moment. [Shorter deadlines and sharp passage times](#shorter-deadlines-and-sharp-passage-times) gives the improved constants and assumptions. Sections on earlier work retain the bounds proved in those papers.
+**28 December.** [Finite screening](#a-limit-of-short-screening-tests) quantifies the time needed for one sufficient test. [Fixed thresholds](#explicit-bounds-at-fixed-thresholds) gives the proof inputs and a finite test for the density of convergence. [Spacing and local peaks](#spacing-and-local-peaks) gives the two-sided law around a large target. [Visiting densities](#integer-targets-with-many-visitors) includes the power ranges for integer targets and a test based on their ternary digits. [Translation sums](#a-transition-in-the-sum-over-translations) gives the critical bias and the asymptotic in a multiplicative window. [Ternary recovery and merger bounds](#what-a-ternary-residue-reveals-about-the-path) includes the certificate used in the proof of the explicit interaction moment. [Shorter deadlines and sharp passage times](#shorter-deadlines-and-sharp-passage-times) gives the improved constants and assumptions. Sections on earlier work retain the bounds proved in those papers.
 
 ## Papers
 
@@ -54,6 +54,13 @@ We use the shortcut map $T(x)=x/2$ at even inputs and $T(x)=(3x+1)/2$ at odd inp
 | Spacing and affine relations among large Collatz visiting densities | [PDF](isolation/main.pdf) | [TeX](isolation/main.tex) | [check.py](isolation/check.py) · [check_lines.py](isolation/check_lines.py) · [output](isolation/checks.txt) |
 | The orbit near a large Collatz visiting density | [PDF](cluster/main.pdf) | [TeX](cluster/main.tex) | [check.py](cluster/check.py) · [output](cluster/checks.txt) |
 | Explicit Collatz descent below a fixed power of two | [PDF](floor/main.pdf) | [TeX](floor/main.tex) | [audit.py](floor/audit.py) · [check.py](floor/check.py) · [output](floor/checks.txt) |
+| A lower bound for a finite Collatz screening test | [PDF](obstruction/main.pdf) | [TeX](obstruction/main.tex) | [check.py](obstruction/check.py) · [output](obstruction/checks.txt) |
+
+## A limit of short screening tests
+
+The [screening note](obstruction/main.pdf) checks the finite sufficient test below. A prefix test of length at most 391 and a trajectory test through at most 960 shortcuts leave reciprocal mass **above $3.25\cdot10^{-8}$**, even after removing every start that visits a value at most $2^{71}$ by then. This rules out the stated $3.12\cdot10^{-8}$ target with those tests alone.
+
+Take $3$-units in $[2^{391},2^{416})$ whose first 391 shortcuts have an odd fraction strictly above $27/43$ in every nonempty prefix. With weights proportional to $1/z$, more than $99.85\%$ stay above $2^{71}$ through step 960. The proof uses a first deficit chosen so the multiplier at the second observation is independent of the earlier odd count. The [rational check](obstruction/check.py) includes two counts of the downward-deviation probabilities. This does not limit how many of these starts can ultimately reach one.
 
 ## Explicit bounds at fixed thresholds
 

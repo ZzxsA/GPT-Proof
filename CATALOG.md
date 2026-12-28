@@ -5,14 +5,14 @@
 
 Browse 8 topics and 6 Hexagon preprints in 8 versions. Each topic links to the original papers, proofs, code and notes.
 
-共 76 个资料入口，包含同一研究的不同材料。题名直达原文，专题页说明结论范围与前后关系。
+共 77 个资料入口，包含同一研究的不同材料。题名直达原文，专题页说明结论范围与前后关系。
 
 | Topic · 专题 | Reading guide · 主题 | Entries · 入口 |
 | --- | --- | ---: |
 | [Network coding · 网络编码](topics/network-coding/README.md) | 全对交换、广播与三度网络 | 3 |
 | [Fourier transforms and I/O · 计算复杂度](topics/complexity/README.md) | 缓存、傅里叶变换与转置 | 4 |
 | [Sums of powers · 加法数论](topics/additive-number-theory/README.md) | 孙智伟猜想、完备集与表示数 | 5 |
-| [Collatz dynamics · Collatz 动力系统](topics/collatz/README.md) | 预测、逆路径、停时与观测 | 43 |
+| [Collatz dynamics · Collatz 动力系统](topics/collatz/README.md) | 预测、逆路径、停时与观测 | 44 |
 | [Graph theory · 图论](topics/graph-theory/README.md) | 图离散度、最短路、燃烧数与反例 | 7 |
 | [Coding theory · 编码理论](topics/coding-theory/README.md) | 自正交 MDS 码与交空间维数 | 4 |
 | [Sequences and number theory · 数列与其他数论问题](topics/other-conjectures/README.md) | 幂的小数部分、OEIS、生成函数与有限引理 | 9 |

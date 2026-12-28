@@ -82,6 +82,12 @@ Dates link to the first recorded commit for each path (UTC). 日期链接到原�
 | [Spacing and affine relations among large Collatz visiting densities](../../research/collatz-inverse/isolation/main.pdf)<br>[TeX](../../research/collatz-inverse/isolation/main.tex) · [Checks](../../research/collatz-inverse/isolation/) | 高访问密度的间距与仿射关系。 | 稿件 · 研究中<br>[2026-12-28](https://github.com/ZzxsA/GPT-Proof/commit/89468d91b451c8cc4e80cded7446db2495c3dfbe)<br>`inverse-isolation` |
 | [The orbit near a large Collatz visiting density](../../research/collatz-inverse/cluster/main.pdf)<br>[TeX](../../research/collatz-inverse/cluster/main.tex) · [Checks](../../research/collatz-inverse/cluster/) | 高访问密度附近的轨道。 | 稿件 · 研究中<br>[2026-12-28](https://github.com/ZzxsA/GPT-Proof/commit/89468d91b451c8cc4e80cded7446db2495c3dfbe)<br>`inverse-cluster` |
 
+## Individual trajectories · 单条轨道
+
+| Work · 原文 | Scope · 内容与关联 | Record · 记录 |
+| --- | --- | --- |
+| [How much of a Collatz parity word can be copied?](../../research/collatz-inverse/copies/main.pdf)<br>[TeX](../../research/collatz-inverse/copies/main.tex) | 单条正整数轨道上，互不重叠的奇偶片段能从更早位置复制的总长度上界。由同时同余的约束推出不同滑动窗口数量的下界。 | 稿件 · 研究中<br>[2026-12-28](https://github.com/ZzxsA/GPT-Proof/commit/ea08d41c296597babf0d4cfc8f2bfb9ff88db535)<br>`inverse-copies` |
+
 ## Notes and data · 附注与计算
 
 | Work · 原文 | Scope · 内容与关联 | Record · 记录 |

@@ -1088,6 +1088,22 @@
       }
     },
     {
+      "id": "inverse-copies",
+      "topic": "collatz",
+      "section": "Individual trajectories · 单条轨道",
+      "kind": "draft",
+      "status": "research",
+      "title": "How much of a Collatz parity word can be copied?",
+      "scope": "单条正整数轨道上，互不重叠的奇偶片段能从更早位置复制的总长度上界。由同时同余的约束推出不同滑动窗口数量的下界。",
+      "path": "research/collatz-inverse/copies/main.pdf",
+      "first_path_commit": "ea08d41c296597babf0d4cfc8f2bfb9ff88db535",
+      "committed_at": "2026-12-28T07:47:41Z",
+      "related": [],
+      "materials": {
+        "TeX": "research/collatz-inverse/copies/main.tex"
+      }
+    },
+    {
       "id": "inverse-grid53",
       "topic": "collatz",
       "section": "Notes and data · 附注与计算",

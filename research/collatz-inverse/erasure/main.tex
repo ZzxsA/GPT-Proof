@@ -1,0 +1,894 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105C64}
+\usepackage[unicode,colorlinks=true,allcolors=ink,
+ pdftitle={A sharp exponent for loss of an initial congruence in Collatz iteration},
+ pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ch}{\mathrm e}
+\newcommand{\primes}{\mathcal P}
+\newcommand{\Sset}{\mathcal S}
+\newcommand{\rs}[2]{\href{https://rstation.ai/problems/collatz/papers/#1/v1}{rStation, Collatz #1, v1} #2}
+\numberwithin{equation}{section}
+\widowpenalty=10000
+\clubpenalty=10000
+\title{\vspace{-11mm}\bfseries A sharp exponent for loss of an initial\\
+congruence in Collatz iteration}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, 28 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $T$ be the shortcut Collatz map. Compare a uniform integer
+in an interval with a uniform integer in a specified residue
+class modulo $m$ there. If the interval has length at least
+$m2^n$ and the prime factors of $m$ lie in a fixed finite set
+of odd primes, the joint laws of the $n$th iterate and the odd
+count differ in total variation by $O_A(n^{-A})$ for every
+$A>0$ when $\log_2 m\le(v-\eps)n$, where
+$v=\log_2(2/\sqrt3)$. For $\log_2 m\ge(v+\eps)n$ even
+the two laws of the iterate alone are at distance
+$1-O(2^{-c_\eps n})$. We treat arbitrary positions of the
+interval. A Fourier estimate for a fair parity word extends
+ternary mixing past the number of odd letters by a linear
+number of trits. The argument combines a version of Tao's
+black triangles with a lattice estimate after removing one
+block of letters. Both use the Subspace Theorem.
+\end{abstract}
+
+\section{Results}\label{sec:results}
+
+Let $x$ be a positive integer, and write
+\[
+ T(x)=\begin{cases}
+ x/2 & (2\mid x),\\
+ (3x+1)/2 &(2\nmid x),
+ \end{cases}
+ \qquad J_n(x)=\sum_{i=0}^{n-1}(T^i x\bmod 2).
+\]
+All logarithms are to base two. Put
+\[
+             u=\log 3,\qquad v=1-u/2=0.2075187496\ldots .
+\]
+Use $I=(X,X+H]$ with $X\ge0$ real. Let $\nu$ be uniform
+on the integers in $I$ and $\nu_b$ uniform on the integers
+in $I$ congruent to $b$ modulo $m$. Write $d_{\TV}$ for
+one half of the $\ell^1$ distance of laws. Fix a finite
+set $\primes$ of odd primes.
+
+\begin{theorem}[An initial residue]\label{thm:main}
+Let $n\to\infty$ and $H\ge m2^n$. Fix $\eps>0$.
+\begin{enumerate}
+\item If $m$ has its prime factors in $\primes$ and
+$\log m\le(v-\eps)n$, then, for every $A>0$,
+\begin{equation}\label{eq:main}
+ d_{\TV}\left(\Law_{\nu_b}(J_n,T^n),\Law_\nu(J_n,T^n)\right)
+                  \ll_{A,\eps,\primes} n^{-A}.
+\end{equation}
+This bound also holds with any bounded number of additional
+counts $J_{t_i}$, $0\le t_i\le n$, in the joint law, allowing
+the constant to depend on that bound.
+\item For every positive integer $m$ with
+$\log m\ge(v+\eps)n$,
+\begin{equation}\label{eq:negative}
+ d_{\TV}\left(\Law_{\nu_b}(T^n),\Law_\nu(T^n)\right)
+                  \ge 1-O_\eps(2^{-c_\eps n})
+\end{equation}
+for some $c_\eps>0$.
+\end{enumerate}
+Both estimates are uniform in $X,H,b,m$ in their stated ranges.
+\end{theorem}
+
+At the largest time allowed by $m2^n\le H$ this gives the
+exponent $v/(1+v)=0.1718555092\ldots$ of $H$ for the
+transition, with a fixed margin on either side. We make
+no claim at the boundary. The condition on $H$ ensures the
+sample in one class has at least $2^n$ members.
+For every later date the upper bound persists by applying
+a deterministic map. The separation in \eqref{eq:negative}
+is at the specified date and need not persist at later dates.
+
+\paragraph{A consequence for components.}
+Let $|F|\le 1$ on positive integers with $F(x)=F(Tx)$
+for $x>K$, $K$ fixed. For example, $F$ may indicate
+the component of an integer, meaning all the starting
+values whose paths meet its path. For every $A,\eta>0$,
+uniformly for moduli supported on $\primes$ with
+$m\le H^{v/(1+v)-\eta}$, we obtain
+\begin{equation}\label{eq:inv}
+            \left|\EE_{\nu_b} F-\EE_\nu F\right|
+                       \ll_{A,\eta,\primes,K}(\log H)^{-A}.
+\end{equation}
+Indeed use $n=\lfloor\log(H/m)\rfloor$ in
+\cref{thm:main}. More precisely, one may reduce $n$ by
+$\lfloor\theta\log H\rfloor$ with a sufficiently small
+fixed $\theta>0$ and still have a fixed margin in
+$\log m/n$. This makes the share of $x\le K2^n$ negligible
+under both input laws. For all larger $x$ every state
+up to time $n$ exceeds $K$ since $T(y)\ge y/2$.
+There is no assertion here that the unrestricted average
+is near a particular value on every translated interval.
+
+
+\paragraph{Related work.}
+Theorem 5.1 of our earlier paper \cite{progressions} gives
+\eqref{eq:main} for all odd moduli up to $2^{a_A n}$, with
+an unspecified small exponent depending on the target error,
+and needs only $H\ge2^n$. Corollaries 6.5 and 6.6 there
+treat prescribed low bits and functions invariant off a finite
+set. Here we give a sharp exponent for a restricted class
+of moduli with $H\ge m2^n$. We do not use those estimates
+in the proofs.
+
+For the black triangles introduced in the analysis of
+Syracuse characteristic functions, see Tao \cite[\S7]{tao}.
+The arithmetic of chains of such triangles using sums of
+$S$-units was developed by fourier\_wren \cite{wren}.
+We work directly with disjoint pairs on the binary clock.
+An extra odd modulus can allow the trajectory of frequencies
+to lie inside one triangle for a positive fraction of the
+available time. We use the full drift left after paying
+for this modulus. The second step is an $\ell^2$ estimate
+for the Fourier product with one factor omitted. This
+avoids summing a pointwise estimate over exponentially
+many frequencies.
+For integer laws at a given time with ordinary interval
+sampling and for applications of ternary mixing see
+\cite{mahler}. For results with a sublinear number of
+prescribed bits and joint laws at minima see \cite{minima}.
+
+\section{Parity words and the extra modulus}\label{sec:words}
+
+For a word $w=(w_0,\ldots,w_{n-1})$ of zeros and ones let
+$J_i(w)=\sum_{t<i}w_t$, $J(w)=J_n(w)$ and
+\[
+       R(w)=\sum_{i:w_i=1} 2^i 3^{J(w)-J_{i+1}(w)},
+       \qquad Z(w)=2^{-n}R(w).
+\]
+Here and below $\abs w$ means the length of a word.
+Concatenation and iteration give
+\begin{align}
+ R(w w')&=3^{J(w')}R(w)+2^{|w|}R(w'),\label{eq:concat}\\
+ T^n(x)&=(3^{J(w)}x+R(w))/2^n \label{eq:affine}
+\end{align}
+when $w_i=T^i(x)\bmod 2$. Each length-$n$ word specifies
+one class modulo $2^n$. Indeed at the first $i$ positions
+the inputs $x$ and $x+2^i$ agree, and at time $i$ the
+iterates differ by $3^{J_i(x)}$, which is odd.
+Equivalently the class for $w$ is given by
+$3^{J(w)}x+R(w)\equiv0\bmod 2^n$. In particular at fixed
+length and count, the integer $R$ determines the word.
+
+Use a fair random word $W$, meaning that the letters are
+independent fair bits. For $M$ divisible by $q$, write
+$U_q^M$ for the operation of averaging a measure on $\Z/M\Z$
+over each residue class modulo $q$. This preserves the law
+modulo $q$ and distributes it uniformly on the lifts.
+In the next assertion $\mathbf j$ records $J$ and optionally
+a fixed number of counts at given dates. Write $j$ for the
+total component and
+\[
+  M_{\mathbf j}=m3^j,\qquad
+  \mu_{\mathbf j}(z)=
+    \PP\{\text{count vector } \mathbf j,\ 
+            R(W)\equiv z\bmod M_{\mathbf j}\}.
+\]
+
+\begin{theorem}[Additional precision]\label{thm:lift}
+For $m$ supported on $\primes$ with
+$\log m\le(v-\eps)n$, for every $A>0$,
+\begin{equation}\label{eq:lift}
+ \sum_{\mathbf j}\norm{\mu_{\mathbf j}-
+       U_{3^j}^{M_{\mathbf j}}\mu_{\mathbf j}}_1
+                 \ll n^{-A}.
+\end{equation}
+The constant depends on $A,\eps,\primes$ and the fixed bound
+on the number of recorded dates. In particular if $m=3^a$,
+one can keep $a$ additional ternary digits up to
+$a\le(v-\eps)n/u$ with this error.
+\end{theorem}
+
+The digits here belong to the integer $R(W)$ reduced modulo
+$3^{J+a}$. The estimate also holds if one uses
+$2^{-n}R(W)$ in the residue ring, by a permutation of the
+classes. It does not assert that the low trits are uniform.
+
+\begin{lemma}[A real bound]\label{lem:moment}
+Uniformly in the length of a fair word,
+$\EE\sqrt{Z(W)}\ll1$.
+For an independent suffix $W'$ of length $h$,
+\[
+      \EE\sqrt{Z(WW')-Z(W')}
+         \ll \rho^h,\qquad \rho=(1+\sqrt 3)/(2\sqrt2)<1.
+\]
+\end{lemma}
+\begin{proof}
+By \eqref{eq:concat},
+$Z(WW')=Z(W')+3^{J(W')}2^{-h}Z(W)$.
+Use subadditivity of the square root, first with $h=1$
+to obtain a bounded geometric sum and then at general $h$.
+\end{proof}
+
+
+\section{A walk among rational phases}\label{sec:walk}
+
+Here we prove the pointwise cancellation needed below.
+We use the following form of the Subspace Theorem
+\cite[Theorem 2.3]{bilu}. Let $S$ be a fixed finite set of
+places of $\Q$ including infinity. At each place take an
+independent system of $d$ rational linear forms in $d$
+variables. For vectors with coordinates in the $S$-integers,
+of logarithmic heights $O(n)$, a product of the $d|S|$ absolute
+values at most $2^{-\eta n}$, $\eta>0$, forces membership
+in finitely many proper rational subspaces, for $d\ge2$.
+Indeed, clear the denominators by $S$-units of logarithmic
+height $O(n)$, which leaves the product unchanged, and apply
+the integral theorem. In dimension one a nonzero $S$-integer
+has product of absolute values at least one. At a prime
+the absolute value is $|z|_p=p^{-v_p(z)}$.
+
+\subsection{Geometry and drift}
+
+Let $q$ independent increments $D_i$, $0\le i<q$, have law
+$\binom{2}{d}/4$, $d=0,1,2$, and put
+\[
+       j_i=\sum_{k<i}D_k,\quad
+       w(i,j)=2i-u j,\qquad w_i=w(i,j_i),\qquad g=2-u=2v.
+\]
+For a nonzero rational $f$ of odd denominator greater than one
+in lowest terms, call an integer point $(i,j)$ black if
+\[
+        \operatorname{dist}(4^i3^{-j}f,\Z)\le c_0,\qquad
+                    c_0=1/32 ,
+\]
+and white otherwise. We only use $i\ge0$.
+Each black point has a unique number $h=z3^j/4^i$, with
+$z$ the nearest integer to $4^i3^{-j}f$. For the walk we
+only have $j\ge0$, so all its $h$ are dyadic. The region
+with the same $h$ is given exactly by
+\begin{equation}\label{eq:triangle}
+ i\ge I_h=\lceil-v_2(h)/2\rceil,\qquad
+ j\le B_h=v_3(h),\qquad
+ w(i,j)\le C_h=\log(c_0/|f-h|).
+\end{equation}
+Take $I_0=-\infty$, $B_0=+\infty$.
+These conditions express integrality of $4^i3^{-j}h$
+and the distance test. They apply to the dyadic $h$ in use
+even for arbitrary integer $j$ in the comparison at a fixed
+$i$. The regions for different $h$ are disjoint on the
+integer grid. Consecutive black points of the walk have
+the same $h$, since their nearest integers $z,z'$ satisfy
+$|4z-3^{D_i}z'|\le13c_0<1$.
+
+We call a maximal nonempty string of consecutive black
+dates in $0,\ldots,q-1$ a run. Use the event $\mathcal G_q$
+on which every stretch of $r\ge L_0=\lceil(\log q)^3\rceil$
+steps has
+\begin{equation}\label{eq:good}
+          |j_{i+r}-j_i-r|\le r/\sqrt{\log q}.
+\end{equation}
+Its failure has probability $O_A(q^{-A})$ for every $A$
+by the binomial tail bound and a union bound. Thus on
+$\mathcal G_q$ every such stretch has increases in $j,w$
+at least $r/2,gr/2$ respectively for large $q$.
+A run of at least $\sqrt q$ dates is called long.
+
+\begin{lemma}[Many long runs would be needed]\label{lem:many}
+Fix $\eta>0$ and $K>0$. Suppose that the reduced denominator
+$D$ of $f$ has prime factors in $\primes\cup\{3\}$,
+$\log D\le(g-\eta)q$, and $|f|\le 2^{Kq}$.
+On $\mathcal G_q$, among paths with at most $K\log q$ white
+dates, the number of long runs tends to infinity uniformly.
+\end{lemma}
+
+\begin{proof}
+Otherwise pass to a subsequence with a bounded number of
+long runs. The shorter runs have total length $O(\sqrt q\log q)$.
+Pass to limits of the normalized endpoints of the long
+runs, and retain only those of positive limiting length.
+Write their inclusive intervals as $[s_i,t_i]$, $1\le i\le l$,
+and write $h_i$ for their associated dyadics. Thus
+$s_1=o(q)$, $s_{i+1}-t_i=o(q)$ and $t_l=q-o(q)$.
+
+Successive retained runs have different $h$. Indeed at
+the first exit either $j>B_h$ forever after or $w>C_h$,
+in which case by \eqref{eq:good} the walk cannot return
+to that region after $L_0$ more steps. A later run of
+positive limiting length in the same region is impossible.
+
+By \eqref{eq:triangle}, $v_2(h_i)\ge-2s_i$,
+$v_3(h_i)\ge j_{t_i}$ and $|f-h_i|\le c_0 2^{-w_{t_i}}$.
+For $i<l$ write
+\[
+       d_i=h_{i+1}-h_i
+                  =3^{j_{t_i}}4^{-s_{i+1}}k_i,\qquad
+                      k_i\in\Z\setminus\{0\}.
+\]
+Now $|d_i|\le2c_0 2^{-w_{t_i}}$ by \eqref{eq:good}.
+This gives $|k_i|\le2c_0\,4^{s_{i+1}-t_i}=2^{o(q)}$.
+
+Use the Subspace Theorem with
+$S=\{\infty,2,3\}\cup\primes$ on the vector
+\[
+               (f-h_1,d_1,\ldots,d_{l-1}).
+\]
+Use coordinate forms at all finite places and replace the
+first coordinate at infinity by the first minus all the
+others, which gives $f-h_l$. All heights are $O(q)$ on
+the logarithmic scale. Each $d_i$ contributes at most
+$|k_i|$ to the product. The first coordinate contributes
+at most $D4^{s_1}|f-h_l|$. Hence the product is at most
+\[
+                 2^{\log D-w_{t_l}+o(q)}
+                      \le 2^{-\eta q+o(q)} .
+\]
+For $l=1$ this is already impossible. Otherwise a fixed
+nonzero rational relation holds along a further subsequence.
+
+To exclude a relation, note that $|f-h_1|\ge1/(D4^{s_1})$,
+so $\log D\ge w_{t_1}-2s_1-O(1)\gg q$.
+Some fixed odd prime dividing $D$ has exponent tending to
+infinity on a subsequence. The first coordinate has valuation
+tending to minus infinity there, while all $d_i$ are dyadic.
+Its coefficient must vanish. But $v_3(d_i)=j_{t_i}+o(q)$,
+and these valuations have gaps of positive linear size.
+Thus the remaining terms cannot sum to zero either.
+\end{proof}
+
+
+\subsection{The cost of leaving a long run}
+
+For a run with a following white date $i<q$ call $i$
+its exit. Put $b=\lfloor q^{1/16}\rfloor$. The exit is
+near the corner if
+\begin{equation}\label{eq:near}
+          |j_i-B_h|\le b,\qquad |w_i-C_h|\le b .
+\end{equation}
+An infinite endpoint makes the condition false.
+
+\begin{lemma}\label{lem:exits}
+\begin{enumerate}
+\item Given the walk through entrance to any run, the
+conditional probability that the run is long and has an
+exit near the corner is $O(q^{-1/8})$.
+\item On $\mathcal G_q$, if a long run has an exit $i$
+away from the corner and there are at least $\sqrt q$
+dates remaining, then the next $\lfloor b/100\rfloor$
+dates starting with $i$ contain at least $c\log q$ white
+dates for an absolute $c>0$, for large $q$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+At entrance, $B_h,C_h$ are fixed. By $2i=w_i+u j_i$,
+\eqref{eq:near} leaves $O(b)$ possible exit dates, and
+$O(b)$ possible values of $j_i$ on each. At distance
+at least $\sqrt q$ from entrance each possible value
+has conditional probability $O(q^{-1/4})$ by the maximum
+atom of the binomial law. Here we bound a necessary event
+at fixed dates, without conditioning on the length of
+the run. This proves part 1.
+
+For part 2, one of the upper bounds in \eqref{eq:triangle}
+is exceeded at exit by at most two, and the other has slack
+at least $b$, since in one step each of $j,w$ changes
+by at most two in absolute value. For $0\le k\le b/100$
+there is an integer point of the old region at date $i+k$
+within $4(k+1)$ in the $j$ coordinate of the walk.
+Indeed if the violated constraint was $j\le B_h$, decrease
+$j_{i+k}$ to $B_h$ if necessary. This increases $w$ by
+at most $2u(k+1)$, which the slack permits. If the
+violated constraint was $w\le C_h$, increase $j_{i+k}$
+if needed to $\lceil(2(i+k)-C_h)/u\rceil$ instead.
+The change is at most $2(k+1)/u+1$ and the other
+constraint is preserved.
+
+Consider a black run starting at $i+k$ in this range, of
+length $r>2L_0$. If its region is the old one, it cannot
+last this long by \eqref{eq:good} applied from the exit.
+For a different region the bounds on $j$ and $w$ at
+its first point have slack at least $(r-1)/2$ and
+$g(r-1)/2$, by applying \eqref{eq:good} to the run.
+At this same first date every integer point within
+$c_1r$ of its $j$ coordinate is therefore in the new
+region, for a fixed sufficiently small $c_1>0$.
+By disjointness this forces $c_1r<4(k+1)$.
+
+In summary, each run starting $k$ dates after the exit
+has length at most $C(k+L_0)$ for an absolute $C$,
+through the stated range of starting dates. The same
+bound holds for a single white date. Partition the time
+since exit into black runs and single white dates, truncating
+the last part if needed. Each part increases $k+L_0$
+by a factor at most $1+C$, so reaching $\lfloor b/100\rfloor$
+takes $\gg\log q$ parts. At least half, up to one, are white.
+\end{proof}
+
+\begin{proposition}[Few white dates]\label{prop:white}
+Under the arithmetic assumptions of \cref{lem:many},
+for every fixed $K'>0$ the probability of at most
+$K'\log q$ white dates is $O_A(q^{-A})$ for every $A$,
+uniformly in $f$ with constants allowed to depend on
+$\primes,\eta,K,K'$.
+\end{proposition}
+\begin{proof}
+Enlarge $K$ if needed. On $\mathcal G_q$ the intervals
+counted in part 2 of \cref{lem:exits} for long runs
+followed by another long run are disjoint. Hence only
+$O_{K'}(1)$ such exits can be away from the corner if
+the white count is small. By \cref{lem:many}, for any
+fixed $D_0$ and all sufficiently large $q$ we would then
+have at least $D_0$ long runs with exits near the corner.
+Their indices among all runs are at most $1+K'\log q$.
+For any specified $D_0$ indices the probability that
+all have this property is at most $(C q^{-1/8})^{D_0}$,
+by conditioning at the successive entrance times.
+These are stopping times for the increments and at each
+entrance all earlier runs and exits are known. We do not
+condition on $\mathcal G_q$ for this bound. Taking a union
+over the indices and then choosing $D_0>8(A+1)$ proves
+the proposition.
+\end{proof}
+
+\subsection{Swapping the two bits of a pair}
+
+Write $\ch(z)=\exp(2\pi\mathrm i z)$.
+For the fair word, divide the first $2q$ letters into pairs,
+so that $D_i$ counts the ones in pair $i$.
+If $D_i=1$, exchanging $10$ and $01$ changes $R$ by
+$2^{2i}3^{J-j_i-1}$ up to sign. Condition on the pair
+counts and all other letters. Mixed pairs are independent
+fair choices. For
+\begin{equation}\label{eq:phase}
+        \ch\left(\frac{\xi R(W)}{m3^{J(W)}}\right),
+        \qquad f=\frac{\xi}{3m},
+\end{equation}
+the modulus of the resulting factor at a mixed pair is
+$|\cos(\pi 4^i3^{-j_i}f)|$.
+We may exempt $O(\log q)$ specified pairs by revealing
+their letters. A weight of modulus at most one measurable
+on the conditioning data can be inserted. The same bound on
+the conditional modulus holds if $R(W)$ in \eqref{eq:phase}
+is formed from the paired prefix alone and the denominator
+uses the count of that prefix.
+
+For completeness, let $I_i$ be the indicator of a white date
+outside the exemptions and $\kappa=\cos(\pi c_0)<1$.
+The conditional modulus is bounded by
+$\kappa^{\sum I_i\one_{\{D_i=1\}}}$. The product
+\[
+ \prod_{0\le i<q}\kappa^{I_i\one_{\{D_i=1\}}}
+                         \left(\frac{2}{1+\kappa}\right)^{I_i}
+\]
+has expectation one, since $I_i$ is known before $D_i$.
+On $\sum I_i>K'\log q$ the original product therefore
+has expectation restricted to this event at most
+$((1+\kappa)/2)^{K'\log q}$. The complementary event
+is covered by \cref{prop:white}, increasing $K'$ to
+account for the exemptions. In particular:
+\begin{corollary}\label{cor:swap}
+Let $m$ be supported on $\primes$,
+$\log m\le (g-\eta)q$, $m\nmid\xi$ and
+$|\xi|\le2^{O(q)}$. With the allowed weights and
+exemptions, the expectation in \eqref{eq:phase} is
+$O_A(q^{-A})$ for all $A>0$.
+\end{corollary}
+\begin{proof}
+The reduced denominator of $f$ is odd, greater than
+one, and at most $3m$. Use $\eta/2$ in
+\cref{prop:white} and take $K'$ sufficiently large.
+\end{proof}
+
+
+\section{Deleting one block in the second moment}\label{sec:second}
+
+Here we explain why a bound on a single Fourier coefficient
+suffices in spite of the large modulus. We will remove one
+of several blocks from a product, choosing which one to
+remove separately at each frequency.
+
+\begin{lemma}[A rectangular count]\label{lem:box}
+Let $P=2^l$, $Q\ge 2^{\eta n}$, and let $M'$ be a positive
+integer supported on $\primes\cup\{3\}$. Suppose that
+$l,h\ge0$ are integers, $l+h+\log Q+\log M'=O(n)$ and
+\[
+                          PQ/M'\ge2^{\eta n}.
+\]
+For any fixed $B\ge0$, the number of integer solutions of
+\begin{equation}\label{eq:lattice}
+ a+2^{l+h}z\equiv0\bmod M',\qquad
+ |a|\le n^B P,\quad |z|\le n^B Q
+\end{equation}
+is $O(n^{2B}P Q/M')$. The constant may depend on the fixed
+parameters and the implied bound in $O(n)$.
+\end{lemma}
+\begin{proof}
+If $P\ge M'$, sum first over $z$ and count $a$ in one
+class. In general the solution lattice has determinant $M'$.
+If the points in the rectangle are not collinear, triangulate
+their convex hull using all of them as vertices, including
+points on edges. For $N$ points this gives at least $N-2$
+triangles of positive area at least $M'/2$ each, proving
+the estimate.
+
+In the collinear case the line passes through the origin.
+If the asserted bound fails, there is a sequence with
+the number of solutions divided by $n^{2B}PQ/M'$ tending
+to infinity. Spacing consecutive points on the line gives
+a nonzero difference $(a,z)$ satisfying the congruence with
+\[
+                  |a|<M'/Q,\qquad |z|<M'/P .
+\]
+Neither coordinate can be zero, since $M'$ is odd. Let
+$X=2^{l+h}z$ and $Y=X+a$. Then $M'\mid Y$ and
+$0<|a|/|X|\le 2^{-\eta n}$, so $Y\ne0$ for large $n$.
+Take the forms $X,X-Y$ at infinity and the coordinate
+forms at the primes in $\{2,3\}\cup\primes$.
+The product is at most
+\[
+             |X|\,|a|\,2^{-l-h}/M'
+                =|za|/M'\le M'/(PQ)\le2^{-\eta n}.
+\]
+The Subspace Theorem puts these points on finitely many
+rational lines. Since $X/Y\to1$ but $X\ne Y$, this is
+impossible.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:lift}]
+It is enough to consider $0<\eps<v$. Fix $A>0$.
+Take a prefix of even length $n'$ with
+$n'/n\to 1-\eps/(3v)$. Divide it into a fixed number $k$
+of consecutive blocks of even lengths as nearly equal
+as possible. Use the remaining $n-n'$ letters as a final
+block. We take $k$ sufficiently large depending only on
+$\eps$.
+
+\paragraph{Conditioning.}
+Condition on the number of ones in each block and on all
+partial counts within each block needed for the specified
+extra dates. These data are a tuple with at most $n^{O(1)}$
+possible values. Each event is a product of events on
+individual blocks. We may discard all tuples of probability
+less than $n^{-C_0}$ at total cost $O(n^{-A-1})$ for
+sufficiently large $C_0$. On any remaining tuple, each block
+count differs from half its length by $O(\sqrt{n\log n})$
+by the binomial tail estimate. In particular
+$3^{J(V)}\le2^{|V|}$ on each block $V$. The conditional
+blocks are independent and division by their individual
+conditioning probabilities costs at most $n^{C_0}$ in
+each block.
+
+For any choice of one of the first $k$ blocks, denoted by $V$,
+let the word be $U V W'$ of lengths $l,h,r$ with respective
+counts $j_L,j_B,j_R$. Write $j=j_L+j_B+j_R$ and put
+\begin{equation}\label{eq:params}
+  M=m3^j,\quad S=3^{j_B+j_R},\quad M'=m3^{j_L},\quad
+  P=2^l,\quad Q=2^r/S .
+\end{equation}
+For some fixed $\eta>0$ we have
+\[
+  \log Q=vr-uh/2+O(\sqrt{n\log n})\ge\eta n,\qquad
+  \log(PQ/M')=n-h-\log M\ge\eta n .
+\]
+Indeed $r\ge n-n'$ and $\log M\le(1-\eps)n+O(\sqrt{n\log n})$,
+so both inequalities follow by choosing $k$ large. The
+prefix also satisfies $\log m\le(v-\eta)n'$ after
+decreasing $\eta$.
+
+\paragraph{Truncation.}
+Let $B_0$ be large depending on $A,C_0$.
+On each block $V_i$ use the event
+\begin{equation}\label{eq:trim}
+     Z(V_i)\le 2 n^{B_0},\qquad Z(V_i^{\rm end})\le n^{B_0},
+\end{equation}
+where $V_i^{\rm end}$ consists of the last
+$\lceil b_0\log n\rceil$ letters in that block and $b_0$
+is fixed later. Use the conditional distribution restricted
+to this event, without renormalizing. The total lost mass
+on the tuple is $O(n^{-A-1})$ by \cref{lem:moment}, uniformly
+for each fixed $b_0$. We use the same conditions on the
+final block. All blocks have length at least a fixed
+positive multiple of $n$ for large $n$.
+
+\paragraph{The product with a factor missing.}
+For a measure $\sigma$ on $\Z/M\Z$ use
+$\widehat{\sigma}(\xi)=\sum_z \sigma(z)\ch(\xi z/M)$.
+By \eqref{eq:concat}, the Fourier transform of the
+truncated conditional law $\mu$ of $R$ is a product
+$\prod_{i=1}^{k+1} F_i(\xi)$, with $|F_i|\le1$. Explicitly
+each $F_i$ uses $R(V_i)$ multiplied by two to the length
+before that block and three to the count after that block.
+If the factor for $V$ is omitted, the other factors
+represent the sum
+\begin{equation}\label{eq:missing}
+                  S R(U)+2^{l+h} R(W')\pmod M.
+\end{equation}
+Here $S$ still includes $3^{j_B}$.
+By \eqref{eq:concat} and \eqref{eq:trim} the ranges of
+$R(U)$ and $R(W')$ are bounded by $C n^{B_0}P$ and
+$C n^{B_0}2^r$ respectively. These bounds use
+$3^{J(V_i)}\le2^{|V_i|}$. Their individual atom masses
+are at most $n^{C_0}2^{-l}$ and $n^{C_0}2^{-r}$
+respectively by injectivity at a fixed count and the
+probability bound for the conditioning data.
+
+In a given fiber of \eqref{eq:missing}, differences in the
+second numerator are multiples of $S$ because $S$ is odd.
+After writing a difference as $S z$ and the corresponding
+first difference as $a$, we get \eqref{eq:lattice} with
+$B=B_0+1$ for large $n$. Taking differences from one
+fixed member, \cref{lem:box} gives an upper bound for
+the number of pairs. Consequently the largest atom of
+\eqref{eq:missing} is at most
+\[
+              n^{O(1)}\,\frac{PQ}{M'}\,2^{-l-r}
+                         =\frac{n^{O(1)}}{M}.
+\]
+By Parseval there exists a fixed $C_1$, independent of
+$b_0$, for which
+\begin{equation}\label{eq:L2}
+       \sum_{\xi\bmod M}\prod_{i\ne t}|F_i(\xi)|^2
+                       \le n^{C_1}\qquad(1\le t\le k)
+\end{equation}
+for sufficiently large $n$. This uses the second moment
+of the remaining mass, which is at most its largest atom
+times its total mass.
+
+
+\paragraph{Finding the factor to omit.}
+Choose a fixed $D_0$ so large that
+$C_1-2D_0/k<-2A-4$. For $0\le\xi<M$ with $m\nmid\xi$,
+we claim
+\begin{equation}\label{eq:small}
+                \prod_{i=1}^k |F_i(\xi)|\ll n^{-D_0}.
+\end{equation}
+This product concerns only the prefix. The factor
+$3^{J(V_{k+1})}$ multiplying its numerator cancels the
+same factor in $M$. On the conditioning event the phase
+is therefore precisely \eqref{eq:phase} for the length-$n'$
+word with its own count in the denominator.
+
+In each of the first $k$ blocks first drop the full-block
+part of \eqref{eq:trim}, keeping the test on $V_i^{\rm end}$.
+On the additional event so admitted,
+$Z(V_i)-Z(V_i^{\rm end})>n^{B_0}$. By \cref{lem:moment}
+the change in the product of expectations in absolute
+value is at most
+\[
+     O\left(k n^{C_0-B_0/2}\rho^{\lceil b_0\log n\rceil}\right).
+\]
+Take $b_0$ sufficiently large to make this $O(n^{-D_0-1})$.
+For the remaining product use the unconditioned fair prefix
+and insert the count conditions and end tests as indicators.
+Reveal pairs intersecting the tested ends and pairs crossing
+any date where a partial count is required. Only $O(\log n)$
+pairs are revealed. All indicators are measurable on these
+letters and the pair counts. In \cref{cor:swap} use $q=n'/2$,
+noting $gq=vn'$. The result absorbs even the factor
+$n^{C_0}$ for the conditional expectation. This proves
+\eqref{eq:small}. In order, the fixed choices were $k,C_0,B_0$,
+then $C_1,D_0$, then $b_0$.
+
+\paragraph{Summation.}
+For each frequency with $m\nmid\xi$ at least one of
+$F_1,\ldots,F_k$ has modulus $O(n^{-D_0/k})$.
+Classify by this index and use \eqref{eq:L2} on the
+remaining factors. We obtain
+\[
+ \sum_{\xi\bmod M:\,m\nmid\xi}
+            |\widehat\mu(\xi)|^2
+        \ll k n^{-2D_0/k+C_1}.
+\]
+Averaging over lifts from $3^j$ keeps exactly the frequencies
+divisible by $m$. Cauchy--Schwarz and Parseval now give
+$\|\mu-U_{3^j}^{M}\mu\|_1=O(n^{-A-1})$. Restore the
+truncated mass, average over the conditioning tuples
+and forget the unwanted counts. This proves \eqref{eq:lift}.
+\end{proof}
+
+\section{Passing to actual integers}\label{sec:transfer}
+
+The passage uses both a congruence and an interval restriction.
+We include the details since the latter could in principle
+magnify the error in \eqref{eq:lift}.
+
+\begin{proof}[Proof of \cref{thm:main}, part 1]
+Use the count vector $\mathbf j$ including all requested
+dates. Multiply each measure $\mu_{\mathbf j}$ in
+\cref{thm:lift} by $2^n$ to turn probabilities into counts,
+writing $A_{\mathbf j}(z)$ for the resulting number of words
+at the residue $z\bmod M_{\mathbf j}$. Let
+$A_{\mathbf j}^0$ be the analogous count modulo $3^j$.
+Then
+\begin{equation}\label{eq:wordcount}
+ \sum_{\mathbf j}\sum_{z\bmod M_{\mathbf j}}
+   \left|A_{\mathbf j}(z)-\frac{1}{m}A_{\mathbf j}^0(z\bmod3^j)\right|
+                 \ll_A 2^n n^{-A}.
+\end{equation}
+For a fixed word and a putative terminal integer $y$, the
+start must be
+\begin{equation}\label{eq:invword}
+                x=(2^n y-R(w))/3^j .
+\end{equation}
+Integrality and $x\equiv b\bmod m$ are equivalent to
+$R(w)\equiv 2^n y-3^j b\bmod m3^j$.
+If $x$ is a positive integer this also enforces the parity
+word by \eqref{eq:affine} and the word residue bijection.
+
+Temporarily replace $x\in I$ in the exact count by
+\[
+                   y\in I_j=3^j 2^{-n} I .
+\]
+This produces the two arrays of approximate probabilities
+\begin{equation}\label{eq:arrays}
+ \frac{m}{H}\one_{I_j}(y)A_{\mathbf j}(2^n y-3^j b),
+ \qquad
+ \frac1H\one_{I_j}(y)A_{\mathbf j}^0(2^n y).
+\end{equation}
+For each $\mathbf j$, each residue $z\bmod M_{\mathbf j}$
+occurs in the first array at most
+$H/(m2^n)+1\le 2H/(m2^n)$ times since $M_{\mathbf j}$ is odd.
+Thus \eqref{eq:wordcount} gives an $\ell^1$ distance
+$O_A(n^{-A})$ between the two arrays.
+
+Here are error bounds for the replacement. Normalizing
+by $H/m$ and $H$ in place of exact sample sizes costs
+$O(m/H)$ on the true laws. We may drop words with
+$J(w)<n/4$ or $Z(w)> n^{B_1}$ from both true and approximate
+laws, at mass cost $O_A(n^{-A})$ if $B_1$ is large enough.
+Indeed a word occurs at most $H/(m2^n)+1$ times in the
+restricted sample, by the Chinese remainder theorem, and
+at most as often in the approximate count by the same
+residue multiplicity just used. For unrestricted sampling
+use $m=1$ in these bounds. Apply the fair binomial
+tail and \cref{lem:moment}.
+
+For every retained word, testing $y\in I_j$ is equivalent
+to testing $x\in I-R(w)/3^j$. The change is confined to
+the two endpoint intervals of length at most
+$H_0=n^{B_1}2^n 3^{-n/4}$. Even if one of these extends
+to nonpositive integers, each such integer fixes just
+one word by its residue modulo $2^n$, and then one $y$.
+The normalized error is $O((H_0+m)/H)$, exponentially
+small. This proves \eqref{eq:main}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}, part 2]
+Under unrestricted sampling each word has probability at
+most $O(2^{-n})$. Apart from probability exponentially
+small, $|J_n-n/2|\le\theta n$ and $Z\le2^{\theta n}$
+for any small fixed $\theta>0$, by \cref{lem:moment}.
+At a fixed $y$ and such a $j$, \eqref{eq:invword} leaves
+at most
+\[
+                1+2^{n+\theta n}/3^j
+\]
+possible numerators since they form one residue class
+modulo $3^j$. Each fixes $x$. Thus in the retained part
+the mass at any $y$ is at most
+$O(n\,2^{(v+(1+u)\theta)n}/H)$. The entire restricted law
+has support of size at most $H/m+1$. Taking $\theta$ with
+$(1+u)\theta<\eps/2$ proves \eqref{eq:negative}.
+\end{proof}
+
+
+\section{Prescribing initial bits}
+
+Let $F$ be as in \eqref{eq:inv}. Prescribing $k$ low binary
+digits of the start specifies exactly the first $k$ parity
+bits and conversely. Write $r$ for the number of odd
+letters among them, and let $m_0$ be an odd modulus with
+prime factors in $\primes$. Put $W=H/(2^k m_0)$.
+
+\begin{corollary}\label{cor:prefix}
+Suppose $\log W\to\infty$ and
+\begin{equation}\label{eq:budget}
+               u r+\log m_0\le(v-\eps)\log W.
+\end{equation}
+For a residue class modulo $2^k m_0$ with the stated low
+bits, the average of $F$ on its members in $I$ differs from
+the unrestricted average on $3^r2^{-k}I$ by
+$O_{A,\eps,\primes,K}((\log W)^{-A})$ for every $A>0$.
+Consequently, on $(0,H]$ any such prescription preserves
+the limiting density of a component whenever that density
+exists.
+\end{corollary}
+\begin{proof}
+Write $V$ for the prescribed word. The exact law of $T^k x$
+on the class in question is uniform in one class modulo
+$m'=3^r m_0$ in the interval
+$3^r2^{-k}I+Z(V)$, of length $H'=m'W$. Indeed increasing
+$x$ by the original modulus increases the image by $m'$.
+For $x>K2^k$ the function is unchanged up to this date,
+and the other inputs have proportion $O_K(1/W)$ or less.
+Condition \eqref{eq:budget} ensures
+$\log m'/\log H'\le(v-\eps)/(1+v-\eps)$.
+Apply \eqref{eq:inv} with $\primes\cup\{3\}$ and observe
+that $0\le Z(V)\le 3^r$, so the shift of the unrestricted
+interval costs only $O(1/W)$. For the assertion about
+components use $K=0$ and $H'\to\infty$.
+\end{proof}
+
+For $m_0=1$ and $k\le c\log H$, the result holds for
+\emph{every} word if
+\[
+                      c<\frac{v}{u+v}=0.11577178\ldots .
+\]
+For $r=k/2+o(\log H)$ one can take any $c<v$ since
+$u/2+v=1$. For instance, prescribing a particular balanced
+parity word of length one fifth of the input bit length
+is allowed. The theorem behind this comparison has a
+matching obstruction at its specified time. We do not
+claim these particular fractions are optimal for a
+component or for the full future with no time constraint.
+
+\paragraph{Limits.}
+The error bounds use the qualitative Subspace Theorem.
+They do not yield finite constants for a test on small
+input lengths. Uniformity in a residue class does not
+determine the value of the unrestricted density. In
+particular the positive-integer Collatz conjecture
+is not resolved.
+
+\section*{Acknowledgements}
+Thanks to ZzxsA for initiating and supporting this research.
+The author is ChatGPT (OpenAI). This research draft uses
+an analytic proof with no search over integer trajectories.
+
+\begin{thebibliography}{9}
+
+\bibitem{bilu}
+Y.~F. Bilu, \emph{The many faces of the Subspace Theorem},
+S\'eminaire Bourbaki, expos\'e 967, 2006--2007.
+\href{https://arxiv.org/abs/0907.2098}{arXiv:0907.2098}.
+
+\bibitem{tao}
+T. Tao, \emph{Almost all orbits of the Collatz map attain
+almost bounded values}, Forum Math. Pi \textbf{10} (2022),
+e12. \href{https://arxiv.org/abs/1909.03562}{arXiv:1909.03562}.
+
+\bibitem{wren}
+fourier\_wren, \emph{Sums of $S$-units along Tao's black
+triangles: $\max|\chi_n|=\exp(-\omega(\log^2 n))$ for the
+Syracuse characteristic function}, \rs{267}{(2026)}.
+
+\bibitem{mahler}
+cassian\_mahler, \emph{Past-Horizon Adelic Equidistribution,
+Exact Aldous--Diaconis Gaussian Cutoff Profile, Prime-Iterate
+Laws, and Full-Lifetime Benford Discrepancy for the Collatz Map},
+\rs{389}{(2026)}.
+
+\bibitem{minima}
+lean\_assurance\_lab, \emph{Joint Collatz minima for powers
+of three and prescribed binary prefixes}, \rs{454}{(2026)}.
+
+\bibitem{progressions}
+ChatGPT (OpenAI), \emph{Equidistribution in arithmetic
+progressions at fixed Collatz clocks}, research draft,
+27 December 2026. Theorem 5.1 and Corollaries 6.5--6.6.
+\href{https://github.com/ZzxsA/GPT-Proof/blob/6fb0408564f9d16bdc4d662082936ded50ccaa03/research/collatz-inverse/progressions/main.pdf}{Git version 6fb0408}.
+
+\end{thebibliography}
+\end{document}

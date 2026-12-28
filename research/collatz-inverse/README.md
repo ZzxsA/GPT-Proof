@@ -9,6 +9,8 @@ Thanks to [ZzxsA](https://github.com/ZzxsA) for initiating and supporting the pr
 
 We use the shortcut map $T(x)=x/2$ at even inputs and $T(x)=(3x+1)/2$ at odd inputs. Two integers are in the same component when their forward paths meet, possibly at different dates. Every component is periodic or escapes to infinity. The existence and positivity of the natural densities of these components make it possible to detect even one exceptional component in a limiting statistic. The open question is how to force its contribution to vanish.
 
+[A sharp exponent for loss of an initial congruence](erasure/main.pdf) gives a two-sided transition for sampling in one residue class. Corollary 6.1 allows every prescription of slightly over one ninth of the low input bits, or a fifth with equal numbers of odd and even steps.
+
 [Copies in a single parity word](copies/main.pdf) bounds the total length of disjoint repetitions at different lags, then counts distinct sliding windows. The estimate uses the size and prime divisibility of the states on an individual trajectory.
 
 [A nine-date test off the known cycle](conditional/README.md) conditions each pair probability on being above two at that date. It gives a criterion at one quarter, an optimization of the rotation estimate and exact finite counts through $t=144$. Its additional checks run separately from the manuscript suite.
@@ -62,6 +64,11 @@ We use the shortcut map $T(x)=x/2$ at even inputs and $T(x)=(3x+1)/2$ at odd inp
 | Explicit Collatz descent below a fixed power of two | [PDF](floor/main.pdf) | [TeX](floor/main.tex) | [audit.py](floor/audit.py) · [check.py](floor/check.py) · [output](floor/checks.txt) |
 | A lower bound for a finite Collatz screening test | [PDF](obstruction/main.pdf) | [TeX](obstruction/main.tex) | [check.py](obstruction/check.py) · [output](obstruction/checks.txt) |
 | How much of a Collatz parity word can be copied? | [PDF](copies/main.pdf) | [TeX](copies/main.tex) | Analytic proof |
+| A sharp exponent for loss of an initial congruence | [PDF](erasure/main.pdf) | [TeX](erasure/main.tex) | Analytic proof |
+
+## A sharp exponent for fixed prime support
+
+Compare the unrestricted uniform law on an interval of length $H$ and the uniform law in any one class there modulo $m$. Assume $H\ge m2^n$. Write $v=\log_2(2/\sqrt 3)$. Fix a finite set of odd primes supporting $m$. For $\log_2 m\le(v-\varepsilon)n$ the joint laws of $T^n$ and the odd count are at total variation distance $O_A(n^{-A})$ for every $A>0$. For $\log_2 m\ge(v+\varepsilon)n$ the distance for $T^n$ alone tends to one exponentially, even without the restriction on the primes. Here $\varepsilon>0$ is fixed. [The proof](erasure/main.pdf) uses a Fourier estimate with the full extra modulus and a second moment with a block omitted. It leaves the boundary open. [The earlier result](progressions/main.pdf) allows general odd moduli and needs only $H\ge2^n$, with an unspecified small exponent.
 
 ## Repetitions on one trajectory
 

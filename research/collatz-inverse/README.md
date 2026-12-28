@@ -9,6 +9,8 @@ Thanks to [ZzxsA](https://github.com/ZzxsA) for initiating and supporting the pr
 
 We use the shortcut map $T(x)=x/2$ at even inputs and $T(x)=(3x+1)/2$ at odd inputs. Two integers are in the same component when their forward paths meet, possibly at different dates. Every component is periodic or escapes to infinity. The existence and positivity of the natural densities of these components make it possible to detect even one exceptional component in a limiting statistic. The open question is how to force its contribution to vanish.
 
+[Copies in a single parity word](copies/main.pdf) bounds the total length of disjoint repetitions at different lags, then counts distinct sliding windows. The estimate uses the size and prime divisibility of the states on an individual trajectory.
+
 [A nine-date test off the known cycle](conditional/README.md) conditions each pair probability on being above two at that date. It gives a criterion at one quarter, an optimization of the rotation estimate and exact finite counts through $t=144$. Its additional checks run separately from the manuscript suite.
 
 [Two grids at twelve dates](grid-data/README.md) separates contributions from the two specified cycles. This supplemental computation runs independently of the manuscript suite.
@@ -59,6 +61,11 @@ We use the shortcut map $T(x)=x/2$ at even inputs and $T(x)=(3x+1)/2$ at odd inp
 | The orbit near a large Collatz visiting density | [PDF](cluster/main.pdf) | [TeX](cluster/main.tex) | [check.py](cluster/check.py) · [output](cluster/checks.txt) |
 | Explicit Collatz descent below a fixed power of two | [PDF](floor/main.pdf) | [TeX](floor/main.tex) | [audit.py](floor/audit.py) · [check.py](floor/check.py) · [output](floor/checks.txt) |
 | A lower bound for a finite Collatz screening test | [PDF](obstruction/main.pdf) | [TeX](obstruction/main.tex) | [check.py](obstruction/check.py) · [output](obstruction/checks.txt) |
+| How much of a Collatz parity word can be copied? | [PDF](copies/main.pdf) | [TeX](copies/main.tex) | Analytic proof |
+
+## Repetitions on one trajectory
+
+Let $L=\log_2 x$ and consider the first $N=O(L)$ steps. Suppose the logarithms of the states stay within $o(L)$ of $L$. A bounded number of disjoint portions each copying some earlier portion have total length at most $L+o(L)$, even with a bounded number of mismatches. One can select at least $\min(N-m+1,N+1-L)-o(L)$ length-$m$ factors with pairwise Hamming distance greater than any fixed constant, for $m\ge\eta L$ and fixed $\eta>0$. [Theorems 1.2 and 2.1](copies/main.pdf) treat varying heights and simultaneous congruences. The results leave open the case of a nonconverging orbit with mostly distinct factors.
 
 ## A limit of short screening tests
 

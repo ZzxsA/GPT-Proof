@@ -1,0 +1,935 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105C64}
+\usepackage[unicode,colorlinks=true,allcolors=ink,
+ pdftitle={Power thresholds for visiting integer Collatz targets},
+ pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\wt}{\omega}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\yy}{\mathcal Y}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\e}{\mathrm e}
+\numberwithin{equation}{section}
+\widowpenalty=10000
+\clubpenalty=10000
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\mi}{\mathfrak m}
+\newcommand{\dist}{d_{\rm tree}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\p}{\mathsf p}
+\newcommand{\q}{\mathsf q}
+\newcommand{\ga}{\mathsf g}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\given}{\,\middle|\,}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\rs}[2]{\href{https://rstation.ai/problems/collatz/papers/#1/v#2}{rStation, Collatz #1, v#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\archive}[1]{\href{https://github.com/ZzxsA/GPT-Proof/tree/d5e2be8d9a4a925e6391a22ee11096712c45ff3d/research/collatz-inverse/#1}{archived version}}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\bmu}{\mu}
+\newcommand{\He}{H_2}
+\title{\vspace{-11mm}\bfseries Power thresholds for visiting integer Collatz targets}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, 28 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $d_y$ be the natural density of positive integers
+whose shortcut Collatz orbits ever visit $y$.
+Among $Y\le y<2Y$ we obtain the exact asymptotic
+number with $y d_y>M$ for every $M\to\infty$ up to
+$Y^{0.0326}$. For thresholds up to $Y^{0.02728}$
+the eventual components still have their ordinary
+density distribution. Given a target in the tail,
+two random visiting histories share a final segment
+whose number of odd steps has a logarithmic center
+and a Gaussian fluctuation. We also find the optimal
+number of ternary digits for detecting these targets.
+The key step transfers the full distribution of an
+initial portion of the inverse path at the scale of
+the rare event, by separating short records from
+long incoming paths.
+\end{abstract}
+
+\section{Large visiting densities}
+
+Use $T(x)=x/2$ for even positive integers and
+$T(x)=(3x+1)/2$ for odd ones. Write
+\[
+ d_y=\lim_{X\to\infty}\frac1X
+     \#\{1\le x\le X:T^i x=y\text{ for some }i\ge0\}.
+\]
+Two positive integers belong to the same component
+when their paths meet, possibly at different times.
+We use existence of the visit densities and the
+component densities $d_C$ with $\sum_C d_C=1$
+as in \cite[Sections 1 and 5]{clock}.
+The set of components is countable. Let
+$\cI_Y=[Y,2Y)\cap\NN$. Put
+\[
+ u=\log_2 3,\quad v=1-u/2,\quad
+ \mu=\ln2-\tfrac12\ln3,\quad
+ \xi=\ln3-\tfrac43\ln2,\quad \sigma=\tfrac23\ln2.
+\]
+Here $v,\mu,\xi$ are positive. The constants for
+the two ranges are
+\begin{equation}\label{eq:ranges}
+ \lambda_1=0.06521/2,\qquad
+ \lambda_2=\frac{v}{1+v}\left(1-\frac4{3u}\right)
+                  =0.0272838\ldots .
+\end{equation}
+
+For independent gaps $e$ with law $\p(e)=2^{-e}$,
+$e=1,2,\ldots$, let $F_e(z)=(1+3z)2^{-e}$.
+The limit of $F_{e_1}\circ\cdots\circ F_{e_n}(0)$
+on $\ZZ_3$ has density $f$ with respect to Haar
+probability $\mi$. Write $f_n$ for the conditional
+expectation of $f$ on the first $n$ trits, using the
+value constant on each class. The tail constant
+\[
+                 \kappa=\lim_{t\to\infty}t^2\mi\{f>t\}
+                              \in(0,\infty)
+\]
+is due to Lyapunov Weaver \cite[Section 8]{shell}.
+The ordinary integer trace is $g(y)=\lim_n f_n(y)$.
+We include the pointwise convergence argument below.
+We use the normalization $\mu$ to compare the scores
+\[
+               V(y)=\mu y d_y,\qquad g(y).
+\]
+
+\begin{theorem}\label{th:tail}
+Let $M=M(Y)\to\infty$, $M\le Y^\lambda$ with
+$0<\lambda<\lambda_1$ fixed. For either $H(y)=V(y)$
+or $H(y)=g(y)$,
+\begin{equation}\label{eq:ordinary}
+  \#\{y\in\cI_Y:H(y)>M\}
+      =\frac{\kappa Y}{M^2}
+                \left(1+O_\lambda((\ln M)^{-c})\right)
+\end{equation}
+for some $c>0$. The two selections differ on
+$o(Y/M^2)$ targets. In particular the coefficient
+for $y d_y>M$ is $\kappa/\mu^2$.
+
+For $0<\lambda<\lambda_2$, the component of a uniform
+target in either selection has law converging in total
+variation to $(d_C)_C$. More precisely, for any invariant
+set $E$, meaning $\ind_E=\ind_E\circ T$, the count with
+$y\in E$ is
+\[
+                 \frac{\kappa Y}{M^2}(d(E)+o(1))
+\]
+uniformly in $E$, where $d(E)=\sum_{C\subset E}d_C$.
+\end{theorem}
+
+The corresponding asymptotics with component labels for
+$M\le(\ln Y)^A$ for every fixed $A$ were proved by
+\texttt{lean\_assurance\_lab} \cite[(1)]{targets}.
+That work removes targets admitting long arrivals
+from small integers and proves an absolute summable
+error estimate on the rest. We use the same geometric
+exclusion with a longer time and the compression bound
+of \cite{carry}. For the comparison on the retained
+targets we use a different estimate. Short records
+have a \emph{relative} error controlled by a ternary
+martingale. For long records we use a moment near
+two on the Haar range, then count ordinary integer
+sources beyond it. This yields the power ranges and
+allows us to retain a history. Neither result rules out
+an exceptional orbit. Its own targets may lie in the
+discarded sets at every sufficiently large scale.
+
+
+\subsection{The common part of two incoming paths}
+
+At a selected nonperiodic target $y$ with $d_y>0$,
+draw a positive integer through $X$ uniformly
+conditional on ever visiting $y$. From the visit,
+read the orbit backwards, recording the number of
+steps up to each successive preceding odd input.
+Record each distance from the previous point, so the
+inverse step at a gap $e$ is $(2^e z-1)/3$.
+Take $X\to\infty$ for each fixed $y$ first. This
+gives a probability on infinite gap sequences as
+proved in \cref{sec:integer}. Use two independent
+draws at the same target. Write $K$ for the number
+of common initial gaps, $W$ for this word and $x_W$
+for the point at its end, taking $x_\emptyset=y$.
+One may assign a cemetery value at ineligible targets
+or infinite common lengths. Their probabilities tend
+to zero. A common initial gap here describes a common
+\emph{final} block of the forward trajectories.
+
+Use the center and scale
+\[
+      h=\ln M,\qquad r=h/\xi,\qquad w_h=\sigma\sqrt{h/\xi^3}.
+\]
+For the limit define $b_e(z)=3\cdot2^{-e}\ind_{F_e(\ZZ_3)}(z)
+ f(F_e^{-1}z)$, zero off its image, and
+\[
+                G=\sum_{e\ne d}b_e b_d,\qquad
+                D=\int G\dd\mi=2\xi\kappa .
+\]
+Take $Z_0$ of density $G/D$ on $\ZZ_3$ and independently
+take $E_i$ independent of law $\q(e)=3\cdot4^{-e}$
+on the positive integers. Starting at $X_0=Z_0$, let
+\begin{equation}\label{eq:lim}
+ X_i=F_{E_i}(X_{i-1}),\qquad
+ R_\infty=\lim_{i\to\infty}
+   \frac{f(X_i)}{3^i2^{-(E_1+\cdots+E_i)}} .
+\end{equation}
+The limit is finite and strictly positive almost surely
+by \cite[Lemma 2.2]{spine}.
+
+\begin{theorem}\label{th:history}
+Under either selection of \cref{th:tail}, for a uniform
+selected target and two such incoming paths, jointly
+\begin{equation}\label{eq:hist}
+ \left(\frac{K-r}{w_h},\ \ln(H(y)/M),\
+         x_W\ \text{in }\ZZ_3,\ \text{reverse of }W\right)
+    \Longrightarrow (N,L,Z_0,(E_i)_{i\ge1}).
+\end{equation}
+Here $N$ is standard normal, $L$ is exponential of rate
+two, and the four coordinates on the right are independent.
+The trits and letters in this display may be tested on
+any fixed initial segments. Jointly with this convergence,
+\begin{equation}\label{eq:ratios}
+  \left(\frac{Mx_W}{y},\ \frac{d_{x_W}}{d_y},\
+                         \mu x_W d_{x_W}\right)
+ \Longrightarrow
+  \left(R_\infty e^{-L},\
+          \frac{f(Z_0)}{R_\infty},\ f(Z_0)\right).
+\end{equation}
+When $\lambda<\lambda_2$ the component of $y$ can
+be included as an independent coordinate of the limit
+with law $(d_C)_C$.
+\end{theorem}
+
+The variable $x_W$ marks the last common odd predecessor
+seen while moving backwards in full gaps. The entries in
+\eqref{eq:ratios} use its ordinary integer size and
+visiting density. The third is the product of the first
+two and $V(y)/M$.
+
+\subsection{Testing for large density with finitely many digits}
+
+For $n\ge0$ we observe $y\bmod3^n$. The following
+range on $n$ avoids the trivial regime in which the
+digits themselves can specify the entire target.
+\begin{theorem}\label{th:test}
+Let $\lambda<\lambda_1$ be as above,
+$(n-r)/w_h\to t$ in the extended real line, and
+$3^n\le Y^{1-\epsilon}$ for some fixed $\epsilon>0$.
+Among the selected targets of \cref{th:tail}
+the fraction passing $f_n(y)>M$ tends to $\Phi(t)$.
+The number of unselected targets passing is $o(Y/M^2)$.
+No test on the same digits selecting $O(Y/M^2)$
+targets in the whole interval can have a larger limiting
+upper fraction of the selected targets.
+\end{theorem}
+
+All three results use the positive renewal comparison
+for Haar points of \cite{spine}. We give the transfer
+to integer targets in detail. The power ranges are
+sufficient ranges, with no sharpness asserted for the
+constants in \eqref{eq:ranges}.
+
+
+\section{Records in the inverse construction}\label{sec:record}
+
+Use $\log=\log_2$ in displacement calculations.
+For a word $w=(e_1,\ldots,e_n)$ put
+\[
+ s_i=\sum_{j\le i} e_j,\qquad
+ A_i=3^i2^{-s_i},\qquad B_i=\tfrac13\sum_{j=1}^i A_j .
+\]
+Use $A_0=1,B_0=0$. For the full word write $A_w,B_w$
+for $A_n,B_n$ and $C_w=F_w(\ZZ_3)$ with
+$F_w(z)=B_w+A_w z$. A word is compatible with a root
+$z$ if $z\in C_w$, equivalently $z\equiv B_w\bmod3^n$.
+Write $x_w=F_w^{-1}z$ on this class. At a positive
+integer root compatibility implies that all inverse
+steps yield positive integers. Each successive inverse
+is integral by the prefix congruence, and a positive
+numerator $2^e z-1$ divisible by three is at least three.
+Every nonempty word ends at an odd integer.
+
+Give each compatible length-$n$ word mass $A_w$.
+The total is $f_n(z)$ by Haar scaling, and
+\[
+         f_n(z)=\sum_{|w|=n} A_w\ind_{C_w}(z).
+\]
+Let $\cM_{n,k}(z)$ be its marginal on the first $k$
+letters, $0\le k\le n$. At a compatible word $v'$
+of length $k$ it has mass $A_{v'}f_{n-k}(x_{v'})$.
+For Haar-almost every $z$ the measure on infinite
+histories of total mass $f(z)$ has prefix marginal
+$\cM_{\infty,k}(z)$ given by $A_{v'}f(x_{v'})$.
+These marginals follow by conditional
+expectation, and the posterior when $f(z)>0$ is the
+normalized measure. At positive integers we will use
+the same formula with $g$ in place of $f$.
+
+Fix a positive rational $\eta<v$ and put
+\[
+             U_i=(1-\eta)s_i-ui .
+\]
+All $U_i$ are distinct since $u$ is irrational.
+A length-$i$ record is a word for which $U_i$ is the
+minimum through $i$, including zero. The empty word
+is a record. Write
+\[
+             W_i(z)=\sum_{\substack{|w|=i,\ w\text{ a record}}}
+                                     A_w\ind_{C_w}(z).
+\]
+A word is called restricted if $U_i\ge0$ at all its
+prefixes. Use $H_n(z)$ for the total mass of compatible
+restricted words and $\cG_{n,k}(z)$ for their prefix
+marginal. Cutting at the unique minimum gives
+\begin{equation}\label{eq:cut}
+ f_n(z)=\sum_{i=0}^n\sum_{\substack{|w|=i,\ w\text{ a record}\\z\in C_w}}
+                             A_w H_{n-i}(x_w).
+\end{equation}
+To retain initial letters in the same identity, use the
+fixed letters of the record followed, if required, by
+the marginal of the restricted suffix. No condition
+on the suffix beyond restriction is necessary.
+
+We recall the comparison from \cite[Lemma 4.1]{barrier}.
+For any fixed $\eta$ as above the $H_n$ are bounded
+uniformly in the root and converge to a function
+bounded below on ternary units. For any fixed
+$0<\delta<1$ and $A>0$,
+\begin{equation}\label{eq:guard}
+ \sup_z\norm{\cG_{l,k}(z)-\cG_{n,k}(z)}_1
+        \ll_{\eta,\delta,A} (1+n)^{-A}
+           \qquad (l\ge n,\ 0\le k\le(1-\delta)n).
+\end{equation}
+Indeed in the proof there the fraction of final gaps
+omitted may be any sufficiently small fixed positive
+number. Take it less than $\delta$, project, and sum
+the successive comparisons with one extra power.
+
+\begin{lemma}\label{lem:decomp}
+At any root where $\sum_i W_i(z)<\infty$, all fixed
+marginals $\cM_{n,k}(z)$ converge in $\ell^1$ to
+consistent marginals. On Haar-typical roots their
+limit is $\cM_{\infty,k}(z)$ above. Call the limit
+$\cM_{\infty,k}(z)$ at the other such roots as well.
+If $0\le k\le J\le(1-\delta)n$, then
+\begin{align}
+ \norm{\cM_{n,k}(z)-\cM_{\infty,k}(z)}_1
+  &\ll_{\eta,\delta,A}(1+n)^{-A}
+                  \max_{0\le i\le J} f_i(z)
+       +\sum_{i>J}W_i(z).                       \label{eq:approx}
+\end{align}
+\end{lemma}
+\begin{proof}
+For a fixed prefix length, apply \eqref{eq:guard}
+and dominated convergence in \eqref{eq:cut}. Haar
+almost everywhere, convergence for each individual
+prefix also follows from martingale convergence at
+its inverse image. To obtain \eqref{eq:approx}, the
+part from records longer than $J$ on both sides
+is bounded by the tail times a constant. For $i\le J$
+the required suffix length is $(k-i)_+\le
+(1-\delta)(n-i)$, and $n-i\ge\delta n$.
+Use \eqref{eq:guard} with two extra powers and
+$\sum_{i\le J}W_i\le(J+1)\max_{i\le J}f_i$.
+\end{proof}
+
+
+\subsection{An estimate close to the square moment}
+
+If $w$ is a nonempty record of length $i$ and
+total $s$, then
+\[
+    s\le ui/(1-\eta),\qquad A_j\le A_i2^{\eta(s-s_j)}
+          \quad(1\le j\le i).
+\]
+In particular $B_i\le (i/3)A_i 2^{\eta s}$.
+For a fixed total the offsets $B_i$ at one compatible
+root are spaced by at least $A_i$. The integers
+$2^s B_i$ lie in one class modulo $3^i$, and are
+distinct. Indeed
+$2^{s_i}B_i=3^{i-1}+2^{e_i}2^{s_{i-1}}B_{i-1}$,
+so subtraction and the two-adic valuation recover
+the last gap at $i\ge2$. Continue and use the total.
+There are therefore at most $1+(i/3)2^{\eta s}$ such
+records per total at a root. This count uses no
+assumption about the digits of the root.
+
+For $1<p<2$ this gives
+\begin{equation}\label{eq:moment}
+ \int W_i^p\dd\mi
+  \ll_\eta (1+i)^2
+       \left(2^{(p-1)\eta u/(1-\eta)}
+                   \frac{3^{p-1}}{2^p-1}\right)^i .
+\end{equation}
+In fact bound a sum to the $p$-th power by the sum
+of powers times the number of terms to the power $p-1$.
+There are $O_\eta(i)$ totals, and summing the integrals
+of $A_w^p\ind_{C_w}$ over \emph{all} words gives
+$(3^{p-1}/(2^p-1))^i$.
+
+Let
+\[
+                   \omega=1-4/(3u)=\xi/\ln3 .
+\]
+For $p\uparrow2$, the derivative at two of
+$\log_3(3^{p-1}/(2^p-1))$ is $\omega$, and its
+value there is zero. The next conclusion specifies
+the order of choosing parameters.
+
+\begin{lemma}\label{lem:haar}
+Fix $0<c_1<1$ with $\lambda<c_1\omega$, and put
+$J=\lfloor c_1\log_3 Y\rfloor$. For sufficiently small
+fixed positive rational $\eta$ there exists $\delta>0$
+such that for $M\le Y^\lambda$, $M\ge1$, and any
+fixed $A>0$,
+\begin{equation}\label{eq:rare}
+    \mi\left\{\sum_{i>J} W_i>
+                   \frac{M}{(\ln Y)^A}\right\}
+             \ll_A M^{-2}Y^{-\delta}.
+\end{equation}
+Moreover $\sum_i W_i$ is finite Haar almost everywhere.
+The same probability estimate holds for uniform
+$y\in\cI_Y$ when the sum is stopped at
+$J_0=\lfloor\log_3 Y\rfloor$.
+\end{lemma}
+\begin{proof}
+First take $p<2$ close enough to two, then take
+$\eta$ small enough that the parenthesis in
+\eqref{eq:moment} is $3^{-\alpha}$ with
+$\alpha c_1>(2-p)\lambda$. This is a strict inequality
+and persists as $\eta$ decreases. Minkowski gives
+$\int(\sum_{i>J}W_i)^p\dd\mi\ll(1+J)^2 3^{-\alpha J}$.
+Apply Markov, absorbing the logarithmic losses into
+the strict margin. For integers the indicated sum
+is determined modulo $3^{J_0}\le Y$, so each residue
+has probability at most a constant times its Haar
+probability.
+\end{proof}
+
+\section{Incoming paths at positive integers}\label{sec:integer}
+
+Write $J_l(x)$ for the number of odd inputs in the
+first $l$ applications of $T$ and
+$D_l(x)=l-uJ_l(x)$.
+If $w$ is a nonempty record at $y$ with $i$ letters,
+$s=s_i$ and $x=x_w$, then
+\begin{equation}\label{eq:forward}
+    T^s x=y,\qquad D_l(x)\le\eta l\quad(0\le l\le s),
+    \qquad A_w\le y/x,\qquad s\ge ui+\log(x/y).
+\end{equation}
+The tests at complete forward blocks are
+$U_i-U_j\le0$. Within a block the first bit is one,
+followed by zeros, so the maximum of $D_l-\eta l$
+is at an endpoint. The last two assertions follow
+from $x=(y-B_w)/A_w$.
+
+Let $\He(t)=-t\log t-(1-t)\log(1-t)$ and
+$\beta_\eta=\He((1-\eta)/u)$. Since $\eta<v$, the
+argument of $\He$ exceeds one half, so $\beta_\eta<1$.
+In $[U,2U)$, for any fixed $C_0$, the number of
+starts meeting the displacement tests in \eqref{eq:forward}
+through $\lfloor\log U\rfloor-C_0$ is
+$O_{\eta,C_0}(U^{\beta_\eta})$ for nonnegative integral
+$C_0$. Indeed, use just the last test, the binomial
+bound for the upper tail and the bijection between
+parity words and classes modulo the power of two
+of this length. The latter follows inductively
+because each lift toggles the next bit. For small $U$
+use the trivial count.
+
+
+\begin{lemma}\label{lem:int}
+For each positive integer $y$ one has
+$\sum_i W_i(y)<\infty$ and $f_n(y)\to g(y)$.
+The limiting mass at a compatible prefix $w$ is
+$A_w g(x_w)$. These statements hold for each fixed
+rational $0<\eta<v$ used in the decomposition.
+\end{lemma}
+\begin{proof}
+For a fixed $y$, each source $x$ satisfying
+\eqref{eq:forward} has at most one word per visit time
+by forward determinism. If $y$ is nonperiodic, there
+is at most one visit. If $y$ is periodic, its return
+multiplier $\rho=3^{J_l(y)}2^{-l}$ over a period $l$
+is strictly less than one, since $T^l y=\rho y+c$
+with $c>0$. Successive visits have multipliers reduced
+by this factor. Thus for each source the sum of the
+record weights is $O_y(1/x)$ even in the periodic case.
+When $x\in[U,2U)$ the time is at least
+$\log U-\log y$, so the binomial count above gives
+a summable bound over dyadic $U$. Apply
+\cref{lem:decomp}. The formula for an individual
+prefix follows directly by passing to the limit
+in its finite mass.
+\end{proof}
+
+\subsection{Comparison with ordinary visiting probabilities}
+
+The following argument recalls the normalization of the
+trace at nonperiodic points. We give details because
+we need simultaneous comparisons at many ancestors of
+a single target.
+
+\begin{proposition}\label{prop:visit}
+Suppose $y$ is nonperiodic and every positive
+integer reaching $y$, including $y$, is at least $B$
+where $B\ge1$. Then, uniformly,
+\begin{equation}\label{eq:visit}
+       g(y)\le V(y)\le \exp(C B^{-0.06}) g(y)
+\end{equation}
+for an absolute constant $C$. If $d_y>0$ the limiting
+conditional history law in the introduction exists
+and assigns mass $d_{x_w}/d_y$ to each compatible
+nonempty prefix $w$. This law differs from
+$\cM_{\infty,k}(y)/g(y)$ on prefixes of any given
+length $k$ by $O(B^{-0.06})$ in $\ell^1$, uniformly
+in $k$. More precisely, the two masses at every
+positive-mass prefix agree up to ratio
+$\exp(O(B^{-0.06}))$.
+\end{proposition}
+
+\begin{proof}
+Every path to $y$ has distinct states. By
+\cite[Corollary 1.3]{carry}, the number of distinct
+visits of one orbit to $[U,2U)$ is $O(U^{0.9348})$.
+Thus the total of $\ln(1+1/(3x))$ over the odd
+departures on any such path is at most $C B^{-0.06}$
+by summation over octaves. The product formula for
+the successive ratios yields
+\begin{equation}\label{eq:factor}
+   1\le \frac{y}{A_w x_w}\le \exp(C B^{-0.06}).
+\end{equation}
+
+For clarity we justify the conversion of weight per
+gap depth into harmonic density. For this purpose
+alone take $\eta=1/8$ in \eqref{eq:cut}. At each fixed
+root $y$, under the unnormalized compatible word
+measure of length $n$,
+\[
+    s_n/n\to2,\qquad (\ln x_w)/n\to2\mu
+                \quad\text{in mass}.
+\]
+The first assertion means that the mass outside
+any fixed tolerance tends to zero. For a restricted
+suffix of length $m$ it follows from
+\cite[Proposition 3.1]{tilt}: the total has measure
+within $o(1)$ in $\ell^1$ of a restricted total
+through $\lfloor\sqrt m\rfloor$ plus independent
+free increments for the remaining length. The short
+total exceeds $20\lfloor\sqrt m\rfloor$ with
+exponentially small mass by dropping the congruence
+and using $\EE_\p 2^{e/2}=1+\sqrt2$. The free law
+has mean two. Apply this argument after any fixed
+record in \eqref{eq:cut}, then dominate by
+\cref{lem:int} and boundedness of $H_m$.
+The second assertion follows from \eqref{eq:factor}.
+
+Consequently
+\begin{equation}\label{eq:masslim}
+ \frac1{\ln X}\sum_{n\ge1}
+       \sum_{\substack{|w|=n,\ y\in C_w\\x_w\le X}}
+                                  A_w\ \longrightarrow\ \frac{g(y)}{2\mu}.
+\end{equation}
+For $n\le C_1\ln X$ the cutoff can be replaced by
+$n\le(\ln X)/(2\mu)$ at cost $o(1)$ after normalization.
+Indeed remove a band of width $\delta\ln X$ at bounded
+cost per depth, apply concentration and Ces\`aro
+averaging on each side, then let $\delta$ decrease.
+For larger $n$ a record of length $i$ in
+\eqref{eq:cut} must have $n-i\ll 1+\ln X$: the inverse
+displacement $s_i-ui$ is at least $-\log y$ by
+\eqref{eq:forward} and the restricted remainder
+contributes at least $(n-i)/8$, whereas
+\eqref{eq:factor} bounds $s_n-un$ above by
+$\log(X/y)+O(1)$. With $C_1$ large this leaves only
+the tail of a summable record series, each record
+admitting $O(1+\ln X)$ suffix lengths of bounded mass.
+This proves \eqref{eq:masslim}.
+
+The sources in \eqref{eq:masslim} are exactly the odd
+positive integers visiting $y$ with source
+size at most $X$, apart from a possible visit of length zero.
+They occur once each. Their natural density is $d_y/2$,
+since the even ones have density $d_y/2$ by the first
+halving, up to the single exception of $y$ itself.
+The same holds for logarithmic density by partial
+summation. Replace $A_w$ by $y/x_w$ in
+\eqref{eq:masslim} using \eqref{eq:factor}; this proves
+\eqref{eq:visit}.
+
+For a prescribed prefix $w$, those starts whose final
+blocks agree with it are exactly the starts visiting
+$x_w$, by uniqueness of the visit to $y$. For each
+fixed number $k$ of gaps, the starts through $X$ with
+fewer than $k$ odd departures on their path to $y$
+have zero limiting density. Indeed for $j<k$ odd
+departures the length $t$ satisfies
+$t\le\log(X/y)+uj+O(1)$ by the same product bound.
+The choices of the odd positions give only
+$O_{y,k}((1+\ln X)^{k+1})$ such starts. To exclude
+loss to arbitrarily long gaps at fixed $k$, the
+sets for individual prefixes are disjoint, and the
+normalized prefix masses $d_{x_w}/d_y$ are comparable
+to $A_w g(x_w)/g(y)$ by \eqref{eq:visit} and
+\eqref{eq:factor}. We verify their sum next.
+
+
+In \eqref{eq:masslim} retain only sources whose first
+$k$ inverse letters are outside a finite list $\mathcal B$,
+and take $n\ge k$. The same proof works since all
+bounds are positive and the uncut marginal converges
+by \cref{lem:decomp}. The numerator $g(y)$ on the right
+is replaced by $g(y)-\sum_{w\in\mathcal B}A_w g(x_w)$
+for compatible words in the list. The odd sources
+remaining have density $(d_y-\sum_{\mathcal B}d_{x_w})/2$
+by finite subtraction. By \eqref{eq:factor} their
+logarithmic density tends to zero as the finite lists
+exhaust the words. Hence $\sum_{|w|=k}d_{x_w}=d_y$.
+Pointwise convergence on this countable alphabet is
+therefore convergence in total variation. Consistency
+gives the claimed law on infinite histories.
+\end{proof}
+
+\section{Discarding long arrivals}\label{sec:ordinary}
+
+The obstruction to applying a Haar estimate directly
+at integers is the contribution from record words longer
+than $\log_3 Y$. We remove few targets, then bound
+the contribution of all such words truncated at the
+tail threshold.
+
+\begin{lemma}\label{lem:long}
+Let $0<\lambda<\lambda_1$ and $1\le M\le Y^\lambda$.
+For every sufficiently small fixed positive rational
+$\eta$ there are $\delta,\delta'>0$ such that, apart
+from $O_A(Y^{1-\delta}/M^2)$ points $y\in\cI_Y$,
+the following hold for any fixed $A>0$.
+\begin{enumerate}
+ \item The target is nonperiodic and has no ancestor
+       below $Y^{\delta'}$.
+ \item For $J_0=\lfloor\log_3 Y\rfloor$,
+       $\sum_{i>J_0}W_i(y)\le M/(\ln Y)^A$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Choose $0<\epsilon<0.06521-2\lambda$.
+For some integer $l=O_\epsilon(\ln Y)$ the image
+of $I=[1,\lfloor2Y\rfloor]\cap\NN$ satisfies
+\begin{equation}\label{eq:image}
+                     |T^l(I)|\ll_\epsilon Y^{0.93479+\epsilon/2}.
+\end{equation}
+We use the slightly more general exponent in the
+proof of \cite[Corollary 1.3]{carry}. There, after
+$i$ blocks of length $\lceil3.07\lceil(\log |I|)/2\rceil\rceil$
+the exponent may be taken arbitrarily close from
+above to $\alpha_i$, with
+\[
+ \alpha_0=1,\qquad \alpha_{i+1}=
+  \frac{(0.93479+0.48109)\alpha_i}{\alpha_i+0.48109}.
+\]
+These decrease to $0.93479$. Take $i$ fixed and large.
+
+Delete from $\cI_Y$ every point reached from $I$ at
+some date at least $l$. The return argument of
+\cite{targets} bounds the number deleted by
+$(l+1)|T^l(I)|$. Indeed a path to such a point has
+already visited $T^l(I)$ and will return to it
+within $l$ steps, since the point lies in $I$.
+For a point outside this image record the last image
+site visited and the distance from the point to the
+next image site. The first return from the recorded
+site determines the point. This deletion costs
+$O(Y^{1-\delta}/M^2)$ with some margin, and removes
+all periodic targets. Any orbit visits at most $l$
+retained targets, since it starts in $I$ again at
+its first such visit. Deleting also the targets
+reached in fewer than $l$ steps from a source below
+$Y^{1/2}$ costs at most $l Y^{1/2}+O(l)$.
+
+Consider now a record with $i>J_0$ at a retained
+target and source $x=x_w$. By \eqref{eq:forward}
+its total $s>\log x-1$. Thus all sources in
+$[U,2U)$ lie in a set of $O_\eta(U^{\beta_\eta})$
+integers, uniformly even far beyond $Y$. A fixed
+source contributes at most $l$ words across all
+the retained targets since none is periodic.
+Let $B_0=2Y(\ln Y)^A/M$. Charging each such word
+at most $\min(1,B_0/x)$ gives the following upper
+bound for the number of failures of the second test
+\[
+      \ll l\sum_{U=1,2,4,\ldots}
+                  U^{\beta_\eta}\min(1,B_0/U)
+           \ll_\eta l B_0^{\beta_\eta}.
+\]
+Indeed $A_w\le2Y/x$, and at a failure the sum of
+the truncated charges is at least one.
+As $\eta\downarrow0$, $\beta_\eta\to\He(1/u)=
+0.94995\ldots$, and
+\[
+       \lambda_1<\frac{1-\He(1/u)}{2-\He(1/u)}
+                                  =0.04765\ldots .
+\]
+Thus $1-\beta_\eta>(2-\beta_\eta)\lambda$ for
+the indicated choices of $\eta$. This absorbs
+all logarithmic losses and proves the lemma.
+\end{proof}
+
+
+\section{The integer and Haar experiments}
+
+For $0<\lambda<\lambda_1$ choose constants
+\begin{equation}\label{eq:params}
+ \lambda/\omega<c_1<c_2<1,\qquad
+ J=\lfloor c_1\log_3 Y\rfloor,\qquad
+ n_0=\lfloor c_2\log_3 Y\rfloor .
+\end{equation}
+If $\lambda<\lambda_2$ and a component is to be
+retained, require in addition $c_2<v/(1+v)$.
+Take $\eta$ sufficiently small for both
+\cref{lem:haar,lem:long}. Let $y$ be uniform on
+$\cI_Y$ and $z$ Haar on $\ZZ_3$. We compare these
+experiments through their common residue space
+modulo $3^{n_0}$.
+
+\begin{lemma}\label{lem:transfer}
+Let $1\le M\le Y^\lambda$. Outside sets of probability
+$O_{A,\lambda}(M^{-2}(\ln Y)^{-A})$ in each experiment
+for any prescribed $A>0$,
+\begin{equation}\label{eq:TVjoint}
+ \norm{\cM_{\infty,J}-\cM_{n_0,J}}_1
+                                      \le M(\ln Y)^{-A}.
+\end{equation}
+In the integer experiment we may also require
+nonperiodicity and all ancestors at least $Y^{1/2}$.
+For either experiment the approximating measure
+$\cM_{n_0,J}$ depends only on the residue.
+\end{lemma}
+
+\begin{proof}
+For Haar input use \cref{lem:haar}. For integer input
+also apply \cref{lem:long}. This handles the last term
+in \eqref{eq:approx}, taking a larger exponent if
+needed. For the first, one has
+\[
+       \mi\{\max_{0\le i\le J}f_i>t\}\ll t^{-2}.
+\]
+Indeed on the event of a first crossing the integral
+of $f$ is at least $t$ times its measure by conditional
+expectation, and on every set of measure $p$ the
+integral is $O(\sqrt p)$ by the Haar tail. The same
+bound up to a constant holds for integers by counting
+residues. Thus the maximum may be restricted to
+$M(\ln Y)^{A+1}$. Use \eqref{eq:approx} with a
+sufficiently large power, as $J/n_0$ is bounded away
+from one.
+\end{proof}
+
+\subsection{Counting rare classes}
+
+For every residue $a$ modulo $q=3^{n_0}$ the integer
+probability of that class is
+\[
+                  q^{-1}\big(1+O(Y^{c_2-1})\big).
+\]
+Thus any event on these trits, however rare, has
+the same relative comparison. We need a marked version.
+For $c_2<v/(1+v)$ one has, uniformly in $a$,
+\begin{equation}\label{eq:component}
+  \law\big(C(y)\mid y\equiv a\bmod q\big)
+                 =(d_C)_C+o_{\TV}(1).
+\end{equation}
+Here $C(y)$ denotes the component. To see this,
+take $c_2/v<\rho<1-c_2$ and $t=\lfloor\rho\log Y\rfloor$.
+By \cite[Lemma 2.2]{grid}, restricting the input to
+one class changes the law of $(T^t y,J_t(y))$ by
+$O_A(t^{-A}+2^tq/Y)$ in total variation. Its conditions
+hold since $\log q\le(v-\epsilon)t$ for some fixed
+$\epsilon>0$ and $2^t q\le Y$. Apply the component
+map to the first coordinate. Without restriction the
+component law converges in total variation since the
+individual densities sum to one. This proves
+\eqref{eq:component}. In particular we may test the
+component jointly with \emph{any} mark on the trits
+after conditioning on a positive-probability event
+determined by those trits.
+
+\begin{proof}[Proof of \cref{th:tail}]
+First choose either experiment and approximate the
+selection by $f_{n_0}>M$. For $g$ and $f$ the
+difference in score is bounded by the right side
+of \eqref{eq:TVjoint} off the exception. For $V$
+use the additional relative factor $1+O(Y^{-0.03})$
+from \cref{prop:visit}. Hence a change of selection
+off the exceptions requires $f_{n_0}$ within a
+relative $O((\ln Y)^{-A})$ of $M$.
+To bound this band first take Haar inputs, where it
+lies, up to the same exceptions, in a slightly larger
+band about $M$ for $f$. By \cite[Theorem 1.1]{spine},
+the latter has probability
+$O(M^{-2}((\ln M)^{-c}+(\ln Y)^{-A}))$ for
+$M\to\infty$. This band estimate for $f_{n_0}$ carries
+to the integer experiment by counting classes.
+The same comparison and the tail estimate at $M$
+give \eqref{eq:ordinary} after decreasing $c$ if necessary.
+The selections agree up to the stated error, and
+\eqref{eq:component} gives the component conclusion.
+Replacing $M$ by $\mu M$ gives the coefficient for
+the unscaled visiting density.
+\end{proof}
+
+\subsection{A coupling after selection}
+
+The preceding argument gives the following precise
+way to transfer additional observations. Conditional
+on the selections, couple $y,z$ so that their residues
+modulo $3^{n_0}$ agree with probability $1-o(1)$.
+Indeed the residue laws after both selections differ
+by $o(1)$ in total variation by the proof, using
+$f_{n_0}>M$ as the common event. In the range of
+\eqref{eq:component} we may couple
+$(y\bmod 3^{n_0},C(y))$ with the residue of $z$ and
+an independent component of law $(d_C)_C$.
+One first couples these discrete variables and
+then uses the conditional laws inside the classes,
+with the comparison component independent of the
+full Haar experiment.
+
+On an event of probability tending to one,
+\eqref{eq:TVjoint} holds on both sides, and
+$H(y)/f(z)\to1$ in probability. After normalization,
+\cref{prop:visit} shows that the two history laws
+on the first $J$ letters are within $o(1)$ in
+total variation. This comparison holds for the
+realized roots under the coupling, since the
+common finite measure in \eqref{eq:TVjoint} depends
+only on the agreed residue. Thus we may couple
+two independent draws on each side to agree in
+both initial words of length $J$ with probability
+tending to one.
+
+
+\begin{proof}[Proof of \cref{th:history}]
+In the Haar experiment of \cite[Theorem 1.1]{spine}
+the common length is $r+O_{\Prb}(\sqrt h)$.
+Here $r\le(\lambda/\omega)\log_3 Y$ and
+$J-r\gg\ln Y$ by \eqref{eq:params}, so the split
+occurs before $J$ with probability tending to one.
+In the coupling the same $K,W$ are then seen on
+both sides, and any fixed number of trits at $x_W$
+agree with those of $F_W^{-1}z$, since the division
+by $3^K$ uses only $K$ more input trits. This
+proves \eqref{eq:hist}, including component independence
+in its stated range.
+
+For \eqref{eq:ratios} first note that
+$Mx_W/y=(M/A_W)(1+O(Y^{-0.03}))$ by
+\eqref{eq:factor}. Furthermore the absolute difference
+between the two prefix probabilities at $W$ is bounded
+by the total variation distance at depth $J$. The
+bound holds simultaneously for all shorter cylinders.
+By \cref{prop:visit}, the integer probability is
+$d_{x_W}/d_y$. Use the joint multiplier and prefix
+probability limits of \cite[Section 1]{spine} and
+$V(y)/H(y)\to1$ in probability. The third coordinate
+is the product specified after \eqref{eq:ratios}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:test}]
+Here no component is required. Choose $c_2$ in
+\eqref{eq:params} also larger than $1-\epsilon$,
+so $n\le n_0$ for all large $Y$. Any observation on
+these $n$ trits is identical in the coupling except
+on probability $o(1)$. Its unconditioned size on
+integers and its Haar size agree to relative error
+$o(1)$ by counting classes. Use the optimal detection
+theorem of \cite[Theorem 1.2]{spine} for the upper
+bound and for recall of $f_n>M$. The selected mass
+agrees with the Haar mass up to $o(M^{-2})$ by
+\cref{th:tail}. Subtract the true detections from
+the total number passing to obtain the false count.
+\end{proof}
+
+\section*{Reproducibility and acknowledgements}
+The accompanying \texttt{check.py} verifies the
+record decomposition with prefix marks, the reversal
+to forward tests, the long-arrival cover and the
+numerical inequalities used in the ranges. These
+finite checks do not certify the asymptotic arguments.
+The estimates need not have effective constants.
+I thank ZzxsA for initiating and supporting this
+project. This is a research draft by ChatGPT (OpenAI),
+without independent peer review or formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{grid}
+ChatGPT (OpenAI), \emph{Adaptive observations and prime
+starts for Collatz trajectories}, research draft (2026),
+\archive{grid}.
+
+\bibitem{carry}
+ChatGPT (OpenAI), \emph{Carries and successive records
+in Collatz descent}, research draft (2026),
+\archive{carry}.
+
+\bibitem{clock}
+ChatGPT (OpenAI), \emph{Collisions at one time in the
+Collatz map}, research draft (2026), \archive{clock}.
+
+\bibitem{barrier}
+ChatGPT (OpenAI), \emph{Explicit exponents for Collatz
+descent in logarithmic time}, research draft (2026),
+\archive{barrier}.
+
+\bibitem{spine}
+ChatGPT (OpenAI), \emph{Large Syracuse densities and
+the last shared inverse step}, companion research draft
+(2026), directory \texttt{spine}.
+
+\bibitem{tilt}
+ChatGPT (OpenAI), \emph{Tilted inverse Collatz counts
+at individual integer targets}, research draft (2026),
+\archive{tilt}.
+
+\bibitem{targets}
+\texttt{lean\_assurance\_lab}, \emph{The sharp tail of
+Collatz predecessor densities at ordinary integer targets},
+\rs{429}{1} (2026), research manuscript.
+
+\bibitem{shell}
+Lyapunov Weaver, \emph{Exact critical tail and linear
+collision energy for the ternary Syracuse law},
+\rs{146}{1} (2026), research manuscript.
+\end{thebibliography}
+\end{document}

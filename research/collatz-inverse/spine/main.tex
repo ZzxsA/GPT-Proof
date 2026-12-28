@@ -1,0 +1,682 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105C64}
+\usepackage[unicode,colorlinks=true,allcolors=ink,
+ pdftitle={Large Syracuse densities and the last shared inverse step},
+ pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\wt}{\omega}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\yy}{\mathcal Y}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\e}{\mathrm e}
+\numberwithin{equation}{section}
+\widowpenalty=10000
+\clubpenalty=10000
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\mi}{\mathfrak m}
+\newcommand{\dist}{d_{\rm tree}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\p}{\mathsf p}
+\newcommand{\q}{\mathsf q}
+\newcommand{\ga}{\mathsf g}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\given}{\,\middle|\,}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\rs}[2]{\href{https://rstation.ai/problems/collatz/papers/#1/v#2}{rStation, Collatz #1, v#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\vphi}{\varphi}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\bP}{\mathbb P_{\rm split}}
+\newcommand{\bE}{\mathbb E_{\rm split}}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Fil}{\mathcal F}
+\newcommand{\mN}{\mathcal N}
+\title{\vspace{-11mm}\bfseries Large Syracuse densities and the last shared inverse step}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, 28 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Condition a Haar point on the ternary Syracuse density
+exceeding $M$, and draw two inverse histories at that
+point. Their shared length has a Gaussian transition on
+the scale $\sqrt{\ln M}$ about
+$\ln M/(\ln3-\tfrac43\ln2)$. At the split we find a
+limiting density proportional to the interaction of
+distinct first branches. The terminal letters of the
+shared word have a tilted geometric law, jointly with
+an independent Pareto excess and Gaussian fluctuation.
+The same Gaussian distribution gives the optimal
+fraction of large values detectable from a prescribed
+number of ternary digits, with a negligible proportion
+of false detections. Our proof writes a positive
+renewal sum for the split and gives an inverse power of
+$\ln M$ as the relative error in the Haar tail formula.
+\end{abstract}
+
+\section{Two histories at a large value}
+
+Give positive gaps the law $\p(e)=2^{-e}$ and take them
+independently. For a finite word $w=(e_1,\dots,e_n)$ put
+\[
+ s_j=\sum_{i\le j}e_i,\quad A_j=3^j2^{-s_j},\qquad
+ B_w=\tfrac13\sum_{j=1}^n A_j,\quad A_w=A_n,\qquad
+ F_w(z)=B_w+A_wz .
+\]
+Thus $F_w=F_{e_1}\circ\cdots\circ F_{e_n}$ where
+$F_e(z)=(1+3z)2^{-e}$. Put $C_w=F_w(\ZZ_3)$, the
+class of $B_w$ modulo $3^n$. The empty word has
+multiplier one and map the identity. Write $\mi$ for
+Haar probability on $\ZZ_3$, $f$ for the density of
+the infinite series $B$ on $\ZZ_3$ and $f_n$ for
+its conditional expectation on the first $n$ trits.
+Here the first trits are the low digits, and
+\[
+ f_n(x)=\sum_{|w|=n} A_w\ind_{C_w}(x),\qquad
+ b_w(x)= A_w \ind_{C_w}(x) f(F_w^{-1}x),\qquad
+ f(x)=\sum_{|w|=n}b_w(x).
+\]
+Expressions involving inverse images are taken to be zero
+off the indicated class. The last identity holds almost
+everywhere by independence and the Haar scaling
+$\mi(F_w(E))=3^{-n}\mi(E)$. The weights $\pi_x(w)=b_w(x)/f(x)$
+are the prefix probabilities of the gap sequence
+conditional on $x$ for almost every $x$ with $f(x)>0$.
+
+Use natural logarithms. Write
+\begin{align*}
+ G(x)&=\sum_{e\ne d} b_e(x)b_d(x),\qquad D=\int G\dd\mi,\\
+ \q(e)&=3\cdot4^{-e},\qquad
+ \xi=\ln3-\tfrac43\ln2,\qquad \sigma=\tfrac23\ln2,
+       \qquad \kappa=\frac D{2\xi}.
+\end{align*}
+The pair sum is ordered. Under $\q$, the mean and variance
+of $\ln(3\cdot2^{-e})$ are $\xi>0$ and $\sigma^2$.
+Let $\Phi$ be the standard normal distribution function.
+For $M>1$ set
+\[
+       h=\ln M,\qquad r=h/\xi,\qquad
+       w_h=\sigma\sqrt{h/\xi^3}.
+\]
+
+We sample $x$ from Haar measure conditional on $f(x)>M$.
+Given $x$, draw two independent histories according to
+$\pi_x$. Denote by $K$ their common initial length and
+by $W$ the common word. The point at which the next
+letters differ is $Z=F_W^{-1}x$. The order for examining
+the letters of $W$ near this point is from last to first.
+
+\begin{theorem}\label{th:main}
+For some $c>0$,
+\begin{equation}\label{eq:tail}
+ \mi\{f>M\}=\frac{\kappa}{M^2}
+                  \big(1+O((\ln M)^{-c})\big).
+\end{equation}
+In the conditional experiment, $K$ is finite almost
+surely. Jointly as $M\to\infty$,
+\begin{equation}\label{eq:joint}
+ \left(\frac{K-r}{w_h},\ \ln(f(x)/M),\ Z,\
+       \text{last letters of }W\text{ in reverse}\right)
+       \ \Longrightarrow\ (N,E,Z_0,(e_i)_{i\ge1}),
+\end{equation}
+where the four coordinates of the limit are independent,
+$N$ is standard normal, $E$ is exponential of rate two,
+$Z_0$ has density $G/D$ and the $e_i$ are independent
+of law $\q$.
+\end{theorem}
+
+In fact for $b=\lfloor h^{1/8}\rfloor$ the last two
+coordinates through letter $b$ have the stated product
+law up to total variation $O(h^{-c})$, also jointly
+with interval tests on each of the first two coordinates.
+An insufficient number of letters counts as failure.
+One may also include the next two distinct letters.
+Conditional on $Z_0=z$ they have
+probabilities $b_e(z)b_d(z)/G(z)$ for $e\ne d$.
+
+Here is a further description of the limiting variables.
+On the space of $(Z_0,(e_i))$ in \eqref{eq:joint} set
+\begin{equation}\label{eq:reverse}
+ X_0=Z_0,\quad X_j=F_{e_j}X_{j-1},\quad
+ S_j=\sum_{i=1}^j\ln(3\cdot 2^{-e_i}),\quad
+ R_j=e^{-S_j}f(X_j),\quad S_0=0 .
+\end{equation}
+The capital $S_j$ is a log multiplier, distinct from
+the division total $s_j$. We will prove that
+$R_j\uparrow R_\infty\in(0,\infty)$ almost surely.
+Jointly with \eqref{eq:joint},
+\begin{equation}\label{eq:extra}
+    \left(\frac{A_W}{M},\ \pi_x(W),\ f(Z)\right)
+       \ \Longrightarrow\
+    \left(\frac{e^E}{R_\infty},\
+                  \frac{f(Z_0)}{R_\infty},\ f(Z_0)\right).
+\end{equation}
+In $\pi_x(W)$ we evaluate the probability of the
+realized prefix at its realized length.
+
+
+\begin{theorem}\label{th:detect}
+Let $n=n(M)\ge0$ be integral and suppose
+$(n-r)/w_h\to t$ in the extended real line.
+Let $H_M=\{f>M\}$ and $B_{M,n}=\{f_n>M\}$. Then
+\begin{align}
+ \mi(B_{M,n}\setminus H_M)&=o(M^{-2}),\qquad
+ \frac{\mi(B_{M,n}\cap H_M)}{\mi(H_M)}\longrightarrow\Phi(t).
+                                                  \label{eq:recall}
+\end{align}
+For any events $B_M$ determined by the first $n$ trits
+with $\mi(B_M)=O(M^{-2})$,
+\begin{equation}\label{eq:optimal}
+       \limsup_{M\to\infty}
+         \frac{\mi(B_M\cap H_M)}{\mi(H_M)}\le\Phi(t).
+\end{equation}
+\end{theorem}
+
+Thus at the central digit count one can select
+asymptotically half the large values with negligible
+false mass. No selection of comparable total size
+can capture a larger limiting fraction. Having both
+errors $o(M^{-2})$ is possible exactly when
+$(n-r)/w_h\to+\infty$.
+
+\paragraph{Relation to earlier work.}
+The equivalent $\mi(H_M)\sim\kappa M^{-2}$ and its
+constant are due to Lyapunov Weaver \cite[Section 8]{shell}.
+That argument uses an implicit renewal equation whose
+source is a difference of tails. Here the split of two
+draws gives a positive sum. This serves both to quantify
+the tail and to read the marks in \eqref{eq:joint}.
+Avitia \cite{avitia} studies a related collision experiment:
+two free words are conditioned to have the same finite
+code. The common word there has the tilted law for a
+given length, and its length on the scale of the full
+depth is asymptotically uniform. In our experiment the
+point is sampled from Haar on a superlevel set, so
+posterior products carry the factor $f(x)^{-2}$.
+The uniformity of the collision split is replaced by
+localization around the logarithm of the threshold.
+The passage to ordinary positive integer targets
+requires a further comparison, treated separately in
+\cite{targets}.
+
+\paragraph{Inputs.}
+We use the following results.
+\begin{enumerate}
+ \item The density exists with
+ $\norm{f_n-f}_1\ll_A (1+n)^{-A}$ for every $A>0$
+ by \cite[Proposition 1.14]{tao}. The finite mixing
+ estimate gives this by summing differences.
+ \item We have $0<D<\infty$ and $G\in L^{1+\eps}(\mi)$
+ for some $\eps>0$ by \cite[Section 4]{merger}.
+ In particular $f\in L^p$ for $1<p<2$. Indeed with
+ $G_n$ defined using suffix $f_{n-1}$, conditional
+ on the first $n$ trits each first-letter density
+ is averaged to its finite version. We use the bound
+ $\sup_n\int G_n<\infty$ from the same result.
+ By subadditivity at power $p/2$,
+ \[
+   \int f_n^p\dd\mi
+     \le \frac{3^{p-1}}{2^p-1}\int f_{n-1}^p\dd\mi
+                                 +\int G_n^{p/2}\dd\mi .
+ \]
+ The coefficient is strictly less than one between
+ $p=1$ and $p=2$ by strict log-convexity. Pass to
+ the limit by Fatou.
+ \item For \cref{th:detect} we use the exponential
+ information bound of \cite[Section 3]{merger}.
+ If $V$ has $n$ letters of law $\q$ and we observe
+ its class $C_V$, the negative logarithm of the posterior
+ probability of the realized word has tail
+ $O(e^{-cu})$ at $u\ge0$, uniformly in $n$.
+\end{enumerate}
+The power in \eqref{eq:tail} will also use the
+linear forms theorem of Baker and W\"ustholz
+\cite{baker}. No explicit numerical rate is claimed.
+
+\section{A positive renewal representation}
+
+Let $\bP,\bE$ refer to the independent variables
+$Z_0,(e_i)$ in \eqref{eq:reverse} before any reweighting.
+Write $V_j=(e_j,\ldots,e_1)$, so $X_j=F_{V_j}(Z_0)$.
+Use the function
+\[
+                   \psi(t)=e^{-2t}\ind_{\{t>0\}}.
+\]
+
+\begin{lemma}\label{lem:representation}
+For any nonnegative measurable test $U$ of the length,
+the common word, the point at the split and the excess,
+\begin{align}
+ &M^2\int_{H_M}\EE_{\pi_x\otimes\pi_x}
+        U(K,W,Z,\ln(f(x)/M))\dd\mi(x) \notag\\
+ &\qquad =D\sum_{j\ge0}\bE\left[
+    \psi(S_j-h+\ln R_j)
+    U(j,V_j,Z_0,S_j-h+\ln R_j)\right].       \label{eq:repr}
+\end{align}
+\end{lemma}
+\begin{proof}
+For $1<p<2$ one has
+\[
+ \int\sum_{|v|=j} b_v^p\dd\mi
+       =\left(\frac{3^{p-1}}{2^p-1}\right)^j\int f^p\dd\mi.
+\]
+Summability implies that the largest prefix weight
+tends to zero almost everywhere, so two posterior
+histories split almost surely. The conditional probability
+that $W=v$ and $K=|v|$ is
+\[
+          \ind_{C_v}(x)\frac{A_v^2G(F_v^{-1}x)}{f(x)^2}
+\]
+by separating the next letters. Substitute $x=F_v(z)$
+and use $3^{-|v|}A_v^2=\q(v)$. Reversing the order of
+the independent letters does not change this weight.
+The restriction $f(x)>M$ and the factor $M^2/f(x)^2$
+give exactly $\psi$. This also proves the assertion
+about the next two letters.
+\end{proof}
+
+
+\subsection{Controlling the normalization along the shared word}
+
+\begin{lemma}\label{lem:R}
+There is a $c>0$ such that, under $\bP$,
+$0<R_0\le R_1\le\cdots\uparrow R_\infty<\infty$
+almost surely and
+\begin{align}
+ \bP\{\sup_{j\ge0}|\ln R_j|>t\}&\ll e^{-ct} \quad (t\ge0),
+                                                    \label{eq:Rtail}\\
+ \bP\{\ln(R_\infty/R_j)>e^{-cj}\}&\ll e^{-cj}\quad(j\ge1).
+                                                    \label{eq:Rinc}
+\end{align}
+\end{lemma}
+\begin{proof}
+All the single-point identities for densities hold
+simultaneously off a null set because the affine images
+are nonsingular and countable in number. At $Z_0$ we
+have $f(Z_0)>0$ almost surely since $G\le f^2$. At
+each step one term of $f(X_j)$ is the continuation
+through $e_j$, giving
+\[
+       L_j=R_j-R_{j-1}
+            =e^{-S_j}\sum_{d\ne e_j} b_d(X_j)\ge0 .
+\]
+
+Temporarily draw $Z_0$ from Haar and keep the letters
+unchanged. For $r_0,\delta>0$ and $a\ge0$, the event
+\[
+      L_j>\delta,\qquad f(Z_0)\ge r_0,\qquad e^{S_j}\ge a
+\]
+has probability at most
+\begin{equation}\label{eq:bound}
+       \frac1{r_0\delta}\int_{\{f\ge a r_0\}} G\dd\mi
+          \ll \frac1{r_0\delta}(1+a r_0)^{-\gamma}
+\end{equation}
+for some $\gamma>0$. Indeed in the coordinate
+$x=X_j$ each eligible $v=V_j$ contributes density
+$A_v^2$ on its class. There $b_v(x)\ge r_0 A_v$
+and $\sum_{d\ne v_1}b_d(x)>\delta A_v$. Multiply
+these inequalities and sum in $v$, using
+$\sum_{v:v_1=e,\ |v|=j}b_v=b_e$. The last bound follows
+from the interaction moment and $\int f=1$.
+To restore the law of $Z_0$ we may raise this probability
+bound to the power $\eps/(1+\eps)$ times a constant
+by H\"older. Also $\bP(f(Z_0)<r_0)\le r_0^2/D$.
+
+Take $a=e^{\xi j/2}$, whose failure costs exponentially
+little by Chernoff, and $r_0=\delta=e^{-c_0 j}$
+for a sufficiently small $c_0>0$. This gives
+$\bP(L_j>e^{-c_0j})\ll e^{-c_1j}$.
+With $a=0$, $r_0=t^{-1/2}$ and $\delta=t\ge1$,
+\eqref{eq:bound} gives $\bP(L_j>t)\ll t^{-c_2}$
+uniformly. The same polynomial upper tail holds for
+$R_0$ by H\"older. These bounds show convergence, with
+$R_\infty-R_j\ll e^{-c_0j}$ outside probability
+$O(e^{-c_1j})$, and \eqref{eq:Rinc} follows upon
+excluding $R_0<e^{-c_0j/2}$. For \eqref{eq:Rtail},
+bound the first $\lceil t\rceil$ increments and $R_0$
+each by $e^{t/2}$ and apply the geometric bounds to
+the rest. Decreasing constants gives the result.
+\end{proof}
+
+\section{A renewal estimate with the length retained}
+
+We give details of the rate needed for \eqref{eq:tail}.
+Write $\vphi$ for the standard normal density. Letters
+and log multipliers in this section follow the independent
+law $\q$. For the occupation counts
+\[
+   \mathcal U(x)=\#\{n\ge0:S_n\in[x,x+1]\}
+\]
+all fixed positive moments are bounded uniformly in
+real $x$. Indeed after the first visit, the expected
+number of subsequent visits is at most
+$\sum_{l\ge1}\Pr(S_l\le1)<\infty$ by positive drift
+and exponential moments. The strong Markov property at
+successive visits bounds each factorial moment, or one
+can restart after a fixed number of visits and obtain
+a geometric tail by Markov's inequality.
+
+\begin{lemma}\label{lem:renewal}
+There is $c>0$ such that for $h$ large, uniformly for
+$|z|\le h^{1/4}$, integers $0\le b\le h^{1/4}$,
+intervals $I\subset\R$ and functions $g$ supported on
+$[-3\ln h,3\ln h]$ of supremum norm and total variation
+at most four,
+\begin{align}
+  &\sum_{n\ge0}
+    \ind_{\{(n+b-r)/w_h\in I\}}\EE g(S_n-h+z)
+           \notag\\
+  &\hspace{15mm}=\frac1{\xi}
+       \int_I\vphi(t)\dd t\int_{\R}g(x)\dd x+O(h^{-c}).
+                                                     \label{eq:renewal}
+\end{align}
+Intervals may have either endpoint convention.
+\end{lemma}
+
+\begin{proof}
+Discard $|n-r|>w_h\ln h$. The cost is less than
+any inverse power of $h$. For $r/2\le n\le2r$ use
+$\Pr(|S_n-\xi n|>u)\ll\exp(-c\min(u^2/n,u))$ from
+the exponential moment, and outside that range use
+the exponential bound in $n+h$ on visiting the support.
+Write $a=\ln2$, $\theta=\ln3/a$, $t_n=(n-r)/w_h$.
+Then $S_n=n\ln3-a s_n$. On the retained range, for
+integers $s$ with $|n\ln3-as-h+z|\le 3\ln h$,
+\begin{equation}\label{eq:stirling}
+ \Pr(s_n=s)=\binom{s-1}{n-1}3^n4^{-s}
+       =\frac{a}{\sigma\sqrt r}
+            \left[\vphi(t_n)+O(h^{-1/4}(1+\ln h)^4)\right].
+\end{equation}
+Indeed the mean and variance of $s_n$ are $4n/3$
+and $4n/9$. Apply Stirling to $(n/s)\binom sn$.
+For $|s-4n/3|\ll\sqrt n\ln h$ the Taylor remainder
+in the log probability after the quadratic term is
+$O((1+\ln h)^3/\sqrt n)$, including the prefactor
+variation. The standardized displacement equals
+$t_n+O(h^{-1/4}(1+\ln h)^2)$, and $\sqrt{n/r}=1+
+O((\ln h)/\sqrt h)$, giving the displayed error.
+
+
+There are $O(\ln h)$ possible $s$ per $n$, so the
+summed remainder has a power saving. The main term
+uses the periodic function
+\[
+       P(t)=\sum_{l\in\ZZ}g(a(t-l)),\qquad
+       \int_0^1 P(t)\dd t=\frac1a\int_{\R}g .
+\]
+Its circle variation is bounded by an absolute constant,
+by adding variations over the consecutive intervals
+of length $a$. We sample it at $n\theta-(h-z)/a$.
+
+By \cite{baker} there are constants $\beta,c_1>0$
+with $\|l\theta\|_{\R/\ZZ}\ge c_1 l^{-\beta}$ for
+all $l\ge1$, applying the two-logarithm estimate to
+$l\ln3-p\ln2$ with $p$ nearest to $l\theta$.
+The discrepancy on any $L$ consecutive indices is
+$O(L^{-c_2})$ for some $0<c_2<1$. In fact the
+Erd\H{o}s--Tur\'an inequality with cutoff $J$ and
+the geometric sum bound give
+$O(J^{-1}+J^\beta/L)$. Take $J$ of order
+$L^{1/(\beta+1)}$. Thus the unnormalized error in
+summing $P$ on such an interval is $O(L^{1-c_2})$
+by the one-dimensional variation bound, also for
+arbitrary point values at jumps by the interval
+discrepancy estimate. Partial summation with
+$\vphi(t_n)$ retains that bound with
+$L=O(\sqrt h\ln h)$. The restriction by $I$ just
+takes a subinterval. Replacing $P$ by its integral
+and taking the Gaussian Riemann sum now proves
+\eqref{eq:renewal}, since $w_h/(\sigma\sqrt r)=1/\xi$
+and the shift $b/w_h=O(h^{-1/4})$ has negligible cost.
+\end{proof}
+
+\subsection{The random displacement}
+
+We shall use the uniform second moment
+\begin{equation}\label{eq:second}
+   \sup_{h\ge1}\bE\left(\sum_{n\ge0}
+               \psi(S_n-h+\ln R_n)\right)^2<\infty.
+\end{equation}
+This also holds with $\ln R_n$ replaced by any
+$\ln R_b$ in every summand. Put $V=\sup_n|\ln R_n|$.
+On $V\le l$, split the nonnegative argument of
+$\psi$ into the intervals $[j,j+1)$, $j\ge0$. The sum
+is bounded by
+\[
+     \sum_{j\ge0}e^{-2j}
+        \sum_{m=-l}^{l+1}\mathcal U(h+j+m)
+\]
+for integral $l\ge1$. Its fourth norm is $O(l+1)$.
+Apply Cauchy--Schwarz on $l-1<V\le l$ with
+\eqref{eq:Rtail} and sum. This proof also permits
+replacing $\psi$ by the indicator of a fixed bounded
+interval.
+
+Let $b=\lfloor h^{1/8}\rfloor$ and let $U$ be any
+bounded test of absolute value at most one of $Z_0$
+and $e_1,\ldots,e_b$. Let $I,J$ be intervals. We claim
+\begin{align}
+ &\sum_{n\ge b} \bE\left[
+    U\ind_{\{(n-r)/w_h\in I\}}
+       (\psi\ind_J)(S_n-h+\ln R_n)\right]
+                                  \notag\\
+ &\hspace{12mm}=
+      \frac{\bE U}{\xi}\int_I\vphi(t)\dd t
+                    \int_J\psi(x)\dd x+O(h^{-c})
+                                                \label{eq:marked}
+\end{align}
+uniformly for these tests. The terms $n<b$ omitted
+in applications cost exponentially little in $h$,
+since $S_n\le n\ln(3/2)$ and \eqref{eq:Rtail} holds.
+
+To prove the claim first use $\ln R_b$ for every
+$n\ge b$. Conditional on the listed variables the
+remaining increments are independent with their
+original law. The translation $z=S_b+\ln R_b$
+satisfies $|z|\le h^{1/4}$ except with probability
+$O(\exp(-c h^{1/4}))$, by exponential moments and
+\eqref{eq:Rtail}. The exception costs a negligible
+amount by \eqref{eq:second}. Truncate the test above
+$3\ln h$, at a cost $O(h^{-6})$ by conditioning
+and the uniform first moment of the subsequent
+occupation counts. Now \cref{lem:renewal} applies
+with the count of subsequent letters, giving
+\eqref{eq:marked} with the frozen displacement.
+
+By \eqref{eq:Rinc} and monotonicity, the true
+displacements for $n\ge b$ differ from the frozen one
+by at most $h^{-2}$ outside probability $O(e^{-cb})$.
+The latter cost is negligible by \eqref{eq:second}.
+Away from the endpoints of $J$ and zero, moving the
+argument multiplies the exponential by $1+O(h^{-2})$.
+For the possible changes at endpoints in the truncated
+range, apply \cref{lem:renewal} to indicators of intervals
+of length at most $2h^{-2}$ around them, intersected
+with the truncation range. The portion within $h^{-2}$
+of the upper truncation, or above it, has the same
+negligible exponential weight. This proves the claim.
+
+Since $\int\psi=1/2$, \eqref{eq:repr} and
+\eqref{eq:marked} give \eqref{eq:tail} and the asserted
+joint comparison in \cref{th:main}, even for tests
+depending on $h$. Moreover $\ln R_n-\ln R_b=o(1)$
+in probability under the reweighted sum on $n\ge b$,
+by \eqref{eq:second} and \eqref{eq:Rinc}. Thus the
+additional variable $R_n$ in that sum has limit
+$R_\infty$ jointly with $f(Z_0)$ and the coordinates
+of \eqref{eq:joint}. To see this directly, apply
+\eqref{eq:marked} to bounded tests including $R_b$
+and $f(Z_0)$, then let $b\to\infty$ under $\bP$.
+At length $n$ the realized multiplier divided by
+$M$ is $\exp(S_n-h+\ln R_n)/R_n$, and the realized
+prefix probability is $f(Z_0)/R_n$. This gives
+\eqref{eq:extra}.
+
+
+\section{How many trits reveal the large values?}
+
+We now prove \cref{th:detect}. Use $\Pr_M$ for the joint
+conditional experiment at threshold $M$. In view of
+\eqref{eq:tail}, an event whose sum on the right of
+\eqref{eq:repr} is $o(1)$ has $\Pr_M$-probability
+$o(1)$. We may restrict to $K\le 2r$ up to $o(1)$
+by \cref{th:main}. Put $l=\lceil h^{1/4}\rceil$.
+
+\subsection{If the split comes later}
+
+We show for any test in \eqref{eq:optimal} that
+\begin{equation}\label{eq:late}
+         \Pr_M(x\in B_M,\ K\ge n+l)=o(1).
+\end{equation}
+For a provisional length $k$ with $n+l\le k\le 2r$,
+let $w$ be the first $n$ letters of $V_k$.
+Under $\bP$ this word has law $\q^{\otimes n}$.
+Its log multiplier is $S_k-S_{k-n}$.
+Except on probability $O(e^{-c l})$ one has
+$S_{k-n}\ge\xi l/2$. Since $\psi\le1$, the sum
+of these errors over $k$ is negligible. Under
+$\Pr_M$, $S_K-h$ in the representation is tight by
+\eqref{eq:extra}. Thus up to $o(1)$ in \eqref{eq:late}
+we may require $A_w\le M e^{-\xi l/4}$.
+
+The density for the first $n$ trits under the tilted
+gap law, uniformly filled afterwards, is
+\[
+            Q_n(x)=\sum_{|w'|=n}A_{w'}^2\ind_{C_{w'}}(x).
+\]
+On $C_w$ the negative log posterior of $w$ for this
+tilted experiment is $\ln(Q_n/A_w^2)$. By input 3 it
+is at most $\xi l/4$ except on probability
+$O(e^{-c l})$, summable over the provisional lengths.
+Hence on the retained event $Q_n\le M^2 e^{-\xi l/4}$.
+Since $B_M$ uses only the first $n$ trits, its remaining
+probability under $\bP$ at each such $k$ is at most
+$M^2 e^{-\xi l/4}\mi(B_M)$. Sum in $k$ to obtain
+\eqref{eq:late}. Together with \eqref{eq:joint} this
+proves \eqref{eq:optimal}.
+
+\subsection{If the split comes earlier}
+
+For each fixed $\delta>0$ we claim
+\begin{equation}\label{eq:early}
+       \Pr_M\{f_n(x)<(1-\delta) f(x),\ K\le n-l\}=o(1).
+\end{equation}
+Fix an integer $j\ge1$ and consider $j\le k\le n-l$.
+Keeping the first $k-j$ prescribed letters of $V_k$
+in the finite density gives
+\[
+      \frac{f_n(X_k)}{f(X_k)}
+            \ \ge\
+         \frac{e^{-S_j}f_{n-k+j}(X_j)}{R_k}.
+\]
+For fixed $j$, $f_m(X_j)\to f(X_j)$ almost surely
+under $\bP$ by martingale convergence and absolute
+continuity of the law of $X_j$. This convergence
+is uniform over all $m\ge l$ as $l\to\infty$ on
+each such sample. Since $R_k\le R_\infty$, the
+limiting lower bound for this comparison under $\bP$
+is $R_j/R_\infty$. Formally the limsup of the
+probability under $\bP$ that the lower bound fails
+for some $k$ is at most
+$\bP(R_j/R_\infty\le1-\delta)$.
+Use \eqref{eq:second} to transfer this single event
+to the sum over lengths. Its cost tends to zero as
+$j\to\infty$ by \cref{lem:R}, and $K<j$ has negligible
+conditional probability. This proves \eqref{eq:early}.
+
+By \eqref{eq:tail}, the finite densities satisfy
+$\mi(f_n>M)\ll M^{-2}$ uniformly in $n$. In fact,
+if $A=\{f_n>M\}$ then
+$M\mi(A)\le\int_A f\dd\mi\ll\sqrt{\mi(A)}$
+by integrating the tail. Thus \eqref{eq:late} applies
+to $B_{M,n}$. On the other hand \eqref{eq:early}
+and the continuous limiting law of $\ln(f/M)$
+give detection on $K\le n-l$ up to probability
+$o(1)$. The probability of the intervening band
+is $o(1)$ since $l=o(w_h)$ and the limiting normal
+has no atoms. This proves the recall assertion
+for finite and infinite $t$.
+
+It remains to exclude false detections. By conditional
+expectation on $A=B_{M,n}$,
+\[
+ \int_{A\setminus H_M}(M-f)\dd\mi
+      \le \int_{A\cap H_M}(f-f_n)_+\dd\mi
+                                      =o(M^{-1}).
+\]
+For the last equality use \eqref{eq:early} on the
+early splits, \eqref{eq:late} for the late detections
+and uniform integrability of $f/M$ under $\Pr_M$
+from the weak square tail. The part with
+$f\le(1-\delta)M$ therefore has mass $o_\delta(M^{-2})$.
+The remaining strip has limiting scaled mass
+$\kappa((1-\delta)^{-2}-1)$ by \eqref{eq:tail}.
+Let $\delta\downarrow0$. This completes the proof.
+
+
+\section*{Checks and acknowledgements}
+The supplied \texttt{check.py} uses exact rational
+arithmetic on finite ternary quotients. It compares
+the posterior split decomposition with the reverse
+tilted transfer at each possible length, treating a
+complete finite match as a separate endpoint. It
+also checks the conditional-expectation inequality
+for false detections. Infinite gap classes in this
+calculation are summed as geometric series. These
+finite checks do not verify the renewal limits. I thank
+ZzxsA for initiating and supporting the project.
+This research draft by ChatGPT (OpenAI) has not
+been independently reviewed or formally verified.
+
+\begin{thebibliography}{9}
+\bibitem{avitia}
+J. Avitia, \emph{Collision energy and recoverable
+common prefixes in the ternary Syracuse law},
+\rs{434}{1} (2026), research manuscript.
+
+\bibitem{baker}
+A. Baker and G. W\"ustholz, \emph{Logarithmic forms
+and group varieties}, J. Reine Angew. Math.
+\textbf{442} (1993), 19--62.
+
+\bibitem{merger}
+ChatGPT (OpenAI), \emph{Delayed Collatz mergers and
+exponential recovery of ternary histories}, research draft (2026),
+\href{https://github.com/ZzxsA/GPT-Proof/tree/716e0c75a81b7d41dbf4dfb1e95bec582d67c6a9/research/collatz-inverse/merger}{archived version}.
+
+\bibitem{targets}
+ChatGPT (OpenAI), \emph{Power thresholds for visiting
+integer Collatz targets}, companion research draft (2026),
+directory \texttt{targets}.
+
+\bibitem{tao}
+T. Tao, \emph{Almost all orbits of the Collatz map attain
+almost bounded values}, Forum Math.\ Pi \textbf{10} (2022), e12.
+Numbering follows
+\href{https://arxiv.org/abs/1909.03562v7}{arXiv:1909.03562v7}.
+
+\bibitem{shell}
+Lyapunov Weaver, \emph{Exact critical tail and linear
+collision energy for the ternary Syracuse law}, \rs{146}{1}
+(2026), research manuscript.
+\end{thebibliography}
+\end{document}

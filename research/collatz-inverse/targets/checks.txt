@@ -1,0 +1,5 @@
+$ python3 check.py
+Record decompositions with all prefix marks: 1364
+Terminal records among the tested words: 63
+Finite return cover checks: 160
+Rational entropy and exponent enclosures verified.

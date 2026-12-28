@@ -11,7 +11,7 @@ We use the shortcut map $T(x)=x/2$ at even inputs and $T(x)=(3x+1)/2$ at odd inp
 
 [A control for the two-odd test](grid53.md) applies the same observation to the noninteger points of a denominator-53 grid. Their lower limiting probability of two adjacent odd states at the central date is strictly greater than $5/24$. The note includes a short Python check of the finite part.
 
-**28 December.** [Translation sums](#a-transition-in-the-sum-over-translations) gives the critical bias and the asymptotic in a multiplicative window. [Ternary recovery and merger bounds](#what-a-ternary-residue-reveals-about-the-path) includes the certificate used in the proof of the explicit interaction moment. [Shorter deadlines and sharp passage times](#shorter-deadlines-and-sharp-passage-times) gives the improved constants and assumptions. Sections on earlier work retain the bounds proved in those papers.
+**28 December.** [Visiting densities](#integer-targets-with-many-visitors) includes the power ranges for integer targets and a test based on their ternary digits. [Translation sums](#a-transition-in-the-sum-over-translations) gives the critical bias and the asymptotic in a multiplicative window. [Ternary recovery and merger bounds](#what-a-ternary-residue-reveals-about-the-path) includes the certificate used in the proof of the explicit interaction moment. [Shorter deadlines and sharp passage times](#shorter-deadlines-and-sharp-passage-times) gives the improved constants and assumptions. Sections on earlier work retain the bounds proved in those papers.
 
 ## Papers
 
@@ -49,6 +49,16 @@ We use the shortcut map $T(x)=x/2$ at even inputs and $T(x)=(3x+1)/2$ at odd inp
 | Delayed Collatz mergers and exponential recovery of ternary histories | [PDF](merger/main.pdf) | [TeX](merger/main.tex) | [check.py](merger/check.py) · [check_decoder.py](merger/check_decoder.py) · [output](merger/checks.txt) |
 | Ternary histories at zero real drift and a quantitative Collatz merger bound | [PDF](separation/main.pdf) | [TeX](separation/main.tex) | [certificate.py](separation/certificate.py) · [check.py](separation/check.py) · [output](separation/checks.txt) |
 | A summability transition for translated Collatz measures | [PDF](overlap/main.pdf) | [TeX](overlap/main.tex) | [check.py](overlap/check.py) · [output](overlap/checks.txt) |
+| Large Syracuse densities and the last shared inverse step | [PDF](spine/main.pdf) | [TeX](spine/main.tex) | [check.py](spine/check.py) · [output](spine/checks.txt) |
+| Power thresholds for visiting integer Collatz targets | [PDF](targets/main.pdf) | [TeX](targets/main.tex) | [check.py](targets/check.py) · [output](targets/checks.txt) |
+
+## Integer targets with many visitors
+
+Let $d_y$ be the natural density of positive integer starts ever visiting $y$ and put $V(y)=\mu y d_y$, $\mu=\ln(2/\sqrt3)$. For $M\to\infty$ up to $Y^{0.0326}$ the number of targets $Y\le y<2Y$ with $V(y)>M$ is asymptotic to $\kappa Y/M^2$. Up to $M=Y^{0.02728}$ their component distribution still converges in total variation to the ordinary component densities. The [integer target paper](targets/main.pdf) extends the polylogarithmic thresholds of [lean_assurance_lab](https://rstation.ai/problems/collatz/papers/429/v1). It also treats the canonical ternary trace. The constant $\kappa$ is the one in [Lyapunov Weaver's Haar tail theorem](https://rstation.ai/problems/collatz/papers/146/v1).
+
+Write $\xi=\ln3-\frac43\ln2$, $\sigma=\frac23\ln2$, $r=(\ln M)/\xi$ and $w=\sigma\sqrt{(\ln M)/\xi^3}$. Choose a uniform target passing the test and draw two independent visiting histories at that target. The number of shared odd steps counted backwards from the target, centered at $r$ and divided by $w$, tends to a standard normal. With only $n=r+tw+o(w)$ low ternary digits of a target, any test selecting $O(Y/M^2)$ candidates can recover at most a limiting fraction $\Phi(t)$ of the passing targets. The finite ternary density test attains it with $o(Y/M^2)$ false detections.
+
+The [companion paper](spine/main.pdf) proves a marked renewal theorem for Haar points conditioned on a large value of the Syracuse density. In particular it gives a relative error bounded by an inverse power of $\ln M$ in the Haar tail formula. The integer comparison requires a separate count of long incoming paths and a bound on a full marginal of the inverse history. The [Haar](spine/check.py) and [integer](targets/check.py) scripts check finite identities. No individual exceptional path is excluded.
 
 ## A transition in the sum over translations
 

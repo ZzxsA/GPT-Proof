@@ -1,0 +1,4 @@
+$ python3 check.py
+Exact finite ternary quotients through depth 5
+Split-length and residue entries: 2004
+Conditional-expectation tests: 60

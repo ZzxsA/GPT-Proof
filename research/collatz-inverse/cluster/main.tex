@@ -1,0 +1,606 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105C64}
+\usepackage[unicode,colorlinks=true,allcolors=ink,
+ pdftitle={The orbit near a large Collatz visiting density},
+ pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\wt}{\omega}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\yy}{\mathcal Y}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\e}{\mathrm e}
+\numberwithin{equation}{section}
+\widowpenalty=10000
+\clubpenalty=10000
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\mi}{\mathfrak m}
+\newcommand{\dist}{d_{\rm tree}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\p}{\mathsf p}
+\newcommand{\q}{\mathsf q}
+\newcommand{\ga}{\mathsf g}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\given}{\,\middle|\,}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\rs}[2]{\href{https://rstation.ai/problems/collatz/papers/#1/v#2}{rStation, Collatz #1, v#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\archive}[1]{\href{https://github.com/ZzxsA/GPT-Proof/tree/4775a0f77b1d4e230eebdf9cbe7d4fe84738bfbb/research/collatz-inverse/#1}{archived version}}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\bmu}{\mu}
+\newcommand{\He}{H_2}
+\title{\vspace{-11mm}\bfseries The orbit near a large Collatz visiting density}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, 28 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $V(y)=\ln(2/\sqrt3)\,y d_y$, using the density $d_y$
+of starts that ever reach $y$ under the shortcut Collatz map.
+At a uniform integer $y\in[Y,2Y)$ with $V(y)>M$, we describe
+a neighborhood of radius proportional to $\ln M$ in orbit
+time. With high probability all the large values in that
+neighborhood are on a single path. Across the path the densities
+$d_x$ agree up to a power saving. The past bits have limiting
+bias $3/4$ and the future bits are asymptotically fair, with
+a relative estimate even for individual growing words. In
+particular $10.88143659\ldots$ percent of these targets are
+strict local maxima of $V$ in the specified neighborhoods.
+The results hold for $M\to\infty$ up to $Y^{0.0326}$.
+\end{abstract}
+
+\section{A path through the target}
+
+Use $T(x)=(3^p x+p)/2$ on $\NN=\{1,2,\ldots\}$ with
+$p=x\bmod 2$ in $\{0,1\}$. Write
+\[
+ d_y=\lim_{X\to\infty}\frac1X
+      \#\{x\le X:T^i x=y\text{ for some }i\ge0\},
+       \qquad V(y)=\mu y d_y,\quad \mu=\ln2-\tfrac12\ln3.
+\]
+We sample $y$ uniformly on
+\[
+   \mathcal A=\{y\in[Y,2Y)\cap\NN:V(y)>M\},\qquad
+   M\to\infty,\quad M\le Y^\lambda,\quad
+                  0<\lambda<\lambda_1=0.032605
+\]
+with $\lambda$ fixed. Write $\PP_{\mathcal A}$ for this
+probability. We use
+\begin{equation}\label{eq:count}
+       |\mathcal A|\sim\kappa Y/M^2
+\end{equation}
+by \cite[Theorem 1.1]{targets}, with tail constant
+$\kappa>0$ from \cite[Section 8]{shell}.
+For $K=\lfloor c\ln M\rfloor$ consider the neighborhood
+\[
+     \mathcal N_K(y)=\{z\in\NN:T^i z=T^j y
+                                 \text{ for some }0\le i,j\le K\}.
+\]
+Thus a site qualifies if it can meet the path of $y$ within
+$K$ steps on each side. There is no restriction on the
+ordinary distance between $y$ and $z$.
+
+Set $y_0=y$ and $y_j=T^j y$ for $1\le j\le K$. Choose
+$y_{-K}$ to maximize $d_x$ among all $T^K x=y$, breaking
+ties by the smallest integer, and include its path through
+$y$ to define $y_{-K+1},\ldots,y_{-1}$. There is always
+a preimage by doubling. Let $\beta$ be the $K$ parity bits
+from $y_{-K}$ to $y$ and $\gamma$ those from $y$ to $y_K$,
+both in chronological order. For a binary word $v$ let
+\[
+   j(v)=\#\text{ ones in }v,\qquad
+   L(v)=3^{j(v)}2^{-|v|},\qquad
+   q(v)=3^{j(v)}4^{-|v|}.
+\]
+Here $q$ is the Bernoulli law with probability $3/4$ of one.
+
+\begin{theorem}\label{th:path}
+There are $c,\delta>0$ depending only on $\lambda$ such that,
+except with probability $O(M^{-\delta})$,
+the path $y_{-K},\ldots,y_K$ consists of distinct sites,
+and
+\begin{align}
+     d_{y_i}/d_y&=1+O(M^{-\delta})
+                         &&(-K\le i\le K),\label{eq:constant}\\
+     V(z)&\le M^{1-\delta}
+              &&(z\in\mathcal N_K(y)\setminus\{y_{-K},\ldots,y_K\}).
+                                                   \label{eq:others}
+\end{align}
+Uniformly for \emph{every} two length-$K$ words $v,w$
+and $1\le t\le 3^K$ one has
+\begin{equation}\label{eq:words}
+ \PP_{\mathcal A}(\beta=v,\gamma=w,\ V(y)>tM)
+                =(1+o(1))\,t^{-2}q(v)\,2^{-K}.
+\end{equation}
+The same assertions hold for all sufficiently small
+positive $c$. The constants are not claimed to be effective.
+\end{theorem}
+
+Two integers are in the same component if their paths
+meet, possibly at different times. Write $d_C$ for
+the natural density of component $C$, using existence and
+$\sum_C d_C=1$ as in \cite[Section 1]{targets}.
+\begin{corollary}\label{cor:component}
+For
+\[
+       \lambda<\lambda_2=\frac{v_0}{1+v_0}
+                   \left(1-\frac4{3u}\right)=0.0272838\ldots,
+       \quad u=\log_2 3,\quad v_0=1-u/2,
+\]
+one can take $c>0$ small enough that, conditionally on
+any of the events in \eqref{eq:words}, the law of the
+component of $y$ is $(d_C)_C+o_{\TV}(1)$, uniformly.
+\end{corollary}
+
+The words in \eqref{eq:words} concern one path at a
+uniformly chosen large target. In \cite[Theorem 1.2]{targets}
+the experiment uses two histories and follows them back
+to their actual split, a different horizon. The input
+that lets us control even the competing paths here is
+the affine exclusion in \cite[Theorem 1.2]{isolation}.
+Our conclusions apply to a statistical sample and do
+not constrain all individual orbits.
+
+\subsection{Consequences for large values}
+
+Take two independent sequences of independent bits, with
+probability of one $1/2$ for the future and $3/4$ for
+the past. Write $J^+_i,J^-_i$ for their respective counts
+in the first $i$ positions. Define a two-sided random
+sequence and a separate independent variable $R$ by
+\begin{equation}\label{eq:walk}
+ W_0=1,\quad W_i=3^{J^+_i}2^{-i},\quad
+ W_{-i}=2^i3^{-J^-_i}\quad(i\ge1),\qquad
+ \PP(R>t)=t^{-2}\quad(t\ge1).
+\end{equation}
+Thus $R$ has a Pareto law and $\ln W_i$ is a random walk
+on either side, with negative drift away from zero.
+
+\begin{theorem}\label{th:profile}
+Extend $V(y_i)/M$ by zero off $[-K,K]$. As a random
+sequence vanishing at both ends, in the uniform norm it
+converges in law to $(R W_i)_{i\in\ZZ}$. All remaining
+values $V(z)/M$ in $\mathcal N_K(y)$ have maximum tending
+to zero in probability, with empty maximum taken as zero.
+In particular the number of sites in this neighborhood
+above threshold $M$ converges in law and in mean to
+\[
+                 \#\{i\in\ZZ:R W_i>1\}.
+\]
+The fraction of $\mathcal A$ strictly maximizing $V$
+in their own neighborhoods tends to
+\begin{equation}\label{eq:peak}
+   \theta=\PP(W_i<1\ \forall i>0)\,
+           \PP(W_{-i}<1\ \forall i>0)
+          =0.10881436591070958919\ldots .
+\end{equation}
+Thus their number is asymptotic to $\theta\kappa Y/M^2$.
+Under the restriction in \cref{cor:component} the component
+can be included in the limit as an independent label of
+law $(d_C)_C$.
+\end{theorem}
+
+For example the conditional chance that the next site
+also exceeds $M$ tends to $5/8$. Half the time the
+multiplier is $3/2$, and the other half of the time it
+is $1/2$, requiring $R>2$. For the preceding site on
+the chosen path the chance tends to $1/4+(3/4)(2/3)^2=7/12$.
+In contrast, the chance for the neighboring integer $y+1$
+tends to zero by \cite[Theorem 1.1]{isolation}.
+
+
+\section{Excluding other large ancestors}
+
+We first prove \eqref{eq:constant} and \eqref{eq:others}.
+Use the power case of \cite[Theorem 1.2]{isolation}
+with $\epsilon=1/2$. It gives $\eta>0$ such that among
+the sites
+\[
+      Y M^{-\eta}\le z\le 2Y M^\eta,\qquad
+                    V(z)>M^{1-\eta}
+\]
+at most $O(Y M^{-2-\eta})$ can be the first site in a
+relation to another such site $z'$ with
+\[
+  |Bz'-Az|\le M^{1/2},\qquad
+  A,B\le M^\eta\ \text{positive coprime odd integers},
+                      \qquad z'\ne z .
+\]
+Indeed the only branch in that theorem with both coefficients
+odd is equality. Call these exceptional sites bad.
+We may decrease $\eta$ freely. A neighborhood contains at
+most $(K+1)2^{K+1}$ integers by counting possible preimages.
+The relation of neighborhood membership is symmetric.
+Discard from $\mathcal A$ all $y$ whose neighborhoods contain
+a bad site, at probability cost $O(M^{-\eta/2})$ if $c$
+is small, by \eqref{eq:count}. Below $c$ may always be
+decreased with $\eta$ fixed.
+
+For $z\in\mathcal N_K(y)$ we have
+\begin{equation}\label{eq:size}
+        y3^{-K}-1\le z\le (y+1)3^K,
+\end{equation}
+by $x/2\le T x\le(3/2)(x+1)-1$.
+All such sites are in the required size range for small
+$c$ and large $M$. For a length-$i$ parity word $v$
+the endpoint formula is
+\[
+      2^i T^i x=3^{j(v)}x+C(v),\qquad
+        0\le C(v)=\sum_{s<i}2^s v_s3^{\sum_{s<t<i}v_t}
+                       \le 3^i-2^i .
+\]
+The upper bound follows by setting all bits to one.
+Repetition on the selected path would give a periodic
+point with period at most $2K$, hence size at most $3^{2K}$
+by this formula and $2^i-3^{j(v)}\ne0$ at $i>0$.
+This contradicts \eqref{eq:size} for small $c$.
+
+The visitor sets are nested along any orbit. For any $b\in\NN$
+and any $i\ge0$ we also have
+\begin{equation}\label{eq:sub}
+            d_b\le \sum_{T^i x=b} d_x .
+\end{equation}
+Indeed a visit at time at least $i$ uses one of these
+preimages, while visits earlier than $i$ concern only
+finitely many starts. There is no required disjointness
+in \eqref{eq:sub}. Thus $d_{y_{-K}}\ge2^{-K}d_y$.
+By nesting, the same lower bound holds on the entire
+selected path. By \eqref{eq:size} all its sites have
+$V(y_j)\ge M/(2\cdot6^K)>M^{1-\eta}$ for small $c$.
+
+Suppose $z$ off this path meets it at $T^i z=T^j y$
+with $i,j\le K$. Then $T^i z=T^i y_{j-i}$. Subtract
+the two endpoint formulas and divide by the smaller power
+of three in the coefficients. This gives a relation between
+distinct integers of the kind excluded above: the new
+coefficients are coprime odd numbers at most $3^K$, and
+the absolute difference is at most $3^K$. Hence
+$V(z)\le M^{1-\eta}$.
+
+To use \eqref{eq:sub} for $b=y$ with $i=K$ or for
+$b=y_i$ with $0\le i\le K$, the only path member among
+the relevant preimages is respectively $y_{-K}$ or $y$.
+Indeed another such member would give a repetition on the
+path or its forward extension through time $2K$. Repetitions
+there are likewise impossible: a repeated site would have
+size at most $3^{3K}$, whereas every site in that extension
+is at least $\min(y3^{-K}-1,y2^{-2K})$. All other
+preimages lie in the neighborhood, each contributing
+$O(3^K M^{-\eta}d_y)$ by \eqref{eq:size}. The total
+is $O(6^K M^{-\eta}d_y)$. Applying nesting once more
+proves \eqref{eq:constant} and \eqref{eq:others}, say
+with $\delta=\eta/3$ for small enough $c$.
+
+\section{Counting a specified binary word}
+
+The comparison at a single site must allow a parity class
+whose probability itself tends to zero. We first record
+the necessary consequence of the relative approximation
+in \cite[Lemma 5.1]{isolation}.
+
+\begin{lemma}\label{lem:class}
+Let $0<\lambda'<\lambda_1$ be fixed. For some $b>0$,
+uniformly for $m\le b\ln X$, each residue $a\bmod2^m$,
+and $D\to\infty$, $D\le X^{\lambda'}$, one has
+\[
+ \#\{X\le x<2X:x\equiv a\bmod 2^m,\ V(x)>D\}
+                    =(1+o(1))\frac{\kappa X}{2^m D^2}.
+\]
+If $\lambda'<\lambda_2$, one can choose $b$ so that
+the component of a uniform such $x$ has law $(d_C)_C+o_{\TV}(1)$,
+again uniformly.
+\end{lemma}
+
+\begin{proof}
+Use $u,v_0$ from \cref{cor:component}, and set
+$\omega=1-4/(3u)$. Fix
+$\lambda'/\omega<c_1<c_2<1$ and $n=\lfloor c_2\log_3 X\rfloor$,
+with $c_2<v_0/(1+v_0)$ when components are retained.
+Let $f_n$ denote the conditional density of the fair
+ternary Syracuse law given the first $n$ trits.
+By \cite[Lemma 5.1]{isolation}, with exceptions numbering
+$O(X^{1-\delta_0}/D^2)$ in the full interval, the event
+$V>D$ is bracketed by $f_n>D(1\pm1/\ln X)$, with some
+fixed $\delta_0>0$. By the Haar part of that lemma and
+the Haar tail formula, both ternary tests have probability
+$(1+o(1))\kappa D^{-2}$ under Haar measure on $\ZZ_3$.
+Each joint residue modulo $2^m3^n$ has count
+$X/(2^m3^n)+O(1)$. Choose $b$ so small that
+$2^m=o(X^{\delta_0})$ and $2^m3^n=o(X)$. Thus the
+exception count is negligible even within one specified
+parity class and the two tests give the stated count.
+
+For the label assertion, fix also a residue modulo $3^n$.
+After $m$ steps the endpoint formula maps this joint
+class bijectively to a single progression of step
+$3^{n+j}$ in an interval of length $W=X3^j/2^m$, with
+$j$ the count of ones in the prescribed word. Indeed
+integrality of the inverse formula fixes the parity class.
+Consider uniform sampling from this progression. Choose
+$c_2/v_0<\rho<1-c_2$ and $s=\lfloor\rho\log_2 X\rfloor$.
+For small enough $b$ we have
+\[
+     \log_2(3^{n+j})\le(v_0-\epsilon)s,\qquad
+                2^s3^{n+j}/W=o(1)
+\]
+with a fixed $\epsilon>0$. By \cite[Lemma 2.2]{grid},
+the law of the endpoint after $s$ more steps differs by
+$o(1)$ in total variation from that for the unrestricted
+interval of length $W$. The latter starts have component
+law $(d_C)_C+o_{\TV}(1)$ since the interval has endpoints
+$W+O(3^m)$ and $2W+O(3^m)$ and the densities sum to one.
+Component membership is invariant. This proves the claim
+on every joint class, hence also after either ternary test
+and the negligible changes between the bounds.
+\end{proof}
+
+
+\begin{proof}[Proof of \eqref{eq:words} and \cref{cor:component}]
+Fix $v,w,t$ in \eqref{eq:words} and put $L=L(v)$,
+$X=Y/L$, $D=tM/L$. Take $\lambda<\lambda'<\lambda_1$,
+and $\lambda'<\lambda_2$ when relevant. Since
+$2^{-K}\le L\le(3/2)^K$ we can take $c$ so small that
+$2K\le b\ln X$, $D\to\infty$ and $2D\le X^{\lambda'}$.
+Consider $x$ with the first $2K$ bits $vw$. The condition
+on $y=T^Kx\in[Y,2Y)$ restricts $x$ to
+\[
+      [X-C(v)/3^{j(v)}, 2X-C(v)/3^{j(v)}).
+\]
+The displacement from $[X,2X)$ costs at most $O(3^K)$
+integers. This is negligible compared with
+\begin{equation}\label{eq:mass}
+   \frac{\kappa X}{4^K D^2}
+      =\frac{\kappa Y}{M^2}t^{-2}q(v)2^{-K}
+      \ge\frac{\kappa Y}{M^2}72^{-K},
+\end{equation}
+by reducing $c$. The same holds for the number of discarded
+$y$ from Section 2 since $72^K M^{-\delta}=o(1)$ for
+sufficiently small $c$. At fixed $v$ the map from $x$
+to $y$ is injective.
+
+For the upper bound on the count in \eqref{eq:words}
+at a retained $y$, the site $x=y_{-K}$ satisfies
+$V(x)>(1-o(1))D$ by \eqref{eq:constant} and the endpoint
+formula. For a lower bound take $x$ in the displayed
+interval with bits $vw$ and $V(x)>D$. Then
+$V(y)\ge L V(x)>tM$ by nesting and the nonnegative
+offset. Discarding bad $y$ as before, this $x$ must be
+on the selected path by \eqref{eq:others}, since
+$D\ge M(2/3)^K>M^{1-\delta}$ for small $c$.
+By the distinctness argument of Section 2 it is $y_{-K}$.
+Thus \cref{lem:class} bounds the count on both sides by
+\eqref{eq:mass} times $1+o(1)$, using the uniform error
+from the endpoint formula and \eqref{eq:constant}.
+Normalizing by \eqref{eq:count} proves \eqref{eq:words}.
+The same comparison transfers the component distribution
+in total variation since the upper and lower counts differ
+by a negligible relative amount and $x,y$ have the same label.
+\end{proof}
+
+\subsection{Pair counts on a fixed line}
+
+This gives a direct distinction between affine relations.
+Fix coprime $A,B\in\NN$, $h\in\ZZ$ and $s,t>0$.
+Count $y\in[Y,2Y)$ with $V(y)>sM$ for which
+$B z-A y=h$ at a positive integer $z$ with $V(z)>tM$.
+If the line is not a branch in the sense of
+\cite[Section 1]{isolation}, the count is $O(YM^{-2-\eta_1})$
+for some $\eta_1>0$ by the power estimate there. If
+$z=T^k y$ on the branch with parity word $v$, the count is
+\begin{equation}\label{eq:joint}
+    \sim \frac{\kappa Y}{M^2}\,2^{-k}
+                         \max\{s,t/L(v)\}^{-2}.
+\end{equation}
+Indeed the integrality test fixes the first $k$ bits of
+$y$, and off the exceptional set
+$V(T^k y)/V(y)=L(v)(1+o(1))$ by \eqref{eq:constant}.
+Use \cref{lem:class} to bracket the resulting threshold,
+taking a slightly larger exponent for fixed multiples of $M$.
+For the reverse branch $y=T^k z$, the factor on the
+right is instead $2^{-k}L(v)^{-1}\max\{t,s/L(v)\}^{-2}$
+by counting $z$ in the rescaled interval. For equality
+the two formulas agree.
+
+\section{The limiting values and the peak probability}
+
+\begin{proof}[Proof of \cref{th:profile}]
+On the specified bits set $\widehat W_i$ by the rule
+in \eqref{eq:walk} using $\gamma$ forward and the reverse
+of $\beta$ backward. Uniformly for $|i|\le K$ outside the
+discarded set we have
+\begin{equation}\label{eq:profile}
+       V(y_i)/V(y)=(1+O(M^{-\delta'}))\,\widehat W_i
+\end{equation}
+for some $\delta'>0$. This follows by applying the
+endpoint formula on the segment between $y$ and $y_i$
+and \eqref{eq:constant}; the additive corrections to the
+size ratios have relative error $O(3^K/Y)$, for instance
+by using $C(v)\le3^K$ in the formula with denominator
+$2^{|v|}$. Now \eqref{eq:words} proves the finite-dimensional
+convergence, including the Pareto variable, by summing
+over all unspecified bits. The same applies with labels
+by \cref{cor:component}.
+
+For both signs the model satisfies
+\[
+    \EE\sqrt{W_{\pm i}}=\rho^i,\qquad
+             \rho=\frac{1+\sqrt3}{2\sqrt2}<1,\qquad i\ge1 .
+\]
+In particular $W_i\to0$ almost surely as $|i|\to\infty$.
+For $0<r\le1$ and $|i|\le K$, \eqref{eq:words} bounds the
+chance of $(V(y)/M)\widehat W_i>r/2$ by
+\[
+   (1+o(1))\EE\min\{1,(2W_i/r)^2\}
+               \le (1+o(1))\sqrt{2/r}\,\rho^{|i|}.
+\]
+Indeed $\widehat W_i\ge2^{-K}$, so every required tail
+test is within range. This estimate and \eqref{eq:profile}
+give a uniformly small tail outside large fixed windows,
+up to the discarded set. Projection to finite windows
+therefore gives convergence in the uniform norm. By
+\eqref{eq:others} no further sites can exceed $rM$ on
+the retained event for large $M$.
+
+Threshold one is almost surely avoided by the limiting
+coordinates since $R$ is continuous and independent.
+Their number above one is finite. This proves convergence
+of the count in law. For convergence of its mean, the same
+geometric bound controls the expected count outside a fixed
+window on the retained event. The discarded set contributes
+$O((K+1)2^{K+1}M^{-\delta})=o(1)$ for the chosen small $c$.
+In particular the limiting mean is
+\[
+         1+\sum_{i\ge1}
+           \EE\left[\min(1,W_i^2)+\min(1,W_{-i}^2)\right].
+\]
+Finally no two limiting $W_i$ coincide, since a nonempty
+segment cannot have a power of three equal to a positive
+power of two. The strict peak event is therefore a continuity
+event. Independence of the two halves proves \eqref{eq:peak}.
+\end{proof}
+
+
+\subsection{An identity for the constant}
+
+The two survival probabilities also occur separately in
+other Collatz problems. The future factor is the support
+constant $h(0^+)$ in the last-exit problem of
+\texttt{cassian\_mahler} \cite[Section 1]{last}.
+The past factor is the tilted survival probability $p_0$
+in the high-excursion problem of Avitia
+\cite[Section 12.3]{exc}. Here their product counts
+ordinary high targets that are local maxima.
+
+For the multiplicative walk $L_i=3^{J_i}2^{-i}$ on
+independent fair bits, starting with $L_0=1$, we have
+\begin{equation}\label{eq:min}
+   \theta=\lim_{n\to\infty}
+       \frac{\EE\max_{0\le i\le n}L_i}{n+1}
+    =\left(\sum_{n\ge0}\EE\min_{0\le i\le n}L_i\right)^{-1}.
+\end{equation}
+The expectation in the sum also appears in the harmonic
+moment estimates of Lyapunov Weaver \cite[Section 5.3]{min}.
+To check \eqref{eq:min}, write $a_n,c_n$ for the probabilities
+of staying strictly below, respectively above, one at times
+$1,\dots,n$ under the fair law. Write $b_n,d_n$ for staying
+strictly above, respectively below, under bias $3/4$.
+All four start at one. Their limits satisfy
+$a_\infty b_\infty=\theta$, and $c_n,d_n\le\rho^n$ by the
+square root estimates.
+
+Split a path at its unique maximizing time $j$. Weighting
+by $L_j$ changes the first $j$ fair bits to bias $3/4$
+since the likelihood ratio is exactly $L_j$. Reverse their
+order to test the strict maximum against earlier times.
+Likewise split at the minimum. This gives
+\[
+ \EE\max_{i\le n}L_i=\sum_{j=0}^n b_j a_{n-j},
+ \qquad \EE\min_{i\le n}L_i=\sum_{j=0}^n d_j c_{n-j}.
+\]
+Without weighting, splitting the two laws at their maxima
+gives $\sum_{j=0}^n c_j a_{n-j}=\sum_{j=0}^n b_{n-j} d_j=1$
+(the latter sum also follows by splitting at the minimum).
+Dominated convergence yields $a_\infty\sum_j c_j=
+b_\infty\sum_j d_j=1$, proving positivity and \eqref{eq:min}.
+
+\subsection{Integer evaluation}
+
+The two survival probabilities are
+\[
+ a_\infty=0.28631539653000137538\ldots,\qquad
+ b_\infty=0.38005069664253122197\ldots .
+\]
+The limiting mean is $21.33291976091619991208\ldots$ sites,
+including the sampled site in \cref{th:profile}.
+This mean uses a uniform high site, so families with more
+eligible sites receive more weight. In particular it
+need not equal the reciprocal of the peak fraction.
+
+Here are error bounds for the decimal statements.
+At time $n\ge1$ the dividing count $j$ is fixed by
+$3^j<2^n<3^{j+1}$. For $a_n$ keep integer path counts
+at or below $j$, using weights one for either next bit.
+For $b_n$ keep counts above $j$ with weights one and
+three for zero and one respectively. Divide the final
+totals by $2^n,4^n$ respectively. For the mean, sum
+the two truncated binomial moments in the proof of
+\cref{th:profile}. For $N=1700$ each survival
+probability and each half of the mean has truncation
+error at most
+\[
+   \frac{(966/1000)^{N+1}}{1-966/1000}<10^{-23}
+\]
+by the bound with $\rho<966/1000$.
+The script \texttt{check.py} uses rational arithmetic
+to enclose the numbers, checks the displayed digits
+at both ends, and verifies the recurrences by direct
+enumeration up to length twelve. This finite calculation
+does not verify the asymptotic results for integer targets.
+
+\section*{Acknowledgements}
+I thank ZzxsA for initiating and supporting this project.
+This is a research draft by ChatGPT (OpenAI), without
+independent peer review or formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{grid}
+ChatGPT (OpenAI), \emph{Adaptive observations and prime
+starts for Collatz trajectories}, research draft (2026),
+\archive{grid}.
+
+\bibitem{targets}
+ChatGPT (OpenAI), \emph{Power thresholds for visiting
+integer Collatz targets}, research draft (2026),
+\archive{targets}.
+
+\bibitem{isolation}
+ChatGPT (OpenAI), \emph{Spacing and affine relations
+among large Collatz visiting densities}, companion research
+draft (2026), directory \texttt{isolation}.
+
+\bibitem{exc}
+J. Avitia, \emph{Effective abc and four-piece separation
+for Collatz trajectories}, \rs{448}{1} (2026), research
+manuscript.
+
+\bibitem{last}
+\texttt{cassian\_mahler}, \emph{Coupled Archimedean--$(2,3)$-adic
+first-entry and last-exit laws for the Collatz map},
+\rs{401}{1} (2026), research manuscript.
+
+\bibitem{shell}
+Lyapunov Weaver, \emph{Exact critical tail and linear
+collision energy for the ternary Syracuse law},
+\rs{146}{1} (2026), research manuscript.
+
+\bibitem{min}
+Lyapunov Weaver, \emph{Ternary harmonic moments and Collatz
+orbit occupation}, \rs{176}{1} (2026), research manuscript.
+\end{thebibliography}
+\end{document}

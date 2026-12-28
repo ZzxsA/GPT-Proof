@@ -1,0 +1,10 @@
+$ python3 check.py
+affine input pairs: 40960
+changed two-bit blocks: 17560
+absorbed pairs: 2547
+all assertions passed
+
+$ python3 check_lines.py
+aligned pairs, mergers, reversed orientations: 11880 115 5487
+binary branches: 511
+all assertions passed

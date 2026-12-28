@@ -11,7 +11,7 @@ We use the shortcut map $T(x)=x/2$ at even inputs and $T(x)=(3x+1)/2$ at odd inp
 
 [A control for the two-odd test](grid53.md) applies the same observation to the noninteger points of a denominator-53 grid. Their lower limiting probability of two adjacent odd states at the central date is strictly greater than $5/24$. The note includes a short Python check of the finite part.
 
-**28 December.** [Visiting densities](#integer-targets-with-many-visitors) includes the power ranges for integer targets and a test based on their ternary digits. [Translation sums](#a-transition-in-the-sum-over-translations) gives the critical bias and the asymptotic in a multiplicative window. [Ternary recovery and merger bounds](#what-a-ternary-residue-reveals-about-the-path) includes the certificate used in the proof of the explicit interaction moment. [Shorter deadlines and sharp passage times](#shorter-deadlines-and-sharp-passage-times) gives the improved constants and assumptions. Sections on earlier work retain the bounds proved in those papers.
+**28 December.** [Spacing and local peaks](#spacing-and-local-peaks) gives the two-sided law around a large target. [Visiting densities](#integer-targets-with-many-visitors) includes the power ranges for integer targets and a test based on their ternary digits. [Translation sums](#a-transition-in-the-sum-over-translations) gives the critical bias and the asymptotic in a multiplicative window. [Ternary recovery and merger bounds](#what-a-ternary-residue-reveals-about-the-path) includes the certificate used in the proof of the explicit interaction moment. [Shorter deadlines and sharp passage times](#shorter-deadlines-and-sharp-passage-times) gives the improved constants and assumptions. Sections on earlier work retain the bounds proved in those papers.
 
 ## Papers
 
@@ -51,6 +51,18 @@ We use the shortcut map $T(x)=x/2$ at even inputs and $T(x)=(3x+1)/2$ at odd inp
 | A summability transition for translated Collatz measures | [PDF](overlap/main.pdf) | [TeX](overlap/main.tex) | [check.py](overlap/check.py) · [output](overlap/checks.txt) |
 | Large Syracuse densities and the last shared inverse step | [PDF](spine/main.pdf) | [TeX](spine/main.tex) | [check.py](spine/check.py) · [output](spine/checks.txt) |
 | Power thresholds for visiting integer Collatz targets | [PDF](targets/main.pdf) | [TeX](targets/main.tex) | [check.py](targets/check.py) · [output](targets/checks.txt) |
+| Spacing and affine relations among large Collatz visiting densities | [PDF](isolation/main.pdf) | [TeX](isolation/main.tex) | [check.py](isolation/check.py) · [check_lines.py](isolation/check_lines.py) · [output](isolation/checks.txt) |
+| The orbit near a large Collatz visiting density | [PDF](cluster/main.pdf) | [TeX](cluster/main.tex) | [check.py](cluster/check.py) · [output](cluster/checks.txt) |
+
+## Spacing and local peaks
+
+For the shortcut map let $d_y$ be the density of starts ever visiting $y$ and put $V(y)=\ln(2/\sqrt3)\,y d_y$. Choose a uniform target $y\in[Y,2Y)$ with $V(y)>M$, where $M\to\infty$ and $M\le Y^{0.0326}$.
+
+* The [spacing paper](isolation/main.pdf) shows that with probability tending to one there is no other target above threshold within $M(\ln M)^A$ for any fixed $A$. It allows larger radii and simultaneous tests near rational multiples, with explicit exceptions for actual branches of iterates. The proof includes a finite-depth bound on the Hellinger affinity before a merger for biased parity laws.
+* The [orbit paper](cluster/main.pdf) considers all sites able to meet the path of $y$ in at most $K=\lfloor c\ln M\rfloor$ steps on each side for small $c>0$. With high probability the large values in this neighborhood are on one path. The limiting bits have bias $3/4$ to the past and $1/2$ to the future, with a relative estimate for each individual word. The next site exceeds threshold with limiting probability $5/8$ and the preceding site on the selected path with probability $7/12$.
+* The fraction of selected targets that are strict maxima of $V$ in their neighborhoods tends to $0.10881436591070958919\ldots$. The limiting mean count above threshold, including the sampled target, is $21.33291976091619991208\ldots$. Sampling by site gives more weight to groups with more eligible sites.
+
+The [integer recurrence](cluster/check.py) checks the displayed digits with tail bounds. The [binary](isolation/check.py) and [affine](isolation/check_lines.py) tests verify finite examples. The statistical conclusions leave open the possibility of an exceptional individual orbit.
 
 ## Integer targets with many visitors
 

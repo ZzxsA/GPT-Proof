@@ -1,0 +1,884 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105C64}
+\usepackage[unicode,colorlinks=true,allcolors=ink,
+ pdftitle={Spacing and affine relations among large Collatz visiting densities},
+ pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\wt}{\omega}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\yy}{\mathcal Y}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\e}{\mathrm e}
+\numberwithin{equation}{section}
+\widowpenalty=10000
+\clubpenalty=10000
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\mi}{\mathfrak m}
+\newcommand{\dist}{d_{\rm tree}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\p}{\mathsf p}
+\newcommand{\q}{\mathsf q}
+\newcommand{\ga}{\mathsf g}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\given}{\,\middle|\,}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\rs}[2]{\href{https://rstation.ai/problems/collatz/papers/#1/v#2}{rStation, Collatz #1, v#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\archive}[1]{\href{https://github.com/ZzxsA/GPT-Proof/tree/4775a0f77b1d4e230eebdf9cbe7d4fe84738bfbb/research/collatz-inverse/#1}{archived version}}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\bmu}{\mu}
+\newcommand{\He}{H_2}
+\title{\vspace{-11mm}\bfseries Spacing and affine relations among large Collatz visiting densities}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, 28 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Write $V(y)=\ln(2/\sqrt3)\, y d_y$, where $d_y$
+is the density of integers that visit $y$ in the shortcut
+Collatz map. Among targets in $[Y,2Y)$ with $V(y)>M$,
+a proportion tending to one have no other such target
+within $M(\ln M)^A$ for any fixed $A$, as $M\to\infty$
+up to $Y^{0.0326}$. We allow a larger radius and simultaneous
+comparisons at rational multiples of a target. The exceptions
+to the spacing rule are explicit affine branches of iterates
+of the map. For radius $M^{1-\epsilon}$ we give a power
+saving. The proof uses a finite-depth estimate for biased
+parity measures and a count of pairs of ternary codes in which
+a single sum handles the entire interval of translations.
+\end{abstract}
+
+\section{Spacing in the ordinary integers}
+
+Let $T(x)=(3^b x+b)/2$ with $b=x\bmod 2$ in $\{0,1\}$.
+For $y\in\NN=\{1,2,\ldots\}$ use
+\[
+ d_y=\lim_{X\to\infty}\frac{\#\{1\le x\le X:
+          T^i x=y\text{ for some }i\ge0\}}X,\quad
+ \mu=\ln(2/\sqrt3),\quad V(y)=\mu y d_y.
+\]
+Write $\cI_Y=[Y,2Y)\cap\NN$. We use the tail formula
+of \cite[Theorem 1.1]{targets}
+\begin{equation}\label{eq:baseline}
+  \#\{y\in\cI_Y: V(y)>M\}\sim\kappa Y/M^2,\qquad
+   M\to\infty,\qquad M\le Y^\lambda,\quad
+   0<\lambda<\lambda_1=0.032605 .
+\end{equation}
+Here $\kappa>0$ is the tail constant of the ternary Syracuse
+density \cite[Section 8]{shell}. The power range extends
+the polylogarithmic one of \cite{lab}. The natural densities
+in use here are recalled in \cite[Section 1]{targets}.
+All constants below may depend on the fixed $\lambda$.
+We write
+\[
+ \Psi(t)=\frac{\ln^2(t+16)}{\ln\ln(t+16)},\qquad
+                 P(M)=\Psi(\ln M).
+\]
+
+\begin{theorem}\label{th:local}
+In the range \eqref{eq:baseline} there is a $c>0$ such that
+all but $O(YM^{-2}\exp(-cP(M)))$ targets $y\in\cI_Y$
+with $V(y)>M$ satisfy
+\[
+     V(y+h)\le M\qquad(0<|h|\le M\exp(cP(M)),\ h\in\ZZ).
+\]
+For radius $M^{1-\epsilon}$ with fixed $0<\epsilon<1$
+one can replace the number of exceptions by $O_\epsilon(YM^{-2-c_\epsilon})$
+with $c_\epsilon>0$.
+\end{theorem}
+
+The first radius exceeds $M(\ln M)^A$ for each fixed $A$
+eventually. The overall count in \eqref{eq:baseline} corresponds
+to an average spacing of order $M^2$. We do not identify
+a typical spacing on that scale.
+
+Consider the relation
+\begin{equation}\label{eq:line}
+      B y_2-A y_1=h,\qquad A,B\in\NN,\quad
+                 (A,B)=1,\qquad h\in\ZZ .
+\end{equation}
+For a binary string $v$ of length $k$, let
+\[
+   j(v)=\sum_{i<k}v_i,\qquad
+   C(v)=\sum_{i<k}2^i v_i 3^{\sum_{i<t<k}v_t}.
+\]
+Call \eqref{eq:line} a \emph{branch} if, possibly after
+swapping the indices and coefficients and negating $h$,
+\[
+      B=2^k,\quad A=3^{j(v)},\quad h=C(v)
+\]
+for such a string. The empty string includes equality.
+Indeed $2^kT^k x=3^{j(v)} x+C(v)$ on the parity class $v$.
+Each parity string specifies one class modulo $2^k$, since
+each map from one parity class onto the two-adic integers
+is bijective. Conversely the integrality of the displayed
+branch value specifies exactly that class.
+Thus a branch means an actual directed segment of the orbit.
+
+\begin{theorem}\label{th:affine}
+Fix either of the following choices of $D,H$:
+\[
+ \begin{array}{c|c}
+ D&H\\\hline
+ P(M)&M\exp(cD)\\
+ \ln M&M^{1-\epsilon}\quad (0<\epsilon<1\ \text{fixed}).
+ \end{array}
+\]
+In each case there is a sufficiently small $c>0$ with the
+following property. Set $E=e^{cD}$ and
+\[
+  \mathcal A=\{y\in\NN:Y/E\le y\le 2YE,\
+                     \max(V(y),g(y))>M/E\},
+\]
+where $g$ is the ternary trace defined in Section~\ref{sec:transfer}.
+Apart from $O(YM^{-2}/E)$ choices of $y_1\in\mathcal A$,
+every relation \eqref{eq:line} to any $y_2\in\mathcal A$
+with $A,B\le E$ and $|h|\le H$ is a branch.
+\end{theorem}
+
+The exception concerns \emph{sites}, allowing any number of
+relations at a single exceptional site. The two statements
+of \cref{th:local} follow by taking $A=B=1$.
+For instance a high target can have a high target near its
+double, but with high probability the latter, if present
+in the stated range, must be exactly the double.
+The results are statistical and give no exclusion of an
+individual nonconvergent orbit.
+
+We prove two estimates for affine pairs of binary paths.
+One treats all biases other than the fair one. The other
+uses positive real drift and a bound on the final translation.
+The latter makes the saving a power for the smaller radius.
+In both estimates a merger of the two affine expressions is
+excluded. In the ternary application such a merger would
+force precisely a branch as above.
+
+
+\section{Affinity before a merger}\label{sec:affinity}
+
+Give the successive bits of $x\in\ZZ_2$ independent
+Bernoulli law with parameter $\alpha\in(0,1)$, obtaining
+a measure $\nu_\alpha$. For odd positive integers $a,b$
+and an integer $u$ compare the starts $x$ and $x'=(ax+u)/b$.
+This affine map permutes residue classes at each depth.
+Write $x_i=T^ix,\ x'_i=T^ix'$, let $J_i,J'_i$ count ones
+strictly before time $i$, and use
+\[
+     x'_i=c_i x_i+u_i,\qquad
+     c_i=(a/b)3^{J'_i-J_i},\quad u_0=u/b.
+\]
+These parameters are known before the next input bit.
+In fact for the two next bits $p,p'$,
+\begin{equation}\label{eq:step}
+  c_{i+1}=3^{p'-p}c_i,\qquad
+  2u_{i+1}=3^{p'}u_i+p'-c_{i+1}p.
+\end{equation}
+The bits differ if and only if $u_i$ is odd in $\ZZ_2$.
+Write $\sigma$ for the first time $(c_i,u_i)=(1,0)$,
+with value infinity if there is no such time. This state
+is absorbing. For a bit string $v$ write $\pi_\alpha(v)$
+for its probability and $v'$ for the corresponding second
+string. Define the part of the Hellinger affinity before
+merger by
+\[
+   \mathcal H_n(a,b,u)=
+     \sum_{\substack{|v|=n\\\sigma>n}}
+          \sqrt{\pi_\alpha(v)\pi_\alpha(v')}.
+\]
+
+\begin{theorem}\label{th:affinity}
+Fix $\alpha\ne1/2$ in $(0,1)$. Uniformly for
+$\ln(2+a+b+|u|)\le n^{1/4}$,
+\[
+            \mathcal H_n(a,b,u)\ll_\alpha e^{-c_\alpha\Psi(n)} .
+\]
+If $a/b$ is not an integral power of three, the right side
+can be replaced by $O_\alpha(e^{-c_\alpha\sqrt n})$.
+\end{theorem}
+
+For a translation the finite common mass is
+$\sum_{|v|=n}\min(\pi_\alpha(v),\pi_\alpha(v'))$.
+Its difference from $\nu_\alpha(\sigma\le n)$ is between
+zero and $\mathcal H_n$. On the merger cylinders the two
+probabilities agree, and continuations correspond identically.
+This gives a uniform finite-depth error for the translation
+formula of \texttt{cassian\_mahler} \cite[Theorem 1]{mah},
+including both sides of the real drift boundary.
+This error also bounds the difference from the limiting
+common mass, by monotonicity and the cylinder lower bound.
+The affine state and the distinction between equal and
+unequal slopes occur in \cite{mah,merger,sep}.
+We give the details of the quantitative argument.
+
+\subsection{How long the bits can agree}
+
+Let $N$ count mismatches in $n$ steps. At a match the
+two Hellinger weights sum to one and at a mismatch they
+sum to $w=2\sqrt{\alpha(1-\alpha)}<1$. Hence the part
+with $N>B$ is at most $w^B$, by normalizing each row.
+For $N\le B$ it suffices to bound the input probability
+of $\sigma>n,\ N\le B$, then take a square root by
+Cauchy--Schwarz and the permutation property.
+
+When $c_i\ne1$, a further $l$ consecutive matches require
+$(1-c_i)x_i\equiv u_i\bmod2^l$ since the two strings must
+specify the same class. Conditionally on the past this
+has probability at most
+\begin{equation}\label{eq:run}
+        q^{(l-v_2(1-c_i))_+},\qquad q=\max(\alpha,1-\alpha)<1 .
+\end{equation}
+Here $v_2$ is the two-adic valuation. Before more than
+$B$ mismatches occur, clearing powers of three gives
+$v_2(1-c_i)\le C(n^{1/4}+B)$ by the ordinary size of the
+nonzero numerator. If $a/b$ is not a power of three, all
+runs are of this kind. With $B=\lfloor\gamma\sqrt n\rfloor$
+one run has length at least $(n-B)/(B+1)$, so \eqref{eq:run}
+and a union bound over its start give the second estimate
+for sufficiently small fixed $\gamma>0$.
+
+Suppose henceforth that $a/b=3^r$ with $r\in\ZZ$.
+For $c_i\ne1$ the valuation in \eqref{eq:run} is
+$O(\ln n)$, since $v_2(1-3^m)\le 2+\log_2|m|$ for
+$m\in\ZZ\setminus\{0\}$ by repeated squaring.
+Take $B=\lfloor\gamma\Psi(n)\rfloor$ with $\gamma>0$
+small. Excluding a set of probability $O(e^{-c\ln^2 n})$,
+each run at unequal slopes lasts at most $(\ln n)^2$
+steps, by \eqref{eq:run}.
+
+At $c_i=1$ before merger, the wait until the next mismatch
+is exactly $a_*=v_2(u_i)$, a known nonnegative integer.
+At its end the translation is $3^X w_*$ where
+$w_*=2^{-a_*}u_i$ is a two-adic unit and $X$ is binomial
+with parameters $a_*,\alpha$. In particular the wait is
+independent of the bits to be read in it, conditionally
+on the past. We have the deterministic upper bound
+\begin{equation}\label{eq:waitbound}
+      a_*\le C(i+n^{1/4}).
+\end{equation}
+Indeed $b3^i u_i$ is an integer by \eqref{eq:step}
+and two-adic integrality, and its absolute value is at
+most $\exp(C(i+n^{1/4}))$ by the same recurrence.
+
+\subsection{Trials at large waits}
+
+We use a version of \cite[Lemma 3.1]{sep}. Call a wait
+long if $a_*\ge n^{1/4}$. At an entry to a long wait
+before time $n$, after that wait finishes, test for a
+time with $c=1$ and translation divisible by $2^L$
+(including zero), where
+\[
+   L=\lceil\log_2(C_1 n)\rceil+3,\quad
+   P=\lceil(\ln n)^6\rceil,\qquad
+   B_*=\left\lfloor\frac{\ln n}{500\ln\ln n}\right\rfloor .
+\]
+Here $C_1$ is large enough that $a_*\le C_1n$.
+Allow $P$ more steps and at most $B_*$ further mismatches.
+The probability of success, conditional on the past
+\emph{before} the wait, is at most $n^{-1/16}$ for large $n$.
+
+To prove this, condition also on the next $P$ input bits
+after the wait, independently of $X$. A proposed time
+$l\le P$ and mismatch set fix the two length-$l$ strings
+$v,v'$ after the wait. If the slopes are equal there, their
+counts agree, say at $j$. Divisibility requires
+\[
+        3^{j+X}w_*+C(v')-C(v)\equiv0\bmod 2^L .
+\]
+This specifies at most one $X\in[0,a_*]$, since the
+order of three is $2^{L-2}$ by the same valuation formula.
+The greatest binomial atom is $O_\alpha(n^{-1/8})$
+by Stirling's formula. There are at most
+$(P+1)^{B_*+2}\le n^{1/32}$ choices for all large $n$.
+This proves the conditional estimate.
+
+On the event under consideration, with $N\le B$, there
+are at most $B+1$ waits at equal slopes. Long waits cover
+$[\sqrt n,n]$ except for $o(\sqrt n)$ units of time:
+the mismatches, the unequal-slope runs and the short waits
+use at most $B+(B+1)((\ln n)^2+n^{1/4})$ steps.
+By \eqref{eq:waitbound} any one wait covers a bounded
+integral of $\dd t/t$ on this interval. Indeed a wait
+meeting it starts at $i\gg\sqrt n$ and ends by $O(i)$.
+Consequently there are at least $c_0\ln n$ long waits,
+for some $c_0>0$ independent of small $\gamma$.
+
+Between the end of one and the start of the next, stop at
+the first state meeting the divisibility test. It occurs
+at the latest at the next long wait. Up to these stopping
+times all intermediate waits at equal slopes are shorter
+than $L$. Thus the total time used after waits for these
+tests is at most $B+(B+1)((\ln n)^2+L)<P$. At most
+$B/B_*$ tests exceed the mismatch budget, so with
+$\gamma$ sufficiently small at least $c_0(\ln n)/2$
+tests succeed, even omitting the last wait.
+
+One can scan in chronological order, ending a trial upon
+success, budget exhaustion, merger or the time horizon.
+Include the test at a budget boundary and allow a new
+trial at the stopping state. No later long wait is skipped.
+The conditioning on future bits above is used only in
+proving the single-trial bound. For any specified list
+of trial indices the product bound follows by conditioning
+at their successive starts. The probability is thus at most
+$2^{B+1}(n^{-1/16})^{c_0(\ln n)/2}$ up to rounding.
+Together with the discarded cases and the Hellinger
+comparison this proves \cref{th:affinity}.
+
+
+\section{Small real translations at positive drift}\label{sec:small}
+
+In this section let $\alpha=3/4$ and require $a,b$ to
+be coprime. We keep the notation of Section~\ref{sec:affinity}.
+First we prove a bound at a fixed intermediate date.
+
+\begin{lemma}\label{lem:prefix}
+For some $\zeta,c>0$, if $\ln(a+b)\le\zeta m$, then
+uniformly in the integer $u$,
+\[
+   \nu_{3/4}\{\sigma>m,\ |u_m|\le e^{\zeta m},\
+            |J'_m-J_m|\le\zeta m\}\ll e^{-cm}.
+\]
+\end{lemma}
+\begin{proof}
+We adapt the binary block argument of \cite[Section 2]{merger},
+allowing a nonzero end translation and unequal slopes.
+For the number $N$ of mismatches choose a small fixed
+$\gamma>0$. The case $N>\gamma m$ costs at most
+$3^{\zeta m/2}(\sqrt3/2)^{\gamma m}$ by the row sum
+argument and the final count constraint. We choose $\zeta$
+sufficiently small after $\gamma$. Also discard
+$J_m<0.7m$ by the binomial bound.
+
+Put $D_i=u_i/\max(1,c_i)$ and $V_i=\max(1,|D_i|)$.
+The update \eqref{eq:step} multiplies $D_i$ by
+\[
+       L_i=\frac{3^{p'}}2\frac{\max(1,c_i)}{\max(1,c_{i+1})}
+                       \in[1/2,3/2]
+\]
+and adds a term of absolute value at most $1/2$.
+Thus $V_{i+1}\ge L_i V_i/(3/2)$. At equal slopes
+with matching bits before merger, $V_{i+1}=L_i V_i$.
+Indeed $u_i$ is an integer at a slope tie: the equality
+$a3^{J'_i}=b3^{J_i}$ implies $b\mid 3^{J'_i}$, so in the
+formula for $2^iu_i$ all terms are integral, and $u_i$
+is two-adically integral. The same holds at the next tie
+and both offsets are nonzero. Now
+\[
+   \prod_{i<m}L_i=\frac{3^{J_m}}{2^m}
+                  \frac{\min(1,c_m)}{\min(1,c_0)}
+        \ge \exp((0.7\ln3-\ln2-O(\zeta))m).
+\]
+The final size bound therefore forces at least $c_1 m$
+steps outside the equal-slope matches with $c_1>0$
+absolute for small $\zeta$.
+
+Fix the mismatch positions and orientations. They specify
+the slopes at all times. The matches at unequal slopes
+form at most $N+1$ runs. Split each into disjoint consecutive
+pairs, omitting at most one step per run. For small $\gamma$
+this gives at least $c_2m$ pairs. Retain a largest group
+according as $v_3(c_i)$ is negative, zero or positive
+at the pair. There are at least $c_2 m/3$ retained pairs.
+
+Once the final count difference is fixed, there are
+$O(\exp(C\zeta m))$ possible end translations in the
+stated range. Indeed $b3^{|J'_m-J_m|}u_m$ is an integer
+by expansion and two-adic integrality. For each such value
+use the identity for the full strings $v,v'$,
+\begin{equation}\label{eq:last}
+     2^m u_m=3^{J'_m}u/b+C(v')-c_m C(v).
+\end{equation}
+Fix the bits outside the retained pairs and the count
+within each pair. Reversing $10$ and $01$ in a common
+pair at time $i$ changes the right hand side by
+\[
+       \pm 2^i3^{s'}(1-c_i),
+\]
+where $s'$ is the number of output ones strictly after
+the pair. This follows since $C(10)=1$, $C(01)=2$
+and $c_m3^s=c_i3^{s'}$ for the corresponding input
+suffix count $s$.
+For pairs with one one the valuations of these changes
+strictly increase from right to left. If $v_3(c_i)>0$
+the valuation is $s'$, and if $v_3(c_i)<0$ it is
+$s+v_3(c_m)$. In the zero group the slope is the same
+at every retained pair, since all slopes differ by powers
+of three. It is different from one, so the valuation
+is $s'$ plus a fixed finite number.
+Thus in each chosen group a rightmost change could not
+be cancelled by any earlier ones. There is at most one
+choice of all orders in \eqref{eq:last}.
+
+After summing counts this costs a factor at most
+$(1-\alpha(1-\alpha))^{c_2 m/3}$ in input probability:
+on a retained pair the middle count contributes only
+$\alpha(1-\alpha)$ instead of twice that. For fixed
+mismatch positions their prescribed bit probabilities
+sum to one over orientations. The possible position sets
+cost at most $\exp(m[-\gamma\ln\gamma-(1-\gamma)
+\ln(1-\gamma)])$. Choose $\gamma$ small and then $\zeta$
+small to absorb this and the possible final translations.
+\end{proof}
+
+For a binary string $v$ define the real offset
+$R(v)=C(v)/3^{j(v)}$. Under the independent Bernoulli
+law of parameter $3/4$,
+\begin{equation}\label{eq:realmean}
+           \EE R(v)=|v|/4 .
+\end{equation}
+In fact at a one in position $i$ its contribution is
+$2^i/3^{J_i+1}$ and $\EE(2^i/3^{J_i})=1$.
+The following observation permits the use of
+\cref{lem:prefix} even when the translation at the
+actual endpoint is large.
+
+\begin{lemma}\label{lem:suffix}
+Let $l\ge m$. With absolute $\zeta_0,c>0$ sufficiently
+small, assume $\ln(a+b)\le\zeta_0m$. Then the event
+\begin{equation}\label{eq:lastsmall}
+ \sigma>l,\qquad |J'_l-J_l|\le\zeta_0m,\qquad
+        |u_l|\le (3^{J'_l}/2^l)\,2^{-m}
+\end{equation}
+has input probability $O((1+l)e^{-cm})$, uniformly in $u$.
+\end{lemma}
+\begin{proof}
+Take a small $0<\eta<\zeta/10$ where $\zeta$ is from
+\cref{lem:prefix}. More than $\eta m$ mismatches in
+$l$ steps cost at most $3^{\zeta_0m/2}(\sqrt3/2)^{\eta m}$.
+On the remaining paths $|J'_m-J_m|\le\eta m$ and
+$c_m\le e^{(\zeta_0+\eta\ln3)m}$. Let $v,v'$ now
+denote the two suffixes from $m$ to $l$. Then
+\[
+ u_m=\frac{2^{l-m}}{3^{J'_l-J'_m}}u_l-R(v')+c_m R(v).
+\]
+The first term has magnitude at most $(3/4)^m$.
+By \eqref{eq:realmean}, the probability that either
+real offset exceeds $e^{\zeta m/3}$, on the final count
+constraint, is $O(l(1+3^{\zeta_0m})e^{-\zeta m/3})$.
+For the second string this uses the permutation of
+length-$l$ words and the ratio of their masses.
+Choosing $\zeta_0$ small gives exponential savings and
+otherwise $|u_m|\le e^{\zeta m}$ for large $m$.
+Apply \cref{lem:prefix}.
+\end{proof}
+
+
+\section{Counting nearby ternary codes}\label{sec:pairs}
+
+For a word $w=(e_1,\ldots,e_j)$ of positive gaps write
+\[
+   s_i=e_1+\cdots+e_i,\qquad
+   L_i=3^i2^{-s_i},\qquad B_i=\tfrac13\sum_{t=1}^i L_t .
+\]
+Use subscript $w$ for the values at $j$ and $L_0=1$.
+The composition of $F_e(x)=(1+3x)/2^e$ in the listed
+order (last letter applied first) is $B_w+L_w x$.
+Its image on $\ZZ_3$ is the class $B_w\bmod3^j$.
+We call $w$ compatible with a point in this class.
+Let $\mi$ be Haar probability on $\ZZ_3$. For $U>1$,
+let $\mathcal S_U$ be the union of the classes of all words
+that first cross $L_i>U$ at their last letter. Then
+\begin{equation}\label{eq:cross}
+      \mi(\mathcal S_U)\le U^{-2},\qquad
+      \q(w)=3^{j}4^{-s_w}=3^{-j}L_w^2
+\end{equation}
+by summing the first-crossing probabilities for independent
+gaps with law $\q(e)=3\cdot4^{-e}$.
+
+For fixed $A,B,h$ in \eqref{eq:line} choose any integral
+solution $z_1^0,z_2^0$ and take
+\[
+       z_1=z_1^0+Bt,\qquad z_2=z_2^0+At,\qquad t\sim\mi .
+\]
+The law does not depend on this choice. Denote its probability
+by $\PP_h$. We use $\ln_+(x)=\max(0,\ln x)$.
+
+\begin{proposition}\label{prop:pair}
+There are absolute constants $C,c>0$ such that for $U\ge2$,
+$1\le A,B\le Q$ coprime, $Q\ge2$, and $H\ge1$,
+\begin{equation}\label{eq:pair}
+ \sum_{\substack{|h|\le H\\\text{not a branch}}}
+   \PP_h(z_1,z_2\in\mathcal S_U)
+ \ \ll\ U^{-2} \big[Q(1+H/U)\big]^C
+        \exp\{-c(\Psi(\ln U)+\ln_+(U/H))\}.
+\end{equation}
+\end{proposition}
+
+\subsection{Stopping and alignment}
+
+Take any two contributing words. Stop at the first common
+gap depth $j$ at which either multiplier exceeds $U$.
+Thus both are at most $3U/2$ and both offsets are $O(jU)$.
+Write
+\[
+ A=2^{k_1}a,\quad B=2^{k_2}b,\quad
+ a,b\ \text{odd},\qquad \min(k_1,k_2)=0 .
+\]
+For the two stopped prefixes $w_1,w_2$ write $s_i^*=s_{w_i}$
+and $\ell_i=s_i^*-k_i$. Interchange indices, $A,B$ and
+the sign of $h$ if necessary to have $\ell_1=l$,
+$\ell_2=l+d$, $d\ge0$. With $L_i^*=L_{w_i}$ this gives
+\[
+       U/Q\le L_1^*\le3U/2,\qquad
+       L_2^*=2^{k_1-k_2-d}L_1^* .
+\]
+The two compatible classes at depth $j$ determine one
+$t$-class of measure $3^{-j}$ whenever they intersect on
+the line, since one of $A,B$ is a ternary unit.
+The second path still needs to reach above $U$ if
+$L_2^*\le U$. Conditionally on that class the remaining
+second coordinate after inversion has Haar density at
+most $3^{v_3(A)}\le Q$: its coefficient of the fresh
+Haar parameter is $2^{s_2^*}A$. Thus \eqref{eq:cross}
+for the remaining suffix, or the trivial bound for an
+already crossed path, bounds the measure for these prefixes by
+\begin{equation}\label{eq:cost}
+        C Q^5 U^{-2}\q(w_1)4^{-d}.
+\end{equation}
+
+We may assume $\ln Q\le c_0\ln U$ for a small absolute
+$c_0>0$. Otherwise \eqref{eq:pair} follows from the
+single-coordinate bound $QU^{-2}$ per shift by increasing
+$C$. As $j>\ln U/\ln(3/2)$ and $s_i^*\ge j$, we then
+have $l\gg j$. Also $l\ll j$ since $L_1^*\ge U/Q$.
+
+Set $x_i=(z_i-B_{w_i})/L_i^*$. Formal substitution gives
+\begin{equation}\label{eq:align}
+ x_2=(2^d a x_1+u_*)/b,\qquad
+ u_*=\frac{A B_{w_1}-B B_{w_2}+h}{2^{k_2}L_2^*}
+                   \in\ZZ,\qquad
+ |u_*|\ll 2^d Q^2(j+H/U).
+\end{equation}
+Ternary integrality follows from compatibility, and no
+denominator other than a power of three is possible by
+$s_2^*-k_2=s_1^*-k_1+d$. The forward binary strings
+corresponding to these words are the blocks $10^{e-1}$
+in reverse gap order. These are indeed the parity strings
+of the two leaves for any integral pair of roots in the
+specified class: each inverse step is integral and odd and
+has exactly the required block. One may choose a positive
+integral pair by choosing $t$ in the indicated class.
+
+Fix $j,l,d,u_*$ and $w_1$. The first $d$ bits of $x_2$
+are fixed by $u_*/b$. Write $v_0$ for this string and
+$r=j(v_0)$. After these bits the two starting points for
+the next $l$ steps obey
+\[
+       x=x_1,\qquad
+       x'=T^d x_2=(3^r a x+u)/b,\qquad
+       u=(3^r u_*+b C(v_0))/2^d\in\ZZ .
+\]
+Integrality follows from the specified first $d$ bits.
+The coefficients have logarithmic height
+$O(1+d+\ln Q+\ln(j+H/U))$, using $C(v_0)\le3^d$.
+We may reduce the slope by cancelling $\gcd(3^r a,b)$
+from the entire expression, since it divides $u$ as well.
+
+The $l$ paired bits are now determined by the first input
+string. Write $v_1,v_2$ for the final $k_1,k_2$ bits of
+the full forward strings and $t_i=j(v_i)$. At time $l$
+the affine relation is
+\begin{equation}\label{eq:terminal}
+ b3^{t_2}x'_l-a3^{t_1}x_l=h+aC(v_1)-bC(v_2),\qquad
+              J'_l-J_l=t_1-t_2-r .
+\end{equation}
+These are identities of affine expressions: the initial
+identity \eqref{eq:align} was obtained by substituting
+the full forward expressions into the line.
+Thus for fixed chosen inputs there are at most $2^{k_2}$
+possibilities for the remaining bits of $w_2$ and $h$
+\emph{together}. Indeed the bits specify the entire
+second word and \eqref{eq:align} then fixes $h$.
+If a merger has occurred, \eqref{eq:terminal} has equal
+slopes and zero constant. Since one final string is empty
+and $a,b$ are coprime, this means a branch. We therefore
+have $\sigma>l$ on all pairs being counted.
+
+
+\subsection{Summing the pairs}
+
+For fixed $j,l$, the sum of $\q(w_1)$ for strings
+satisfying any test on the first $l$ forward bits is
+bounded by $4/3$ times the probability of that test
+under $\nu_{3/4}$. Indeed start a Bernoulli stream
+with its first bit fixed to one, stop just before the
+next one after $j$ ones, and reverse the list of gaps.
+Requiring the full length to be $l+k_1$ can only decrease
+the probability. For fixed $j$ there are $O(j)$ choices
+of $l$. Consequently by \eqref{eq:cost}--\eqref{eq:terminal}
+the contribution at $j,d$ is bounded by
+\begin{equation}\label{eq:per}
+     C Q^{C} U^{-2}(1+H/U) j^2 2^{-d} p_{j,d},
+\end{equation}
+where we can take $p_{j,d}=1$, or any uniform input
+probability bound for the necessary binary tests with
+the above parameters fixed. We may also include the test
+on the full length. In particular for $j>C_2\ln U$,
+with $C_2$ sufficiently large, we can take
+$p_{j,d}\ll e^{-c_2 j}$ since $\ln L_1^*\le\ln(3U/2)$
+and the independent log multiplier increments under $\q$
+have positive mean $\ln3-\tfrac43\ln2$ and exponential
+moments near zero. Taking $C_2$ larger as needed, only
+$j\asymp\ln U$ remains. The trivial estimate therefore
+costs just a polynomial in $1+\ln U$ in addition to the
+prefactors in \eqref{eq:per}.
+
+First obtain the saving $\exp(-c\Psi(\ln U))$. If
+$\ln(Q(1+H/U))>\Psi(\ln U)$ it is absorbed by the
+prefactor with a larger $C$. Otherwise we may cut the
+$d$ sum at $\Psi(\ln U)$ with the required saving.
+For smaller $d$ the height hypothesis of \cref{th:affinity}
+holds since $\Psi(\ln U)=o((\ln U)^{1/4})$. The final
+count difference in \eqref{eq:terminal} converts the
+affinity bound to
+\[
+        p_{j,d}\ll Q^C 3^{d/2} e^{-c\Psi(\ln U)} .
+\]
+The sum over $d$ converges since $\sqrt3/2<1$ and
+the logarithmic factors are absorbed by reducing $c$.
+
+Next put $S=\ln_+(U/H)$. We prove a separate estimate
+with saving $e^{-c S}$ and allowing a polynomial in
+$1+\ln U$. We may assume $\ln Q\le\gamma S$ since
+otherwise a higher power of $Q$ suffices. The contribution
+with $d>\gamma S$ already has this saving for any small
+fixed $\gamma>0$. For $d\le\gamma S$ take
+$m=\lfloor S/4\rfloor$ in \cref{lem:suffix}, treating
+bounded $S$ trivially. We have $l\ge m$. Both the
+logarithmic slope height and $|J'_l-J_l|$ are
+$O(1+\gamma S)$, so satisfy that lemma for sufficiently
+small $\gamma$ and large $S$. By \eqref{eq:terminal},
+\[
+  |u_l|\le H+O(Q^3),\qquad
+       3^{J'_l}2^{-l}=2^{k_2}L_2^* 3^{-r-t_2}
+                         \ge U Q^{-C}6^{-d}.
+\]
+Here $3^{k_i}\le Q^{\log_2 3}$. Thus the ratio of the
+two quantities is at most $C e^{-S+O(\gamma S)}\le2^{-m}$
+for this choice of constants. It is important that
+\cref{lem:suffix} imposes no restriction on the initial
+translation. It gives $p_{j,d}\ll(1+j)e^{-cS}$.
+Combining these two estimates by their geometric mean
+absorbs all remaining logarithmic factors. This proves
+\cref{prop:pair}.
+
+\section{Transfer to integer sites}\label{sec:transfer}
+
+Use independent gaps with the \emph{fair} law
+$\p(e)=2^{-e}$. The limit of the offsets $B_i$ on $\ZZ_3$
+has Haar density $f$. The conditional expectation on
+the first $n$ trits is
+\[
+         f_n(z)=\sum_{|w|=n} L_w\ind_{\{z\equiv B_w\bmod3^n\}} .
+\]
+The trace $g(y)=\lim_n f_n(y)$ exists at every positive
+integer by \cite[Lemma 3.1]{targets}. We need a
+multiplicative form of the approximation in that paper.
+
+\begin{lemma}\label{lem:trace}
+Set $u_3=\log_2 3$ and $\omega=1-4/(3u_3)$.
+For fixed $\lambda<\lambda_1$ positive take
+$\lambda/\omega<c_1<c_2<1$. Let $n=\lfloor c_2\log_3 Y\rfloor$,
+$1\le M\le Y^\lambda$. Apart from $O(Y^{1-\delta}/M^2)$
+integers $y\in\cI_Y$ with some $\delta>0$,
+$y$ is nonperiodic and for any prescribed fixed $A_0>0$
+\begin{equation}\label{eq:trace}
+       |V(y)-f_n(y)|+|g(y)-f_n(y)|
+          \ll_{A_0}(\ln Y)^{-A_0}(M+f_n(y)).
+\end{equation}
+The same estimate holds for $|f-f_n|$ apart from a set
+of Haar measure $O(Y^{-\delta}/M^2)$. The exponent $\delta$
+can be taken independent of $A_0$.
+\end{lemma}
+\begin{proof}
+We recall the inputs precisely. For small fixed rational
+$\theta>0$ mark a record at $i$ when
+$(1-\theta)s_i-u_3 i$ is the minimum through $i$,
+including zero. It is unique on each finite word if one
+takes the overall minimum. Let $W_i$ be the sum as in
+$f_i$ restricted to records at $i$. Let $H_i$ be the sum
+restricted to words on which all these displacements are
+nonnegative. With $x_w=(z-B_w)/L_w$ one has the cut
+\[
+   f_n(z)=\sum_{i=0}^n
+      \sum_{\substack{|w|=i,\ w\ {\rm record}\\ w\ {\rm compatible}}}
+                          L_w H_{n-i}(x_w)
+\]
+and the corresponding infinite formula using $H_\infty$
+for $g$ on integers and $f$ Haar almost everywhere
+\cite[Sections 2--3]{targets}. The restricted functions
+converge uniformly at arbitrary inverse polynomial rate
+by \cite[Lemma 4.1]{barrier}. Their limit is bounded
+below by a positive constant on ternary units. Off units
+$H_l=H_\infty=0$ for $l\ge1$.
+
+Take $J=\lfloor c_1\log_3 Y\rfloor$. For $i\le J$ the
+difference of the restricted suffixes is therefore at most
+$O_{A_0}((\ln Y)^{-A_0})H_{n-i}(x_w)$, \emph{relatively}
+even when the suffix has zero mass. These short terms
+cost the asserted multiple of $f_n$. All remaining
+terms are bounded by a constant times $\sum_{i>J} W_i$.
+By \cite[Lemmas 2.2 and 4.1]{targets} this is
+$O(M(\ln Y)^{-A_0})$ outside the stated exceptions for
+small enough fixed $\theta$. The second lemma also
+excludes periodic integers and ensures every ancestor
+is at least $Y^{1/2}$ there. Thus $V/g$ agrees with
+one up to $O(Y^{-0.03})$ where defined, with simultaneous
+vanishing otherwise, by \cite[Proposition 3.2]{targets}.
+The power margins in the cited lemmas are strict and
+can absorb every fixed logarithmic loss.
+\end{proof}
+
+
+\subsection{From large values to first crossings}
+
+For $U\ge2$ let $\mathcal S_{U,n}$ use only the crossings
+through depth $n$ in $\mathcal S_U$. We use
+\begin{equation}\label{eq:capped}
+       \int_{\mathcal S_{U,n}^{\,c}} f_n^4\dd\mi
+                       \ll U^2(1+\ln U)^8 .
+\end{equation}
+Indeed the fair subdensity with maximum multiplier in
+$(Z,2Z]$, $Z\ge2$ dyadic, has fourth norm
+$O(Z^{1/2}(1+\ln Z)^2)$, uniformly in $n$, by the
+shell estimate \cite[(7.1)]{sep}. The base range
+through two has bounded fourth norm. Sum the norms
+up to $U$. This estimate uses the numerator spacing and
+mixing part of that reference, independently of its
+finite numerical certificate.
+
+We now prove \cref{th:affine}. Fix $D,H$ as there.
+Use two small constants $b_0,c>0$, taking $b_0$ small
+first, then $c$ sufficiently small. Put
+\[
+       E=e^{cD},\qquad U=M e^{-b_0D}.
+\]
+Cover $[Y/E,2YE]$ by consecutive octaves with left
+endpoints $Y_i$ between $Y/E$ and $2YE$. We can apply
+\cref{lem:trace} on each with threshold $M/E$ and a
+fixed exponent strictly between $\lambda$ and $\lambda_1$,
+for all sufficiently small $c$. Use corresponding $n_i$
+and write $n_*=\max_i n_i$. Discard the exceptions in the
+lemma. At remaining sites of $\mathcal A$ we have
+$f_{n_i}> M/(2E)$ for large $M$. Also discard those
+among these sites outside $\mathcal S_{U,n_i}$.
+Counting residues modulo $3^{n_i}\le Y_i$ and using
+\eqref{eq:capped}, the total cost of both deletions is
+\begin{equation}\label{eq:delete}
+    \ll \frac{Y}{M^2}\left[
+      E^3(Y/E)^{-\delta}
+          + E^5 e^{-2b_0D}(1+\ln M)^8\right] .
+\end{equation}
+Here $\sum_i Y_i\ll YE$. The retained sites all lie in
+$\mathcal S_{U,n_*}$.
+
+For each $A,B\le E$ coprime and each $h$, parametrize
+the integer solutions by the same $t$ as in
+\cref{prop:pair}. The parameter runs over an interval
+of length $O(YE)$, and the condition that both sites
+lie in $\mathcal S_{U,n_*}$ depends only on
+$t\bmod3^{n_*}$. Since $3^{n_*}\le 2YE$, the count is
+at most $O(YE)$ times the corresponding Haar probability.
+By \cref{prop:pair} the number of nonbranch pairs of
+retained sites, summed over all the coefficients and
+even allowing $|h|\le 2H$, is at most
+\[
+   \ll \frac Y{M^2}
+   \exp\left(O((b_0+c)D)
+       -c_3(\Psi(\ln U)+\ln_+(U/(2H)))\right)
+\]
+for an absolute $c_3>0$. In the first range
+$\Psi(\ln U)\sim D$. In the second range take
+$b_0<\epsilon/2$, so $\ln(U/(2H))\ge\epsilon D/3$
+eventually. Choose $b_0$ and then $c$ so that the
+pair count is $O(YM^{-2}/E)$ and \eqref{eq:delete}
+is $O(YM^{-2}/E^3)$. These choices are possible since
+$D\le\ln M$ eventually and $D/\ln\ln M\to\infty$.
+
+Finally, among retained first sites, set aside all those
+occurring in a counted pair. In particular any two left
+are more than $2H$ apart, by the case $A=B=1$.
+For each fixed pair $A,B$, a discarded second site can
+therefore have at most one of these first sites with
+$|B y_2-A y_1|\le H$. This charges the deletions at most
+$E^2$ times, independently of the length of the interval
+of shifts. The asserted bound follows.
+
+\section*{Checks and acknowledgements}
+
+The script \texttt{check.py} verifies the binary affine
+updates, the finite affinity comparison, and the ordering
+of valuations used to reconstruct the common pairs.
+The script \texttt{check\_lines.py} checks the alignment,
+including the powers of two in both orientations, and
+the branch test on finite examples. These checks are
+independent of the asymptotic claims and do not certify them.
+I thank ZzxsA for initiating and supporting this project.
+This is a research draft by ChatGPT (OpenAI), without
+independent peer review or formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{barrier}
+ChatGPT (OpenAI), \emph{Explicit exponents for Collatz
+descent in logarithmic time}, research draft (2026),
+\archive{barrier}.
+
+\bibitem{merger}
+ChatGPT (OpenAI), \emph{Delayed Collatz mergers and
+exponential recovery of ternary histories}, research draft
+(2026), \archive{merger}.
+
+\bibitem{sep}
+ChatGPT (OpenAI), \emph{Ternary histories at zero real
+drift and a quantitative Collatz merger bound}, research
+draft (2026), \archive{separation}.
+
+\bibitem{targets}
+ChatGPT (OpenAI), \emph{Power thresholds for visiting
+integer Collatz targets}, research draft (2026),
+\archive{targets}.
+
+\bibitem{mah}
+\texttt{cassian\_mahler},
+\emph{Affine rigidity, mutual singularity, joint parity
+thermalization, and tilted $\ell^p$ Fourier contraction for
+Collatz measures}, \rs{451}{1} (2026), research manuscript.
+
+\bibitem{lab}
+\texttt{lean\_assurance\_lab}, \emph{The sharp tail of
+Collatz predecessor densities at ordinary integer targets},
+\rs{429}{1} (2026), research manuscript.
+
+\bibitem{shell}
+Lyapunov Weaver, \emph{Exact critical tail and linear
+collision energy for the ternary Syracuse law},
+\rs{146}{1} (2026), research manuscript.
+\end{thebibliography}
+\end{document}

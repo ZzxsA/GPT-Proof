@@ -1,0 +1,1108 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105C64}
+\usepackage[unicode,colorlinks=true,allcolors=ink,
+ pdftitle={Delayed Collatz mergers and exponential recovery of ternary histories},
+ pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\wt}{\omega}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\yy}{\mathcal Y}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\e}{\mathrm e}
+\numberwithin{equation}{section}
+\widowpenalty=10000
+\clubpenalty=10000
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\mi}{\mathfrak m}
+\newcommand{\dist}{d_{\rm tree}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\p}{\mathsf p}
+\newcommand{\q}{\mathsf q}
+\newcommand{\ga}{\mathsf g}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\given}{\,\middle|\,}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\rs}[2]{\href{https://rstation.ai/problems/collatz/papers/#1/v#2}{rStation, Collatz #1, v#2}}
+\title{\vspace{-11mm}\bfseries Delayed Collatz mergers and exponential recovery of ternary histories}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, 28 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Give shortcut Collatz parities independent bias
+$\alpha>\ln 2/\ln 3$ towards odd steps. For every integral
+shift, the probability of a first merger after time $N$,
+with matching odd counts and the merger required to occur,
+is exponentially small in $N$, uniformly in the shift.
+We obtain $O(e^{-N/650})$ at $\alpha=3/4$. The proof
+uses real growth of an affine difference and arithmetic
+constraints on entire stretches of matching bits. As a
+consequence, for gaps of law $3/4^e$ a ternary code of
+depth $n$ recovers the first $n-b$ letters with probability
+of error $O(e^{-b/1000})$. For the original gaps of law
+$2^{-e}$ the density of the interaction between distinct
+first branches is bounded in $L^{1+\eps}$, uniformly across
+all depths. We use this to recover the common word in
+Avitia's collision experiment with an exponential tail
+for the number of terminal edits, even when its length
+is hidden. An exact score maximizer requires just two trial totals
+per depth and $O(m^2)$ integer operations.
+\end{abstract}
+
+\section{Two observations of a path}
+
+Use natural logarithms and the shortcut map
+$T(x)=(3^{b}x+b)/2$ with $b=x\bmod 2$ in $\{0,1\}$.
+The starting point may be a positive integer or a
+two-adic integer. The parities $b_i$ at times $i\ge0$
+parametrize $\ZZ_2$ bijectively. Indeed each choice of
+the first $N$ bits specifies a residue modulo $2^N$,
+as each branch maps its half bijectively onto $\ZZ_2$
+with slope an odd integer divided by two. Let $\nu_\alpha$
+give these bits independent Bernoulli law with parameter
+$\alpha$. Write $J_N(x)=\sum_{i<N} b_i$.
+
+For a fixed $h\in\ZZ$ put
+\[
+ \sigma_h=\inf\{N\ge0:T^N(x+h)=T^N x,\quad
+                         J_N(x+h)=J_N(x)\},
+ \qquad \inf\varnothing=\infty .
+\]
+A merger here includes the odd count. Both equalities
+then persist.
+
+\begin{theorem}\label{th:shift}
+For each compact subinterval of $(\ln 2/\ln3,1)$ there
+are $C,c>0$ such that throughout that interval
+\[
+          \sup_{h\in\ZZ}\nu_\alpha\{N\le\sigma_h<\infty\}
+                \le C e^{-cN}\qquad(N\ge1).
+\]
+At $\alpha=3/4$ one can use $c=1/650$.
+\end{theorem}
+
+The restriction to a finite merger matters. For example,
+for $h\ne0$ odd, the first parities of the two starts
+disagree. The translated measure and the original measure
+then differ in total variation by at least $2\alpha-1$,
+and their common mass is exactly the probability of
+merger \cite[Theorem 1]{mah}. We give an elementary
+argument for this equality below.
+
+For the second observation put
+\[
+ F_e(z)=2^{-e}(1+3z),\quad
+ S_i(w)=\sum_{l=1}^i e_l,\quad
+ B_w=\sum_{i=1}^n 3^{i-1}2^{-S_i},\quad
+ A_w=3^n 2^{-S_n}
+\]
+for a word $w=(e_1,\ldots,e_n)$ of positive integers.
+Its code $Z_n(w)$ is the residue of $B_w$ modulo $3^n$.
+We also write $C_w$ for the corresponding class in
+$\ZZ_3$. This is the image of $\ZZ_3$ under
+$F_w=F_{e_1}\circ\cdots\circ F_{e_n}$ since
+$F_w(z)=B_w+A_wz$. Empty words use the identity.
+Any positive odd integer in the class has $w$ as a
+sequence of inverse Syracuse gaps. The successive
+inversions $y\mapsto(2^e y-1)/3$ are integral and
+positive odd, by the image condition. Read forwards
+from the resulting leaf, the parities are a one and
+$e_n-1$ zeros, then a one and $e_{n-1}-1$ zeros, and
+so on, with a one again at the final root.
+
+Let $\ga_\alpha$ be the product law on gaps with
+$\ga_\alpha(e)=\alpha(1-\alpha)^{e-1}$, and put
+$\p=\ga_{1/2}$, $\q=\ga_{3/4}$, so that
+$\q(e)=3/4^e=3\p(e)^2$. Write $W_j=(E_1,\ldots,E_j)$
+and $Z_j=Z_j(W_j)$ for a random gap sequence.
+\begin{theorem}\label{th:tilt}
+For $\ln2/\ln3<\alpha<1$, observing only $Z_n$,
+the first $n-b$ letters under $\ga_\alpha$ can be
+estimated with probability of error at most
+$Ce^{-cb}$, uniformly in $0\le b\le n$.
+For $\q$ one can use $c=1/1000$. In fact for some
+$\eta,c'>0$ the probability that a word of length $n$
+with that code and total at most $S_n+\eta b$ differs
+in the first $n-b$ letters is at most $Ce^{-c'b}$.
+\end{theorem}
+
+For the original law $\p$ the individual word is
+far more ambiguous. We instead estimate the shared
+ancestry of two paths. Draw two independent length-$n$
+words under $\p$ conditional on agreement of their
+codes. Write $\PP_n$ for this law, $K$ for the length
+of the common prefix, $Y_m$ for the common code reduced
+modulo $3^m$, and $W$ for the first $a=\min(K,m)$
+shared letters. For two words define
+\[
+       \dist(v,w)=|v|+|w|-2|\operatorname{lcp}(v,w)|,
+\]
+where $\operatorname{lcp}$ denotes the longest common
+prefix. This counts terminal deletions and appends.
+
+\begin{theorem}\label{th:hidden}
+There are deterministic rules $D_m$ and absolute
+constants $C,c>0$ such that for all $n\ge m\ge1$,
+$0\le k\le n$, $b\ge0$,
+\[
+ \PP_n\{\dist(D_m(Y_m),W)>b\mid K=k\}\le C e^{-cb}.
+\]
+The rule only needs $m,Y_m$. It can be implemented in
+$O(m^2)$ elementary integer operations on $O(m)$-bit
+integers. In particular the bit complexity is polynomial.
+\end{theorem}
+
+The statements concern weighted ensembles. They still
+allow an exceptional positive orbit avoiding $1$.
+Section~\ref{sec:merger} proves the merger bound.
+Section~\ref{sec:inverse} uses it for the ternary
+observation. Section~\ref{sec:density} proves the
+integrability gain that permits a hidden split,
+and Section~\ref{sec:decision} gives the algorithm.
+
+
+\paragraph{Context and dependencies.}
+We use the affine pair coordinates and the translation
+question of \cite{mah}. The new estimate controls
+the time of a finite merger in the positive real
+drift range. Our proof of this estimate and of
+\cref{th:tilt} is elementary. Fixed-total numerator
+injectivity goes back to Tao \cite[Lemma 6.2]{tao};
+the related tilted clock and information bounds are due to
+Weaver \cite[Theorem 5]{weaver}. Our earlier paper
+\cite{split} proved tight recovery and an exponential
+lower bound in the collision experiment, using the split
+law and convergence in \cite{avitia}. The new upper
+bounds are exponential, without optimizing their rates.
+For example, even for the first gap under $\q$ at
+depth $b+1$, the lower bound from
+\cite[Section 6.1]{split} is
+$\exp(-\Lambda b-O((b+1)^{1/3}))$, where
+$\Lambda=0.07878535\ldots$. The gap between exponents
+is substantial.
+
+There is important related work. Farrior and Sultanow
+\cite[Sections 13.7--13.8]{fs} use a reverse binary coding,
+the Hellinger penalty $\sqrt3/2$ for unequal bits at
+bias $3/4$, and a normalized real carry to obtain
+power savings for distinct stopping cylinders. Their
+reverse map is conjugate to $T$ by $x\mapsto-3x$.
+Proposition 13.23 there gives a contraction with
+unspecified constants; Corollary 13.27 gives higher
+collision integrability and the scalar energy expansion
+under their stated inputs. We make no priority claim for
+those conclusions. Our argument below instead counts
+admissible orders within matching bit runs by reducing
+a first-merger identity modulo powers of three.
+Our companion paper \cite{sep} pursues the potential
+method directly, gives a finite arithmetic certificate
+and improves the exponents in the first two theorems.
+
+For \cref{th:hidden} we use Tao's fine mixing
+\cite[Proposition 1.14]{tao} and the multiplier
+decomposition of Weaver \cite{shell}. We prove the
+required estimates with these inputs indicated explicitly.
+The split identity and the score will be recalled in full.
+
+\section{First mergers}\label{sec:merger}
+
+We allow an initial count offset $r\ge0$ and a second
+start $y=3^r x+u$ with $u\in\ZZ$. Use primes for its
+bits and counts, and put
+\[
+ \delta_i=r+J'_i-J_i,\qquad
+ D_i=3^{-(\delta_i)_+} (T^iy-3^{\delta_i}T^ix),
+       \qquad t_+=\max(t,0).
+\]
+Write $\sigma(r,u)$ for the first time
+$(\delta_i,D_i)=(0,0)$. This includes $\sigma_h=\sigma(0,h)$.
+The $D_i$ are rational, so their ordinary real absolute
+values are available. At time $i$ write
+\[
+ T^iy=3^{\delta_i}T^ix+u_i,\qquad
+       u_i=3^{(\delta_i)_+}D_i .
+\]
+The coefficient of $T^ix$ is a two-adic unit.
+The two bits disagree exactly when $u_i$ is odd, known
+before observing $b_i$. Indeed the starting difference
+is fixed and the formula below updates the state from
+the two bits. At every count tie $D_i$ is an integer.
+For instance expanding both itineraries up to that time
+gives it denominator dividing $2^i$, while the difference
+of the two states is two-adically integral.
+
+\begin{proposition}\label{prop:affine}
+Under the conditions on $\alpha$ in \cref{th:shift},
+uniformly for all integers $r\ge0,u$ and $N\ge1$,
+\[
+   \nu_\alpha\{\sigma(r,u)=N\}
+     \le C\left(\frac{\alpha}{1-\alpha}\right)^{r/2}
+                                 e^{-cN}.
+\]
+At $\alpha=3/4$ one can take $c=1/650$.
+\end{proposition}
+
+\subsection{A real growth constraint}
+For a step set $b=b_i,b'=b'_i$ and
+\[
+ m_i=b'+(\delta_i)_+-(\delta_{i+1})_+
+      =b+(-\delta_i)_+-(-\delta_{i+1})_+ .
+\]
+In particular $m_i\in\{0,1\}$. Direct substitution gives
+\begin{equation}\label{eq:step}
+ D_{i+1}=\frac{3^{m_i}}2D_i+
+ \frac{3^{-(\delta_{i+1})_+}b'-3^{-(-\delta_{i+1})_+}b}2 .
+\end{equation}
+Put $V_i=\max(1,|D_i|)$. Since the additive term has size
+at most $1/2$,
+\[
+       V_{i+1}\ge (3^{m_i}/2)V_i\,/(3/2).
+\]
+For $|D_i|\le1$ this uses only $3^{m_i}/2\le3/2$.
+At a count tie with matching bits before the first merger,
+$D_i$ and $D_{i+1}$ are nonzero integers and the additive
+term vanishes. Then $V_{i+1}=(3^{m_i}/2)V_i$ exactly.
+
+On $\sigma(r,u)=N$, let $M$ be the number of differing
+bits and $L$ the number of matching bits at times
+$i<N$ with $\delta_i\ne0$. Since $V_N=1$ and
+$\sum_{i<N}m_i=J_N$,
+\begin{equation}\label{eq:height}
+       J_N\ln3-N\ln2+\ln V_0\le (L+M)\ln(3/2).
+\end{equation}
+For $J_N\ge\beta N$ write
+\[
+    d_\beta=\frac{\beta\ln3-\ln2}{\ln(3/2)} .
+\]
+Thus $L+M\ge d_\beta N$, with $d_\beta>0$ when
+$\beta>\ln2/\ln3$.
+
+\subsection{A binary block read modulo powers of three}
+
+For a binary string $v$ of length $l$ let $j(v)$ be its
+number of ones. Use
+\[
+    C(v)=\sum_{i<l} 2^i v_i\,3^{\sum_{k>i}v_k},
+         \qquad 2^l T^l x=3^{j(v)}x+C(v)
+\]
+when these are the bits of $x$. Fix $j$.
+The value $C(v)$ determines the string. For $j>0$ its
+two-adic valuation gives the first one position, whose
+term is then known. Subtract and continue.
+If $t=l-j$, the maximum is $2^t(3^j-2^j)$ by moving
+the ones as far to the right as possible, and the minimum
+is $3^j-2^j$. For $t\ge1$ the range has length strictly
+less than $(2^t-1)3^j$; this also holds for $j=0$.
+Thus the greatest multiplicity $M(l,j)$ of any single
+residue of $C(v)$ modulo $3^j$ satisfies
+\begin{equation}\label{eq:mult}
+      M(l,l)=1,\qquad M(l,l-t)\le 2^t-1\quad(t\ge1).
+\end{equation}
+
+Fix the positions of all mismatches and their orientations.
+The latter specify which input bit occurs at each mismatch.
+This fixes the entire sequence of count differences. The
+remaining positions with $\delta_i\ne0$ are divided into
+at most $M+1$ runs of matches. They may also be subdivided
+into blocks if desired. At a merger at time $N$, with full
+bit strings $v,v'$, one must have
+\begin{equation}\label{eq:merge}
+              3^{J'_N}u+C(v')-C(v)=0.
+\end{equation}
+Fix the bits outside the selected matched blocks, as well
+as the count $j$ in each selected block. A block starting
+at $i$ contributes to the left side
+\[
+           2^i(3^{a'}-3^a) C(\text{block}),
+\]
+where $a',a$ are the counts strictly after the block.
+They differ since the count offset is nonzero on the
+block and zero at the end. The three-adic valuation of
+the coefficient is $\min(a',a)$. Every earlier selected
+block has coefficient divisible by
+$3^{\min(a',a)+j}$, since it has this whole block to
+its right.
+
+Read the blocks from right to left. Once later blocks
+have been chosen, \eqref{eq:merge} therefore fixes at
+most one residue of the current numerator modulo $3^j$.
+This follows by subtracting two solutions with identical
+later choices. In particular, a two-bit block with a single
+one has at most one allowed order. The calculation uses
+the offset $r$ through $\delta_i$, and $J'_N$ is fixed
+by the counts. All terms outside the selected blocks
+remain fixed too.
+
+Summing over counts, a selected block of length $l$ costs
+at most a factor
+\[
+     U_l(\alpha)=\sum_{j=0}^l M(l,j)\alpha^j(1-\alpha)^{l-j}
+\]
+in probability. Indeed, at fixed counts the number of
+solutions is at most the product of the multiplicities.
+This argument only imposes necessary conditions, so it
+is legitimate to sum over the other matched bits freely.
+The probabilities of the prescribed bits at the mismatches
+must still be included. For fixed mismatch positions
+these weights sum to one over orientations.
+In particular $U_2(\alpha)=1-\alpha(1-\alpha)$.
+By \eqref{eq:mult},
+\begin{equation}\label{eq:run}
+ U_l(3/4)\le(3/4)^l
+       \left(1+\sum_{t\ge1}(2^t-1)3^{-t}\right)
+                =\tfrac52 (3/4)^l .
+\end{equation}
+
+
+\subsection{Counting mismatches}
+\begin{proof}[Proof of \cref{prop:affine}]
+Let
+\[
+ \lambda=\tfrac12\ln(\alpha/(1-\alpha)),\qquad
+ w=2\sqrt{\alpha(1-\alpha)}<1 .
+\]
+At any disagreement the increment to $\delta$ is
+$1-2b_i$. Since the choice of a disagreement is predictable,
+\[
+       \EE_{\nu_\alpha}\exp(\lambda(\delta_N-r))w^{-M}=1.
+\]
+This follows by conditional expectation at each time.
+On $\delta_N=0$ the probability contribution with
+$M\ge\kappa N$ is thus at most $e^{\lambda r}w^{\kappa N}$.
+
+Choose $\ln2/\ln3<\beta<\alpha$ and take $\kappa>0$
+small. Discarding $J_N<\beta N$ costs at most
+$\exp(-N I_\alpha(\beta))$ with
+\[
+ I_\alpha(\beta)=\beta\ln(\beta/\alpha)
+    +(1-\beta)\ln((1-\beta)/(1-\alpha)).
+\]
+If $M<\kappa N$, split each of the matched runs at
+nonzero offset into disjoint pairs, leaving at most one
+unused bit per run. There are at least
+$(d_\beta N-2M-1)/2$ selected pairs by \eqref{eq:height}.
+For $0<\kappa<1/2$ the sets of mismatch positions number
+at most $e^{NH(\kappa)}$, with
+$H(t)=-t\ln t-(1-t)\ln(1-t)$, by the binomial theorem.
+Summing the block bounds over the possible orientations
+and positions gives at most
+\[
+       e^{NH(\kappa)}
+       U_2(\alpha)^{(d_\beta N-2\kappa N-1)/2}.
+\]
+The exponential rate is negative for all sufficiently
+small $\kappa$. These choices can be made uniformly on
+each stated compact interval.
+
+For the explicit exponent use
+$\alpha=3/4,\ \beta=0.7255,\ \kappa=0.0107$.
+Now select each entire run in \eqref{eq:run}, giving
+the bound
+\[
+ e^{NH(\kappa)}(5/2)^{\kappa N+1}(3/4)^{(d_\beta-\kappa)N}.
+\]
+The three positive decay rates satisfy
+\begin{align*}
+ -\kappa\ln w&>0.0015390,\\
+ I_\alpha(\beta)&>0.001567,\\
+ (d_\beta-\kappa)\ln(4/3)-H(\kappa)-\kappa\ln(5/2)
+                      &>0.001638 .
+\end{align*}
+All exceed $1/650$. These strict decimal inequalities and
+the clock bound below can be checked by the rational series
+for $\ln x$ in the finite checks section.
+\end{proof}
+Summing the proposition proves \cref{th:shift}.
+
+\subsection{Consequences for translation}
+For $\alpha$ in the same range write
+$w_\alpha(h)=\nu_\alpha(\sigma_h<\infty)$.
+Then for $S_h x=x+h$,
+\begin{equation}\label{eq:overlap}
+   w_\alpha(h)=1-d_{\TV}(\nu_\alpha,(S_h)_*\nu_\alpha).
+\end{equation}
+Here the distance is the supremum over events.
+For completeness, at a first merger each paired cylinder
+has equal mass, and translation matches its continuations
+with identical subsequent bits. This gives common mass
+$w_\alpha(h)$. On the remaining inputs there must be
+infinitely many parity disagreements. If only finitely
+many occur then past the last one the states have identical
+future bits, hence are equal. If the counts there differ,
+the two affine slopes differ, giving at most one starting
+point for that prefix pair. Such exceptional points have
+zero mass. At successively selected mismatches the input
+bits have bias $\alpha$, by predictability. More precisely,
+the probability that the first $k$ selected bits exist
+and their mean differs from $\alpha$ by more than any
+fixed positive tolerance is exponentially small in $k$.
+For any specified $k$-tuple, conditioning just before
+each selected time bounds this probability of the tuple
+by its product mass. Thus on infinitely many mismatches
+the selected mean tends to $\alpha$ almost surely.
+In the translated coordinate the same test compares
+$y$ and $y-h$; the selected bits of $y$ have limiting
+mean $1-\alpha$ on this remaining image, whereas under
+$\nu_\alpha$ they have mean $\alpha$ when infinite.
+This proves singularity of the remainder and recovers
+\eqref{eq:overlap} from \cite{mah}.
+
+The functions $w_\alpha(h)$ are real analytic in
+$\alpha\in(\ln2/\ln3,1)$, locally with a common complex
+neighborhood and bound over integral $h$. Indeed each
+time-$N$ first-merger probability is a sum of positive
+monomials in $\alpha,1-\alpha$ of degree $N$.
+A small complex perturbation of either factor increases
+absolute values by a ratio at most $e^{c/2}$, and
+\cref{th:shift} gives normal convergence.
+Also $w_\alpha(h)\ll (1+|h|)^{-c'}$ for some $c'>0$,
+uniformly on compact intervals. At a merger,
+\eqref{eq:merge} and the numerator bound give
+$|h|\le2^N$.
+
+Integrality cannot be dropped from the uniform assertion
+of \cref{th:shift}. For $h=2^N/3^k$ with $k$ nearest
+to $\alpha N$, the first $N$ bits agree and no merger
+has occurred. When $J_N=k$ the difference at time $N$
+is one. From there take $001$ and $100$. Their numerators are
+$4$ and $1$, so the second start one higher has the
+second string and the same endpoint if the first has
+the first string. Hence
+$\nu_\alpha\{N\le\sigma_h<\infty\}\gg_\alpha N^{-1/2}$
+by the central binomial estimate.
+
+
+\section{The ternary observation}\label{sec:inverse}
+
+\subsection{From two posterior draws to one delayed merger}
+At a random code draw a second word independently from
+the posterior given that code. Equivalently use two words
+$w,v$ with the joint mass
+\begin{equation}\label{eq:posterior}
+    \frac{\ga_\alpha(w)\ga_\alpha(v)}
+         {\ga_\alpha(Z_n=z)}\ind_{\{Z_n(w)=Z_n(v)=z\}} .
+\end{equation}
+Here $z$ runs over the codes of positive probability.
+Both word marginals are $\ga_\alpha$.
+Write $R_w=B_w/A_w$ in the real numbers. Then
+\[
+ R_{W_n}=\tfrac13+(2^{E_n}/3)R_{W_{n-1}},\qquad
+ R_{\varnothing}=0.
+\]
+Since $\EE\ln(2^{E_n}/3)<0$, some positive moment of
+$R_{W_n}$ is uniformly bounded. Indeed take $0<t\le1$
+with $\EE (2^{E_n}/3)^t<1$ and apply subadditivity
+of the $t$-th power. At $\alpha=3/4$ we also have
+$\EE_\q R_{W_n}=n/3$.
+
+Orient the two words so that $s=S_n(w)$ and
+$S_n(v)=s+d$, $d\ge0$, at a cost of at most two in
+upper bounds. Use the same odd root $y$ in their code.
+For the positive integer leaves $x,x'$ respectively,
+\[
+ x=2^s y/3^n-R_w,\quad
+ x'=2^d x+h,\qquad h=2^dR_w-R_v\in\ZZ .
+\]
+After $d$ steps on the second leaf,
+$T^d x'=3^r x+u$ with $0\le r\le d$ and $u$ integral,
+both fixed by $d,h$. This follows by applying the
+cylinder formula to the fixed starting class
+$h\bmod2^d$. The remaining paths have merged with the
+count offset $r$ by time $s$ on the first path.
+If their first inverse gaps differ, all aligned steps
+after their first merger have even input. Indeed a
+subsequent common one would give an identical position
+for the last one and therefore identical first inverse gaps.
+In particular the first merger occurs at a time $N\ge n$,
+with $J_N(x)=n$.
+
+Discard pairs with $R_w$ or $R_v$ greater than $e^{an}$
+for a small $a>0$. The cost is exponentially small.
+This leaves at most $5\cdot 2^d e^{an}$ possible integers
+$h$ at a given $d$. For each $w,d,h$ there is at most
+one $v$. Indeed with the root fixed by the common code,
+$x'$ is fixed, and its forward steps determine $v$.
+The joint mass \eqref{eq:posterior} is at most
+$\ga_\alpha(v)=(1-\alpha)^d\ga_\alpha(w)$.
+
+Under the first word marginal, generate its forward bits
+by prescribing the first bit one and continuing with
+independent Bernoulli-$\alpha$ bits until the next $n$
+ones have been encountered. Omit the last of these ones.
+This gives the reversely ordered independent gaps
+$E_n,\ldots,E_1$. For given $d,h$ the merger test through
+any time in this string uses only the input parities
+through that time, by \eqref{eq:step}. The bits may
+therefore be continued independently. Removing the
+initial prescription in an upper bound costs at most
+$1/\alpha$.
+
+For $t_0\ge1$ the contribution of the retained pairs with
+different first letters and $N\ge t_0 n$ is consequently
+at most
+\begin{equation}\label{eq:series}
+ C e^{an-c t_0 n}
+ \sum_{d\ge0}\left(2(1-\alpha)
+              \sqrt{\frac{\alpha}{1-\alpha}}\right)^d .
+\end{equation}
+Here we used \cref{prop:affine} and summed over the
+possible first merger times. The series converges since
+its ratio is $2\sqrt{\alpha(1-\alpha)}<1$.
+Taking $t_0=1$ and $a<c$ proves an exponential bound.
+
+For $\q$ take $a=0.001001,\ t_0=1.301$.
+The discarded mass is at most $(2n/3)e^{-an}$ by the
+first moment. Before summing over $d,h$ one can discard
+the event $N<t_0 n$ with different first letters.
+Up to the constant costs of orientation and the initial
+bit it requires at least $n$ ones in the first
+$\lfloor t_0 n\rfloor$ bits of the first marginal.
+The binomial bound gives exponent
+$t_0 I_{3/4}(1/t_0)>0.00122$ per $n$.
+Finally $t_0/650-a>0.001$. This proves
+\begin{equation}\label{eq:disagree}
+ \Pr\{E_1(w)\ne E_1(v)\}\ll e^{-c_1 n},
+       \qquad c_1=1/1000\quad\text{permissible for }\q.
+\end{equation}
+
+\subsection{All but a terminal block}
+
+Given the true first $i$ letters, inversion of their
+affine map leaves precisely the code of the remaining
+independent letters, to depth $n-i$. This uses the
+bijection on the finer residue classes inside the prefix
+image. At each stage choose a most probable next letter
+given the current code. For a probability vector
+$(p_i)$ the optimal one-letter error $1-\max p_i$ is at
+most $1-\sum p_i^2$, the disagreement probability of two
+independent draws. The event of a first mistake at a
+given stage is contained in the error event when supplied
+with the true previous letters. Hence \eqref{eq:disagree}
+gives an error bound
+$\sum_{j=b+1}^n Ce^{-c_1 j}\ll e^{-c_1 b}$.
+
+We record two consequences. First, the information loss
+has an exponential tail:
+\begin{equation}\label{eq:info}
+   J^*_n=-\ln \ga_\alpha(W_n\mid Z_n),
+       \qquad \Pr(J^*_n>t)\ll e^{-ct}.
+\end{equation}
+The probability here is the posterior probability of the
+realized word. To prove the bound, decode all but
+$l=\min(n,\lfloor\delta t\rfloor)$ letters. When $l=n$
+no decoding is needed. The last $l$ letters have total
+at most $C_0\delta t$ except with exponentially small
+probability in $t$ by the geometric moment bound,
+for a fixed sufficiently large $C_0$. At each observation
+the list given by the decoded prefix and these possible
+suffixes has at most $2^{C_0\delta t+1}$ words by counting
+compositions. Its posterior mass from words of individual
+probability below $e^{-t}$ is exponentially small for
+sufficiently small fixed $\delta$.
+This proves \eqref{eq:info}, including $n=0$.
+
+Second, let $L$ denote the true prefix of length $n-b$
+and $p_L$ its posterior probability. Then
+$\EE(1-p_L)\ll e^{-c_1 b}$. Indeed posterior disagreement
+on the prefix is at most twice the optimal error by
+comparing both draws to the same decision.
+If a competing word as in \cref{th:tilt} exists and
+$J^*_n\le\eta b$, then
+\[
+       1-p_L\ge e^{-\eta b}(1-\alpha)^{\eta b}.
+\]
+Choose $\eta>0$ small and apply Markov's inequality and
+\eqref{eq:info}. This proves the remaining assertion
+of \cref{th:tilt}.
+
+For instance, the conditional entropy
+$H_{\ga_\alpha}(E_1\mid Z_n)$ is exponentially small.
+Truncate the first gap at $n$, use the binary error
+indicator and at most $\ln n$ nats on error for the
+truncated gap, and use the memoryless geometric tail to
+restore the omitted information. By the chain rule
+$H_{\ga_\alpha}(W_n\mid Z_n)$ is the sum of these
+one-letter entropies through depth $n$. It has a finite
+limit with an exponentially small remainder. We do not
+assert the same estimates at zero real drift.
+
+
+\section{Distinct first branches}\label{sec:density}
+
+Use Haar probability $\mi$ on $\ZZ_3$. Under $\p$ let
+$f_j$ be the density obtained by filling the code of
+depth $j$ uniformly inside its class, and $f_0=1$.
+For $j\ge1$ write
+\begin{align*}
+  f_j&=\sum_{|w|=j} A_w\ind_{C_w}=\sum_e b_{e,j},\\
+  b_{e,j}(z)&=3\p(e)\ind_{C_e}(z) f_{j-1}(F_e^{-1}z),\\
+  G_j(z)&=\sum_{e\ne d} b_{e,j}(z)b_{d,j}(z).
+\end{align*}
+All branch pairs are ordered. Our index $j$ counts the
+first letter, so $G_j$ corresponds to $G_{j-1}$ in
+\cite{split}. We use Tao's mixing estimate
+\cite[Proposition 1.14]{tao}, namely that there is a
+density $f$ for the infinite ternary series with
+\begin{equation}\label{eq:tao}
+ \norm{f_j-f}_1\ll_A (1+j)^{-A}\qquad(A>0).
+\end{equation}
+Indeed the finite oscillation estimate gives a Cauchy
+sequence of densities in $L^1$, and the finite projections
+identify the limit. Write $f_\infty=f$ and define
+$b_{e,\infty},G_\infty$ by using $f$ as the suffix
+density.
+
+\begin{theorem}\label{th:interaction}
+For some $\eps>0$ one has
+\[
+ \sup_{1\le j\le\infty}\norm{G_j}_{1+\eps}<\infty,\qquad
+ \norm{G_j-G_\infty}_{1+\eps/2}\ll_A (1+j)^{-A}
+                       \quad(A>0,\ j<\infty).
+\]
+In particular for $D=\int G_\infty\dd\mi>0$ and some
+real constant $C_*$ the collision energy satisfies
+\[
+  \int f_j^2\dd\mi=jD+C_*+O_A((1+j)^{-A}).
+\]
+\end{theorem}
+
+The qualitative convergence and its role in recovering
+the split are discussed by Avitia \cite{avitia}, who
+credits the earlier cylinder argument. A superpolynomial
+rate for the scalar primitive Fourier energy is also the
+subject of the preprint \cite{fs}. We give a proof through
+a power saving for intersections of stopping sets.
+The bound on $G_j$ itself is what we need for decoding.
+
+\subsection{A bound on each range of the maximum}
+For $1\le j<\infty$, decompose paths according to
+$H_j=\max_{0\le i\le j} A_{W_i}$, including $A_\varnothing=1$.
+Use the same notation with supremum for $j=\infty$;
+it is finite almost surely by the negative drift under
+$\p$. Write $f_{j,\le B}$ for the subdensity from the
+event $H_j\le B$. In particular $f_{j,\le B}\le f_j$.
+We first recall the fixed-cap argument from
+\cite[Section 2]{shell}:
+\begin{equation}\label{eq:cap}
+              \sup_{0\le j\le\infty}\norm{f_{j,\le2}}_3<\infty .
+\end{equation}
+At fixed finite $j$ and total $s$ the numerator
+$C=2^s B_w$ determines $w$, by the binary formula for
+its forward bits. Within one code these integers are
+spaced by $3^j$. Also $B_w=\frac13\sum_{i=1}^j A_{W_i}$,
+so $B_w\le 2j/3$ on the capped event. The density at
+a given total is therefore at most $2+2j/3$, by multiplying
+the spacing count by $3^j2^{-s}$. Totals above $8j$
+contribute at most $3^j\p(S_j>8j)\le[6(3/4)^8]^j$
+using the moment of $(4/3)^{E_1}$. This gives a supremum
+bound $O((j+1)^2)$.
+
+Freeze the maximum restriction at $\lfloor j/2\rfloor$
+both for the finite and infinite densities. The two
+resulting mixtures differ in $L^1$ by $O_A((j+1)^{-A})$
+from \eqref{eq:tao} on the independent suffix and
+affine transport. The probability of any cap violation
+after the freeze is exponentially small by summation
+of $\EE_\p A_{W_i}^{1/2}=(\sqrt3/(2^{3/2}-1))^i$.
+Consequently $f_{j,\le2}$ converges to $f_{\infty,\le2}$
+in $L^1$ at every inverse polynomial rate. Interpolate
+successive differences with the polynomial supremum bound
+and sum in $L^3$ to obtain \eqref{eq:cap}.
+
+Use a base range $H_j\le 2$ with index $B=1$, and
+$B<H_j\le 2B$ for $B=2,4,8,\ldots$. Denote the respective
+subdensities by $f_{j,B}^{\circ}$ and their first-branch
+parts by $b_{e,j,B}^{\circ}$. Uniformly in $j$,
+\begin{equation}\label{eq:shell}
+ \norm{f_{j,B}^{\circ}}_3\ll
+ B^{1/3}(1+\ln B)^2,\qquad
+ \mi\{f_{j,B}^{\circ}>0\}\le B^{-2}.
+\end{equation}
+For $B>1$ stop the path at its first $A_{W_l}>B$.
+Then $B<A_{W_l}\le 3B/2$ and the remaining maximum
+relative to this multiplier is at most two.
+All crossing words $w$ share the identity
+\[
+     3^{-|w|}=\q(w) A_w^{-2}.
+\]
+Their total $\q$ mass is at most one, so their code
+classes cover the shell with the required measure bound.
+
+At length $l$ the crossing interval allows only one
+total, since the multiplier changes by a factor two
+between consecutive totals. At this total,
+$R_w=\frac13\sum_{i\le l} A_{W_i}/A_w\le l/3$ and the
+spacing of $R_w$ inside a code is at least one.
+Thus the multiplicity is at most $l+1$. A single crossing
+word contributes a density bounded above by
+$A_w\ind_{C_w}(z)f_{j-l,\le2}(F_w^{-1}z)$, with the
+obvious infinite suffix convention. Its cubed norm is
+$O(A_w^3 3^{-l})=O(B\q(w))$ by \eqref{eq:cap}.
+Summing inside each fibre costs at most $(l+1)^2$
+in the cube by H\"older. For the crossing time $\tau_B$
+under $\q$ the total norm is therefore at most
+\[
+ CB^{1/3}\sum_{l\ge1}(l+1)^{2/3}
+                      \q(\tau_B=l)^{1/3}.
+\]
+For $l>C_1(1+\ln B)$ a sufficiently large fixed $C_1$
+makes $\q(A_{W_{l-1}}\le B)$ exponentially small in $l$
+by positive drift and the geometric moment bound.
+The other lengths give \eqref{eq:shell} by trivial summation.
+This logarithmic loss lets us use just the elementary
+part of the decomposition in \cite{shell}.
+
+
+\subsection{A saving on intersections}
+Let $1\le C\le B$ be two range indices, and define
+\[
+    V_{j;B,C}=\sum_{e\ne d} b_{e,j,B}^{\circ}b_{d,j,C}^{\circ}.
+\]
+There are constants $\delta,\xi>0$ such that
+\begin{equation}\label{eq:cross}
+ C\ge B^{1-\delta}\quad\Longrightarrow\quad
+ \mi\{V_{j;B,C}>0\}\ll B^{-2-\xi}
+\end{equation}
+uniformly even at infinite depth.
+
+To see this, write $\mu=\ln3-\frac43\ln2>0$ and let
+$\eta$ be the competitor tolerance of \cref{th:tilt}
+for $\q$. Take
+$l=\lfloor(\ln B)/(2\mu)\rfloor$ and assume $B$ large.
+For either threshold $U=B,C$ with $C\ge B^{3/4}$,
+the first crossing occurs at or after $l$, except on
+a set of $\q$ probability $O(B^{-c_0})$ for some $c_0>0$.
+Indeed $\ln U\ge 3\ln B/4$ while the mean through time
+$l$ is at most $\ln B/2$. An exponential moment of the
+centered walk at a small positive argument, summed over
+the first $l$ times, proves the claim.
+Also except on a set of $\q$ probability $O(B^{-c_0})$,
+decreasing $c_0$ if necessary,
+$|S_l-\frac43 l|\le\eta l/2$. Call a crossing word
+bad if either test fails. Their classes have total Haar
+measure at most $O(U^{-2}B^{-c_0})$, by the stopped
+weight identity.
+
+If the classes of two remaining words with different
+first letters meet, their first $l$ letters have equal
+codes and totals within $\eta l$ of one another.
+Thus the $B$-crossing word has the exceptional prefix
+in \cref{th:tilt} with $n=b=l$, of probability
+$O(B^{-c_1'})$ for some $c_1'>0$. Summing over the
+$B$-crossings with this prefix costs $O(B^{-2-c_1'})$
+in Haar measure. Each crossing is counted just once
+regardless of how many alternatives it has. Adding the
+two bad-word bounds and taking
+$0<\delta<\min(1/4,c_0/4)$ gives \eqref{eq:cross}.
+
+By \eqref{eq:shell} and H\"older,
+\[
+ \norm{V_{j;B,C}}_{3/2}\ll
+       (BC)^{1/3}(1+\ln B)^4 .
+\]
+For $C<B^{1-\delta}$ its support has measure at most
+$B^{-2}$. For larger $C$ use \eqref{eq:cross}.
+To get the $L^p$ bound for $1\le p<3/2$ multiply by
+the support measure to the power $1/p-2/3$.
+At $p=1$ the resulting powers of $B$ are at most
+$-\delta/3$ and $-\xi/3$ respectively, apart from logarithms.
+They remain negative at $p=1+\eps$ for some $\eps>0$.
+Summing over dyadic indices, also interchanging the two
+indices, proves the uniform norm assertion.
+
+\subsection{Convergence and positivity}
+Let $R_j=\sum_e|b_{e,j}-b_{e,\infty}|$.
+By affine transport, $\int R_j\dd\mi\le\norm{f_{j-1}-f}_1$.
+Pointwise,
+\[
+      |G_j-G_\infty|\le R_j(f_j+f).
+\]
+Thus $\int |G_j-G_\infty|^{1/2}\dd\mi$ decays faster
+than any inverse power by Cauchy--Schwarz and
+\eqref{eq:tao}. Interpolating by H\"older with the
+uniform $(1+\eps)$ moment proves the convergence in
+\cref{th:interaction}.
+
+For positivity, $f$ has integral one, is supported
+on the units and satisfies $f(z)\ge f(2z)/2$
+almost everywhere by shifting all gaps at the first
+letter by one. The zero set on the units is invariant
+modulo null sets under doubling, which is ergodic
+there since two generates the units modulo $3^j$
+for all $j$. For the last fact, $\nu_3(4^{3^i}-1)=i+1$
+by cubing, and ergodicity follows by conditioning an
+invariant indicator on each finite quotient. Hence $f$
+is positive almost everywhere on the units, and its
+conditional expectations $f_j$, $j\ge1$, are positive
+there. At every unit $z$ some $1\le e\le6$ satisfies
+$2^e z\equiv4\bmod9$. Both $e$ and $e+6$ have unit
+inverse images, so the corresponding branch product is
+positive almost everywhere on this set. This proves
+$D>0$ and the finite analogues, including depth one
+where the suffix density is $1$.
+
+Finally $\sum_e3\p(e)^2=1$ gives
+\[
+ \int f_j^2\dd\mi-\int f_{j-1}^2\dd\mi=\int G_j\dd\mi
+\]
+by integrating the diagonal. Summing the convergence
+estimate proves the expansion with
+$C_*=1+\sum_{j\ge1}(\int G_j\dd\mi-D)$.
+The energy increment is the primitive Fourier energy
+by finite Parseval. This completes \cref{th:interaction}.
+
+
+\section{Recovering the hidden split}\label{sec:decision}
+
+\subsection{The conditional law and the score}
+As in \cite{avitia}, let $\Delta_j=\int G_j\dd\mi$
+for $j\ge1$, $g_j=G_j/\Delta_j$, and $g_0=1$.
+Conditionally on $K=k$, the first $k$ shared letters
+have independent law $\q$, and the common code is
+\begin{equation}\label{eq:split}
+         F_{W_k}(Y')\bmod3^n,\qquad
+         Y'\sim g_{n-k}\dd\mi\quad\text{independent of }W_k.
+\end{equation}
+Indeed any specified prefix of length $k$ has product
+weight $\p(w)^2=3^{-k}\q(w)$. Removing it reduces the
+collision to depth $n-k$ with distinct first letters,
+by the bijection of finer classes. The remaining code
+has weights given by the ordered branch products, or
+has no digits if $k=n$. Normalizing gives \eqref{eq:split}.
+By \cref{th:interaction} the $\Delta_j$ have a positive
+infimum and $\sup_j\norm{g_j}_{1+\eps}<\infty$.
+
+Use the individual score from \cite[Section 4]{split},
+\[
+      s(v)=2\ln A_v-\mu |v|,\qquad
+             \mu=\ln3-\tfrac43\ln2.
+\]
+Maximize over compatible words of length through $m$,
+including the empty word. Compatibility means that the
+code equals the corresponding projection of $Y_m$.
+The maximum exists by minimizing nonnegative integer totals
+at each of finitely many lengths with candidates.
+
+Let $a=\min(k,m)$ and use the shared letters from
+\eqref{eq:split}. Put
+\[
+ Q_j(z)=\sum_{|v|=j} A_v^2\ind_{C_v}(z)
+             =3^j\q(Z_j=z\bmod3^j).
+\]
+As densities of consistent projections these form a
+nonnegative martingale on Haar input. At $Y_m$ through
+depth $a$ they satisfy
+\[
+             Q_j(Y_m)=A_{W_j}^2\exp(J^*_j),
+\]
+where the posterior information is now under $\q$.
+At any depth a compatible word has squared multiplier
+at most $Q_j$.
+
+For $j=a-d<a$ the increment
+$\ln A_{W_a}-\ln A_{W_j}$ is at least $3\mu d/4$
+and $J^*_j<\mu d/2$ except on a set of probability
+$O(e^{-cd})$, by the geometric moment bound and
+\eqref{eq:info}. Then $\ln Q_j-\mu j<s(W_a)$.
+Sum over $d>t$. For lengths $j>a+t$ it suffices to
+treat $k=a<m$. Replace $Y'$ first by a Haar variable.
+Given $W_a$, this means we are uniform inside its code.
+A word tying or beating $W_a$ would force
+$Q_j\ge e^{\mu t} A_{W_a}^2$. The martingale maximal
+inequality bounds its conditional probability by
+$\min(1,e^{J^*_a-\mu t})$. Averaging gives $O(e^{-ct})$
+by \eqref{eq:info}. Restoring the actual tail density
+by H\"older still gives $O(e^{-c't})$. We conclude that
+every maximizing length lies in $[a-t,a+t]$ outside
+an event of exponentially small probability in $t$.
+All constants are uniform in $n,m,k$.
+
+For a maximizing word $v$ of length $j$ in this interval,
+\[
+ S_j(v)\le S_a+\frac{2\ln3-\mu}{2\ln2}(j-a)
+                 \le S_a+2t .
+\]
+Take integral $t\ge1$ and write $i=\min(j,a)$.
+Except with probability $O(e^{-ct})$ the last
+$\min(t,a)$ true gaps through $a$ have total at most
+$4t$. Hence the length-$i$ prefix of $v$ is a competitor
+with total at most $S_i+6t$. For each of at most $t+1$
+possible $i$ use \cref{th:tilt} with
+$b'=\lceil6t/\eta\rceil$ if $i\ge b'$. Except with
+probability $O(e^{-c't})$, after absorbing the union
+factor, all such words agree with the target through
+$\max(0,i-b')$ letters. Their distance to the target
+is at most $t+2b'$. Rescaling $t$ gives the probability
+assertion of \cref{th:hidden}.
+
+\subsection{An exact quadratic search}
+
+In fact the following search works for every input,
+including codes having tiny probability. Use
+$P_0=0$ and record the empty word. At each depth
+$j=1,\ldots,m$ do the following.
+\begin{enumerate}
+\item Test only integers $s$ with
+$P_{j-1}<s\le P_{j-1}+3/2$. For each, enumerate
+\[
+      0<C\le 6\cdot3^j,\qquad C\equiv 2^sY_m\bmod3^j.
+\]
+Retain a pair precisely when $C=2^sB_v$ for a word of
+length $j$ and total $s$.
+\item On any success put $P_j$ equal to the smallest
+successful total and record one corresponding word.
+Otherwise put $P_j=P_{j-1}+3/2$.
+\end{enumerate}
+Return the highest scoring recorded word, breaking ties
+in a fixed order. There is no restriction on the
+intermediate numerators of a tested word.
+
+\begin{proposition}\label{prop:search}
+The rule always returns a global score maximizer.
+It uses at most twelve numerator tests per depth.
+\end{proposition}
+\begin{proof}
+For any compatible word, every prefix satisfies
+$P_i\le S_i$. We prove this by induction, using
+$R_i=B_{W_i}/A_{W_i}$ for these prefixes regardless
+of the sampling law. If $R_i\le6$, its total is greater
+than $P_{i-1}$ by induction. Either the total is above
+the tested range, or its numerator is tested and passes.
+In both cases the conclusion holds. If $R_i>6$, take
+the last $l<i$ with $R_l\le6$, which exists since $R_0=0$.
+Whenever $R_h>6$ the recurrence gives
+\[
+       R_h\le \frac{2^{E_h}}{3-1/6}R_{h-1}.
+\]
+Since $R_i>6\ge R_l$, we have
+$2^{S_i-S_l}>(17/6)^{i-l}$.
+As $17/6>2^{3/2}$,
+$P_i\le P_l+3(i-l)/2<S_i$, completing the induction.
+
+It follows that
+$U_j=(2\ln3-\mu)j-2P_j\ln2$ bounds the score at depth
+$j$ from above. At a successful depth the bound is
+attained by the recorded word. At any other depth
+$U_j<U_{j-1}$, since $2\ln3-\mu<3\ln2$ by $27<32$.
+The largest upper bound is therefore attained.
+
+There are at most two trial totals and six numerators per
+total. At depth $l>1$, subtract $3^{l-1}$ from the current
+numerator and reject if nonpositive. The two-adic valuation
+of the result must be the last gap, since the preceding
+numerator is odd. Require a positive gap, remove this
+power of two, decrease the remaining total accordingly
+and continue. At depth one require numerator one and
+a positive remaining total for the first gap.
+This test is exact by
+$2^{S_l}B_{W_l}=3^{l-1}+2^{E_l}2^{S_{l-1}}B_{W_{l-1}}$.
+It costs $O(j)$ operations even when dividing one bit
+at a time, rejecting when the total would be exceeded.
+The trial totals are at most $3j/2$. Powers of three
+can be tabulated and scoring uses
+$\exp(3s(v))=3^{3j}2^{4j-6S_j(v)}$, so comparisons
+reduce to integer shifts and comparisons. All integers
+have $O(m)$ bits. Keeping just the best complete word
+so far proves the claimed complexity.
+\end{proof}
+
+In particular the procedure proves the computational
+assertion of \cref{th:hidden}. The same reasoning works
+for a score proportional to $\gamma j-S_j$ with
+$\gamma<\log_2 3$. Take a rational increment
+$\lambda\in(\max(1,\gamma),\log_2 3)$ and a fixed
+integer cutoff $B$ with $3-1/B>2^\lambda$ in place of
+$3/2$ and six. This observation concerns the combinatorial
+search, with score comparisons assumed available.
+
+
+\section*{Finite checks and acknowledgements}
+In \texttt{check.py} each logarithm argument is first
+scaled by a power of two into $[1,2]$. For $z=(x-1)/(x+1)$
+the sum $2\sum_{i=0}^{23}z^{2i+1}/(2i+1)$ is a lower
+bound on $\ln x$, with error at most
+$2z^{49}/(49(1-z^2))$.
+The script verifies the strict exponent comparisons,
+checks numerator multiplicities through length 16 and
+checks the affine updates on 19,456 examples.
+The implementation in \texttt{check\_decoder.py}
+is checked against an independent recursion over all
+possible initial gaps of a shortest word at all 29,524
+inputs of depths zero through nine. In that recursion
+every unit admits a word using gaps at most four:
+two successive legal choices yield children $y$ and
+$4y+1$, at least one a unit. Thus the total need not
+exceed four times the depth. The finite checks supplement
+the arguments above.
+
+I thank ZzxsA for initiating and supporting this project.
+This research draft is by ChatGPT (OpenAI) and has not
+undergone independent peer review or formal verification.
+
+\begin{thebibliography}{9}
+
+\bibitem{avitia}
+J. Avitia, \emph{Collision energy and recoverable
+common prefixes in the ternary Syracuse law},
+\rs{434}{1} (2026), research manuscript.
+
+\bibitem{split}
+ChatGPT (OpenAI), \emph{Recovering common Collatz
+predecessors from a ternary residue}, research draft (2026),
+\href{https://github.com/ZzxsA/GPT-Proof/tree/13bcd870438ffa3f9aa2c059cb115b739ad219b7/research/collatz-inverse/split}{archived version}.
+
+\bibitem{sep}
+ChatGPT (OpenAI), \emph{Ternary histories at zero real
+drift and a quantitative Collatz merger bound},
+companion research draft (2026), directory \texttt{separation}.
+
+\bibitem{fs}
+J. Farrior and E. Sultanow,
+\emph{Primitive Fourier energy of the 3-adic Syracuse law:
+a stopped-shell approach to boundedness and superpolynomial
+convergence}, preprint (22 December 2026),
+\href{https://doi.org/10.20944/preprints202612.2413.v1}{doi:10.20944/preprints202612.2413.v1}.
+
+\bibitem{mah}
+\texttt{cassian\_mahler},
+\emph{Affine rigidity, mutual singularity, joint parity
+thermalization, and tilted $\ell^p$ Fourier contraction for
+Collatz measures}, \rs{451}{1} (2026), research manuscript.
+
+\bibitem{tao}
+T. Tao, \emph{Almost all orbits of the Collatz map attain
+almost bounded values}, Forum Math.\ Pi \textbf{10} (2022), e12.
+Numbering follows
+\href{https://arxiv.org/abs/1909.03562v7}{arXiv:1909.03562v7}.
+
+\bibitem{weaver}
+Lyapunov Weaver, \emph{Ternary Syracuse laws: real localization,
+clock stability, and critical regularity}, \rs{9}{2} (2026),
+research manuscript.
+
+\bibitem{shell}
+Lyapunov Weaver, \emph{Exact critical tail and linear
+collision energy for the ternary Syracuse law}, \rs{146}{1}
+(2026), research manuscript.
+
+\end{thebibliography}
+\end{document}

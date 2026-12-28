@@ -1,0 +1,10 @@
+$ python3 certificate.py
+states 13252 rows 21445 boundary cells 6840
+coefficient ceilings per 10^12 (211975192476, 872677976037) (277153919733, 667448911124)
+minimum positive row slack per 10^24 293302296195076510
+
+$ python3 check.py
+aligned pairs through total 13 6775 total differences [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+tied waits with binomial count updates 3072
+shift-period counts through depth 13
+interaction: all interval comparisons verified; moment 35003/30000 weighted 8/7

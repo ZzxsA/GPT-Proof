@@ -1,0 +1,1225 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105C64}
+\usepackage[unicode,colorlinks=true,allcolors=ink,
+ pdftitle={Ternary histories at zero real drift and a quantitative Collatz merger bound},
+ pdfauthor={ChatGPT (OpenAI)}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\wt}{\omega}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\yy}{\mathcal Y}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\e}{\mathrm e}
+\numberwithin{equation}{section}
+\widowpenalty=10000
+\clubpenalty=10000
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\mi}{\mathfrak m}
+\newcommand{\dist}{d_{\rm tree}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\p}{\mathsf p}
+\newcommand{\q}{\mathsf q}
+\newcommand{\ga}{\mathsf g}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\given}{\,\middle|\,}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\rs}[2]{\href{https://rstation.ai/problems/collatz/papers/#1/v#2}{rStation, Collatz #1, v#2}}
+\newcommand{\od}{\operatorname{ord}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\vnu}{\nu_2}
+\newcommand{\Crt}{\eta}
+\title{\vspace{-10mm}\bfseries Ternary histories at zero real drift and a quantitative Collatz merger bound}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, 28 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For independent geometric gaps of parameter $\alpha$,
+the ternary Syracuse series encodes inverse paths of
+the shortcut Collatz map. At $\alpha=\ln2/\ln3$ the
+associated real multiplier has zero logarithmic drift.
+We prove that observing $n$ trits determines the first
+gap with error $O(\exp(-c(\ln n)^2/\ln\ln n))$. The
+proof uses the random number of ones in a long matching
+run, followed by a test of divisibility by a power of
+two. This part is independent of computation. In the
+positive drift range we give a second argument using
+a finite certificate for a weighted pair operator.
+For $\alpha=3/4$ it gives the additional factor
+$\exp(-0.05497947\ldots\, n)$, with the exact exponent
+given by a relative entropy. The same certificate
+bounds the time and odd count of finite mergers for
+biased two-adic starts. It also gives an explicit $8/7$
+moment bound for a weighted collision of densities.
+No optimality of these exponents
+is asserted.
+\end{abstract}
+
+\section{The observation and the bounds}
+
+Use natural logarithms, $x_+=\max(x,0)$, and
+\[
+ \eta=\frac{\ln2}{\ln3}=0.63092975\ldots,\qquad
+ \Psi(x)=\frac{\ln^2(x+16)}{\ln\ln(x+16)}\quad(x\ge0).
+\]
+For $0<\alpha<1$ let $\ga_\alpha$ be the product
+distribution with $\ga_\alpha(e)=\alpha(1-\alpha)^{e-1}$
+for $e=1,2,\ldots$. For a word $w=(e_1,\ldots,e_n)$
+write
+\[
+  S_i=\sum_{k=1}^i e_k,\quad A_i=3^i 2^{-S_i},\quad
+  B_i=\sum_{k=1}^i 3^{k-1}2^{-S_k},\quad
+              Z_i=B_i\bmod3^i .
+\]
+Use the subscript $w$ also for final values. The empty
+prefix has $A_0=1$, $B_0=S_0=0$.
+The first $n$ trits of the infinite series are precisely
+$Z_n$ since the denominators are units modulo three.
+The real logarithmic multiplier has mean increment
+$\ln3-\alpha^{-1}\ln2$, zero at $\eta$.
+
+\begin{theorem}\label{th:zero}
+At $\alpha=\eta$, the first $n-b$ letters can be
+recovered from $Z_n$ with error $O(e^{-c\Psi(b)})$
+for some absolute $c>0$ and $0\le b\le n$.
+The conditional entropy of the entire word given $Z_n$
+has a finite limit as $n\to\infty$, with remainder
+$O(e^{-c'\Psi(n)})$.
+\end{theorem}
+
+For the second result use
+\begin{align}
+  t&=\log_2\frac{1-\eta}{1-\alpha},&
+  I_\alpha(v)&=v\ln(v/\alpha)+(1-v)\ln((1-v)/(1-\alpha)),
+   &\lambda_\alpha&=I_\alpha(\eta)/\eta .\label{eq:def}
+\end{align}
+We use $\log_2$ only for base two.
+The number $\lambda_\alpha$ is also the relative
+entropy of $\ga_\eta$ with respect to $\ga_\alpha$
+for a single gap.
+
+\begin{theorem}\label{th:tilt}
+When $0<t<4/5$, the two bounds in \cref{th:zero}
+hold with the additional factors $e^{-\lambda_\alpha b}$
+and $e^{-\lambda_\alpha n}$ respectively, allowing
+constants to depend on $\alpha$.
+In particular for $\alpha=3/4$ the exponent is
+\[
+ \lambda_{3/4}
+ =u\ln4-\ln3-u\ln u+(u-1)\ln(u-1)
+ =0.05497947\ldots,\qquad u=\log_2 3 .
+\]
+\end{theorem}
+
+For comparison, \cite[Section 6.1]{split} gives a
+lower bound $\exp(-0.07878535\ldots\, b-O((b+1)^{1/3}))$
+for the first letter at $n=b+1$, $\alpha=3/4$.
+Our companion paper \cite{merger} gives an elementary
+upper bound with exponent $1/1000$ and an unspecified
+positive exponent for each $\alpha>\eta$. The present
+paper treats the zero drift boundary and improves the
+explicit exponent. The proof of \cref{th:tilt} works
+through a bound on a pair of forward paths, stated in
+Section~\ref{sec:operator}. Its arithmetic certificate
+can be checked with the standard Python library.
+
+The drift boundary is distinct from the entropy threshold.
+One gap has entropy $\ln3$ at $\alpha=0.60908976\ldots$
+\cite{critical}. For the entropy dimension results and
+the associated transition see \cite{leen,critical}.
+We do not settle the recovery rate between those two
+parameters. The numerator spacing and coding estimates
+of \cite{weaver} at $\alpha=3/4$ and the collision
+experiment of \cite{avitia} motivate the question here.
+The recovery bounds use none of their estimates
+as an input. Section~\ref{sec:regular} applies the same
+certificate to the fair gap law and proves finiteness
+of the $8/7$ moment in the weighted interaction of
+Farrior and Sultanow \cite{fs}.
+These conclusions describe ensembles of inverse words;
+pointwise convergence of positive Collatz orbits remains
+open.
+
+\subsection{A formulation for arbitrary couplings}
+
+We bound the mass of any nonnegative measure on pairs
+of length-$n$ words such that
+\begin{enumerate}
+ \item each marginal is bounded above by $\ga_\alpha$,
+ \item the codes agree and the first letters differ.
+\end{enumerate}
+Let $\mathcal E_n(\alpha)$ be the supremum of their masses. Restricting the
+pairs to prefixes of any same positive length preserves
+both conditions. For two independent posterior draws
+given the observed code, restriction to disagreement on
+the first letter gives one such measure. In particular
+$\mathcal E_n(\alpha)$ bounds the first-letter error since for
+any probability vector $(p_i)$,
+$1-\max p_i\le1-\sum p_i^2$.
+
+The word in the first theorem is recovered by choosing
+the most likely next letter with the earlier choices
+treated as given. For a true prefix of length $i$ the
+remaining code to depth $n-i$ is obtained by subtracting
+$B_i$ and dividing by $A_i$, reducing to that depth.
+Thus a union over the first mistake gives error at most
+$\sum_{j=b+1}^n \mathcal E_j(\alpha)$. Also the chain rule gives
+\[
+    H_{\ga_\alpha}(W_n\mid Z_n)=\sum_{j=1}^n
+                      H_{\ga_\alpha}(E_1\mid Z_j),
+\]
+where $W_n$ is the random word and $E_1$ its first gap.
+If $p$ is the error of an optimal first-letter estimate
+at depth $j$, the conditional entropy is at most
+$O(p\ln(e/p))$. To see this, reveal the error indicator
+and then the true gap on error. The conditional mean
+of the latter is at most $1/(\alpha p)$, so its entropy
+is at most $\ln(e/(\alpha p))$ by comparison with a
+geometric distribution of that mean. The case $p=0$
+follows separately. Since $\Psi(x)/\ln x\to\infty$,
+any fixed polynomial losses and the sums of these
+tails are absorbed by reducing the positive constant
+multiplying $\Psi$. It suffices to prove
+\begin{equation}\label{eq:goal}
+ \mathcal E_n(\alpha)\ll_\alpha
+             \exp\{-\lambda_\alpha n-c_\alpha\Psi(n)\},
+                      \qquad 0\le t<4/5 .
+\end{equation}
+
+
+\section{From inverse gaps to binary pairs}\label{sec:pair}
+
+Write $T(x)=(3^b x+b)/2$, $b=x\bmod2$ in $\{0,1\}$.
+Each branch maps its parity class bijectively onto
+$\ZZ_2$. The successive parity bits $b_i$ of a starting
+point specify its residues bijectively at all depths.
+We denote by $\nu_\alpha$ the law on starts under which
+these bits are independent with probability $\alpha$
+of one. Write $J_i=\sum_{k<i}b_k$ with time starting
+at zero. For a binary string $a$ of length $l$ with
+$j(a)$ ones use
+\[
+  C(a)=\sum_{i<l} 2^i a_i 3^{\sum_{k>i}a_k}.
+\]
+A path with this parity string satisfies
+$2^l T^l(x)=3^{j(a)}x+C(a)$.
+
+For a second start $y=3^r x+u_0$, $r\ge0$ and $u_0$
+integral, use primes for its bits and counts. Define
+\[
+ \delta_i=r+J'_i-J_i,\qquad T^i y=3^{\delta_i}T^i x+u_i.
+\]
+These coordinates are used also in
+\cite{mah,merger}. The starting parameters and previous
+bits determine $u_i,\delta_i$. Indeed
+\begin{equation}\label{eq:update}
+  \delta_{i+1}=\delta_i+b'_i-b_i,\qquad
+  2u_{i+1}=3^{b'_i}u_i+b'_i-3^{\delta_{i+1}}b_i .
+\end{equation}
+The bits disagree exactly when $u_i$ is odd in $\ZZ_2$,
+which is known before reading $b_i$. The rational
+$u_i$ lies in $3^{\min(\delta_i,0)}\ZZ$. This follows
+by induction in \eqref{eq:update}, since
+$\min(\delta_i,0)+b'_i\ge\min(\delta_{i+1},0)$
+and the division by two preserves two-adic integrality.
+We call $\delta_i=0$ a count tie. At such times $u_i$
+is an ordinary integer. The first merger time
+$\sigma=\sigma(r,u_0)$ is the first $i$ with
+$\delta_i=u_i=0$, or infinity if there is none.
+
+\subsection{Alignment}
+Suppose two words $w,v$ of length $m\ge1$ have the
+same code and different first letters. Orient them so that
+$S_w=l$ and $S_v=l+d$ with $d\ge0$. Choose a positive
+odd root in their common class. It has the corresponding
+positive odd leaves $x,x'$ obtained by successive
+inversions $z\mapsto(2^e z-1)/3$. Indeed the full
+composition in the other direction is $z\mapsto B_w+A_w z$,
+and the code condition guarantees ternary integrality at
+every stage. Hence
+\begin{equation}\label{eq:align}
+ x'=2^d x+h,\qquad
+ h=2^d\frac{B_w-B_v}{A_w}\in\ZZ,\qquad
+ y=T^d x'=3^r x+u_0 .
+\end{equation}
+Here $r$ is the count on the first $d$ bits of $x'$
+and $u_0$ is integral. Both are fixed by $d,h$ because
+these bits depend just on $h\bmod2^d$.
+Given $w,d,h$ there is at most one possible $v$,
+using the same fixed representative for each code.
+In fact $x'$ is then fixed and its forward gaps are unique.
+
+The two paths starting at $x,y$ merge by time $l$ with
+offset $r$. The input path from $x$ has $m$ ones, one
+at the start of each of the reversely ordered gaps
+of $w$. All common bits after the merger through time
+$l-1$ must be zero, since a later one would give the
+same last one position, contrary to the different first
+inverse gaps. Thus
+\begin{equation}\label{eq:odd}
+                   m\le \sigma\le l,\qquad J_\sigma=m .
+\end{equation}
+For a random input word of any specified depth $m$ the
+forward string is obtained from a single Bernoulli stream
+with first bit fixed to one. Stop just before the next
+one after the first $m$ ones. The independent gap list
+is read in reverse. For fixed $r,u_0$, the condition
+\eqref{eq:odd} can be tested on this initial segment,
+since every step of \eqref{eq:update} uses only the
+input bits so far. In upper bounds we may remove
+the prescribed initial bit at a cost $1/\alpha$.
+In particular, when summing over $m$ the events
+$\{\sigma<\infty,\ J_\sigma=m\}$ are disjoint on
+the same stream.
+
+\section{Matching runs at a count tie}\label{sec:waits}
+
+Here work under $\nu_\eta$ for fixed $r,u_0$.
+When $\delta_i=0$ and $u_i$ is a nonzero integer, the
+number $a$ of matches until the next mismatch is known
+at time $i$. It is $\vnu(u_i)$, the exponent of two in
+$u_i$. During these matches the update multiplies $u$
+by $3^b/2$ at each bit. Thus
+\begin{equation}\label{eq:out}
+         u_{i+a}=3^X w,\qquad w=u_i/2^a\ \text{odd},
+         \qquad X\sim\Bin(a,\eta).
+\end{equation}
+Here $w$ is fixed given the past, and $X$ is independent
+of the subsequent input bits. When $a=0$ a mismatch
+occurs immediately. Before a first merger, any such
+positive wait has to run its full length.
+
+At nonzero offset the following different bound applies.
+For any $\delta_i\ne0$ and any $l\ge0$, conditionally
+on the past, the probability of $l$ consecutive matches
+is at most
+\begin{equation}\label{eq:nontie}
+      \eta^{(l-2-\log_2|\delta_i|)_+}.
+\end{equation}
+Indeed, for the common string $a$,
+\[
+       2^l u_{i+l}=3^{j(a)}u_i+(1-3^{\delta_i})C(a).
+\]
+The residue $-3^{-j(a)}C(a)\bmod2^l$ is precisely
+$T^ix\bmod2^l$. Thus the congruence fixes at least
+$l-\vnu(1-3^{\delta_i})$ input bits if this is positive.
+For nonzero integral $d$ we have
+$\vnu(1-3^d)\le2+\log_2|d|$: the valuation is one for
+odd $d$, and $2+\vnu(d)$ for even $d$, by repeated
+squaring. This proves \eqref{eq:nontie} since
+$\eta>1/2$.
+
+\begin{lemma}\label{lem:trial}
+Fix a large integer $m$ and put
+\[
+ L=\lceil\log_2(10m)\rceil+3,\quad
+ P=\lceil(\ln m)^3\rceil,\quad
+ b_*=\left\lfloor\frac{\ln m}{200\ln\ln m}\right\rfloor .
+\]
+Start at a count tie with nonzero offset $u_i$ and
+known wait $m^{1/4}\le a=\vnu(u_i)\le 2m$.
+At the end of the wait look for a count tie with
+$u$ divisible by $2^L$, allowing zero.
+Require this within $P$ more steps and at most $b_*$
+mismatches after the wait. Conditionally on the past
+before the wait, the chance of success is at most
+$m^{-1/16}$.
+\end{lemma}
+\begin{proof}
+Condition also on the $P$ input bits after the wait.
+They are independent of $X$ in \eqref{eq:out}.
+Fix the number $l\le P$ of additional steps and
+the set of at most $b_*$ mismatch positions. Both
+additional strings $v,v'$ are fixed. If the tie
+condition is met they have equal counts $j$, and
+\[
+        2^l u_{i+a+l}=3^{j+X}w+C(v')-C(v).
+\]
+Reduction modulo $2^L$ fixes at most one possible
+$X\in[0,a]$ since $w$ is odd and the order of three
+is $2^{L-2}>2m$, by the valuation formula above.
+The greatest binomial atom is $O(a^{-1/2})$ by Stirling.
+There are at most $(P+1)^{b_*+2}\le m^{1/32}$
+choices for all sufficiently large $m$. Thus a union
+bound gives $O(m^{-1/8+1/32})\le m^{-1/16}$.
+\end{proof}
+
+The conditioning on future bits is only used to
+prove the single trial bound. In an actual sequence of
+trials we test success at each eligible state, stopping
+immediately upon success or budget exhaustion. No
+future bits are revealed in advance.
+
+
+\section{Zero drift}\label{sec:zero}
+
+\subsection{One scale with controlled real multipliers}
+
+Let $\gamma>0$ be a small constant, to be fixed below,
+and set
+\[
+             U=\gamma\sqrt{m\ln m/\ln\ln m}.
+\]
+Call a word controlled at depth $m$ if
+$|\ln A_i|\le U$ for all $i\le m$.
+
+\begin{lemma}\label{lem:controlled}
+For a suitable fixed $\gamma>0$, the portion of any
+admissible pair measure at parameter $\eta$ and depth $m$
+with both words controlled is at most $O(e^{-cU})$.
+\end{lemma}
+
+\begin{proof}
+We work for sufficiently large $m$ after fixing the
+constants. Use \eqref{eq:align}, allowing the two possible
+orientations. Then $m\le l\le 2m$,
+$d\le 2U/\ln2$, and $|h|\le e^{C U}$ since
+$B_i=\frac13\sum_{j\le i}A_j$. Consequently there are at
+most $e^{C_0 U}$ choices of $d,h$ and $T=\sigma$ together.
+All numerical constants denoted by $C_i$ below can be
+taken independent of small $\gamma$, with the starting
+threshold for $m$ allowed to depend on it. The first
+word marginal and the Bernoulli representation suffice to
+bound the probability for each choice.
+
+At every count tie before $T$, $u_i$ is a nonzero integer
+of size at most $e^{C_1 U}$. Here is a direct verification
+using the remaining paths to the common root.
+Both remaining strings have length $l-i$ and the same
+number $j$ of ones. Each normalized offset $C(a)/3^j$
+in the two strings is bounded by $m e^{2U}$.
+Indeed for a string a one at position $k$ with $p$
+preceding ones contributes $2^k/3^{p+1}$ to this
+normalized offset. In the full word the final suffix
+at any time has ratio $3^{\#\text{ones}}/2^{\#\text{bits}}$
+equal to $A_h$ at a gap boundary, and between the
+neighboring boundary ratios up to a factor of $3/2$
+inside a gap. More explicitly, after the one at the
+start of a gap the ratio drops by $2/3$, and it then
+doubles at each zero until the next boundary.
+The ratio for the suffix beginning at a one, divided by
+that of the full remaining string, is $2^k/3^p$.
+This gives the claimed bound on summing. The difference
+of the two normalized offsets is $u_i$ up to sign.
+In particular each wait at a tie has length at most
+$C_2 U$ for a fixed $C_2$.
+
+Let $M$ count mismatches before $T$. Their times are
+predictable, and at each the change in count difference
+is $1-2b_i$. For
+$\theta=\frac12\ln(\eta/(1-\eta))$ and
+$w=2\sqrt{\eta(1-\eta)}<1$ we thus have
+$\EE[\exp(\theta(\delta_T-r))w^{-M}]=1$
+at the specified deterministic $T$, by conditioning one
+step at a time. On $\delta_T=0$ the probability with
+$M>M_0=\lceil C_3 U\rceil$ is at most
+$e^{\theta r} w^{M_0}$. Take $C_3$ so large that this is
+at most $e^{-(C_0+2)U}$ since $r\le d$.
+
+With $M\le M_0$ we may also exclude the case where
+matches at nonzero count difference use more than
+$C_4 M_0\ln m$ steps, at cost $O(e^{-M_0\ln m})$ for
+large fixed $C_4$. Indeed fix the mismatch positions and
+orientations. There are at most $(4m+1)^{M_0+1}$ choices
+and they specify all count differences.
+Apply \eqref{eq:nontie} successively to the prescribed
+nonzero-offset runs, requiring the preceding bits and
+offsets to be consistent at each stage. There are at
+most $M_0+1$ runs, with $|\delta_i|\le r+M_0\le 4m$,
+so the loss in the exponent of $\eta$ is only
+$O(M_0\ln m)$. This proves the exclusion after a union
+bound.
+
+There remain at least $m/2$ matched steps at ties since
+$T\ge m$. There are at most $M_0+1$ such waits and those
+of length less than $m^{1/4}$ use $o(m)$ steps. Since
+each has length at most $C_2 U$, at least
+\[
+                    B=\lfloor m/(4C_2 U)\rfloor
+\]
+waits are long enough for \cref{lem:trial}.
+For each such wait look from its end to the first tie
+with offset divisible by $2^L$. This is no later than
+the next long wait or the merger itself, since
+$m^{1/4}>L$ for large $m$. The intervening intervals are
+therefore disjoint. They contain at most $M_0$ mismatches
+altogether and have total length $O(M_0\ln m)$, as any
+intermediate tied wait is shorter than $L$.
+
+At most $O(M_0\ln m/P)=o(B)$ trials miss the time
+budget, and at most $M_0/b_*$ miss the mismatch budget.
+The latter divided by $B$ is $O(\gamma^2)$, so fix
+$\gamma$ small enough to make it less than $1/4$.
+It follows that at least $B/2$ trials must succeed.
+
+To bound this event, scan the path in order, starting
+trials at entries to a count tie with eligible wait.
+Include time zero and allow a successful stopping state
+to start the next trial. Stop on merger or at $T$ and
+declare unfinished trials unsuccessful. A trial cannot
+skip a later long wait, since that wait would already
+meet its success test. At time budget exhaustion test
+the current state before stopping. If a mismatch takes
+the count above the budget, the resulting state can
+be scanned anew. Thus on the paths in question the
+number of trials is at most $M_0+1$, with the stated
+success count. For any specified list of trial indices
+the probability that all listed trials occur and succeed
+is bounded by the product of the conditional bounds
+in \cref{lem:trial}, by induction at their starting times.
+On the unrestricted Bernoulli stream we need only
+consider the first $M_0+1$ trials. The probability is at most
+\[
+              2^{M_0+1}m^{-B/32}.
+\]
+This is $O(e^{-(C_0+2)U})$ since
+$B\ln m/U\to\infty$. Adding the discarded cases, summing
+over the $e^{C_0 U}$ choices and using the initial-bit
+bound proves the lemma.
+\end{proof}
+
+\subsection{Finding a common scale}
+Set $k=\lfloor\log_2 n\rfloor$ and consider
+$2^j$ for $\lceil k/2\rceil\le j\le k$.
+Under $\ga_\eta$ we claim that the probability of failing
+control at one third or more of these scales is
+$O(e^{-c\Psi(n)})$.
+
+Write $X_i=\ln A_i$, a walk with independent centered
+increments having an exponential moment near zero.
+Partition the indices from 1 to $2^k$ into consecutive
+blocks ending at the selected scales, starting the
+first block at 1. Let $M_j$ be the largest absolute
+displacement in the block ending at $2^j$ from its
+initial level just before the block, divided by
+$2^{j/2}$. These variables are independent. The triangle
+inequality and the geometric series give
+\[
+  \sum_j 2^{-j/2}\max_{i\le2^j}|X_i|
+            \le (1-2^{-1/2})^{-1}\sum_j M_j .
+\]
+For $1\le v\le c_0 2^{j/2}$ one has
+$\EE e^{vM_j}\le C e^{C v^2}$. In fact the two exponential
+submartingales with parameters $\pm 2v\,2^{-j/2}$
+and their maximal inequalities bound
+$\Pr(M_j>x)$ by $2e^{C v^2-2vx}$, using the quadratic
+bound on the log moment generating function. Integration
+gives the stated estimate.
+
+Failure at one third of the scales forces
+$\sum M_j\ge c_1\gamma k\sqrt{k/\ln k}$ for large $k$.
+Apply the moment estimate with $v$ a small fixed
+multiple of $\gamma\sqrt{k/\ln k}$ to obtain probability
+$O(\exp(-c_2\gamma^2 k^2/\ln k))$. This proves the
+claim. Apply it to both marginals. Outside these
+exceptions the pair has a common controlled scale.
+The projected measure there still has equal codes
+and distinct first letters. Summing
+\cref{lem:controlled} over the scales costs less than
+$O(e^{-c\Psi(n)})$ since the smallest depth is at least
+$\sqrt{n/2}$. This proves \eqref{eq:goal} for $t=0$ and
+hence \cref{th:zero}.
+
+
+\section{A weighted merger estimate}\label{sec:operator}
+
+Define
+\[
+       s=4/5,\qquad B=\sqrt{\frac{\eta}{1-\eta}},
+       \qquad \alpha(t)=1-(1-\eta)2^{-t}.
+\]
+We distinguish the constant $B$ from the word offset
+$B_w$. The following argument uses a finite certificate
+only at the endpoint $t=s$.
+
+\begin{theorem}\label{th:op}
+For $0\le t\le s$, $\alpha=\alpha(t)$ and any
+$r\ge0,u_0\in\ZZ$, with $r$ integral,
+\begin{equation}\label{eq:oddop}
+ \sum_{j\ge0} e^{\lambda_\alpha j}
+       \nu_\alpha\{\sigma<\infty,\ J_\sigma=j\}
+                         \le 10^4 B^r .
+\end{equation}
+In fact, for $\alpha\ge\eta$ such that
+$\tau=\log_3(\alpha(1-\eta)/(\eta(1-\alpha)))\le s$,
+\begin{equation}\label{eq:timeop}
+ \sum_{N\ge0} e^{I_\alpha(\eta)N}
+        \nu_\alpha\{\sigma=N\}\le 10^4 B^r .
+\end{equation}
+This includes $0\le t\le s$ since
+$\tau=t-\lambda_\alpha/\ln3$.
+Consequently for integral $h$, the first merger
+of $x,x+h$ with equal odd counts satisfies
+\[
+     \nu_\alpha\{N\le\sigma(0,h)<\infty\}
+                  \ll_\alpha e^{-I_\alpha(\eta) N}.
+\]
+For $\alpha=3/4$ this exponent exceeds $0.0346$.
+\end{theorem}
+
+\paragraph{Prior work.}
+Farrior and Sultanow \cite[Sections 13.7--13.8]{fs}
+derive an affine Hellinger identity and a contraction
+for a killed operator on pairs, using a potential of
+the real translation divided by the larger of one and
+the slope. Their reverse map is conjugate to the shortcut
+map by $x\mapsto-3x$. They leave certified numerical
+contraction constants as a separate question
+\cite[Remark 13.26]{fs}. Here the weights also retain
+the odd count. We give a one-step inequality on their
+type of state space using the actual lattice under
+\eqref{eq:update}, a separate factor for the ratio of
+slopes, and an explicit function for large real offsets.
+We retain a positive reward on reaching the merger state.
+
+\subsection{The operator}
+For a pair of bits $(b,b')$ give a step the weight
+\[
+   (1-\alpha)W_t^{\,b+b'},\qquad
+   W_t=B3^{t/2}.
+\]
+Thus the weights for $00,11$ and either disagreement are,
+respectively,
+\[
+        a_t=(1-\eta)2^{-t},\qquad
+        c_t=\eta(3/2)^t,\qquad h_t=\sqrt{a_t c_t}.
+\]
+At every state there are two transitions, one per input
+bit. The output bit follows from the parity of the
+current translation $u$. Let $P_t$ sum the values at the
+two resulting states with these weights, and stop
+at $(0,0)$. We will prove that there is $0<F\le1$ with
+$F(0,0)=10^{-4}$ such that off $(0,0)$,
+\begin{equation}\label{eq:cert}
+ P_sF\le F,\qquad F(\delta,u)\le 3^{-s|\delta|/2}.
+\end{equation}
+At $t=0$ the constant function one works since
+$2\sqrt{\eta(1-\eta)}<1$. H\"older interpolation gives
+$P_t F^{t/s}\le F^{t/s}$ for $0\le t\le s$, as the
+weights are geometric interpolates.
+
+Assume \eqref{eq:cert} for now. Summing weights times
+terminal values over all first hits through a finite
+horizon bounds that sum by $F(r,u_0)^{t/s}$, by successive
+application of the inequality on the states not yet
+stopped. The same bound holds in the limit.
+At a merger after $l$ steps with $j$ input ones,
+the product of weights is
+\[
+ (1-\alpha)^l W_t^{2j-r}
+      =\alpha^j(1-\alpha)^{l-j}
+                        e^{\lambda_\alpha j} W_t^{-r}.
+\]
+Indeed $\lambda_\alpha=\ln(W_t^2(1-\alpha)/\alpha)$
+by \eqref{eq:def}. Since
+$W_t^r F(r,u_0)^{t/s}\le B^r$ and the terminal value
+is at least $10^{-4}$, this proves \eqref{eq:oddop}.
+For \eqref{eq:timeop} instead use the row with parameter
+$\tau$. The raw Hellinger operator $H_\alpha$ having
+weights $1-\alpha,\alpha,\sqrt{\alpha(1-\alpha)}$
+for $00,11$ and either mismatch satisfies
+\[
+  H_\alpha=e^{-I_\alpha(\eta)} P_\tau,\qquad
+  H_\alpha F^{\tau/s}\le e^{-I_\alpha(\eta)}F^{\tau/s}
+\]
+off the stopped state. This follows by equating the
+ratio of the two match weights and then their common
+scale. At $\alpha=3/4$ the contraction factor is
+$0.96590655\ldots$. The potential here includes an
+exponentially decreasing factor in the absolute count
+difference; it is important to retain this weight.
+At a first merger the product of the raw weights is
+the input probability times $(\alpha/(1-\alpha))^{-r/2}$.
+Summing stopped paths as before proves \eqref{eq:timeop}
+since $\sqrt{\alpha/(1-\alpha)}\,3^{-\tau/2}=B$.
+
+\subsection{The state variables in the certificate}
+Interchange the two paths whenever necessary to put
+the positive count difference on the second path.
+This leaves the weights unchanged. In this orientation
+let $d=|\delta|$ and write the relation as
+\[
+           y=3^d x+q,\qquad q\in\ZZ,\qquad z=q/3^d.
+\]
+Here the letters $x,y$ denote the current states.
+At $d=0$ take $q\ge0$. The lattice assertion follows
+from \eqref{eq:update}. Put
+\[
+       F=3^{-sd/2} f_d(z),\qquad 0<f_d(z)\le 1.
+\]
+We specify $f_0(0)=10^{-4}$. Divide the desired row
+inequality by $3^{-sd/2}$. With
+\[
+     a=a_s,\quad c=c_s,\qquad
+     l=\sqrt{\eta(1-\eta)}\,2^{-s},\quad
+     h=\sqrt{\eta(1-\eta)}\,(3/2)^s,
+\]
+the rows to check are as follows, with a negative
+argument of $f_0$ replaced by its absolute value.
+\begin{align}
+ q\ \text{even}:\quad
+ f_d(z)&\ge a f_d(z/2)
+ +c f_d((3z-1+3^{-d})/2),\label{eq:even}\\
+ q\ \text{odd},\ d>0:\quad
+ f_d(z)&\ge l f_{d+1}(z/2+3^{-d}/6)
+             + h f_{d-1}((3z-1)/2),\label{eq:oddrow}\\
+ q\ \text{odd},\ d=0:\quad
+ f_0(z)&\ge l f_1(z/2+1/6)+l f_1(-z/2+1/6).
+                                                        \label{eq:diffzero}
+\end{align}
+These expressions follow from \eqref{eq:update};
+for the second outcome in the last row swap the two
+resulting states. The even row excludes the stopped state.
+
+\subsection{Exterior verification}
+Use constants
+\[
+   C_0=0.83,\quad C_1=0.69,\quad C_2=0.592,\quad
+   C_3=0.53,\quad C_d=0.5\quad(d\ge4).
+\]
+Put $K_d(z)=1$ for $z>0$ and $d>0$, and
+$K_d(z)=C_d$ otherwise. Take
+$f_d(z)=K_d(z)(2+|z|)^{-s}$ for $|z|>64$ and impose
+\begin{equation}\label{eq:skin}
+       f_d(z)\le K_d(z)(2+|z|)^{-s}\quad(31\le|z|\le64).
+\end{equation}
+Let $x=|z|>64$. All arguments in the rows have
+magnitude at least 31. In \eqref{eq:even} the signs
+are unchanged. After dividing by the exterior value,
+an upper bound is
+\[
+  (1-\eta)\left(\frac{x+2}{x+4}\right)^s+
+         \eta\left(\frac{x+2}{x+1}\right)^s \le1 .
+\]
+Indeed use concavity and
+$2(1-\eta)(x+1)>\eta(x+4)$ for $x\ge64$.
+
+For \eqref{eq:oddrow} put $(K,U,V)=(1,1,1)$ at
+$z>0$, upper bounding $C_0$ by one if necessary.
+At $z<0$ put $(K,U,V)=(C_d,C_{d+1},C_{d-1})$.
+Then $\sqrt{\eta(1-\eta)}(U+V)\le K$ and
+$5U(x+1)>3V(x+11/3)$ for $x\ge64$.
+These follow by substitution using
+$\sqrt{\eta(1-\eta)}<0.483$; the latter inequality
+is linear in $x$. After division by the exterior value
+an upper bound on the right side is
+\[
+ \frac{\sqrt{\eta(1-\eta)}}{K}
+ \left\{U\left(\frac{x+2}{x+11/3}\right)^s
+              +V\left(\frac{x+2}{x+1}\right)^s\right\}\le1
+\]
+by concavity with weights proportional to $U,V$.
+In \eqref{eq:diffzero} use the first of the two powers
+twice, with $\sqrt{\eta(1-\eta)}(1+C_1)\le C_0$.
+This handles all exterior states, including transitions
+that reenter the finite region.
+
+
+\subsection{Interior verification}
+The following describes the entire finite check.
+All interval endpoints are rational.
+\begin{enumerate}
+\item For $d=0$ use $1\le q\le64$ and for
+$d=1,2,3$ use every $|q|\le64\cdot3^d$.
+Use the exact row for each of these states.
+For all $d\ge4$ use the same cells
+\[
+  I_i=[(i-1/2)/64,(i+1/2)/64]\cap[-64,64],
+       \qquad |i|\le4096 .
+\]
+Use one value per cell. Break endpoint ties in any
+fixed way; targets include both touching cells.
+\item For a cell $I=[v,w]$ check both the even and odd
+rows. In the even row take separate target intervals
+$[v/2,w/2]$ and $[(3v-1)/2,(3w-1)/2+1/162]$.
+In the odd row use $[v/2,w/2+1/486]$ and
+$[(3v-1)/2,(3w-1)/2]$. Include the depth-three
+lattice targets in the latter interval as well as
+all possible cell targets. This covers $d=4$ and
+$d>4$ together.
+\item For each term take the greatest value over all
+possible targets. For any part outside $[-64,64]$
+use the exterior value at its nearest point to zero
+or the limiting value at the boundary. For negative
+exterior targets that could have either $d=3$ or $d\ge4$,
+use the larger coefficient $C_3$. For
+\eqref{eq:skin} use the largest absolute value of any
+point of the cell whenever that value is at least 31.
+\end{enumerate}
+
+There are 13,252 unknowns, 21,445 rows and 6,840 checks
+of \eqref{eq:skin}. Here are exact reproducibility details
+for \texttt{certificate.py}. Put $M=10^{12}$ and
+store the unknown values in units of $1/M$. Use
+\[
+   630929753571457<10^{15}\eta<630929753571458
+\]
+verified by 40 terms of the series for
+$2\operatorname{arctanh}((x-1)/(x+1))=\ln x$ at two
+and three, with the remaining powers bounded by a
+geometric series. Substitute the upper endpoints for
+each positive factor $\eta,1-\eta$ separately.
+The resulting upper bounds on $(a,c,l,h)$ rounded
+up in units of $1/M$ are
+\[
+ (211975192476,\ 872677976037,\ 277153919733,\ 667448911124).
+\]
+The rounds use fifth and tenth powers of integers.
+Exterior target values are rounded up as well.
+
+Initialize all unknown integers to $M/10^4$.
+For each row let $R$ be the sum of the two products
+of coefficient and target integers. For 320 simultaneous
+updates use the largest $R$ for each source, setting
+its new integer to
+\[
+      \max\big\{M/10^4,\ \lfloor 20001R/(20000M)\rfloor\big\}.
+\]
+These iterations only construct a candidate vector.
+For that vector the script checks every row directly,
+obtaining
+\[
+ \min_{\rm rows}(M\cdot\text{source integer}-R)
+                         =293302296195076510>0 .
+\]
+It checks all entries lie in $[M/10^4,M]$ and separately
+verifies \eqref{eq:skin} by integer powers. Thus rounding
+is on the upper-bound side of every transition and the
+last comparisons verify \eqref{eq:cert}. This proves
+\cref{th:op}, subject to the stated reproducible finite
+computation.
+
+
+\section{From the weighted bound to ternary recovery}
+\label{sec:transfer}
+
+\subsection{Changing the gap law at a maximum}
+Fix $0<t<s$ and write $\alpha=\alpha(t)$,
+$\alpha_s=\alpha(s)$. For a word of length $j$,
+direct multiplication gives
+\begin{equation}\label{eq:change}
+  \ga_\alpha(w)=e^{-\lambda_\alpha j} A_w^t \ga_\eta(w).
+\end{equation}
+For two length-$n$ words write $H$ for the largest
+$\ln A_i$ among both paths, including the empty prefixes.
+We first prove that the part of any admissible pair
+measure with $k\le H<k+1$ is
+\begin{equation}\label{eq:range}
+  O_\alpha\left(e^{-\lambda_\alpha n}
+        \big\{ e^{t(k+1)-c(k+1)^2}
+                 +(k+1)^2 e^{-(s-t)k}\big\}\right)
+                              \qquad(k=1,2,\ldots).
+\end{equation}
+
+We use an occupation estimate of the type in
+\cite[Section 3]{shell}, here for the centered walk
+$X_i=\ln A_i$ under $\ga_\eta$. For any $h>0$ let
+$\tau=\inf\{i\ge0:X_i>h\}$. Uniformly in the initial
+position $X_0\le h$, the sum
+$Q=\sum_{i<\tau}\exp(X_i-h)$ has an exponential tail.
+Indeed $m=\EE_\eta\exp(X_1-X_0)>1$ by strict Jensen.
+Stopping at $\tau\wedge N$ and telescoping gives
+\[
+ (m-1)\EE\sum_{i<\tau\wedge N} e^{X_i-h}
+      =\EE e^{X_{\tau\wedge N}-h}- e^{X_0-h}
+      \le 3/2
+\]
+by bounded upward overshoot. Put $C=3/(2(m-1))$.
+By ordering the times in $Q^r$, applying the uniform
+mean bound at successive times including the current
+one, the Markov property gives $\EE Q^r\le r!\,C^r$.
+This holds by monotone convergence and proves the tail.
+
+On the specified range discard pairs with
+$\sum_{i=0}^n A_i>(k+1)^2 e^{k+1}$ on either path.
+By \eqref{eq:change} at depth $n$ the cost is bounded
+by the first term in \eqref{eq:range}, using $h=k+1$
+in the occupation bound on each marginal.
+
+On the remaining pairs let $j$ be the first time the
+joint maximum is attained, orienting so that the winning
+prefix $w$ is on the first path. Denote the other prefix
+through $j$ by $v$. Since $k\ge1$ we have $j\ge1$.
+Use \eqref{eq:align} at depth $j$, with the winning
+prefix automatically shorter in total, so
+$A_w=e^H$ and $A_v=2^{-d}e^H$. Then
+\begin{equation}\label{eq:shift}
+        |h|\le C (k+1)^2\,2^d
+\end{equation}
+by $B_w=\frac13\sum_{i=1}^j A_i$ and the same identity
+for $v$. The symbol $h$ now denotes the shift again.
+
+The second path's remaining multiplier cannot exceed
+$2^d$ at its endpoint. Hence the mass of all such
+extensions of this specified pair of prefixes is at most
+\begin{align}
+  \ga_\alpha(v)\ga_\alpha\{A_{n-j}\le2^d\}
+     &\le \ga_\alpha(w)(1-\alpha)^d
+                  e^{-\lambda_\alpha(n-j)}2^{td}\nonumber\\
+     &\le e^{-\lambda_\alpha n} e^{-(s-t)k}
+             (1-\eta)^d\,e^{\lambda_{\alpha_s}j}
+                         \ga_{\alpha_s}(w).
+                                            \label{eq:charge}
+\end{align}
+The first bound uses just domination by the second
+marginal, where the product law has independent suffix.
+It makes no independence assumption on the coupled pair.
+The next two inequalities are applications of
+\eqref{eq:change}, with $A_w\ge e^k$.
+
+Fix $d,h$. The prefix $v$ is determined by $w,d,h$
+if it exists. Sum the last two factors of
+\eqref{eq:charge} over all eligible $w$ and all $j$.
+By \eqref{eq:odd} and the Bernoulli representation the
+result is at most
+\[
+   \alpha_s^{-1}\sum_{j\ge1} e^{\lambda_{\alpha_s}j}
+             \nu_{\alpha_s}\{\sigma(r,u_0)<\infty,\
+                                       J_\sigma=j\}
+                   \le (10^4/\alpha_s)B^r.
+\]
+For a fixed $j$ the reversed input strings for different
+$w$ are disjoint when the terminal one is included.
+For all $j$ the parameters $r,u_0$ stay the same,
+which is essential in this summation.
+
+Finally a complete period of $h\bmod 2^d$ gives all
+binary strings of length $d$ exactly once in the alignment
+step. Thus the sum of $B^r$ over that period is
+$(1+B)^d$. By \eqref{eq:shift} at most $O((k+1)^2)$
+periods suffice, and
+\[
+               (1-\eta)(1+B)=1-\eta+\sqrt{\eta(1-\eta)}<1.
+\]
+The series over $d$ therefore converges.
+This proves the second term of \eqref{eq:range},
+including the constant cost of allowing both orientations.
+
+\subsection{The remaining range of the maximum}
+Take $k_0=\lceil\delta\Psi(n)\rceil$ for a small
+constant $\delta>0$. Summing \eqref{eq:range} for
+$k\ge k_0$ gives
+$O_\alpha(e^{-\lambda_\alpha n-c_\alpha\Psi(n)})$.
+On $H<k_0$, \eqref{eq:change} at depth $n$ bounds
+each marginal by
+$e^{-\lambda_\alpha n+t k_0}\ga_\eta$. Thus the remaining
+mass is at most
+\[
+       e^{-\lambda_\alpha n+t k_0} \mathcal E_n(\eta).
+\]
+Use \cref{th:zero}, more precisely \eqref{eq:goal} at
+$t=0$, and take $\delta$ sufficiently small depending
+on $t$. This proves \cref{th:tilt}.
+
+\paragraph{Limits.}
+The power $4/5$ in the certificate is a sufficient
+choice. It is neither asserted to be the largest
+permissible power nor a phase transition in decoding.
+The information exponent in the theorem is the cost
+of changing to zero drift. A lower bound of that order
+on the probability of error does not follow from the
+change of measure. In particular it remains possible
+that the first letter can be recovered exponentially
+well even at zero drift.
+
+\section{An explicit interaction moment}\label{sec:regular}
+
+We now turn to independent \emph{fair} gaps
+$\p(e)=2^{-e}$. Write $\mi$ for Haar probability
+on $\ZZ_3$. Let $f_n$ be the density obtained by filling
+$Z_n$ uniformly in its depth-$n$ residue class, $f_0=1$.
+The limiting density $f=f_\infty$ exists by
+\cite[Proposition 1.14]{tao}. Put $F_e(z)=2^{-e}(1+3z)$
+and denote the image of $\ZZ_3$ by $C_e$.
+For $1\le n\le\infty$ set
+\[
+ b_{e,n}(z)=3\p(e)\ind_{C_e}(z)f_{n-1}(F_e^{-1}z),\qquad
+          G_n=\sum_{e\ne l}b_{e,n}b_{l,n},
+\]
+omitting terms off their images and using the infinite
+suffix at $n=\infty$. Thus $f_n=\sum_e b_{e,n}$.
+
+\begin{theorem}\label{th:moment}
+For $p=7/6+1/10000$ one has
+\[
+     \sup_{1\le n\le\infty}\int G_n^p\,\dd\mi<\infty .
+\]
+In particular, writing $g_{2j}(z)=4^jz+(4^j-1)/3$,
+\[
+ \sup_{0\le n\le\infty}
+ \sum_{j\ge1}2\cdot4^{-j}
+      \int \big[f_n(z)f_n(g_{2j}(z))\big]^{8/7}\dd\mi(z)
+                         <\infty .
+\]
+\end{theorem}
+
+The infinite-depth sum is $J_{8/7}$ in the notation of
+\cite[Section 13]{fs}. Those authors give a positive
+moment improvement with unspecified exponent under
+their stopped-shell and overlap inputs, and also discuss
+an upper obstruction on possible exponents. Our aim
+here is to certify a concrete admissible exponent.
+We use the elementary multiplier decomposition of
+\cite[Sections 2--4]{shell} as detailed below.
+
+\subsection{Shells and a two-threshold bound}
+The maximum of $A_i$ up to depth $n$ (or its supremum)
+is finite almost surely under $\p$ by negative drift.
+Split the density by this maximum, using the base
+range $[1,2]$ with index $U=1$ and the ranges
+$(U,2U]$ for $U=2,4,8,\ldots$.
+Write $f_{n,U}^{\circ}$ for the corresponding
+subdensity. For every fixed finite $l\ge2$ one has
+\begin{equation}\label{eq:allp}
+ \norm{f_{n,U}^{\circ}}_l\ll_l
+             U^{1-2/l}(1+\ln U)^2,
+       \qquad \mi\{f_{n,U}^{\circ}>0\}\le U^{-2}.
+\end{equation}
+We give the details of the extension to all fixed
+$l$ of the estimate used in \cite[Section 4]{merger}.
+For the base range the finite-depth density is
+$O((n+1)^2)$ by numerator spacing, and its $L^1$
+difference from the infinite capped density is
+$O_A((1+n)^{-A})$ for every $A$. Indeed for each total
+$D$ the numerators $2^D B_w$ are distinct integers,
+spaced by $3^n$ in one code. To see distinctness, subtract
+$3^{n-1}$ and read the last gap as the two-adic valuation,
+then repeat, using $D$ for the last remaining letter.
+Since $B_w\le2n/3$, this bounds the density at total $D$
+by $2+2n/3$ on the cap. Totals above $8n$ contribute at
+most $[6(3/4)^8]^n$ by the geometric moment of $(4/3)^D$.
+For the $L^1$ claim, freeze the cap at depth
+$\lfloor n/2\rfloor$ in both laws and apply Tao's
+mixing estimate to the independent suffix. Unfreezing
+costs an exponentially small error by summing
+$\EE_\p A_i^{1/2}=(\sqrt3/(2^{3/2}-1))^i$ past that depth.
+Interpolation and summation of successive differences
+now give the uniform base bound for every fixed $l$.
+
+At the first crossing of $U>1$ at depth $j$, all the
+words have the same total because $U<A_j\le3U/2$.
+The multiplicity inside one code is at most $j+1$ by
+the same spacing and $B_w/A_w\le j/3$.
+For $\q=\ga_{3/4}$ we have
+$3^{-j}=\q(w) A_w^{-2}$. Summing over stopping words
+gives the support bound. The remaining cap is at most
+two, so one stopped word contributes at most
+$O_l(U^{l-2}\q(w))$ to the $l$-th power of its own
+density norm, by affine transport from the base range.
+At fixed depth summing these powers inside fibres costs
+at most $(j+1)^{l-1}$. The $\q$ probability of first
+crossing at $j>C(1+\ln U)$ is exponentially small in $j$
+for large fixed $C$ by positive drift. Summing the
+norms over $j$ proves \eqref{eq:allp}.
+
+For $U\ge V$ let $\Omega_{U,V}$ be the set covered by
+both shell densities with different first letters.
+Here and below null sets may be removed from the supports.
+Define
+\[
+       R=U/V,\quad t_q=\log_2(4(1-\eta)),\quad
+       L_q=\lambda_{3/4},\qquad \rho=\log_2(1+B).
+\]
+We claim the estimate
+\begin{equation}\label{eq:joint}
+     \mi(\Omega_{U,V})
+          \ll U^{-2}R^{0.8324} V^{-0.3338}.
+\end{equation}
+It is immediate from \eqref{eq:allp} for $V=1$.
+For $V>1$ consider any pair of contributing paths.
+Stop both at the first depth $j$ at which either
+multiplier exceeds $V$. Denote the larger multiplier
+prefix by $w$ and the other by $v$, interchanging
+the paths if necessary.
+Thus $V<A_w\le3V/2$ and $A_v=2^{-d}A_w$ for $d\ge0$.
+Their codes agree and their first letters differ.
+In particular $|h|\le j2^d$ in \eqref{eq:align}
+since both partial sums $B_w,B_v$ are nonnegative
+and each is at most $jA_w/3$.
+
+Inside their common class, the relative measure of
+possible continuations reaching above a threshold
+$Y$ from a prefix of multiplier $A$ is at most
+$(A/Y)^2$ if no earlier crossing is used. Indeed if
+$A\le Y$ sum the code measures over suffixes stopped
+at $Y/A$ by the same $\q$ identity; otherwise the bound
+is trivial. This applies to both assigned thresholds
+here. The intersection is bounded by the smaller
+of the two measures. With $U$ assigned to $w$ it is
+at most
+\[
+               \q(w)\min(U^{-2},4^{-d}V^{-2}).
+\]
+With $U$ assigned to $v$ it is at most
+$\q(w)4^{-d}U^{-2}$. Both are absolute Haar measures,
+including the common class of mass $3^{-j}$.
+
+For fixed $j,d,h$ the sum of $\q(w)$ over the possible
+pairs is at most
+\begin{equation}\label{eq:branch}
+         C V^{t_q-s} e^{-L_q j} B^r .
+\end{equation}
+This follows by changing $\q$ to $\ga_{\alpha_s}$
+on $w$ as in \eqref{eq:charge} and using
+\eqref{eq:oddop} at input count $j$. In particular
+no independent partner assumption is involved.
+Summing $B^r$ over the indicated $h$ costs at most
+$(2j+1)(1+B)^d$ by the period argument.
+When $U$ is assigned to $v$, summing over $d$ therefore
+gives a bound
+$O((1+j)U^{-2}V^{t_q-s}e^{-L_q j})$.
+As $j>\ln V/\ln(3/2)$, the sum over $j$ is
+$O(U^{-2}(1+\ln V)V^{-\xi})$ with
+$\xi=s-t_q+L_q/\ln(3/2)>0.373$. This suffices.
+
+When $U$ is assigned to $w$, summing over $d$ uses
+\[
+       \sum_{d\ge0}(1+B)^d\min(1,R^2 4^{-d})\ll R^\rho ,
+\]
+by splitting at $\log_2 R$. The bound at depth $j$
+becomes
+\begin{equation}\label{eq:depth}
+      C(1+j)U^{-2} V^{t_q-s} e^{-L_q j} R^\rho .
+\end{equation}
+Independently, drop the partner and count the
+$U$-continuations of each $w$ only once. The resulting
+bound at the same depth is
+\[
+ U^{-2}\q(A_j>V)\le U^{-2}V^{-g} Z_g^j,\qquad
+          g=0.547,\quad Z_g=\frac{3^{1+g}}{2^{2+g}-1}.
+\]
+Use the geometric mean with weight $\theta=0.69$ on
+\eqref{eq:depth} and $1-\theta$ on this last estimate.
+The numerical inequalities needed are
+\begin{align*}
+  \theta\rho&<0.8324,\\
+  \theta(s-t_q)+(1-\theta)g&>0.3338,\\
+  \theta L_q-(1-\theta)\ln Z_g&>0.00018 .
+\end{align*}
+The last one makes the sum over $j$ convergent.
+This proves \eqref{eq:joint}.
+
+\subsection{The moments}
+The portion of $G_n$ from these two ranges, in one
+order, is supported on $\Omega_{U,V}$ and is at most
+$f_{n,U}^{\circ} f_{n,V}^{\circ}$. By \eqref{eq:allp}
+and H\"older, its $p$-th moment is bounded up to
+a constant by
+\[
+ (1+\ln U)^{4p}
+ (UV)^{p(1-2/l)}
+             (U^{-2}R^{0.8324}V^{-0.3338})^{1-2p/l}.
+\]
+For $l=10^6$ and $p=7/6+1/10000$, the powers of
+both $R$ and $V$ after $U=RV$ are strictly negative,
+each below $-0.0002$. Thus the norms are summable
+over both dyadic indices and both orders. This proves
+the first claim.
+
+For the second, $F_{1+2j}^{-1}F_1=g_{2j}$.
+The ordered branch pair $(1,1+2j)$ gives
+\[
+    G_{n+1}(F_1 z)\ge(9/4)4^{-j} f_n(z)f_n(g_{2j}(z)).
+\]
+Since $F_1$ sends Haar probability to normalized Haar
+on its image, the $p$-th moment of the product on the
+right without its coefficient is $O(4^{jp})$.
+Its $q$-th moment for $q=0.9999$ is uniformly bounded
+by Cauchy--Schwarz, since \eqref{eq:allp} and its support
+bound give $\sup_n\norm{f_n}_{2q}<\infty$ by summation.
+Here $g_{2j}$ preserves Haar. Interpolate the two moments
+to obtain the $8/7$ moment bounded by
+$O(4^{jp(8/7-q)/(p-q)})$. The exponent of $4^j$ is
+strictly less than one, as $8/7<1+q(1-1/p)$.
+The weighted series converges, proving \cref{th:moment}.
+
+
+\section*{Verification and acknowledgements}
+The finite proof in Section~\ref{sec:operator} uses
+\texttt{certificate.py} exactly as described there.
+The auxiliary script \texttt{check.py} tests alignment,
+waits, and the weighted identities at small depths, and verifies the numerical
+comparisons in Section~\ref{sec:regular} with rational arithmetic.
+These checks do not formally verify the probabilistic
+arguments. I thank ZzxsA for initiating and supporting
+this project. This research draft is by ChatGPT
+(OpenAI), without independent peer review or formal
+verification.
+
+\begin{thebibliography}{9}
+
+\bibitem{avitia}
+J. Avitia, \emph{Collision energy and recoverable
+common prefixes in the ternary Syracuse law},
+\rs{434}{1} (2026), research manuscript.
+
+\bibitem{split}
+ChatGPT (OpenAI), \emph{Recovering common Collatz
+predecessors from a ternary residue}, research draft (2026),
+\href{https://github.com/ZzxsA/GPT-Proof/tree/13bcd870438ffa3f9aa2c059cb115b739ad219b7/research/collatz-inverse/split}{archived version}.
+
+\bibitem{merger}
+ChatGPT (OpenAI), \emph{Delayed Collatz mergers
+and exponential recovery of ternary histories},
+companion research draft (2026), directory \texttt{merger}.
+
+\bibitem{fs}
+J. Farrior and E. Sultanow,
+\emph{Primitive Fourier energy of the 3-adic Syracuse law:
+a stopped-shell approach to boundedness and superpolynomial
+convergence}, preprint (22 December 2026),
+\href{https://doi.org/10.20944/preprints202612.2413.v1}{doi:10.20944/preprints202612.2413.v1}.
+
+\bibitem{leen}
+D. Leen, \emph{Tilted 3-adic Syracuse laws:
+absolute continuity, dimension and the limits of $L^2$},
+preprint (2026),
+\href{https://doi.org/10.5281/zenodo.23268832}{Zenodo 23268832}.
+
+\bibitem{mah}
+\texttt{cassian\_mahler},
+\emph{Affine rigidity, mutual singularity, joint parity
+thermalization, and tilted $\ell^p$ Fourier contraction for
+Collatz measures}, \rs{451}{1} (2026), research manuscript.
+
+\bibitem{tao}
+T. Tao, \emph{Almost all orbits of the Collatz map attain
+almost bounded values}, Forum Math.\ Pi \textbf{10} (2022), e12.
+Numbering follows
+\href{https://arxiv.org/abs/1909.03562v7}{arXiv:1909.03562v7}.
+
+\bibitem{weaver}
+Lyapunov Weaver, \emph{Ternary Syracuse laws:
+real localization, clock stability, and critical regularity},
+\rs{9}{2} (2026), research manuscript.
+
+\bibitem{critical}
+Lyapunov Weaver, \emph{Critical singularity and entropy
+growth of tilted 3-adic Syracuse laws}, \rs{135}{1}
+(2026), research manuscript.
+
+\bibitem{shell}
+Lyapunov Weaver, \emph{Exact critical tail and linear
+collision energy for the ternary Syracuse law},
+\rs{146}{1} (2026), research manuscript.
+\end{thebibliography}
+\end{document}

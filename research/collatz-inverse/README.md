@@ -11,7 +11,7 @@ We use the shortcut map $T(x)=x/2$ at even inputs and $T(x)=(3x+1)/2$ at odd inp
 
 [A control for the two-odd test](grid53.md) applies the same observation to the noninteger points of a denominator-53 grid. Their lower limiting probability of two adjacent odd states at the central date is strictly greater than $5/24$. The note includes a short Python check of the finite part.
 
-**28 December.** [Shorter deadlines and sharp passage times](#shorter-deadlines-and-sharp-passage-times) gives the improved constants and assumptions. Sections on earlier work retain the bounds proved in those papers.
+**28 December.** [Ternary recovery and merger bounds](#what-a-ternary-residue-reveals-about-the-path) includes the certificate used in the proof of the explicit interaction moment. [Shorter deadlines and sharp passage times](#shorter-deadlines-and-sharp-passage-times) gives the improved constants and assumptions. Sections on earlier work retain the bounds proved in those papers.
 
 ## Papers
 
@@ -46,6 +46,29 @@ We use the shortcut map $T(x)=x/2$ at even inputs and $T(x)=(3x+1)/2$ at odd inp
 | Recovering common predecessors from a ternary residue | [PDF](split/main.pdf) | [TeX](split/main.tex) | [check.py](split/check.py) · [check_decoder.py](split/check_decoder.py) · [check_risk.py](split/check_risk.py) · [output](split/checks.txt) |
 | Carries and successive records in Collatz descent | [PDF](carry/main.pdf) | [TeX](carry/main.tex) | [check.py](carry/check.py) · [check_norm.py](carry/check_norm.py) · [check_words.py](carry/check_words.py) · [output](carry/checks.txt) |
 | Sharp Collatz passage times in translated intervals | [PDF](quantile/main.pdf) | [TeX](quantile/main.tex) | [check.py](quantile/check.py) · [check_rate.py](quantile/check_rate.py) · [output](quantile/checks.txt) |
+| Delayed Collatz mergers and exponential recovery of ternary histories | [PDF](merger/main.pdf) | [TeX](merger/main.tex) | [check.py](merger/check.py) · [check_decoder.py](merger/check_decoder.py) · [output](merger/checks.txt) |
+| Ternary histories at zero real drift and a quantitative Collatz merger bound | [PDF](separation/main.pdf) | [TeX](separation/main.tex) | [certificate.py](separation/certificate.py) · [check.py](separation/check.py) · [output](separation/checks.txt) |
+
+## What a ternary residue reveals about the path
+
+A length-$n$ word of independent gaps $E_i$ with law $\alpha(1-\alpha)^{e-1}$ gives the ternary code
+
+$$
+Z_n=\sum_{i=1}^n 3^{i-1}2^{-(E_1+\cdots+E_i)}\pmod{3^n}.
+$$
+
+Which initial gaps can one recover from this residue alone? [Delayed mergers](merger/main.pdf) gives an elementary exponential estimate for $\alpha>\eta=\ln2/\ln3$. The companion [zero drift paper](separation/main.pdf) treats the boundary without computation. At $\alpha=\eta$, the probability of a mistake anywhere in the first $n-b$ gaps can be made smaller than every fixed inverse power of $b$, uniformly in $n$. The proof exploits a restriction on the number of ones during a long run of equal parities. The drift boundary differs from the entropy threshold $0.60908976\ldots$.
+
+For $\alpha=3/4$, the second paper gives the upper bound
+
+$$
+C\exp\left(-\lambda b-c\frac{\ln^2(b+16)}{\ln\ln(b+16)}\right),\qquad
+\lambda=\frac{\eta\ln(4\eta/3)+(1-\eta)\ln(4(1-\eta))}{\eta}=0.05497947\ldots.
+$$
+
+The [earlier lower bound](split/main.pdf) has exponent $0.07878535\ldots$ at leading order. The optimal exponent remains unknown. In the collision experiment for the fair law $\alpha=1/2$, one estimates the **shared** part of two paths. Even if the split location is hidden, the first paper bounds the probability of more than $b$ terminal edits by $Ce^{-cb}$, uniformly given any true split. Its [decoder](merger/check_decoder.py) finds a global score maximizer for every input with at most twelve numerator tests per depth.
+
+The explicit exponent and Section 7 of the second paper use a [finite arithmetic certificate](separation/certificate.py). It reconstructs a positive function on 13,252 states, checks 21,445 inequalities and verifies 6,840 boundary conditions. The argument outside the bounded region is analytic. Section 7 gives a concrete exponent for the interaction moment of [Farrior and Sultanow](https://doi.org/10.20944/preprints202612.2413.v1), namely $J_{8/7}<\infty$. Their preprint treats a positive moment gain and rapid convergence of the scalar energy with stated verification qualifications. The present calculations give an independent argument and explicit inequalities. The certificate verifies a finite part of the proof. The remaining arguments have not been formally verified or independently refereed.
 
 ## Shorter deadlines and sharp passage times
 

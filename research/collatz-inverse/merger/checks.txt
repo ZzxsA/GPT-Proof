@@ -1,0 +1,9 @@
+$ python3 check.py
+rates, lower bounds truncated at nine places [1539099, 1567695, 1638977, 1226233]
+numerator multiplicities through binary length 16 [1, 8, 24, 40, 48, 47, 37, 25, 18, 12, 8, 5, 4, 3, 2, 1, 1]
+affine cylinders 19456 with mergers through time eight 1659
+
+$ python3 check_decoder.py
+all residue inputs at depths 0..9 29524
+depths without a hit 226083 recoveries at the next depth 6855
+longer planted words checked 60

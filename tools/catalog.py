@@ -100,6 +100,9 @@ def compare_locks(before, after):
         require(new and new["status"] == "locked", f"{key} cannot be removed or unlocked")
         for field in ("title", "path", "scope", "first_path_commit", "committed_at", "pinned_commit"):
             require(work.get(field) == new.get(field), f"{key} changed frozen field {field}")
+        require(new.get("editions", []) == work.get("editions", []), f"{key} changed edition history")
+        if work.get("editions"):
+            require(new.get("materials") == work.get("materials"), f"{key} changed founding materials")
         old, fresh = work["hexagon"], new["hexagon"]
         for field in ("id", "publishedAt", "cited_commit", "cited_tree_oids", "protected_at_commit"):
             require(old[field] == fresh[field], f"{key} changed {field}")
@@ -223,8 +226,8 @@ def verify(data, before=None, history=False):
         editions = w.get("editions", [])
         require(isinstance(editions, list), f"Bad editions for {key}")
         if editions:
-            require(w["status"] in {"research", "follow_up"} and "pinned_commit" not in w,
-                    f"Editions are only for unpinned research: {key}")
+            require(w["status"] in {"research", "follow_up", "locked"} and "pinned_commit" not in w,
+                    f"Editions require unpinned research or its archived release: {key}")
             dirs = {str(Path(w["path"]).parent)}
             for ed in editions:
                 f = ed["path"]

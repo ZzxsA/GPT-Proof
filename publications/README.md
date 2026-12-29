@@ -7,6 +7,19 @@ Each version has its own PDF, TeX source and selected public metadata. See each 
 
 Git 日期取原路径首次入库的提交时间。引用快照对应论文指向的 Git 版本。Hexagon 首次公开时间取 `publishedAt`，每版创建时间按平台 `versionCreatedAt` 原样列出。归档提交另有日期，三类时间各自保留。
 
+## 2612.11104 · Square packing with symmetry · 镜像对称下的正方形装填
+
+Hexagon v1 由 GitHub v3 转排为中文 pdfLaTeX，署名为 Mo Li、Ziwei Hong，AI 贡献另披露；新增证明尚未独立复核。
+
+- Hexagon 首次公开　2026-12-29T10:38:12.532Z
+- Git 原路径首次提交　[2026-12-29T05:12:55Z](https://github.com/ZzxsA/GPT-Proof/blob/8c99ad67bc2ad7eadcbd994df289d22ca4603b50/research/square-packing-symmetry/v1/README.md) · [当前路径](../research/square-packing-symmetry/v3/README.md)
+- 引用快照　[2d05d26887](https://github.com/ZzxsA/GPT-Proof/commit/2d05d26887cbfccbb84cebd59d3ac57171b39007) · [v3](https://github.com/ZzxsA/GPT-Proof/tree/2d05d26887cbfccbb84cebd59d3ac57171b39007/research/square-packing-symmetry/v3)
+- 锁定前的仓库版本　[2d05d26887](https://github.com/ZzxsA/GPT-Proof/commit/2d05d26887cbfccbb84cebd59d3ac57171b39007)
+
+| Hexagon | Version created · 创建时间 | Authors · 署名 | Archive · 原文件与记录 |
+| --- | --- | --- | --- |
+| [2612.11104v1](https://hexagonmath.org/abs/2612.11104v1) | 2026-12-29 10:20:55 | Mo Li, Ziwei Hong | [PDF](2612.11104/v1/paper.pdf) · [TeX](2612.11104/v1/main.tex) · [Record](2612.11104/v1/record.json) |
+
 ## 2612.08386 · All-pairs linear communication on graphs of growing degree
 
 Hexagon 版调整排版、作者信息与 AI 协作说明。

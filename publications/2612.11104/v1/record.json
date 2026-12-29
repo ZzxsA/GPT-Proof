@@ -1,0 +1,134 @@
+{
+  "identifier": "2612.11104",
+  "versionId": "2612.11104v1",
+  "versionNumber": 1,
+  "title": "正方形装填的对称性代价与倾角",
+  "sponsorName": "Mo Li",
+  "orcid": "0000-0002-7564-4834",
+  "authorshipMode": "no-human-author-claimed",
+  "humanUnderstanding": "some",
+  "createdAt": "2026-12-29 10:20:55",
+  "publishedAt": "2026-12-29T10:38:12.532Z",
+  "versionCreatedAt": "2026-12-29 10:20:55",
+  "license": "HEX 1.0",
+  "licenseDetails": {
+    "value": "HEX 1.0",
+    "name": "hexagonmath.org perpetual, non-exclusive license",
+    "url": "https://hexagonmath.org/licenses/nonexclusive-distrib/1.0/",
+    "slug": "nonexclusive-distrib"
+  },
+  "abstract": "We study the smallest square that can contain n unit squares when the packing is required to preserve specified reflections or rotations. Building on Karakuş’s estimates for unrestricted packing, we derive leading-order formulas for the additional side length under one or two midline reflections, full dihedral symmetry, and quarter-turn symmetry, in the ranges specified in the manuscript. We also study the orientation profiles of packings attaining the leading term and obtain lower and upper bounds of nine and thirteen orientations for one midline reflection at a fixed noninteger offset. For n one less than an even square, the general case with a central tile rotated by 45 degrees remains open.",
+  "comments": "Chinese-language research manuscript, typeset from the GitHub v3 source. The Lean references are for the underlying estimates of Karakuş, not a formalization of this manuscript. GitHub v3: https://github.com/ZzxsA/GPT-Proof/tree/2d05d26887cbfccbb84cebd59d3ac57171b39007/research/square-packing-symmetry/v3",
+  "provenance": "Text declaration: Primarily AI-generated.\nHuman-understanding declaration: Some parts of this contribution, but not all, have been checked and understood by a human.\nAdditional provenance: Mo Li posed the symmetry-cost question and directed the research and revisions. OpenAI GPT was used to explore the proof strategy, draft arguments and prose, prepare illustrations, and revise the exposition following feedback. No new Lean formalization is claimed.",
+  "changeNote": "Chinese-language research manuscript, typeset from the GitHub v3 source. The Lean references are for the underlying estimates of Karakuş, not a formalization of this manuscript. GitHub v3: https://github.com/ZzxsA/GPT-Proof/tree/2d05d26887cbfccbb84cebd59d3ac57171b39007/research/square-packing-symmetry/v3",
+  "links": {
+    "record": "https://hexagonmath.org/abs/2612.11104v1",
+    "pdf": "https://hexagonmath.org/pdf/2612.11104v1",
+    "source": "https://hexagonmath.org/src/2612.11104v1",
+    "source_tree": "https://hexagonmath.org/api/v1/works/2612.11104v1/source",
+    "ancillary": null,
+    "arxiv_compatible": "https://hexagonmath.org/api/query?id_list=2612.11104v1"
+  },
+  "authors": [
+    {
+      "name": "Mo Li",
+      "orcid": "0000-0002-7564-4834"
+    },
+    {
+      "name": "Ziwei Hong",
+      "orcid": null
+    }
+  ],
+  "files": [
+    {
+      "kind": "paper",
+      "filename": "2612.11104v1.pdf",
+      "sizeBytes": 1111079,
+      "sha256": "c6c33dbaafa6074540fcec33fc1e5c7e851b3deaab060428f0defa9b7d6d4d39"
+    },
+    {
+      "kind": "source",
+      "filename": "main.tex",
+      "sizeBytes": 135960,
+      "sha256": "f82ba6c4d92eadd3b271c67dbf68693b11007d01d2fafa74924f4fb3385ce9b7"
+    },
+    {
+      "kind": "source-archive",
+      "filename": "square-packing-hex-portable.zip",
+      "sizeBytes": 404631,
+      "sha256": "23ff6372ad57fe141b934bd0c57166640314906d588d577df0e1bbac42316393"
+    },
+    {
+      "kind": "source-asset",
+      "filename": "fig01.pdf",
+      "sizeBytes": 2338,
+      "sha256": "c4227c208a95e4910a88ab08214a9f3a0380766e8371575185590bc6ce04639d"
+    },
+    {
+      "kind": "source-asset",
+      "filename": "fig02.pdf",
+      "sizeBytes": 1512,
+      "sha256": "b285d17e66b835c59541acedabd4312c79f336e42b267783b32394424ee72c7d"
+    },
+    {
+      "kind": "source-asset",
+      "filename": "fig03.pdf",
+      "sizeBytes": 2358,
+      "sha256": "31fe4759e2337955660bd3adb022335e97a0bf268085127199f5587c216baa3a"
+    },
+    {
+      "kind": "source-asset",
+      "filename": "fig04.pdf",
+      "sizeBytes": 1382,
+      "sha256": "5516b7593c4c78b54cbcef80d16d391b12981ea91784bf4557c761cce359a489"
+    },
+    {
+      "kind": "source-asset",
+      "filename": "fig05.pdf",
+      "sizeBytes": 1317,
+      "sha256": "de7641f38a437b529dd5f8569d1de1c1acbeca425c98f4f1c578d09ee66d993c"
+    },
+    {
+      "kind": "source-asset",
+      "filename": "fig06.pdf",
+      "sizeBytes": 2085,
+      "sha256": "bcaab871d529471a507f90559bf7ec4816b1b7f42f6ae0af461fcbabc781a15e"
+    },
+    {
+      "kind": "source-asset",
+      "filename": "fig07.pdf",
+      "sizeBytes": 1691,
+      "sha256": "a3ee07463c30caa642e8109223a5c66f30ae4e403805623ff12a5f6feecf9dd7"
+    },
+    {
+      "kind": "source-asset",
+      "filename": "fig08.pdf",
+      "sizeBytes": 4254,
+      "sha256": "f2abba59553d8413f0725a7e3584f0ba14f8f4bc2fcf7325e9b5b335b1da871f"
+    },
+    {
+      "kind": "source-asset",
+      "filename": "fig09.pdf",
+      "sizeBytes": 4521,
+      "sha256": "88dd169b2fb368872ef7dcbe20ab51d12600095b326edf2ee0bab5b142722ed1"
+    },
+    {
+      "kind": "source-asset",
+      "filename": "fig10.pdf",
+      "sizeBytes": 1742,
+      "sha256": "86def7c97aee1b7d3a39eac40da0aa89a3eefdfbe0a6adfed03fbc47213921e4"
+    },
+    {
+      "kind": "source-asset",
+      "filename": "fig11.pdf",
+      "sizeBytes": 3424,
+      "sha256": "73460a2233d6fac318b595b5e3cf4d6ad6f2be58b4009f7d49dbcc9bf4ce7fec"
+    },
+    {
+      "kind": "source-asset",
+      "filename": "glyphs.pdf",
+      "sizeBytes": 624295,
+      "sha256": "37f83a3ff2da3f65a0485f60bdc3ed6c47f716a68c2f8cbe1797a8691489c9f8"
+    }
+  ]
+}

@@ -127,7 +127,7 @@ class CatalogueTests(unittest.TestCase):
             c.verify(self.data)
         ed["sha256"][ed["path"]] = original
         w["path"] = ed["path"]
-        with self.assertRaisesRegex(ValueError, "founding path"):
+        with self.assertRaisesRegex(ValueError, "founding path|frozen field path"):
             c.verify(self.data, self.base)
 
     def test_stale_page(self):

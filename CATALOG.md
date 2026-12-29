@@ -3,7 +3,7 @@
 
 [Repository · 仓库](README.md)　/　[Version archive · 投稿版本](publications/README.md)　/　[Submission policy · 投稿规则](CONTRIBUTING.md)
 
-Browse 9 topics and 6 Hexagon preprints in 8 versions. Each topic links to the original papers, proofs, code and notes.
+Browse 9 topics and 7 Hexagon preprints in 9 versions. Each topic links to the original papers, proofs, code and notes.
 
 共 79 个当前资料入口，合并前的条目仍保留在登记表中。题名直达原文，专题页说明结论范围与前后关系。
 
@@ -25,6 +25,7 @@ One current version per paper. Earlier versions, Git snapshots and timestamps ar
 
 | First Git · 首次入库 | First public · 首次公开 | Latest PDF · 最新论文 | Hexagon · 最新记录 |
 | --- | --- | --- | --- |
+| [2026-12-29](https://github.com/ZzxsA/GPT-Proof/commit/8c99ad67bc2ad7eadcbd994df289d22ca4603b50) | 2026-12-29 | [Square packing with symmetry · 镜像对称下的正方形装填](publications/2612.11104/v1/paper.pdf) | [2612.11104v1](https://hexagonmath.org/abs/2612.11104v1) |
 | [2026-12-22](https://github.com/ZzxsA/GPT-Proof/commit/566d227059b2d3fbbcc8e0933c0b2469e741df1e) | 2026-12-26 | [All-pairs linear communication on graphs of growing degree](publications/2612.08386/v1/paper.pdf) | [2612.08386v1](https://hexagonmath.org/abs/2612.08386v1) |
 | [2026-11-27](https://github.com/ZzxsA/GPT-Proof/commit/72d30a567a58ba9c09bab053755bee9230bf35c8) | 2026-12-26 | [Sharp exponent bounds for universal sums of powers of two odd bases](publications/2612.08066/v2/paper.pdf) | [2612.08066v2](https://hexagonmath.org/abs/2612.08066v2) |
 | [2026-11-27](https://github.com/ZzxsA/GPT-Proof/commit/ca5dfdf0b3b2eb9c19e1b473c025acf3785cecc2) | 2026-12-26 | [Sparse complete sets of sums of two powers of an odd base](publications/2612.08065/v2/paper.pdf) | [2612.08065v2](https://hexagonmath.org/abs/2612.08065v2) |

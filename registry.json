@@ -1571,7 +1571,7 @@
       "topic": "discrete-geometry",
       "section": "",
       "kind": "draft",
-      "status": "research",
+      "status": "locked",
       "title": "Square packing with symmetry · 镜像对称下的正方形装填",
       "scope": "对称性代价、首项最优排布的倾角结构及取向数；修订下界仍待独立复核。",
       "path": "research/square-packing-symmetry/v1/README.md",
@@ -1595,7 +1595,36 @@
             "research/square-packing-symmetry/v3/main.typ": "f78629d9a48314ba0961cc9fe76b735242dd8f3768795df60de7b85f6da7d4ee"
           }
         }
-      ]
+      ],
+      "hexagon": {
+        "id": "2612.11104",
+        "publishedAt": "2026-12-29T10:38:12.532Z",
+        "cited_commit": "2d05d26887cbfccbb84cebd59d3ac57171b39007",
+        "cited_tree_oids": {
+          "research/square-packing-symmetry/v3": "4feef2aa8056896a46bb08804429ce709522d6ca"
+        },
+        "protected_at_commit": "2d05d26887cbfccbb84cebd59d3ac57171b39007",
+        "protected_sha256": {
+          "research/square-packing-symmetry/v1/README.md": "32ac749871a3593613e3d8d637a4bd9d92216a33cf051350f457a26c67945ccb",
+          "research/square-packing-symmetry/v1/paper.pdf": "3afd85449619a8a6165d330f4e2b3bc5e8d233cb8e44b262dffab7a1d16b0fb2",
+          "research/square-packing-symmetry/v1/main.typ": "36d520a29700f41a6a0a62f36d2709526c07a20112d3a5bf57e44657b62fd6dc",
+          "research/square-packing-symmetry/v3/README.md": "e31054c59c67ad8f9cb9c14addb977195ac1c3c2ea434773fdeb118c95797df3",
+          "research/square-packing-symmetry/v3/paper.pdf": "f29c4e58c5a12a2179a5da96426670456129baa1bcefa13a974a737e420fb4ff",
+          "research/square-packing-symmetry/v3/main.typ": "f78629d9a48314ba0961cc9fe76b735242dd8f3768795df60de7b85f6da7d4ee"
+        },
+        "relationship": "Hexagon v1 由 GitHub v3 转排为中文 pdfLaTeX，署名为 Mo Li、Ziwei Hong，AI 贡献另披露；新增证明尚未独立复核。",
+        "versions": [
+          {
+            "id": "2612.11104v1",
+            "versionCreatedAt": "2026-12-29 10:20:55",
+            "sha256": {
+              "paper.pdf": "c6c33dbaafa6074540fcec33fc1e5c7e851b3deaab060428f0defa9b7d6d4d39",
+              "main.tex": "f82ba6c4d92eadd3b271c67dbf68693b11007d01d2fafa74924f4fb3385ce9b7",
+              "record.json": "4896c74992e390f7eb56884b30d6feac324ef9262b4a61df228feca8ee0c1ef5"
+            }
+          }
+        ]
+      }
     }
   ]
 }

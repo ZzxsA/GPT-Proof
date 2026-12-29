@@ -1,0 +1,1639 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+
+\usepackage{amsmath,amssymb,graphicx,longtable,booktabs,array,calc}
+\usepackage[margin=18mm]{geometry}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{bookmark,adjustbox}
+\providecommand{\real}[1]{#1}
+\usepackage{lmodern}
+\pdfmapfile{=lm.map}
+
+\pdfmapline{=msbm10 MSBM10 <msbm10.pfb}
+\hypersetup{pdftitle={Square Packing: The Cost of Symmetry and Tile Orientations},pdfauthor={Mo Li, Ziwei Hong}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\emergencystretch=2em
+\input glyphtounicode
+\pdfgentounicode=1
+
+% CJK glyphs are embedded from Noto Serif CJK SC, SIL Open Font License 1.1.
+% Each page of glyphs.pdf supplies a single glyph, not a page of the paper.
+\DeclareRobustCommand{\HG}[2]{\leavevmode\hspace{0pt plus .02em}\pdfliteral direct{/Span << /ActualText <FEFF#2> >> BDC}\raisebox{-.13em}{\includegraphics[page=#1,width=1em,height=1em]{glyphs.pdf}}\pdfliteral direct{EMC}}
+\pdfstringdefDisableCommands{\def\HG#1#2{}}
+\DeclareUnicodeCharacter{3000}{\HG{1}{3000}}
+\DeclareUnicodeCharacter{3001}{\HG{2}{3001}}
+\DeclareUnicodeCharacter{3002}{\HG{3}{3002}}
+\DeclareUnicodeCharacter{4E00}{\HG{4}{4E00}}
+\DeclareUnicodeCharacter{4E09}{\HG{5}{4E09}}
+\DeclareUnicodeCharacter{4E0A}{\HG{6}{4E0A}}
+\DeclareUnicodeCharacter{4E0B}{\HG{7}{4E0B}}
+\DeclareUnicodeCharacter{4E0D}{\HG{8}{4E0D}}
+\DeclareUnicodeCharacter{4E0E}{\HG{9}{4E0E}}
+\DeclareUnicodeCharacter{4E14}{\HG{10}{4E14}}
+\DeclareUnicodeCharacter{4E24}{\HG{11}{4E24}}
+\DeclareUnicodeCharacter{4E25}{\HG{12}{4E25}}
+\DeclareUnicodeCharacter{4E2A}{\HG{13}{4E2A}}
+\DeclareUnicodeCharacter{4E2D}{\HG{14}{4E2D}}
+\DeclareUnicodeCharacter{4E34}{\HG{15}{4E34}}
+\DeclareUnicodeCharacter{4E3A}{\HG{16}{4E3A}}
+\DeclareUnicodeCharacter{4E3B}{\HG{17}{4E3B}}
+\DeclareUnicodeCharacter{4E48}{\HG{18}{4E48}}
+\DeclareUnicodeCharacter{4E49}{\HG{19}{4E49}}
+\DeclareUnicodeCharacter{4E4B}{\HG{20}{4E4B}}
+\DeclareUnicodeCharacter{4E4E}{\HG{21}{4E4E}}
+\DeclareUnicodeCharacter{4E58}{\HG{22}{4E58}}
+\DeclareUnicodeCharacter{4E5D}{\HG{23}{4E5D}}
+\DeclareUnicodeCharacter{4E5F}{\HG{24}{4E5F}}
+\DeclareUnicodeCharacter{4E86}{\HG{25}{4E86}}
+\DeclareUnicodeCharacter{4E8B}{\HG{26}{4E8B}}
+\DeclareUnicodeCharacter{4E8C}{\HG{27}{4E8C}}
+\DeclareUnicodeCharacter{4E8E}{\HG{28}{4E8E}}
+\DeclareUnicodeCharacter{4E92}{\HG{29}{4E92}}
+\DeclareUnicodeCharacter{4E94}{\HG{30}{4E94}}
+\DeclareUnicodeCharacter{4E9B}{\HG{31}{4E9B}}
+\DeclareUnicodeCharacter{4EA4}{\HG{32}{4EA4}}
+\DeclareUnicodeCharacter{4EA7}{\HG{33}{4EA7}}
+\DeclareUnicodeCharacter{4EAB}{\HG{34}{4EAB}}
+\DeclareUnicodeCharacter{4EC0}{\HG{35}{4EC0}}
+\DeclareUnicodeCharacter{4EC5}{\HG{36}{4EC5}}
+\DeclareUnicodeCharacter{4ECD}{\HG{37}{4ECD}}
+\DeclareUnicodeCharacter{4ECE}{\HG{38}{4ECE}}
+\DeclareUnicodeCharacter{4ED6}{\HG{39}{4ED6}}
+\DeclareUnicodeCharacter{4ED8}{\HG{40}{4ED8}}
+\DeclareUnicodeCharacter{4EE3}{\HG{41}{4EE3}}
+\DeclareUnicodeCharacter{4EE4}{\HG{42}{4EE4}}
+\DeclareUnicodeCharacter{4EE5}{\HG{43}{4EE5}}
+\DeclareUnicodeCharacter{4EEC}{\HG{44}{4EEC}}
+\DeclareUnicodeCharacter{4EF6}{\HG{45}{4EF6}}
+\DeclareUnicodeCharacter{4EF7}{\HG{46}{4EF7}}
+\DeclareUnicodeCharacter{4EFB}{\HG{47}{4EFB}}
+\DeclareUnicodeCharacter{4EFD}{\HG{48}{4EFD}}
+\DeclareUnicodeCharacter{4F0F}{\HG{49}{4F0F}}
+\DeclareUnicodeCharacter{4F18}{\HG{50}{4F18}}
+\DeclareUnicodeCharacter{4F19}{\HG{51}{4F19}}
+\DeclareUnicodeCharacter{4F1A}{\HG{52}{4F1A}}
+\DeclareUnicodeCharacter{4F30}{\HG{53}{4F30}}
+\DeclareUnicodeCharacter{4F34}{\HG{54}{4F34}}
+\DeclareUnicodeCharacter{4F38}{\HG{55}{4F38}}
+\DeclareUnicodeCharacter{4F3C}{\HG{56}{4F3C}}
+\DeclareUnicodeCharacter{4F46}{\HG{57}{4F46}}
+\DeclareUnicodeCharacter{4F4D}{\HG{58}{4F4D}}
+\DeclareUnicodeCharacter{4F4E}{\HG{59}{4F4E}}
+\DeclareUnicodeCharacter{4F53}{\HG{60}{4F53}}
+\DeclareUnicodeCharacter{4F55}{\HG{61}{4F55}}
+\DeclareUnicodeCharacter{4F59}{\HG{62}{4F59}}
+\DeclareUnicodeCharacter{4F5C}{\HG{63}{4F5C}}
+\DeclareUnicodeCharacter{4F7F}{\HG{64}{4F7F}}
+\DeclareUnicodeCharacter{4F8B}{\HG{65}{4F8B}}
+\DeclareUnicodeCharacter{4F9B}{\HG{66}{4F9B}}
+\DeclareUnicodeCharacter{4F9D}{\HG{67}{4F9D}}
+\DeclareUnicodeCharacter{4FA7}{\HG{68}{4FA7}}
+\DeclareUnicodeCharacter{4FBF}{\HG{69}{4FBF}}
+\DeclareUnicodeCharacter{4FDD}{\HG{70}{4FDD}}
+\DeclareUnicodeCharacter{4FEE}{\HG{71}{4FEE}}
+\DeclareUnicodeCharacter{500D}{\HG{72}{500D}}
+\DeclareUnicodeCharacter{5012}{\HG{73}{5012}}
+\DeclareUnicodeCharacter{503C}{\HG{74}{503C}}
+\DeclareUnicodeCharacter{503E}{\HG{75}{503E}}
+\DeclareUnicodeCharacter{5047}{\HG{76}{5047}}
+\DeclareUnicodeCharacter{504F}{\HG{77}{504F}}
+\DeclareUnicodeCharacter{505A}{\HG{78}{505A}}
+\DeclareUnicodeCharacter{505C}{\HG{79}{505C}}
+\DeclareUnicodeCharacter{5076}{\HG{80}{5076}}
+\DeclareUnicodeCharacter{50CF}{\HG{81}{50CF}}
+\DeclareUnicodeCharacter{5141}{\HG{82}{5141}}
+\DeclareUnicodeCharacter{5143}{\HG{83}{5143}}
+\DeclareUnicodeCharacter{5145}{\HG{84}{5145}}
+\DeclareUnicodeCharacter{5148}{\HG{85}{5148}}
+\DeclareUnicodeCharacter{5149}{\HG{86}{5149}}
+\DeclareUnicodeCharacter{514D}{\HG{87}{514D}}
+\DeclareUnicodeCharacter{5165}{\HG{88}{5165}}
+\DeclareUnicodeCharacter{5168}{\HG{89}{5168}}
+\DeclareUnicodeCharacter{516B}{\HG{90}{516B}}
+\DeclareUnicodeCharacter{516C}{\HG{91}{516C}}
+\DeclareUnicodeCharacter{516D}{\HG{92}{516D}}
+\DeclareUnicodeCharacter{5171}{\HG{93}{5171}}
+\DeclareUnicodeCharacter{5173}{\HG{94}{5173}}
+\DeclareUnicodeCharacter{5176}{\HG{95}{5176}}
+\DeclareUnicodeCharacter{5177}{\HG{96}{5177}}
+\DeclareUnicodeCharacter{5178}{\HG{97}{5178}}
+\DeclareUnicodeCharacter{517C}{\HG{98}{517C}}
+\DeclareUnicodeCharacter{5185}{\HG{99}{5185}}
+\DeclareUnicodeCharacter{518D}{\HG{100}{518D}}
+\DeclareUnicodeCharacter{5199}{\HG{101}{5199}}
+\DeclareUnicodeCharacter{51B3}{\HG{102}{51B3}}
+\DeclareUnicodeCharacter{51C6}{\HG{103}{51C6}}
+\DeclareUnicodeCharacter{51CF}{\HG{104}{51CF}}
+\DeclareUnicodeCharacter{51E0}{\HG{105}{51E0}}
+\DeclareUnicodeCharacter{51E1}{\HG{106}{51E1}}
+\DeclareUnicodeCharacter{51F8}{\HG{107}{51F8}}
+\DeclareUnicodeCharacter{51FA}{\HG{108}{51FA}}
+\DeclareUnicodeCharacter{51FB}{\HG{109}{51FB}}
+\DeclareUnicodeCharacter{51FD}{\HG{110}{51FD}}
+\DeclareUnicodeCharacter{5206}{\HG{111}{5206}}
+\DeclareUnicodeCharacter{5217}{\HG{112}{5217}}
+\DeclareUnicodeCharacter{5219}{\HG{113}{5219}}
+\DeclareUnicodeCharacter{521A}{\HG{114}{521A}}
+\DeclareUnicodeCharacter{5220}{\HG{115}{5220}}
+\DeclareUnicodeCharacter{5229}{\HG{116}{5229}}
+\DeclareUnicodeCharacter{522B}{\HG{117}{522B}}
+\DeclareUnicodeCharacter{5230}{\HG{118}{5230}}
+\DeclareUnicodeCharacter{5236}{\HG{119}{5236}}
+\DeclareUnicodeCharacter{524D}{\HG{120}{524D}}
+\DeclareUnicodeCharacter{5254}{\HG{121}{5254}}
+\DeclareUnicodeCharacter{5256}{\HG{122}{5256}}
+\DeclareUnicodeCharacter{5269}{\HG{123}{5269}}
+\DeclareUnicodeCharacter{526A}{\HG{124}{526A}}
+\DeclareUnicodeCharacter{5272}{\HG{125}{5272}}
+\DeclareUnicodeCharacter{52A0}{\HG{126}{52A0}}
+\DeclareUnicodeCharacter{52A8}{\HG{127}{52A8}}
+\DeclareUnicodeCharacter{5300}{\HG{128}{5300}}
+\DeclareUnicodeCharacter{5305}{\HG{129}{5305}}
+\DeclareUnicodeCharacter{5316}{\HG{130}{5316}}
+\DeclareUnicodeCharacter{533A}{\HG{131}{533A}}
+\DeclareUnicodeCharacter{5341}{\HG{132}{5341}}
+\DeclareUnicodeCharacter{5347}{\HG{133}{5347}}
+\DeclareUnicodeCharacter{534A}{\HG{134}{534A}}
+\DeclareUnicodeCharacter{5355}{\HG{135}{5355}}
+\DeclareUnicodeCharacter{5360}{\HG{136}{5360}}
+\DeclareUnicodeCharacter{5373}{\HG{137}{5373}}
+\DeclareUnicodeCharacter{5377}{\HG{138}{5377}}
+\DeclareUnicodeCharacter{538B}{\HG{139}{538B}}
+\DeclareUnicodeCharacter{539F}{\HG{140}{539F}}
+\DeclareUnicodeCharacter{53BB}{\HG{141}{53BB}}
+\DeclareUnicodeCharacter{53C2}{\HG{142}{53C2}}
+\DeclareUnicodeCharacter{53C8}{\HG{143}{53C8}}
+\DeclareUnicodeCharacter{53C9}{\HG{144}{53C9}}
+\DeclareUnicodeCharacter{53CA}{\HG{145}{53CA}}
+\DeclareUnicodeCharacter{53CC}{\HG{146}{53CC}}
+\DeclareUnicodeCharacter{53CD}{\HG{147}{53CD}}
+\DeclareUnicodeCharacter{53D1}{\HG{148}{53D1}}
+\DeclareUnicodeCharacter{53D6}{\HG{149}{53D6}}
+\DeclareUnicodeCharacter{53D8}{\HG{150}{53D8}}
+\DeclareUnicodeCharacter{53E0}{\HG{151}{53E0}}
+\DeclareUnicodeCharacter{53E3}{\HG{152}{53E3}}
+\DeclareUnicodeCharacter{53E6}{\HG{153}{53E6}}
+\DeclareUnicodeCharacter{53EA}{\HG{154}{53EA}}
+\DeclareUnicodeCharacter{53EF}{\HG{155}{53EF}}
+\DeclareUnicodeCharacter{53F3}{\HG{156}{53F3}}
+\DeclareUnicodeCharacter{53F7}{\HG{157}{53F7}}
+\DeclareUnicodeCharacter{5404}{\HG{158}{5404}}
+\DeclareUnicodeCharacter{5408}{\HG{159}{5408}}
+\DeclareUnicodeCharacter{540C}{\HG{160}{540C}}
+\DeclareUnicodeCharacter{540D}{\HG{161}{540D}}
+\DeclareUnicodeCharacter{540E}{\HG{162}{540E}}
+\DeclareUnicodeCharacter{5411}{\HG{163}{5411}}
+\DeclareUnicodeCharacter{5426}{\HG{164}{5426}}
+\DeclareUnicodeCharacter{542B}{\HG{165}{542B}}
+\DeclareUnicodeCharacter{542F}{\HG{166}{542F}}
+\DeclareUnicodeCharacter{5438}{\HG{167}{5438}}
+\DeclareUnicodeCharacter{5468}{\HG{168}{5468}}
+\DeclareUnicodeCharacter{547D}{\HG{169}{547D}}
+\DeclareUnicodeCharacter{548C}{\HG{170}{548C}}
+\DeclareUnicodeCharacter{54CD}{\HG{171}{54CD}}
+\DeclareUnicodeCharacter{54EA}{\HG{172}{54EA}}
+\DeclareUnicodeCharacter{552F}{\HG{173}{552F}}
+\DeclareUnicodeCharacter{56DB}{\HG{174}{56DB}}
+\DeclareUnicodeCharacter{56DE}{\HG{175}{56DE}}
+\DeclareUnicodeCharacter{56E0}{\HG{176}{56E0}}
+\DeclareUnicodeCharacter{56F4}{\HG{177}{56F4}}
+\DeclareUnicodeCharacter{56FA}{\HG{178}{56FA}}
+\DeclareUnicodeCharacter{56FE}{\HG{179}{56FE}}
+\DeclareUnicodeCharacter{5706}{\HG{180}{5706}}
+\DeclareUnicodeCharacter{5728}{\HG{181}{5728}}
+\DeclareUnicodeCharacter{5730}{\HG{182}{5730}}
+\DeclareUnicodeCharacter{573A}{\HG{183}{573A}}
+\DeclareUnicodeCharacter{5747}{\HG{184}{5747}}
+\DeclareUnicodeCharacter{574F}{\HG{185}{574F}}
+\DeclareUnicodeCharacter{5750}{\HG{186}{5750}}
+\DeclareUnicodeCharacter{5757}{\HG{187}{5757}}
+\DeclareUnicodeCharacter{5766}{\HG{188}{5766}}
+\DeclareUnicodeCharacter{5782}{\HG{189}{5782}}
+\DeclareUnicodeCharacter{578B}{\HG{190}{578B}}
+\DeclareUnicodeCharacter{57DF}{\HG{191}{57DF}}
+\DeclareUnicodeCharacter{57FA}{\HG{192}{57FA}}
+\DeclareUnicodeCharacter{5806}{\HG{193}{5806}}
+\DeclareUnicodeCharacter{586B}{\HG{194}{586B}}
+\DeclareUnicodeCharacter{589E}{\HG{195}{589E}}
+\DeclareUnicodeCharacter{58C1}{\HG{196}{58C1}}
+\DeclareUnicodeCharacter{5904}{\HG{197}{5904}}
+\DeclareUnicodeCharacter{5907}{\HG{198}{5907}}
+\DeclareUnicodeCharacter{590D}{\HG{199}{590D}}
+\DeclareUnicodeCharacter{5916}{\HG{200}{5916}}
+\DeclareUnicodeCharacter{591A}{\HG{201}{591A}}
+\DeclareUnicodeCharacter{591F}{\HG{202}{591F}}
+\DeclareUnicodeCharacter{5927}{\HG{203}{5927}}
+\DeclareUnicodeCharacter{592E}{\HG{204}{592E}}
+\DeclareUnicodeCharacter{5931}{\HG{205}{5931}}
+\DeclareUnicodeCharacter{5947}{\HG{206}{5947}}
+\DeclareUnicodeCharacter{597D}{\HG{207}{597D}}
+\DeclareUnicodeCharacter{5982}{\HG{208}{5982}}
+\DeclareUnicodeCharacter{59CB}{\HG{209}{59CB}}
+\DeclareUnicodeCharacter{5B50}{\HG{210}{5B50}}
+\DeclareUnicodeCharacter{5B57}{\HG{211}{5B57}}
+\DeclareUnicodeCharacter{5B58}{\HG{212}{5B58}}
+\DeclareUnicodeCharacter{5B83}{\HG{213}{5B83}}
+\DeclareUnicodeCharacter{5B89}{\HG{214}{5B89}}
+\DeclareUnicodeCharacter{5B8C}{\HG{215}{5B8C}}
+\DeclareUnicodeCharacter{5B9A}{\HG{216}{5B9A}}
+\DeclareUnicodeCharacter{5B9E}{\HG{217}{5B9E}}
+\DeclareUnicodeCharacter{5BB9}{\HG{218}{5BB9}}
+\DeclareUnicodeCharacter{5BBD}{\HG{219}{5BBD}}
+\DeclareUnicodeCharacter{5BC6}{\HG{220}{5BC6}}
+\DeclareUnicodeCharacter{5BDF}{\HG{221}{5BDF}}
+\DeclareUnicodeCharacter{5BF8}{\HG{222}{5BF8}}
+\DeclareUnicodeCharacter{5BF9}{\HG{223}{5BF9}}
+\DeclareUnicodeCharacter{5BFC}{\HG{224}{5BFC}}
+\DeclareUnicodeCharacter{5C04}{\HG{225}{5C04}}
+\DeclareUnicodeCharacter{5C06}{\HG{226}{5C06}}
+\DeclareUnicodeCharacter{5C0F}{\HG{227}{5C0F}}
+\DeclareUnicodeCharacter{5C11}{\HG{228}{5C11}}
+\DeclareUnicodeCharacter{5C1A}{\HG{229}{5C1A}}
+\DeclareUnicodeCharacter{5C24}{\HG{230}{5C24}}
+\DeclareUnicodeCharacter{5C31}{\HG{231}{5C31}}
+\DeclareUnicodeCharacter{5C3A}{\HG{232}{5C3A}}
+\DeclareUnicodeCharacter{5C3D}{\HG{233}{5C3D}}
+\DeclareUnicodeCharacter{5C3E}{\HG{234}{5C3E}}
+\DeclareUnicodeCharacter{5C40}{\HG{235}{5C40}}
+\DeclareUnicodeCharacter{5C42}{\HG{236}{5C42}}
+\DeclareUnicodeCharacter{5C45}{\HG{237}{5C45}}
+\DeclareUnicodeCharacter{5C55}{\HG{238}{5C55}}
+\DeclareUnicodeCharacter{5C5E}{\HG{239}{5C5E}}
+\DeclareUnicodeCharacter{5CF0}{\HG{240}{5CF0}}
+\DeclareUnicodeCharacter{5DE5}{\HG{241}{5DE5}}
+\DeclareUnicodeCharacter{5DE6}{\HG{242}{5DE6}}
+\DeclareUnicodeCharacter{5DEE}{\HG{243}{5DEE}}
+\DeclareUnicodeCharacter{5DF1}{\HG{244}{5DF1}}
+\DeclareUnicodeCharacter{5DF2}{\HG{245}{5DF2}}
+\DeclareUnicodeCharacter{5E03}{\HG{246}{5E03}}
+\DeclareUnicodeCharacter{5E0C}{\HG{247}{5E0C}}
+\DeclareUnicodeCharacter{5E26}{\HG{248}{5E26}}
+\DeclareUnicodeCharacter{5E38}{\HG{249}{5E38}}
+\DeclareUnicodeCharacter{5E42}{\HG{250}{5E42}}
+\DeclareUnicodeCharacter{5E45}{\HG{251}{5E45}}
+\DeclareUnicodeCharacter{5E73}{\HG{252}{5E73}}
+\DeclareUnicodeCharacter{5E74}{\HG{253}{5E74}}
+\DeclareUnicodeCharacter{5E76}{\HG{254}{5E76}}
+\DeclareUnicodeCharacter{5E8F}{\HG{255}{5E8F}}
+\DeclareUnicodeCharacter{5E93}{\HG{256}{5E93}}
+\DeclareUnicodeCharacter{5E94}{\HG{257}{5E94}}
+\DeclareUnicodeCharacter{5E95}{\HG{258}{5E95}}
+\DeclareUnicodeCharacter{5EA6}{\HG{259}{5EA6}}
+\DeclareUnicodeCharacter{5EF6}{\HG{260}{5EF6}}
+\DeclareUnicodeCharacter{5F00}{\HG{261}{5F00}}
+\DeclareUnicodeCharacter{5F02}{\HG{262}{5F02}}
+\DeclareUnicodeCharacter{5F0F}{\HG{263}{5F0F}}
+\DeclareUnicodeCharacter{5F15}{\HG{264}{5F15}}
+\DeclareUnicodeCharacter{5F20}{\HG{265}{5F20}}
+\DeclareUnicodeCharacter{5F26}{\HG{266}{5F26}}
+\DeclareUnicodeCharacter{5F3A}{\HG{267}{5F3A}}
+\DeclareUnicodeCharacter{5F52}{\HG{268}{5F52}}
+\DeclareUnicodeCharacter{5F53}{\HG{269}{5F53}}
+\DeclareUnicodeCharacter{5F55}{\HG{270}{5F55}}
+\DeclareUnicodeCharacter{5F62}{\HG{271}{5F62}}
+\DeclareUnicodeCharacter{5F71}{\HG{272}{5F71}}
+\DeclareUnicodeCharacter{5F84}{\HG{273}{5F84}}
+\DeclareUnicodeCharacter{5F85}{\HG{274}{5F85}}
+\DeclareUnicodeCharacter{5F97}{\HG{275}{5F97}}
+\DeclareUnicodeCharacter{5FC3}{\HG{276}{5FC3}}
+\DeclareUnicodeCharacter{5FC5}{\HG{277}{5FC5}}
+\DeclareUnicodeCharacter{600E}{\HG{278}{600E}}
+\DeclareUnicodeCharacter{6027}{\HG{279}{6027}}
+\DeclareUnicodeCharacter{603B}{\HG{280}{603B}}
+\DeclareUnicodeCharacter{6062}{\HG{281}{6062}}
+\DeclareUnicodeCharacter{6070}{\HG{282}{6070}}
+\DeclareUnicodeCharacter{60C5}{\HG{283}{60C5}}
+\DeclareUnicodeCharacter{610F}{\HG{284}{610F}}
+\DeclareUnicodeCharacter{6162}{\HG{285}{6162}}
+\DeclareUnicodeCharacter{61C2}{\HG{286}{61C2}}
+\DeclareUnicodeCharacter{6210}{\HG{287}{6210}}
+\DeclareUnicodeCharacter{6211}{\HG{288}{6211}}
+\DeclareUnicodeCharacter{6216}{\HG{289}{6216}}
+\DeclareUnicodeCharacter{622A}{\HG{290}{622A}}
+\DeclareUnicodeCharacter{6240}{\HG{291}{6240}}
+\DeclareUnicodeCharacter{6247}{\HG{292}{6247}}
+\DeclareUnicodeCharacter{624D}{\HG{293}{624D}}
+\DeclareUnicodeCharacter{6263}{\HG{294}{6263}}
+\DeclareUnicodeCharacter{6269}{\HG{295}{6269}}
+\DeclareUnicodeCharacter{6279}{\HG{296}{6279}}
+\DeclareUnicodeCharacter{627E}{\HG{297}{627E}}
+\DeclareUnicodeCharacter{627F}{\HG{298}{627F}}
+\DeclareUnicodeCharacter{628A}{\HG{299}{628A}}
+\DeclareUnicodeCharacter{6298}{\HG{300}{6298}}
+\DeclareUnicodeCharacter{62B5}{\HG{301}{62B5}}
+\DeclareUnicodeCharacter{62B9}{\HG{302}{62B9}}
+\DeclareUnicodeCharacter{62BD}{\HG{303}{62BD}}
+\DeclareUnicodeCharacter{62C6}{\HG{304}{62C6}}
+\DeclareUnicodeCharacter{62D3}{\HG{305}{62D3}}
+\DeclareUnicodeCharacter{62E9}{\HG{306}{62E9}}
+\DeclareUnicodeCharacter{62EC}{\HG{307}{62EC}}
+\DeclareUnicodeCharacter{62FC}{\HG{308}{62FC}}
+\DeclareUnicodeCharacter{6301}{\HG{309}{6301}}
+\DeclareUnicodeCharacter{6307}{\HG{310}{6307}}
+\DeclareUnicodeCharacter{6309}{\HG{311}{6309}}
+\DeclareUnicodeCharacter{632F}{\HG{312}{632F}}
+\DeclareUnicodeCharacter{635F}{\HG{313}{635F}}
+\DeclareUnicodeCharacter{6362}{\HG{314}{6362}}
+\DeclareUnicodeCharacter{636E}{\HG{315}{636E}}
+\DeclareUnicodeCharacter{6389}{\HG{316}{6389}}
+\DeclareUnicodeCharacter{6392}{\HG{317}{6392}}
+\DeclareUnicodeCharacter{63A2}{\HG{318}{63A2}}
+\DeclareUnicodeCharacter{63A5}{\HG{319}{63A5}}
+\DeclareUnicodeCharacter{63A7}{\HG{320}{63A7}}
+\DeclareUnicodeCharacter{63A8}{\HG{321}{63A8}}
+\DeclareUnicodeCharacter{63A9}{\HG{322}{63A9}}
+\DeclareUnicodeCharacter{63CF}{\HG{323}{63CF}}
+\DeclareUnicodeCharacter{63D0}{\HG{324}{63D0}}
+\DeclareUnicodeCharacter{63D2}{\HG{325}{63D2}}
+\DeclareUnicodeCharacter{6446}{\HG{326}{6446}}
+\DeclareUnicodeCharacter{644A}{\HG{327}{644A}}
+\DeclareUnicodeCharacter{6491}{\HG{328}{6491}}
+\DeclareUnicodeCharacter{64CD}{\HG{329}{64CD}}
+\DeclareUnicodeCharacter{652F}{\HG{330}{652F}}
+\DeclareUnicodeCharacter{6536}{\HG{331}{6536}}
+\DeclareUnicodeCharacter{6539}{\HG{332}{6539}}
+\DeclareUnicodeCharacter{653E}{\HG{333}{653E}}
+\DeclareUnicodeCharacter{6545}{\HG{334}{6545}}
+\DeclareUnicodeCharacter{6548}{\HG{335}{6548}}
+\DeclareUnicodeCharacter{655B}{\HG{336}{655B}}
+\DeclareUnicodeCharacter{6570}{\HG{337}{6570}}
+\DeclareUnicodeCharacter{6574}{\HG{338}{6574}}
+\DeclareUnicodeCharacter{6587}{\HG{339}{6587}}
+\DeclareUnicodeCharacter{659C}{\HG{340}{659C}}
+\DeclareUnicodeCharacter{65AD}{\HG{341}{65AD}}
+\DeclareUnicodeCharacter{65B0}{\HG{342}{65B0}}
+\DeclareUnicodeCharacter{65B9}{\HG{343}{65B9}}
+\DeclareUnicodeCharacter{65BD}{\HG{344}{65BD}}
+\DeclareUnicodeCharacter{65CB}{\HG{345}{65CB}}
+\DeclareUnicodeCharacter{65CF}{\HG{346}{65CF}}
+\DeclareUnicodeCharacter{65E0}{\HG{347}{65E0}}
+\DeclareUnicodeCharacter{65E5}{\HG{348}{65E5}}
+\DeclareUnicodeCharacter{65F6}{\HG{349}{65F6}}
+\DeclareUnicodeCharacter{660E}{\HG{350}{660E}}
+\DeclareUnicodeCharacter{6613}{\HG{351}{6613}}
+\DeclareUnicodeCharacter{6620}{\HG{352}{6620}}
+\DeclareUnicodeCharacter{662F}{\HG{353}{662F}}
+\DeclareUnicodeCharacter{663E}{\HG{354}{663E}}
+\DeclareUnicodeCharacter{666E}{\HG{355}{666E}}
+\DeclareUnicodeCharacter{6682}{\HG{356}{6682}}
+\DeclareUnicodeCharacter{66F4}{\HG{357}{66F4}}
+\DeclareUnicodeCharacter{66FF}{\HG{358}{66FF}}
+\DeclareUnicodeCharacter{6700}{\HG{359}{6700}}
+\DeclareUnicodeCharacter{6708}{\HG{360}{6708}}
+\DeclareUnicodeCharacter{6709}{\HG{361}{6709}}
+\DeclareUnicodeCharacter{671B}{\HG{362}{671B}}
+\DeclareUnicodeCharacter{671D}{\HG{363}{671D}}
+\DeclareUnicodeCharacter{671F}{\HG{364}{671F}}
+\DeclareUnicodeCharacter{672A}{\HG{365}{672A}}
+\DeclareUnicodeCharacter{672B}{\HG{366}{672B}}
+\DeclareUnicodeCharacter{672C}{\HG{367}{672C}}
+\DeclareUnicodeCharacter{672F}{\HG{368}{672F}}
+\DeclareUnicodeCharacter{673A}{\HG{369}{673A}}
+\DeclareUnicodeCharacter{6743}{\HG{370}{6743}}
+\DeclareUnicodeCharacter{6761}{\HG{371}{6761}}
+\DeclareUnicodeCharacter{6765}{\HG{372}{6765}}
+\DeclareUnicodeCharacter{6781}{\HG{373}{6781}}
+\DeclareUnicodeCharacter{6784}{\HG{374}{6784}}
+\DeclareUnicodeCharacter{679C}{\HG{375}{679C}}
+\DeclareUnicodeCharacter{67D0}{\HG{376}{67D0}}
+\DeclareUnicodeCharacter{67E5}{\HG{377}{67E5}}
+\DeclareUnicodeCharacter{6807}{\HG{378}{6807}}
+\DeclareUnicodeCharacter{6821}{\HG{379}{6821}}
+\DeclareUnicodeCharacter{6837}{\HG{380}{6837}}
+\DeclareUnicodeCharacter{6838}{\HG{381}{6838}}
+\DeclareUnicodeCharacter{683C}{\HG{382}{683C}}
+\DeclareUnicodeCharacter{6846}{\HG{383}{6846}}
+\DeclareUnicodeCharacter{6848}{\HG{384}{6848}}
+\DeclareUnicodeCharacter{6863}{\HG{385}{6863}}
+\DeclareUnicodeCharacter{68AF}{\HG{386}{68AF}}
+\DeclareUnicodeCharacter{6982}{\HG{387}{6982}}
+\DeclareUnicodeCharacter{6A21}{\HG{388}{6A21}}
+\DeclareUnicodeCharacter{6A2A}{\HG{389}{6A2A}}
+\DeclareUnicodeCharacter{6A59}{\HG{390}{6A59}}
+\DeclareUnicodeCharacter{6B21}{\HG{391}{6B21}}
+\DeclareUnicodeCharacter{6B63}{\HG{392}{6B63}}
+\DeclareUnicodeCharacter{6B64}{\HG{393}{6B64}}
+\DeclareUnicodeCharacter{6B65}{\HG{394}{6B65}}
+\DeclareUnicodeCharacter{6B67}{\HG{395}{6B67}}
+\DeclareUnicodeCharacter{6BB5}{\HG{396}{6BB5}}
+\DeclareUnicodeCharacter{6BCD}{\HG{397}{6BCD}}
+\DeclareUnicodeCharacter{6BCF}{\HG{398}{6BCF}}
+\DeclareUnicodeCharacter{6BD4}{\HG{399}{6BD4}}
+\DeclareUnicodeCharacter{6C34}{\HG{400}{6C34}}
+\DeclareUnicodeCharacter{6C42}{\HG{401}{6C42}}
+\DeclareUnicodeCharacter{6CA1}{\HG{402}{6CA1}}
+\DeclareUnicodeCharacter{6CBF}{\HG{403}{6CBF}}
+\DeclareUnicodeCharacter{6CD5}{\HG{404}{6CD5}}
+\DeclareUnicodeCharacter{6D4B}{\HG{405}{6D4B}}
+\DeclareUnicodeCharacter{6D6A}{\HG{406}{6D6A}}
+\DeclareUnicodeCharacter{6D88}{\HG{407}{6D88}}
+\DeclareUnicodeCharacter{6D89}{\HG{408}{6D89}}
+\DeclareUnicodeCharacter{6DC6}{\HG{409}{6DC6}}
+\DeclareUnicodeCharacter{6DF7}{\HG{410}{6DF7}}
+\DeclareUnicodeCharacter{6E05}{\HG{411}{6E05}}
+\DeclareUnicodeCharacter{6E10}{\HG{412}{6E10}}
+\DeclareUnicodeCharacter{6E90}{\HG{413}{6E90}}
+\DeclareUnicodeCharacter{6ED1}{\HG{414}{6ED1}}
+\DeclareUnicodeCharacter{6EE1}{\HG{415}{6EE1}}
+\DeclareUnicodeCharacter{6F0F}{\HG{416}{6F0F}}
+\DeclareUnicodeCharacter{6F14}{\HG{417}{6F14}}
+\DeclareUnicodeCharacter{7070}{\HG{418}{7070}}
+\DeclareUnicodeCharacter{70B9}{\HG{419}{70B9}}
+\DeclareUnicodeCharacter{7136}{\HG{420}{7136}}
+\DeclareUnicodeCharacter{7248}{\HG{421}{7248}}
+\DeclareUnicodeCharacter{7269}{\HG{422}{7269}}
+\DeclareUnicodeCharacter{7279}{\HG{423}{7279}}
+\DeclareUnicodeCharacter{72B6}{\HG{424}{72B6}}
+\DeclareUnicodeCharacter{72EC}{\HG{425}{72EC}}
+\DeclareUnicodeCharacter{732E}{\HG{426}{732E}}
+\DeclareUnicodeCharacter{7387}{\HG{427}{7387}}
+\DeclareUnicodeCharacter{73B0}{\HG{428}{73B0}}
+\DeclareUnicodeCharacter{7406}{\HG{429}{7406}}
+\DeclareUnicodeCharacter{751F}{\HG{430}{751F}}
+\DeclareUnicodeCharacter{7528}{\HG{431}{7528}}
+\DeclareUnicodeCharacter{7531}{\HG{432}{7531}}
+\DeclareUnicodeCharacter{753B}{\HG{433}{753B}}
+\DeclareUnicodeCharacter{754C}{\HG{434}{754C}}
+\DeclareUnicodeCharacter{7559}{\HG{435}{7559}}
+\DeclareUnicodeCharacter{7565}{\HG{436}{7565}}
+\DeclareUnicodeCharacter{767D}{\HG{437}{767D}}
+\DeclareUnicodeCharacter{7684}{\HG{438}{7684}}
+\DeclareUnicodeCharacter{76D6}{\HG{439}{76D6}}
+\DeclareUnicodeCharacter{76D8}{\HG{440}{76D8}}
+\DeclareUnicodeCharacter{76EE}{\HG{441}{76EE}}
+\DeclareUnicodeCharacter{76F4}{\HG{442}{76F4}}
+\DeclareUnicodeCharacter{76F8}{\HG{443}{76F8}}
+\DeclareUnicodeCharacter{76FE}{\HG{444}{76FE}}
+\DeclareUnicodeCharacter{7701}{\HG{445}{7701}}
+\DeclareUnicodeCharacter{770B}{\HG{446}{770B}}
+\DeclareUnicodeCharacter{771F}{\HG{447}{771F}}
+\DeclareUnicodeCharacter{77DB}{\HG{448}{77DB}}
+\DeclareUnicodeCharacter{77E5}{\HG{449}{77E5}}
+\DeclareUnicodeCharacter{77E9}{\HG{450}{77E9}}
+\DeclareUnicodeCharacter{77ED}{\HG{451}{77ED}}
+\DeclareUnicodeCharacter{7801}{\HG{452}{7801}}
+\DeclareUnicodeCharacter{7816}{\HG{453}{7816}}
+\DeclareUnicodeCharacter{786E}{\HG{454}{786E}}
+\DeclareUnicodeCharacter{78B0}{\HG{455}{78B0}}
+\DeclareUnicodeCharacter{793A}{\HG{456}{793A}}
+\DeclareUnicodeCharacter{79BB}{\HG{457}{79BB}}
+\DeclareUnicodeCharacter{79CD}{\HG{458}{79CD}}
+\DeclareUnicodeCharacter{79EF}{\HG{459}{79EF}}
+\DeclareUnicodeCharacter{79F0}{\HG{460}{79F0}}
+\DeclareUnicodeCharacter{79FB}{\HG{461}{79FB}}
+\DeclareUnicodeCharacter{7A0B}{\HG{462}{7A0B}}
+\DeclareUnicodeCharacter{7A33}{\HG{463}{7A33}}
+\DeclareUnicodeCharacter{7A3F}{\HG{464}{7A3F}}
+\DeclareUnicodeCharacter{7A77}{\HG{465}{7A77}}
+\DeclareUnicodeCharacter{7A7A}{\HG{466}{7A7A}}
+\DeclareUnicodeCharacter{7A7F}{\HG{467}{7A7F}}
+\DeclareUnicodeCharacter{7A84}{\HG{468}{7A84}}
+\DeclareUnicodeCharacter{7A97}{\HG{469}{7A97}}
+\DeclareUnicodeCharacter{7ACB}{\HG{470}{7ACB}}
+\DeclareUnicodeCharacter{7AD6}{\HG{471}{7AD6}}
+\DeclareUnicodeCharacter{7AEF}{\HG{472}{7AEF}}
+\DeclareUnicodeCharacter{7B14}{\HG{473}{7B14}}
+\DeclareUnicodeCharacter{7B26}{\HG{474}{7B26}}
+\DeclareUnicodeCharacter{7B2C}{\HG{475}{7B2C}}
+\DeclareUnicodeCharacter{7B49}{\HG{476}{7B49}}
+\DeclareUnicodeCharacter{7B54}{\HG{477}{7B54}}
+\DeclareUnicodeCharacter{7B5B}{\HG{478}{7B5B}}
+\DeclareUnicodeCharacter{7B7E}{\HG{479}{7B7E}}
+\DeclareUnicodeCharacter{7B80}{\HG{480}{7B80}}
+\DeclareUnicodeCharacter{7B97}{\HG{481}{7B97}}
+\DeclareUnicodeCharacter{7BA1}{\HG{482}{7BA1}}
+\DeclareUnicodeCharacter{7CBE}{\HG{483}{7CBE}}
+\DeclareUnicodeCharacter{7CFB}{\HG{484}{7CFB}}
+\DeclareUnicodeCharacter{7D22}{\HG{485}{7D22}}
+\DeclareUnicodeCharacter{7D27}{\HG{486}{7D27}}
+\DeclareUnicodeCharacter{7D2B}{\HG{487}{7D2B}}
+\DeclareUnicodeCharacter{7D2F}{\HG{488}{7D2F}}
+\DeclareUnicodeCharacter{7EA6}{\HG{489}{7EA6}}
+\DeclareUnicodeCharacter{7EA7}{\HG{490}{7EA7}}
+\DeclareUnicodeCharacter{7EB3}{\HG{491}{7EB3}}
+\DeclareUnicodeCharacter{7EB5}{\HG{492}{7EB5}}
+\DeclareUnicodeCharacter{7EB9}{\HG{493}{7EB9}}
+\DeclareUnicodeCharacter{7EBF}{\HG{494}{7EBF}}
+\DeclareUnicodeCharacter{7EC4}{\HG{495}{7EC4}}
+\DeclareUnicodeCharacter{7EC8}{\HG{496}{7EC8}}
+\DeclareUnicodeCharacter{7ECF}{\HG{497}{7ECF}}
+\DeclareUnicodeCharacter{7ED3}{\HG{498}{7ED3}}
+\DeclareUnicodeCharacter{7ED8}{\HG{499}{7ED8}}
+\DeclareUnicodeCharacter{7ED9}{\HG{500}{7ED9}}
+\DeclareUnicodeCharacter{7EDC}{\HG{501}{7EDC}}
+\DeclareUnicodeCharacter{7EDD}{\HG{502}{7EDD}}
+\DeclareUnicodeCharacter{7EDF}{\HG{503}{7EDF}}
+\DeclareUnicodeCharacter{7EE7}{\HG{504}{7EE7}}
+\DeclareUnicodeCharacter{7EED}{\HG{505}{7EED}}
+\DeclareUnicodeCharacter{7EFF}{\HG{506}{7EFF}}
+\DeclareUnicodeCharacter{7F13}{\HG{507}{7F13}}
+\DeclareUnicodeCharacter{7F1D}{\HG{508}{7F1D}}
+\DeclareUnicodeCharacter{7F29}{\HG{509}{7F29}}
+\DeclareUnicodeCharacter{7F3A}{\HG{510}{7F3A}}
+\DeclareUnicodeCharacter{7F51}{\HG{511}{7F51}}
+\DeclareUnicodeCharacter{7F6E}{\HG{512}{7F6E}}
+\DeclareUnicodeCharacter{7F72}{\HG{513}{7F72}}
+\DeclareUnicodeCharacter{7FA4}{\HG{514}{7FA4}}
+\DeclareUnicodeCharacter{8003}{\HG{515}{8003}}
+\DeclareUnicodeCharacter{8005}{\HG{516}{8005}}
+\DeclareUnicodeCharacter{800C}{\HG{517}{800C}}
+\DeclareUnicodeCharacter{8017}{\HG{518}{8017}}
+\DeclareUnicodeCharacter{80FD}{\HG{519}{80FD}}
+\DeclareUnicodeCharacter{811A}{\HG{520}{811A}}
+\DeclareUnicodeCharacter{81C2}{\HG{521}{81C2}}
+\DeclareUnicodeCharacter{81EA}{\HG{522}{81EA}}
+\DeclareUnicodeCharacter{81F3}{\HG{523}{81F3}}
+\DeclareUnicodeCharacter{81F4}{\HG{524}{81F4}}
+\DeclareUnicodeCharacter{822C}{\HG{525}{822C}}
+\DeclareUnicodeCharacter{8272}{\HG{526}{8272}}
+\DeclareUnicodeCharacter{8282}{\HG{527}{8282}}
+\DeclareUnicodeCharacter{82B1}{\HG{528}{82B1}}
+\DeclareUnicodeCharacter{82E5}{\HG{529}{82E5}}
+\DeclareUnicodeCharacter{8303}{\HG{530}{8303}}
+\DeclareUnicodeCharacter{8328}{\HG{531}{8328}}
+\DeclareUnicodeCharacter{8361}{\HG{532}{8361}}
+\DeclareUnicodeCharacter{843D}{\HG{533}{843D}}
+\DeclareUnicodeCharacter{84DD}{\HG{534}{84DD}}
+\DeclareUnicodeCharacter{8584}{\HG{535}{8584}}
+\DeclareUnicodeCharacter{8651}{\HG{536}{8651}}
+\DeclareUnicodeCharacter{884C}{\HG{537}{884C}}
+\DeclareUnicodeCharacter{8854}{\HG{538}{8854}}
+\DeclareUnicodeCharacter{8861}{\HG{539}{8861}}
+\DeclareUnicodeCharacter{8865}{\HG{540}{8865}}
+\DeclareUnicodeCharacter{8868}{\HG{541}{8868}}
+\DeclareUnicodeCharacter{88AB}{\HG{542}{88AB}}
+\DeclareUnicodeCharacter{88C5}{\HG{543}{88C5}}
+\DeclareUnicodeCharacter{8981}{\HG{544}{8981}}
+\DeclareUnicodeCharacter{8986}{\HG{545}{8986}}
+\DeclareUnicodeCharacter{89C1}{\HG{546}{89C1}}
+\DeclareUnicodeCharacter{89C2}{\HG{547}{89C2}}
+\DeclareUnicodeCharacter{89C4}{\HG{548}{89C4}}
+\DeclareUnicodeCharacter{89C9}{\HG{549}{89C9}}
+\DeclareUnicodeCharacter{89D2}{\HG{550}{89D2}}
+\DeclareUnicodeCharacter{89E3}{\HG{551}{89E3}}
+\DeclareUnicodeCharacter{89E6}{\HG{552}{89E6}}
+\DeclareUnicodeCharacter{8A00}{\HG{553}{8A00}}
+\DeclareUnicodeCharacter{8BA1}{\HG{554}{8BA1}}
+\DeclareUnicodeCharacter{8BA8}{\HG{555}{8BA8}}
+\DeclareUnicodeCharacter{8BA9}{\HG{556}{8BA9}}
+\DeclareUnicodeCharacter{8BB0}{\HG{557}{8BB0}}
+\DeclareUnicodeCharacter{8BB8}{\HG{558}{8BB8}}
+\DeclareUnicodeCharacter{8BBA}{\HG{559}{8BBA}}
+\DeclareUnicodeCharacter{8BBE}{\HG{560}{8BBE}}
+\DeclareUnicodeCharacter{8BC1}{\HG{561}{8BC1}}
+\DeclareUnicodeCharacter{8BD5}{\HG{562}{8BD5}}
+\DeclareUnicodeCharacter{8BE5}{\HG{563}{8BE5}}
+\DeclareUnicodeCharacter{8BEF}{\HG{564}{8BEF}}
+\DeclareUnicodeCharacter{8BF4}{\HG{565}{8BF4}}
+\DeclareUnicodeCharacter{8BFB}{\HG{566}{8BFB}}
+\DeclareUnicodeCharacter{8C03}{\HG{567}{8C03}}
+\DeclareUnicodeCharacter{8C61}{\HG{568}{8C61}}
+\DeclareUnicodeCharacter{8D1F}{\HG{569}{8D1F}}
+\DeclareUnicodeCharacter{8D21}{\HG{570}{8D21}}
+\DeclareUnicodeCharacter{8D25}{\HG{571}{8D25}}
+\DeclareUnicodeCharacter{8D28}{\HG{572}{8D28}}
+\DeclareUnicodeCharacter{8D39}{\HG{573}{8D39}}
+\DeclareUnicodeCharacter{8D56}{\HG{574}{8D56}}
+\DeclareUnicodeCharacter{8D70}{\HG{575}{8D70}}
+\DeclareUnicodeCharacter{8D77}{\HG{576}{8D77}}
+\DeclareUnicodeCharacter{8D85}{\HG{577}{8D85}}
+\DeclareUnicodeCharacter{8D8A}{\HG{578}{8D8A}}
+\DeclareUnicodeCharacter{8D8B}{\HG{579}{8D8B}}
+\DeclareUnicodeCharacter{8DB3}{\HG{580}{8DB3}}
+\DeclareUnicodeCharacter{8DD1}{\HG{581}{8DD1}}
+\DeclareUnicodeCharacter{8DDD}{\HG{582}{8DDD}}
+\DeclareUnicodeCharacter{8DDF}{\HG{583}{8DDF}}
+\DeclareUnicodeCharacter{8DE8}{\HG{584}{8DE8}}
+\DeclareUnicodeCharacter{8DEF}{\HG{585}{8DEF}}
+\DeclareUnicodeCharacter{8DF3}{\HG{586}{8DF3}}
+\DeclareUnicodeCharacter{8E2A}{\HG{587}{8E2A}}
+\DeclareUnicodeCharacter{8EAB}{\HG{588}{8EAB}}
+\DeclareUnicodeCharacter{8F68}{\HG{589}{8F68}}
+\DeclareUnicodeCharacter{8F6C}{\HG{590}{8F6C}}
+\DeclareUnicodeCharacter{8F74}{\HG{591}{8F74}}
+\DeclareUnicodeCharacter{8F7D}{\HG{592}{8F7D}}
+\DeclareUnicodeCharacter{8F83}{\HG{593}{8F83}}
+\DeclareUnicodeCharacter{8F93}{\HG{594}{8F93}}
+\DeclareUnicodeCharacter{8FB9}{\HG{595}{8FB9}}
+\DeclareUnicodeCharacter{8FBE}{\HG{596}{8FBE}}
+\DeclareUnicodeCharacter{8FC7}{\HG{597}{8FC7}}
+\DeclareUnicodeCharacter{8FD1}{\HG{598}{8FD1}}
+\DeclareUnicodeCharacter{8FD4}{\HG{599}{8FD4}}
+\DeclareUnicodeCharacter{8FD8}{\HG{600}{8FD8}}
+\DeclareUnicodeCharacter{8FD9}{\HG{601}{8FD9}}
+\DeclareUnicodeCharacter{8FDB}{\HG{602}{8FDB}}
+\DeclareUnicodeCharacter{8FDC}{\HG{603}{8FDC}}
+\DeclareUnicodeCharacter{8FDE}{\HG{604}{8FDE}}
+\DeclareUnicodeCharacter{8FEB}{\HG{605}{8FEB}}
+\DeclareUnicodeCharacter{8FF0}{\HG{606}{8FF0}}
+\DeclareUnicodeCharacter{8FFD}{\HG{607}{8FFD}}
+\DeclareUnicodeCharacter{9002}{\HG{608}{9002}}
+\DeclareUnicodeCharacter{9009}{\HG{609}{9009}}
+\DeclareUnicodeCharacter{9010}{\HG{610}{9010}}
+\DeclareUnicodeCharacter{9012}{\HG{611}{9012}}
+\DeclareUnicodeCharacter{9014}{\HG{612}{9014}}
+\DeclareUnicodeCharacter{901A}{\HG{613}{901A}}
+\DeclareUnicodeCharacter{901F}{\HG{614}{901F}}
+\DeclareUnicodeCharacter{9020}{\HG{615}{9020}}
+\DeclareUnicodeCharacter{9053}{\HG{616}{9053}}
+\DeclareUnicodeCharacter{907F}{\HG{617}{907F}}
+\DeclareUnicodeCharacter{90BB}{\HG{618}{90BB}}
+\DeclareUnicodeCharacter{90E8}{\HG{619}{90E8}}
+\DeclareUnicodeCharacter{90FD}{\HG{620}{90FD}}
+\DeclareUnicodeCharacter{914D}{\HG{621}{914D}}
+\DeclareUnicodeCharacter{91C7}{\HG{622}{91C7}}
+\DeclareUnicodeCharacter{91CC}{\HG{623}{91CC}}
+\DeclareUnicodeCharacter{91CD}{\HG{624}{91CD}}
+\DeclareUnicodeCharacter{91CF}{\HG{625}{91CF}}
+\DeclareUnicodeCharacter{94FA}{\HG{626}{94FA}}
+\DeclareUnicodeCharacter{94FE}{\HG{627}{94FE}}
+\DeclareUnicodeCharacter{9519}{\HG{628}{9519}}
+\DeclareUnicodeCharacter{952E}{\HG{629}{952E}}
+\DeclareUnicodeCharacter{955C}{\HG{630}{955C}}
+\DeclareUnicodeCharacter{957F}{\HG{631}{957F}}
+\DeclareUnicodeCharacter{95E8}{\HG{632}{95E8}}
+\DeclareUnicodeCharacter{95ED}{\HG{633}{95ED}}
+\DeclareUnicodeCharacter{95EE}{\HG{634}{95EE}}
+\DeclareUnicodeCharacter{95F4}{\HG{635}{95F4}}
+\DeclareUnicodeCharacter{9605}{\HG{636}{9605}}
+\DeclareUnicodeCharacter{9608}{\HG{637}{9608}}
+\DeclareUnicodeCharacter{9636}{\HG{638}{9636}}
+\DeclareUnicodeCharacter{9644}{\HG{639}{9644}}
+\DeclareUnicodeCharacter{9645}{\HG{640}{9645}}
+\DeclareUnicodeCharacter{964D}{\HG{641}{964D}}
+\DeclareUnicodeCharacter{9650}{\HG{642}{9650}}
+\DeclareUnicodeCharacter{9664}{\HG{643}{9664}}
+\DeclareUnicodeCharacter{968F}{\HG{644}{968F}}
+\DeclareUnicodeCharacter{9694}{\HG{645}{9694}}
+\DeclareUnicodeCharacter{9699}{\HG{646}{9699}}
+\DeclareUnicodeCharacter{96C6}{\HG{647}{96C6}}
+\DeclareUnicodeCharacter{96F6}{\HG{648}{96F6}}
+\DeclareUnicodeCharacter{9700}{\HG{649}{9700}}
+\DeclareUnicodeCharacter{975E}{\HG{650}{975E}}
+\DeclareUnicodeCharacter{9760}{\HG{651}{9760}}
+\DeclareUnicodeCharacter{9762}{\HG{652}{9762}}
+\DeclareUnicodeCharacter{9875}{\HG{653}{9875}}
+\DeclareUnicodeCharacter{9876}{\HG{654}{9876}}
+\DeclareUnicodeCharacter{9879}{\HG{655}{9879}}
+\DeclareUnicodeCharacter{987B}{\HG{656}{987B}}
+\DeclareUnicodeCharacter{9884}{\HG{657}{9884}}
+\DeclareUnicodeCharacter{9898}{\HG{658}{9898}}
+\DeclareUnicodeCharacter{989D}{\HG{659}{989D}}
+\DeclareUnicodeCharacter{9996}{\HG{660}{9996}}
+\DeclareUnicodeCharacter{9AA4}{\HG{661}{9AA4}}
+\DeclareUnicodeCharacter{9AD8}{\HG{662}{9AD8}}
+\DeclareUnicodeCharacter{FF08}{\HG{663}{FF08}}
+\DeclareUnicodeCharacter{FF09}{\HG{664}{FF09}}
+\DeclareUnicodeCharacter{FF0C}{\HG{665}{FF0C}}
+\DeclareUnicodeCharacter{FF1A}{\HG{666}{FF1A}}
+\DeclareUnicodeCharacter{FF1F}{\HG{667}{FF1F}}
+\begin{document}
+
+\title{正方形装填的对称性代价与倾角}
+\author{Mo Li \and Ziwei Hong}
+\date{2026 年 12 月 29 日}
+\maketitle
+\noindent\textit{版本说明：}本稿由 GitHub v3 转排，文中“第 n 页”指该版原页码，超链接指向本文相应小节。\par
+导读　/　一个例子与阅读路线
+
+\section{一个例子与阅读路线}\label{pg1}
+
+把 \(n\) 个单位正方形装进一个尽可能小的正方形。每块可以旋转，边界可以接触，内部不能重叠。下文把小正方形的边与外框平行称为``正放''。若要求整个排布在镜像或旋转后保持不变，外框的边长要多留多少？
+
+\textbf{先看 \(n = k^{2} + 1\)。} 把偶数 \(k\) 的 \(k \times k\) 网格拆开，再加一块，允许全部重排。当 \(k\) 趋于无穷时，普通排布的边长比 \(k\) 多约 \(5.17k^{\text{\ensuremath{-}2/5}}\)。四重旋转不改变首项。单中线反射把系数提高到约 \(6.83\)，双中线反射或全对称提高到约 \(10.35\)。双中线与普通排布之差约为 \(5.17k^{\text{\ensuremath{-}2/5}}\)，这才是对称性代价。
+
+\subsection{为什么两种对称会有不同的代价}\label{ux4e3aux4ec0ux4e48ux4e24ux79cdux5bf9ux79f0ux4f1aux6709ux4e0dux540cux7684ux4ee3ux4ef7}
+
+ \begin{center}\includegraphics[width=.76\linewidth,height=.30\textheight,keepaspectratio]{fig01.pdf}\end{center} 
+
+普通
+
+\(V\)　单中线
+
+\(H\)　双中线
+
+\(D_{4}\)　全对称
+
+接近铺满时，大部分小正方形几乎正放，少数倾斜的区域吸收外框的非整数边长。镜轴会迫使描述倾斜程度的某些平均量在中线回到零。证明的关键是算出多一次归零的成本。四重旋转允许四条倾斜带共用同一个中心网格。
+
+\subsection{阅读路线}\label{ux9605ux8bfbux8defux7ebf}
+
+\hyperref[pg2]{02--03}\hyperref[pg2]{问题与答案}
+
+区分边长修正和额外代价，读懂常数。
+
+\hyperref[pg4]{04--07}\hyperref[pg4]{构造上界}
+
+看不同对称下如何摆放、如何删到恰好 \(n\) 块。
+
+\hyperref[pg8]{08--12}\hyperref[pg8]{证明下界}
+
+先看两种反射各自的作用，再合并两个方向。
+
+\hyperref[pg13]{13--17}\hyperref[pg13]{结构与推论}
+
+看单中线下为何至少需要九种取向，十三种就够。
+
+\hyperref[pg18]{18--23}\hyperref[pg18]{附录 A}
+
+逐步核查选线、分段、误差与极限。
+
+\hyperref[pg24]{24--26}\hyperref[pg24]{附录 B}
+
+单独讨论偶数平方少一块的情形。
+
+正文沿用 Karakuş 工作稿中的估计。新增证明尚待独立复核，未作 Lean 形式化。页码和页脚可点击，记号与原文链接见\hyperref[pg27]{第 27 页}。
+
+主结果　/　定理 1
+
+\section{哪个量才是对称性代价}\label{pg2}
+
+记普通排布的最小边长为 \(s(n)\)，要求排布在群 \(G\) 下不变时为 \(s_{G}(n)\)。允许固定块和额外的对称性。面积给出共同下界 \(t = \sqrt{n}\)。定义
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle \Delta_{G}(n) = s_{G}(n) - s(n),\quad d_{n} = \left\lceil t \right\rceil - t,\quad\nu_{n} = \frac{n - \left\lfloor t \right\rfloor^{2}}{n^{\text{3/10}}}.$}\]
+
+\(d_{n}\) 衡量离上方整数还差多远。\(\nu_{n}\) 衡量从下方平方数起多装了多少块。两者在完全平方数处都为零。定义
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle A = \frac{10}{3} \cdot 3^{\text{2/5}} \approx 5.173,\quad\alpha = 2^{\text{2/5}}A,\quad\beta = 2^{\text{3/5}}A.$}\]
+
+\textbf{定理 1　最小边长。} 在\hyperref[pg27]{第 27 页}所列前作估计下，沿表中整数范围令 \(n\rightarrow\infty\)，
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle s_{G}(n) = \sqrt{n} + b_{G}(n)n^{\text{\ensuremath{-}1/5}} + o\left( n^{\text{\ensuremath{-}1/5}} \right).$}\]
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+对称要求 & 边长修正系数 \(b_{G}(n)\) & 适用规模 \\
+普通　{[}K3{]} & \(Ad_{n}^{\text{2/5}}\) & 全部 \\
+\hyperref[pg7]{\(C_{4}\) 四重旋转} & \(Ad_{n}^{\text{2/5}}\) & \(n \equiv 0,1\)（模 4） \\
+\hyperref[pg6]{\(V\) 竖直中线} & \(\min\left( {\frac{\alpha + \beta}{2}d_{n}^{\text{2/5}},\alpha + \frac{\nu_{n}}{2}} \right)\) & 全部 \\
+\hyperref[pg5]{\(H\) 两条中线} & \(2Ad_{n}^{\text{2/5}}\) & 除 \(\left( {2k} \right)^{2} - 1\) 外 \\
+\hyperref[pg4]{\(D_{4}\) 全部对称} & \(2Ad_{n}^{\text{2/5}}\) & \(n \equiv 0,1\)（模 4） \\
+\end{longtable}
+
+紫色名称链接到构造。四分之一转使非中心块组成四元轨道，中心至多一块，故余数只能是 0 或 1。反过来，可在足够大的奇数网格上选取对角线四元轨道并按需保留中心。
+
+\subsection{从表中减去普通项}\label{ux4eceux8868ux4e2dux51cfux53bbux666eux901aux9879}
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle n^{\text{1/5}}\Delta_{G}(n) = b_{G}(n) - Ad_{n}^{\text{2/5}} + o(1).$}\]
+
+例如，若 \(\sqrt{n}\) 的小数部分趋于 \(r_{0} \in \left( {0,1} \right)\)，则双中线与全对称的归一化代价都趋于 \({A\left( {1 - r_{0}} \right)}^{\text{2/5}}\)，单中线趋于 \(\left( {\frac{\alpha + \beta}{2} - A} \right)\left( {1 - r_{0}} \right)^{\text{2/5}}\)。若 \(d_{n}\rightarrow 0\)，定理只给出加性误差，不能由此得到相对误差。
+
+\textbf{最坏代价的紧阶。} 在 \(N \leq n \leq 2N\) 的可行规模中，双中线与全对称的最大额外代价都是 \(\Theta\left( N^{\text{\ensuremath{-}1/5}} \right)\)。全对称下还能确定首项系数为 \(A\)。证明见\hyperref[pg11]{第 11 页}。完全平方数上的代价始终为零。
+
+\textbf{唯一留出的规模族。} \(H\) 下的 \(n = \left( {2k} \right)^{2} - 1\) 必有中心块。当中心块正放时，\hyperref[pg24]{第 24 页}的命题 3 给出的系数趋于 \(2A\)，尽管 \(d_{n}\rightarrow 0\)。中心块倾斜 \(45{^\circ}\) 的一般情形仍未解决。
+
+主结果　/　从边长转向面积
+
+\section{证明分成哪两步}\label{pg3}
+
+固定块数时要找最小边长。做几何比较时，先固定外框边长 \(L\)，看还能剩下多少空隙。记
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle W = L^{2} - n,\quad E = L^{\text{3/5}},\quad w = \frac{W}{E}.$}\]
+
+\(W\) 是某个排布留下的空隙面积，下文也称浪费。\(W_{G}(L)\) 是固定 \(L\)、块数自由时满足 \(G\) 的最小浪费。
+
+\subsection{第一步　摆得下给出上界}\label{ux7b2cux4e00ux6b65-ux6446ux5f97ux4e0bux7ed9ux51faux4e0aux754c}
+
+只要在试探边长里装下足够多的块，再按对称轨道删到恰好 \(n\) 块，就能证明 \(s_{G}(n) \leq L\)。镜像下删去一块可能要求同时删去它的像，所以``至少有 \(n\) 块''本身还不够。\hyperref[pg5]{第 5 页}给出余数处理。
+
+\subsection{第二步　任何摆法都要留空隙}\label{ux7b2cux4e8cux6b65-ux4efbux4f55ux6446ux6cd5ux90fdux8981ux7559ux7a7aux9699}
+
+设 \(L = k + r\)，\(k = \left\lfloor L \right\rfloor\)，\(0 \leq r < 1\)。先考虑 \(r\rightarrow r_{0} \in \left( {0,1} \right)\)，称为\textbf{固定非整数小数部分}。前作 {[}K2{]} 给出普通排布的基准
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle \frac{W_{\text{min}}(L)}{E}\rightarrow F\left( r_{0} \right),\quad F\left( r_{0} \right) = 2{A\left( {1 - r_{0}} \right)}^{\text{2/5}}.$}\]
+
+我们的目标是证明，在双中线或全对称下，右侧至少要乘 2。\hyperref[pg8]{第 8 页}将这个 2 分解为两种反射分别强制的倍率。\hyperref[pg12]{第 12 页}再处理 \(r\) 从正侧趋零的情形。
+
+\textbf{从面积换回边长，系数为什么减半？} 当 \(W = O(E)\)，有 \(\frac{L}{\sqrt{n}}\rightarrow 1\)，而
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle n^{\text{1/5}}\left( {L - \sqrt{n}} \right) = \frac{W}{E} \cdot \frac{n^{\text{1/5}}L^{\text{3/5}}}{L + \sqrt{n}} = \frac{w}{2} + o(1).$}\]
+
+因此 \(w\) 的下界 \(4{A\left( {1 - r_{0}} \right)}^{\text{2/5}}\) 正好对应\hyperref[pg2]{第 2 页}的边长系数 \(2{A\left( {1 - r_{0}} \right)}^{\text{2/5}}\)。
+
+\subsection{一个容易混淆的取整}\label{ux4e00ux4e2aux5bb9ux6613ux6df7ux6dc6ux7684ux53d6ux6574}
+
+用 \(K_{L} = \left\lceil L \right\rceil\)、\(\Delta = K_{L} - L\) 描述构造，用 \(K_{n} = \left\lceil \sqrt{n} \right\rceil\)、\(d_{n} = K_{n} - \sqrt{n}\) 描述目标块数。若 \(\sqrt{n}\) 的小数部分趋于 \(\left( {0,1} \right)\) 内的常数，最优边长与它只差 \(o(1)\)，两者小数部分同极限。临近整数时要逐一核对取整方向。
+
+\textbf{核查定理 1 时分三种情形。} \(d_{n}\) 趋于开区间 \(\left( {0,1} \right)\) 内的一点，用\hyperref[pg11]{第 11 页}。\(d_{n}\rightarrow 0\) 时，表内各项都趋零，面积下界已足够。\(d_{n}\rightarrow 1\) 时，目标块数刚越过平方数，转至\hyperref[pg12]{第 12 页}。一般序列可取收敛子列逐一处理。
+
+前作　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/Row.lean}{{[}K3{]} 普通边长展开}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/papers/sharp-waste-at-a-fixed-fractional-part.tex}{{[}K2{]} 固定小数部分的浪费}
+
+上界　/　双中线与全对称
+
+\section{从一条倾斜带到四个象限}\label{pg4}
+
+ \begin{center}\includegraphics[width=.76\linewidth,height=.30\textheight,keepaspectratio]{fig02.pdf}\end{center}  \begin{center}\includegraphics[width=.76\linewidth,height=.30\textheight,keepaspectratio]{fig03.pdf}\end{center} 
+
+\textbf{只需构造一个象限。} 蓝灰色是整数网格，绿色是两条倾斜带，紫色小角递归填充。左图沿对角线对称，右图把四个象限拼合。图中省略宽 1 的中心十字。
+
+把网格角朝向框心，再沿两条中线镜像复制。象限自身的对角镜轴使整个排布保留全部八种对称。下面算出每个象限付出的空隙面积。
+
+\subsection{矩形带为什么只损失长度的五分之三次方}\label{ux77e9ux5f62ux5e26ux4e3aux4ec0ux4e48ux53eaux635fux5931ux957fux5ea6ux7684ux4e94ux5206ux4e4bux4e09ux6b21ux65b9}
+
+以下将 \(\delta\) 用作矩形带在短边方向相对整数的缩短量。采用 {[}K1, §§2,6,7{]} 的端部引理与堆叠法。长度为 \(l\)、短边为 \(h = j - \delta\)，取正整数 \(m\)，\(z = \frac{1}{m}\)，\(D = \sqrt{1 + z^{2}}\)，并取
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle j = \left\lceil {\delta + \frac{\delta + z}{D - 1}} \right\rceil,\quad u = \frac{j + z}{D}.$}\]
+
+于是 \(0 \leq h - u \leq z^{2}\)，\(h = 2\delta z^{- 2} + O\left( z^{- 1} \right)\)。每个倾斜堆叠有 \(j\) 块，横向占距 \(D\)，损耗 \(uD - j = z\)。两端各有一个宽度随高度线性变化的梯形，单端损耗至多 \(\left( {2 + o(1)} \right)\sqrt{2z}u + O(m)\)。取 \(z\) 为最接近 \(\left( {12\sqrt{2}\frac{\delta}{l}} \right)^{\text{2/5}}\) 的整数倒数。若 \(\delta\) 有正下界，整带损耗至多
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle lz + 8\sqrt{2}\delta z^{\text{\ensuremath{-}3/2}} + o\left( l^{\text{3/5}} \right) = A\delta^{\text{2/5}}l^{\text{3/5}} + o\left( l^{\text{3/5}} \right).$}\]
+
+此处 \(l\) 可以换成相差 \(O\left( l^{\text{4/5}} \right)\) 的参考长度选斜率，首项不变。若 \(\delta\rightarrow 0\)，按 {[}K1, §7{]} 再限制 \(m \leq \sqrt{\frac{l}{32}}\)（向下取整，常数可收紧），损耗为 \(o\left( l^{\text{3/5}} \right)\)，且短边仍为 \(O\left( l^{\text{4/5}} \right)\)。整数边长时可直接用网格。
+
+\subsection{合计八条带}\label{ux5408ux8ba1ux516bux6761ux5e26}
+
+取 \(\kappa = K_{L}\operatorname{mod}2\)，\(y = \frac{L - \kappa}{2}\)。若 \(\kappa = 1\) 留宽 1 的十字，中心及四臂放正放块，端点总损失小于 4。每个象限边长 \(y = \frac{K_{L} - \kappa}{2} - \frac{\Delta}{2}\)。在一角铺边长 \(g = y - h\) 的整数网格，先按参考长度 \(y\) 及 \(\delta = \frac{\Delta}{2}\) 选斜率，再定 \(h\)。在网格两侧铺一条 \(g \times h\) 带及其对角镜像。
+
+记 \(D_{0}(y)\) 为边长 \(y\)、保持对角镜轴的最小浪费。余下 \(h \times h\) 角落重复上一步。由 \(D_{0}(y) \leq Cy^{\text{3/5}} + D_{0}(h)\) 和 \(h = O\left( y^{\text{4/5}} \right)\)，小尺寸用网格起步，归纳得 \(D_{0}(y) = O\left( y^{\text{3/5}} \right)\)。角落仅花 \(O\left( L^{\text{12/25}} \right) = o(E)\)。四个象限共计
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle W_{D_{4}}(L) \leq 4 \cdot 2A\left( \frac{\Delta}{2} \right)^{\text{2/5}}\left( \frac{L}{2} \right)^{\text{3/5}} + o(E) = 4A\Delta^{\text{2/5}}E + o(E).$}\]
+
+来源　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/papers/a-four-orientation-upper-bound-for-square-packing.tex}{{[}K1{]} 端部损耗及原始两带构造}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/FourAngles/Envelope.lean}{统一估计}
+
+上界　/　块数校正
+
+\section{\texorpdfstring{怎样删到恰好 \(n\) 块}{怎样删到恰好 n 块}}\label{pg5}
+
+一次群作用产生的全部像组成一个\textbf{轨道}。删一个完整轨道仍保留对称性。\hyperref[pg4]{第 4 页}的整数核心沿对角线提供 \(\Theta(L)\) 个四元轨道，足以删掉 \(O\left( L^{\text{3/5}} \right)\) 块。关键是先把块数调到与 \(n\) 模 4 同余。
+
+\subsection{试探边长小于上方整数}\label{ux8bd5ux63a2ux8fb9ux957fux5c0fux4e8eux4e0aux65b9ux6574ux6570}
+
+取任意固定 \(\varepsilon > 0\)，写 \(K = K_{n}\)。双中线与全对称都试用
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle L = \min\left( {K,t + \left( {2Ad_{n}^{\text{2/5}} + \varepsilon} \right)t^{\text{\ensuremath{-}2/5}}} \right).$}\]
+
+若 \(L < K\)，则 \(K_{L} = K\)，\(\Delta = K - L \leq d_{n}\)。由\hyperref[pg4]{第 4 页}，
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle L^{2} - n = \left( {4Ad_{n}^{\text{2/5}} + 2\varepsilon + o(1)} \right)E,\quad W_{D_{4}}(L) \leq 4Ad_{n}^{\text{2/5}}E + o(E).$}\]
+
+至少有 \(\varepsilon E\) 块余量。在框心清空一个小网格，\(K\) 偶时取 \(4 \times 4\)，奇时取 \(3 \times 3\)。全对称时居中补 0 或 1 块，双中线时可沿水平轴居中补 0 至 3 块。再删四元轨道。
+
+\subsection{试探边长恰好是整数}\label{ux8bd5ux63a2ux8fb9ux957fux6070ux597dux662fux6574ux6570}
+
+此时从 \(K \times K\) 网格删去 \(q = K^{2} - n = O\left( K^{\text{3/5}} \right)\) 块。若 \(K\) 为奇数，全对称可按需删中心块，双中线还可再删一对轴上块。若 \(K\) 为偶数，先按下表操作。
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(q\operatorname{mod}4\) & 先减少 & 中心调整 & 可用群 \\
+0 & 0 块 & 保持原样 & \(H,D_{4}\) \\
+2 & 2 块 & \(2 \times 2\) 改放居中一对 & \(H\) \\
+3 & 3 块 & \(2 \times 2\) 改放居中一块 & \(H,D_{4}\) \\
+1 且 \(q \geq 5\) & 5 块 & \(4 \times 4\) 改放 11 块 & \(H\) \\
+\end{longtable}
+
+ \begin{center}\includegraphics[width=.76\linewidth,height=.30\textheight,keepaspectratio]{fig04.pdf}\end{center} 
+
+\textbf{左图的 11 块。} 紫色三块以框心和 \(\left( {0, \pm 1} \right)\) 为中心。绿色八块由 \(\left( {1,\frac{1}{2}} \right)\) 和 \(\left( {1,\frac{3}{2}} \right)\) 各自的四元轨道给出。
+
+只剩 \(K\) 偶且 \(q = 1\)。此时试用 \(K + \left( {2A + \varepsilon} \right)K^{\text{\ensuremath{-}2/5}}\)，仍得同阶上界。为何另列这一族，见\hyperref[pg24]{第 24 页}。
+
+上界　/　单条竖直镜轴
+
+\section{两种构造，取较小的边长}\label{pg6}
+
+只有竖直镜轴时，左、右半框必须互为镜像。两种做法的区别在于，是否让半框的宽度也用到非整数的部分。
+
+ \begin{center}\includegraphics[width=.76\linewidth,height=.30\textheight,keepaspectratio]{fig05.pdf}\end{center} 
+
+\textbf{左图}　每半框有一条绿色竖带和一条紫色顶带。两条带各自吸收一个方向的非整数长度。
+
+\textbf{右图}　两侧留白，宽度取整，每半框只需一条顶带。示意图未按比例绘制，省略中心列。
+
+\subsection{构造一　用满外框}\label{ux6784ux9020ux4e00-ux7528ux6ee1ux5916ux6846}
+
+令 \(\kappa = K_{L}\operatorname{mod}2\)，中线留宽 \(\kappa\) 的正放列，端部损失 \(O(1)\)。每半框宽 \(\frac{L - \kappa}{2}\)、高 \(L\)。把竖带放在外侧，长为 \(L\)，短边相对整数缩短 \(\frac{\Delta}{2}\)。顶带跨整数核心宽度，短边缩短 \(\Delta\)。先以 \(L,\frac{L}{2}\) 为参考长度分别选斜率，再定带宽和整数核心。由\hyperref[pg4]{第 4 页}，两半共损耗
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle 2A\left( {\left( \frac{\Delta}{2} \right)^{\text{2/5}}L^{\text{3/5}} + \Delta^{\text{2/5}}\left( \frac{L}{2} \right)^{\text{3/5}}} \right) + o(E) = \left( {\alpha + \beta} \right)\Delta^{\text{2/5}}E + o(E).$}\]
+
+在\hyperref[pg5]{第 5 页}的试探式中将 \(2A\) 换成 \(\frac{\alpha + \beta}{2}\) 即得第一项。若需调整奇偶，有中心列时删去一个轴上块。否则把紧邻中线的一对正放块换成一个居中块。其余按镜像对删除。整数网格也可这样处理。
+
+\subsection{构造二　只用整数宽度}\label{ux6784ux9020ux4e8c-ux53eaux7528ux6574ux6570ux5bbdux5ea6}
+
+只须考虑 \(n\) 非平方且 \(\nu_{n}\) 有界。令 \(k = \left\lfloor t \right\rfloor\)，取
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle L = k + \left( {\alpha + \nu_{n} + \varepsilon} \right)k^{\text{\ensuremath{-}2/5}}.$}\]
+
+在正方形内居中使用宽 \(k\)、高 \(L\) 的矩形。按 \(k\) 的奇偶留出中心列，两半宽度均为整数。每半的顶带长约 \(\frac{k}{2}\)、缩短量为 \(1 - \left( {L - k} \right)\)，其余铺网格。两带损耗共至多 \(\left( {\alpha + o(1)} \right)k^{\text{3/5}}\)，而 \(kL - n = \left( {\alpha + \varepsilon + o(1)} \right)k^{\text{3/5}}\)，足以调整奇偶。
+
+由 \(t = k + \left( {\frac{\nu_{n}}{2} + o(1)} \right)k^{\text{\ensuremath{-}2/5}}\)，第二种构造的边长修正系数至多 \(\alpha + \frac{\nu_{n}}{2} + o(1)\)。两种构造取小给出上界。\hyperref[pg12]{第 12 页}说明为何不能再省。
+
+上界　/　四重旋转
+
+\section{四条倾斜带共用一个中心网格}\label{pg7}
+
+四条带的内端直接接到同一个斜网格上。除带内损耗外，只需计入外框处的四个梯形端部。 若 \(d_{n}\rightarrow 0\)，直接用全对称上界。否则只须在 \(L = K - \Delta\) 且 \(\Delta\) 有正下界时构造。写 \(K = K_{L}\)，取\hyperref[pg4]{第 4 页}的 \(\delta = \Delta\)，参考长度 \(l = L\)。把每堆块数 \(j\) 调到与 \(K\) 同奇偶，即至多加一，再按新值更新 \(h,u\)。此时 \(B = K - j\) 为偶数，\(0 \leq h - u \leq 2z^{2}\)，先用边长 \(L^{\prime} = B + u\) 的框，只损失 \(O\left( {Lz^{2}} \right)\)。
+
+\subsection{四臂共用一块倾斜的中心网格}\label{ux56dbux81c2ux5171ux7528ux4e00ux5757ux503eux659cux7684ux4e2dux5fc3ux7f51ux683c}
+
+以框心为原点，坐标记为 \(\left( {x,y} \right)\)。将四个边长 \(\frac{B}{2}\) 的整数网格放在四角，留下两条宽 \(u\) 的带组成的十字。取 \(M\) 为至少 \(u + 10uz + 10\) 且与 \(n\) 同奇偶的最小整数。中心放一个倾斜的 \(M \times M\) 整数网格，其边界由
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle \left| {x - zy} \right| \leq M\frac{D}{2},\quad\left| {y + zx} \right| \leq M\frac{D}{2}$}\]
+
+给出。两法向量垂直且模长为 \(D\)，因此确有四重旋转对称。该网格包含中央 \(u \times u\) 方形。对于 \(|y| \leq \frac{u}{2}\)，\(\frac{u}{2} \leq x \leq M\frac{D}{2} + zy\)，第二式自动满足，因为 \(\frac{u}{2} + z\left( {M\frac{D}{2} + z\frac{u}{2}} \right) \leq M\frac{D}{2}\)。右臂剩余区域因此只有一条斜界。
+
+将与中心网格内部相交的角网格块删去。只需估算删后仍在中心网格外的空隙。每个产生这种空隙的块都接触中心网格边界。边界落在四角网格中的总长度为 \(O\left( {uz + 1} \right)\)，这是因为其坐标绝对值至多 \(\frac{u}{2} + O\left( {uz + 1} \right)\)。边界的\(\sqrt{2}\) 邻域在角内面积也为 \(O\left( {uz + 1} \right) = o(E)\)。
+
+ \begin{center}\includegraphics[width=.76\linewidth,height=.30\textheight,keepaspectratio]{fig06.pdf}\end{center} 
+
+\textbf{四重旋转分区示意}　中心的紫色网格与绿色斜堆叠同向。每条臂只需在接触外框处填一个橙色梯形，内端直接与中心网格衔接。图中只标出分区方向，省略角网格的删块及靠外端的具体填法。
+
+\subsection{每臂只需一个外端}\label{ux6bcfux81c2ux53eaux9700ux4e00ux4e2aux5916ux7aef}
+
+写 \(\xi = \frac{L^{\prime}}{2} - x\)，\(\eta = \frac{u}{2} - y\)。右臂剩余区域为 \(0 \leq \eta \leq u\) 且 \(0 \leq \xi \leq w_{c} + z\eta\)，其中 \(w_{c} = \frac{L^{\prime}}{2} - M\frac{D}{2} - z\frac{u}{2}\)。取 {[}K1{]} 的 \(w_{0} = \frac{1}{z} - 1 + 4\left( {z^{\text{3/4}} + 2z} \right)\)，放 \(\left\lfloor \frac{w_{c} - w_{0}}{D} \right\rfloor\) 个堆叠，使剩余梯形底宽落入 \(\left\lbrack {w_{0},w_{0} + D} \right)\)。超过 \(w_{0} + 1\) 时留下窄缝，损耗至多 \(\left( {D - 1} \right)u = O(1)\)。施用一次端部引理，再转动复制。
+
+四臂共至多 \(2L\) 堆，只有四个外端。于是总损耗至多
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle 2Lz + 16\sqrt{2}\Delta z^{\text{\ensuremath{-}3/2}} + o(E) = F\left( {1 - \Delta} \right)E + o(E).$}\]
+
+因 \(n \equiv 0,1\left( {\operatorname{mod}4} \right)\) 且 \(M\) 与 \(n\) 同奇偶，中心网格有 \(M^{2} \equiv n\left( {\operatorname{mod}4} \right)\) 块，其余成四元轨道。\hyperref[pg5]{第 5 页}试探式将 \(2A\) 换成 \(A\) 即可，普通下界给出反向不等式。
+
+来源　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/papers/a-four-orientation-upper-bound-for-square-packing.tex}{{[}K1{]} §2 梯形端部引理与 §6 堆叠几何}　此处改变中心的拼接方式。
+
+下界　/　几何直觉
+
+\section{一条镜轴，两种作用}\label{pg8}
+
+取一条竖直样本线。约定 \(b\) 是沿线高度，\(x\) 是横坐标。证明分两步。沿线观察倾角积累了多少，再从线上向左、向右追踪，观察它到达端点前怎样回落。这样，同一条镜轴对两步的影响就能分开计算。
+
+ \begin{center}\includegraphics[width=.76\linewidth,height=.30\textheight,keepaspectratio]{fig07.pdf}\end{center} 
+
+沿线反射　\(j = 4\)
+
+水平镜轴把同一条竖线的上下半段互换。用来估计角度的剖面在中点也归零。达到同一峰高的起伏要付两次变差。
+
+横向反射　\(m = 2\)
+
+竖直镜轴把样本线映到另一条线上。两条线各向左右作一次比较，内侧两段在中线停下。四个区段的内部互不重叠。
+
+\subsection{每个取样方向各算一次}\label{ux6bcfux4e2aux53d6ux6837ux65b9ux5411ux5404ux7b97ux4e00ux6b21}
+
+\(j\) 表示一次峰值估计要计入的上升和下降次数，\(m\) 表示一起取用的样本线数。没有沿线反射时 \(j = 2\)，没有横向反射时 \(m = 1\)。交换两坐标就是水平取样。
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+要求 & 竖线 \(\left( {j,m} \right)\) & 横线 \(\left( {j,m} \right)\) & 固定小数部分的倍率 \\
+普通或 \(C_{4}\) & \(\left( {2,1} \right)\) & \(\left( {2,1} \right)\) & 1 \\
+竖直中线 \(V\) & \(\left( {2,2} \right)\) & \(\left( {4,1} \right)\) & \(\frac{2^{\text{2/5}} + 2^{\text{3/5}}}{2}\) \\
+双中线或 \(D_{4}\) & \(\left( {4,2} \right)\) & \(\left( {4,2} \right)\) & 2 \\
+\end{longtable}
+
+\textbf{为什么单中线取平均？} 在普通问题中，两个方向各贡献一半。沿线反射使相应方向的下界乘 \(2^{\text{3/5}}\)，横向反射使它乘 \(2^{\text{2/5}}\)。单中线让两个方向分别乘上其中一个因子。双中线让每个方向都乘上两个因子，乘积正好为 2。\hyperref[pg10]{第 10 页}推导这两个指数。
+
+下界　/　三个成本项
+
+\section{把空隙面积换成角度变化}\label{pg9}
+
+在倾角为 \(u\) 的平行排列里，沿近竖直的块边上升一个单位高度，需要走 \(\sec u\)。多走的路程是 \(\sec u - 1 \approx \frac{u^{2}}{2}\)。{[}K2{]} 利用两端的格点相位，把总的多走距离限制在接近某个整数减 \(r\) 的值。对于 \(r\rightarrow r_{0} \in \left( {0,1} \right)\)，绝大多数竖线上的角平方积分因此至少约为 \(Q = 2\left( {1 - r_{0}} \right)\)。
+
+\subsection{共同的长度和角度尺度}\label{ux5171ux540cux7684ux957fux5ea6ux548cux89d2ux5ea6ux5c3aux5ea6}
+
+只须考虑 \(W \leq ME\)，其中 \(M \geq 1\) 固定。前作取 \(X = L^{\text{1/30}}\)，把以下参数写成整数次幂。\(d\) 和 \(d_{n}\) 是两个不同的量。
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+量 & 取值 & 用途 \\
+\(d\) & \(X^{- 12} = L^{\text{\ensuremath{-}2/5}}\) & 典型线上倾角的尺度 \\
+\(R\) & \(X^{24} = L^{\text{4/5}}\) & 倾斜区间长度的尺度，\(d^{2}R = 1\) \\
+\(e\) & \(X^{- 6} = L^{\text{\ensuremath{-}1/5}}\) & 端部较大倾角的尺度，\(eR = E = dL\) \\
+\(U,\mu\) & \(X^{2},X^{- 7}\) & 长窗入口宽度与分割变差的阈值 \\
+\end{longtable}
+
+\subsection{每次取样要用三项成本}\label{ux6bcfux6b21ux53d6ux6837ux8981ux7528ux4e09ux9879ux6210ux672c}
+
+{[}K2{]} 在每个方向上选取一族跟随平滑方向场的长条区域，称为长窗。同向长窗内部不交。短窗可以在必要处重新起始。每个长窗的截面有一个有向角加权平均值。取绝对值并局部线性插值得 \(P_{i}\)，扣除非负容差 \(f_{i}\) 后记 \(V_{i} = \left( {P_{i} - f_{i}} \right)_{+}\)。在外框远处剖面为零。
+
+用 \(\text{TV}\) 表示总变差，即各段函数值变化的绝对值之和对所有分割取上确界。对方向 \(q \in \left\{ {v,h} \right\}\)，把长窗变差按高度 \(\mu\) 分为两项
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle B_{q} = \frac{U}{E}\sum\limits_{i}\text{TV}\left( {\min\left( {V_{i},\mu} \right)} \right),\quad T_{q} = \frac{U}{E}\sum\limits_{i}\text{TV}\left( \left( {V_{i} - \mu} \right)_{+} \right).$}\]
+
+\(N_{q}\) 是短窗回落测度的总量除以 \(E\)，包括重新起始的端点费用。由 {[}K2{]} 的共同估计，两个方向取样用到的六个量满足
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle \underset{\text{竖线取样}}{\underbrace{\left( {B_{v}+T_{h}+N_{v}} \right)}} + \underset{\text{横线取样}}{\underbrace{\left( {B_{h}+T_{v}+N_{h}} \right)}} \leq 2w + o(1).$}\]
+
+竖线沿纵向累积能量，用 \(B_{v}\) 控制起始角。向左右追踪时，横向长窗控制峰值，竖向短窗控制回落，所以另外两项是 \(T_{h}\) 和 \(N_{v}\)。
+
+下界里 \(o(1)\) 的含义是先选定各档容差，再取充分大的外框，最后让容差趋零。\hyperref[pg23]{第 23 页}说明怎样使不同方向与区段共用同一组参数。
+
+源码　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Charging/Tube.lean}{窗与剖面}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Charging/Totals.lean}{六项成本}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Charging/Stage.lean}{共同估计}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/ComparisonPairs.lean}{固定 M 的选线输入}
+
+下界　/　主不等式
+
+\section{从单段比较到精确系数}\label{pg10}
+
+固定一个取样方向，简写三项成本为 \(B,T,N\)。\(p\) 是合格线比例，固定非整数小数部分时取 \(p = 1\)。记 \(Q = 2\delta > 0\) 为沿线角平方积分的渐近下界。此页先用附录 A 的两个引理，让常数的来源单独可见。
+
+\subsection{两个引理怎样接起来}\label{ux4e24ux4e2aux5f15ux7406ux600eux6837ux63a5ux8d77ux6765}
+
+\textbf{引理 1　选线（\hyperref[pg18]{第 18--19 页}）。} 设 \(p > 0\)。给定 \(a > \frac{B}{jp}\)，能选出 \(m\) 条样本线。每条线有自己的保留高度集 \(G\)。令 \(u\) 为平滑有向角，\(z = \frac{|u|}{d}\)，则
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle 0 \leq z \leq a,\quad Q \leq \int_{G}z^{2}\frac{db}{R} + o(1) \leq aM_{1} + o(1),\quad M_{1} = \int_{G}z\frac{db}{R}.$}\]
+
+\textbf{引理 2　单段比较（\hyperref[pg20]{第 20--23 页}）。} 每条线向两侧比较，两段共用该线的 \(M_{1}\)。对每段 \(S\)，以 \(P_{S}\)、\(N_{S}\) 记分配到本段的峰值和回落成本。对任意 \(D > 0\)，
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle M_{1} \leq \frac{a}{2D}P_{S} + \frac{D}{16}N_{S} + o(1),\quad\sum\limits_{S}P_{S} \leq T,\quad\sum\limits_{S}N_{S} \leq N.$}\]
+
+每条线的左、右两段都要支撑同一个下界 \(Q\)。于是 \(m\) 条线共给出 \(2m\) 个下界，而右边各段的成本只计算一次。沿成本收敛的子列，用原符号表示极限，得到
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle 2mQ \leq a\left( {\frac{a}{2D}T + \frac{D}{16}N} \right).$}\]
+
+\subsection{先选权重，再选入口上限}\label{ux5148ux9009ux6743ux91cdux518dux9009ux5165ux53e3ux4e0aux9650}
+
+若 \(TN = 0\)，令 \(D\) 趋零或无穷即得矛盾。若 \(B = 0\)，可固定 \(D\) 令 \(a\) 趋零，也矛盾。取 \(D = \sqrt{8a\frac{T}{N}}\)，右侧最小值为 \(a^{\text{3/2}}\sqrt{T\frac{N}{8}}\)。令 \(a\) 下降到 \(\frac{B}{jp}\)，平方后得
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle B^{3}TN \geq 128m^{2}\left( {jp} \right)^{3}\delta^{2}.$}\]
+
+对 \(\frac{B}{3},\frac{B}{3},\frac{B}{3},T,N\) 用算术与几何平均不等式，得到
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle B + T + N \geq 2A\delta^{\text{2/5}}\left( {j\frac{p}{2}} \right)^{\text{3/5}}m^{\text{2/5}}.$}\]
+
+若 \(p = 0\)，取零界。若 \(p > 0\) 且总和取等，则 \(\frac{B}{3} = T = N\)，入口上限趋于
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle a_{\ast} = \frac{B}{jp} = \left( {24\sqrt{2}m\frac{\delta}{jp}} \right)^{\text{2/5}}.$}\]
+
+下界　/　固定小数部分与最坏代价
+
+\section{哪些结论只用外框两端就够了}\label{pg11}
+
+设 \(\sqrt{n}\) 的小数部分趋于 \(r_{0} \in \left( {0,1} \right)\)，\(\delta = 1 - r_{0}\)，两向都取 \(p = 1\)。先只用沿线反射带来的归零。这样可以把最坏代价的量级与精确常数分开核查。
+
+\subsection{第一层　固定一条线，向两端比较}\label{ux7b2cux4e00ux5c42-ux56faux5b9aux4e00ux6761ux7ebfux5411ux4e24ux7aefux6bd4ux8f83}
+
+取 \(m = 1\)，使用\hyperref[pg19]{第 19 页}选线和 {[}K2, §5{]} 原有的 \(- 5,L + 5\) 两个外端，无须在中线截断路径。按 {[}K2{]} 的记号取参数 \(b = 2\frac{B}{j}\)，对应本稿的角度上限 \(a > \frac{b}{2} = \frac{B}{j}\)。两段共用同一组高度，得
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle 4\delta \leq a\frac{\sqrt{2a}}{8}\left( {T + N} \right),\quad a > \frac{B}{j}.$}\]
+
+若 \(B = 0\) 可令 \(a\) 趋于零，矛盾。将 \(a\) 降至 \(\frac{B}{j}\)，再对其可能取值求最小，
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle B + T + N \geq \min\limits_{a > 0}\left( {ja + 16\sqrt{2}\delta a^{\text{\ensuremath{-}3/2}}} \right) = \left( \frac{j}{2} \right)^{\text{3/5}}F\left( r_{0} \right).$}\]
+
+用\hyperref[pg9]{第 9 页}的共同上界和\hyperref[pg3]{第 3 页}的边长换算，得
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle \operatorname{lim\, inf}n^{\text{1/5}}\left( {s_{G}(n) - \sqrt{n}} \right) \geq A\delta^{\text{2/5}}\left\{ \begin{matrix}
+\frac{1 + 2^{\text{3/5}}}{2} & {G = V} \\
+2^{\text{3/5}} & {G = H} \\
+D_{4} & 
+\end{matrix} \right..$}\]
+
+记 \(M_{G}(N)\) 为 \(\left\lbrack {N,2N} \right\rbrack\) 内可行规模中 \(\Delta_{G}(n)\) 的最大值。在 \(\left( {\left\lceil \sqrt{N} \right\rceil + r_{0}} \right)^{2}\) 附近取 4 的倍数 \(n\)，则 \(\frac{n}{N}\rightarrow 1\)。先固定 \(r_{0}\)，再令它趋零，结合\hyperref[pg5]{第 5 页}的上界，有
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle M_{G}(N) = \Theta\left( N^{\text{\ensuremath{-}1/5}} \right),\quad G = H,D_{4}.$}\]
+
+其中 \(\operatorname{lim\, inf}N^{\text{1/5}}M_{G}(N) \geq \left( {2^{\text{3/5}} - 1} \right)A \approx 2.668\)。仅此已给出最坏额外代价的紧阶。完全平方数上代价为零，故不能改写为逐点同阶。
+
+\subsection{第二层　加入镜像线，得到精确倍率}\label{ux7b2cux4e8cux5c42-ux52a0ux5165ux955cux50cfux7ebfux5f97ux5230ux7cbeux786eux500dux7387}
+
+用\hyperref[pg10]{第 10 页}的完整不等式。\(V\) 下两方向分别至少贡献 \(2\alpha\delta^{\text{2/5}}\) 和 \(2\beta\delta^{\text{2/5}}\)。\(H,D_{4}\) 下各至少贡献 \(4A\delta^{\text{2/5}}\)。两项相加至多 \(2w + o(1)\)，故固定小数部分的系数与构造一致。沿用上面的取点方法，配合全对称的一致上界，得到
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle \lim\limits_{N\rightarrow\infty}N^{\text{1/5}}M_{D_{4}}(N) = A.$}\]
+
+外端估计　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/TestSpan.lean}{单段测试}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/TwoSpans.lean}{两段相加}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/FiniteEnergy.lean}{有限误差}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/AllSpans.lean}{参数次序}
+
+下界　/　定理 1 的最后一步
+
+\section{刚超过平方数时，哪种构造更好}\label{pg12}
+
+\(d_{n}\rightarrow 0\) 时，表列规模用面积界和构造即可。现在只剩 \(n > k^{2}\) 且 \(\sqrt{n} - k\rightarrow 0^{+}\)，其中 \(k = \left\lfloor \sqrt{n} \right\rfloor\)。设最优边长为 \(L = k + r\)，\(c = rk^{\text{2/5}}\)。上界保证 \(r\rightarrow 0^{+}\) 且 \(w\) 有界。
+
+\subsection{为未达到能量要求的直线预留空隙}\label{ux4e3aux672aux8fbeux5230ux80fdux91cfux8981ux6c42ux7684ux76f4ux7ebfux9884ux7559ux7a7aux9699}
+
+沿线真实倾角的平方积分至少为 1 时称该线合格，空隙上倾角为零。两方向合格比例记为 \(p_{v},p_{h}\)。若 \(c\rightarrow\infty\)，由 {[}K3{]} 两比例趋于 1。\hyperref[pg10]{第 10 页}用 \(Q = 2\left( {1 - r} \right)\)，即得\hyperref[pg11]{第 11 页}令 \(\delta = 1\) 的下界。
+
+若 \(c\) 有界，取收敛子列，沿用原符号记极限。把横或纵坐标的小数部分小于 \(r\) 的区域称为条纹。\(Y\) 是条纹外的空隙面积，\(\sigma E\) 是条纹内预留的空隙。由 {[}K3, §2{]} 及\hyperref[pg23]{第 23 页}，
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle \sigma \geq c\left( {2 - p_{h} - p_{v}} \right),\quad\operatorname{lim\, sup}\frac{Y}{E} \leq w - \sigma,\quad w \leq 2c.$}\]
+
+\hyperref[pg10]{第 10 页}对每个方向给出下界。比例小于 \(\gamma\) 的方向先计零，损失 \(O\left( \gamma^{\text{3/5}} \right)\)，再令 \(\gamma\) 趋零。因此
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle w - \sigma \geq \sum\limits_{i \in {\{{v,h}\}}}u_{i}p_{i}^{\text{3/5}},\quad\left( {u_{v},u_{h}} \right) = \left\{ \begin{matrix}
+\left( {2A,2A} \right) & {H\ \text{或}\ D_{4}} \\
+\left( {\alpha,\beta} \right) & V
+\end{matrix} \right..$}\]
+
+若 \(c < \min\left( {u_{v},u_{h}} \right)\)，由 \(p_{i}^{\text{3/5}} \geq p_{i}\) 得
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle 0 \geq w - 2c \geq \sum\limits_{i{({u_{i}p_{i}^{\text{3/5}} - cp_{i}})}} \geq \sum\limits_{i}\left( {u_{i} - c} \right)p_{i}.$}\]
+
+故两比例为零，\(\sigma = w = 2c\)，\(\frac{Y}{E}\rightarrow 0\)。但 \(kr^{3}\rightarrow 0\) 且 \(n > k^{2}\)，由 {[}K3{]} 条纹外下界 \(r^{\text{3/2}}Y \geq \eta > 0\)，与 \(r^{\text{3/2}}E = O(1)\) 矛盾。故 \(c \geq \min\left( {u_{v},u_{h}} \right)\)。每项 \(c\left( {1 - p_{i}} \right) + u_{i}p_{i}^{\text{3/5}} \geq \min\left( {c,u_{i}} \right)\)，于是 \(w \geq \sum_{i}\min\left( {c,u_{i}} \right)\)。
+
+\subsection{两个分支在哪里相交}\label{ux4e24ux4e2aux5206ux652fux5728ux54eaux91ccux76f8ux4ea4}
+
+双中线给出 \(w \geq 4A\)。单竖轴令 \(\nu = \lim\nu_{n}\)，则 \(2c - \nu = w\)，归一化边长修正为 \(c - \frac{\nu}{2}\)。
+
+ \begin{center}\includegraphics[width=.76\linewidth,height=.30\textheight,keepaspectratio]{fig08.pdf}\end{center} 
+
+若 \(\alpha \leq c \leq \beta\)，则 \(2c - \nu \geq \alpha + c\)，得 \(c - \frac{\nu}{2} \geq \alpha + \frac{\nu}{2}\)。
+
+若 \(c \geq \beta\)，则 \(c - \frac{\nu}{2} \geq \frac{\alpha + \beta}{2}\)。结合\hyperref[pg6]{第 6 页}的构造，两分支在 \(\nu = \beta - \alpha \approx 1.015\) 相交。
+
+来源　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/Transition/ClearedSlits.lean}{预留}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/Transition/WrappedEnergy.lean}{合格线}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/Transition/FullCost.lean}{完整窗}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/Transition/FullFraction.lean}{合格比例}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/TiltScales/OffSlit.lean}{条纹外空隙}
+
+结构　/　定理 2
+
+\section{达到最优首项的排布长什么样}\label{pg13}
+
+设 \(L - \left\lfloor L \right\rfloor\rightarrow r_{0} \in \left( {0,1} \right)\)，写 \(\delta = 1 - r_{0}\)、\(Q = 2\delta\)。本节考察一列排布，使 \(w = \frac{W}{E}\) 趋于相应要求下的最小极限。只需要达到首项，每个有限规模都允许有更好的摆法。
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+对称要求 & \(w\) 的目标极限 & 竖线 \(a_{v}\) & 横线 \(a_{h}\) \\
+普通或 \(C_{4}\) & \(2A\delta^{\text{2/5}}\) & \(a_{o}\) & \(a_{o}\) \\
+单竖轴 \(V\) & \(\left( {\alpha + \beta} \right)\delta^{\text{2/5}}\) & \(2^{\text{2/5}}a_{o}\) & \(2^{\text{\ensuremath{-}2/5}}a_{o}\) \\
+双中线或 \(D_{4}\) & \(4A\delta^{\text{2/5}}\) & \(a_{o}\) & \(a_{o}\) \\
+\end{longtable}
+
+表中 \(a_{o} = \left( {12\sqrt{2}\delta} \right)^{\text{2/5}}\)。对某一方向，取\hyperref[pg8]{第 8 页}相应的 \(j,m\)，记 \(a_{\ast} = \left( {24\sqrt{2}m\frac{\delta}{j}} \right)^{\text{2/5}}\)，即表中的 \(a_{v}\) 或 \(a_{h}\)。角度和长度尺度为 \(d = L^{\text{\ensuremath{-}2/5}}\)、\(R = L^{\text{4/5}}\)。
+
+\textbf{定理 2　典型直线。} 在该方向的全宽上均匀抽取一条直线。用 \(\theta(b)\) 表示沿线位置 \(b\) 处真实方块倾角的绝对值，边界和空隙取零。若 \(j = 2\)，可选一个区间。若 \(j = 4\)，可在中线两侧各选一段，互为镜像。记所选区域为 \(I\)，则依概率
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle \int_{0}^{L}\left( {\theta(b) - a_{\ast}d\mathbf{1}_{I}(b)} \right)^{2}\, db\rightarrow 0,\quad\frac{|I|}{R}\rightarrow\frac{Q}{a_{\ast}^{2}}.$}\]
+
+ \begin{center}\includegraphics[width=.76\linewidth,height=.30\textheight,keepaspectratio]{fig09.pdf}\end{center} 
+
+\textbf{怎样理解``典型''？} 给定任意误差要求，能把上述两项误差同时压到要求以内的直线比例趋于 1。区间随直线变化。定理没有要求所有直线上的区间在同一位置，也没有给出逐点收敛。
+
+\textbf{例子。} 单竖轴下，横线上的两个区间合起来有多长？由定理，它们的总长与竖线上单个区间的长度之比趋于 \(\left( \frac{a_{v}}{a_{h}} \right)^{2} = 2^{\text{8/5}} \approx 3.03\)。横线上的角度较小，需要更长的区间来积累相同的平方积分。
+
+\textbf{为何能数取向？} 表中单竖轴的两个角度不同。再看端部更大的倾角，还会得到两个新的数值。\hyperref[pg16]{第 16 页}把它们与镜像、近零角合在一起。
+
+结构　/　定理 2 的证明　·　第一步
+
+\section{从一条可用的线到几乎所有直线}\label{pg14}
+
+\hyperref[pg10]{第 10 页}证明下界时只需存在一条合适的线。要描述典型排布，需要把结论加强到几乎所有直线。关键在于达到最优主项后，每次放宽不等式所留下的差都必须趋于零。
+
+\subsection{两个方向各自都要取等}\label{ux4e24ux4e2aux65b9ux5411ux5404ux81eaux90fdux8981ux53d6ux7b49}
+
+在固定小数部分下，取 \(p = 1\) 并计全部长窗。\hyperref[pg10]{第 10 页}的两方向下界之和已等于\hyperref[pg9]{第 9 页}的共同上界。因此沿任何成本收敛的子列，两方向均在算术与几何平均不等式处取等，故
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle B\rightarrow ja_{\ast},\quad T,N\rightarrow j\frac{a_{\ast}}{3}.$}\]
+
+\subsection{入口上限不能经常偏低}\label{ux5165ux53e3ux4e0aux9650ux4e0dux80fdux7ecfux5e38ux504fux4f4e}
+
+\hyperref[pg19]{第 19 页}对每个入口窗给出阈值 \(c_{i}\)。若直线的入口 \(x\) 属于该窗，记 \(c(x) = \frac{c_{i}}{d}\)，缺失处置零。由求和界，均值 \({\mathbb{E}}c \leq \frac{B}{j} + o(1) = a_{\ast} + o(1)\)。
+
+若有正比例的标签满足 \(c(x) < a_{\ast} - \eta\)，\(0 < \eta < a_{\ast}\)，取 \(a = a_{\ast} - \frac{\eta}{2}\)。对这些标签直接使用\hyperref[pg19]{第 19 页}的逐线比较，必要时把积分上界移给镜像线。取 \(D = 2\sqrt{2a}\)，\hyperref[pg10]{第 10 页}的相加步骤给出
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle 2mQ \leq a\frac{\sqrt{2a}}{8}\left( {T + N} \right).$}\]
+
+右侧在 \(a = a_{\ast}\) 才达到等号，在更小的 \(a\) 处严格不足，矛盾。故 \({\mathbb{E}}\left( {a_{\ast} - c} \right)_{+}\rightarrow 0\)。结合均值上界和 \(\left| {c - a_{\ast}} \right| = c - a_{\ast} + 2\left( {a_{\ast} - c} \right)_{+}\)，得 \(c\rightarrow a_{\ast}\) 于 \(L^{1}\)。
+
+\(a > \frac{B}{jp}\) 用来保证低于指定阈值的入口有正比例。这里正比例由反设提供，所以可以用更小的 \(a\)。
+
+\subsection{哪些角度贡献了平方积分}\label{ux54eaux4e9bux89d2ux5ea6ux8d21ux732eux4e86ux5e73ux65b9ux79efux5206}
+
+除去 \(o(L)\) 的宽度后，可取 \(a = a_{\ast} + o(1)\)。再取 \(D = 2\sqrt{2a_{\ast}}\)。\hyperref[pg10]{第 10 页}求和时段数固定，每个差值非负至多差 \(o(1)\)，总差趋零，所以各段各步均趋于等号。由此
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle \int_{G}z^{2}\frac{db}{R} = Q + o(1),\quad\int_{G}z\left( {a - z} \right)\frac{db}{R} = o(1).$}\]
+
+在 \(z \leq a_{\ast} - \eta\) 上，\(z^{2} \leq 2a\frac{z\left( {a - z} \right)}{\eta}\)。高于 \(a_{\ast} + \eta\) 的部分则被上限排除。\hyperref[pg19]{第 19 页}删掉的能量为 \(o(1)\)，故 \(\frac{|u|}{d}\) 按 \(u^{2}\, db\) 加权后集中在 \(a_{\ast}\)。
+
+依据　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/LineEnergy.lean}{逐点删减}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/LineMargins.lean}{高度筛选}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/PathSample.lean}{路径}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Typical/Intervals.lean}{前作的三取向区间命题}
+
+结构　/　定理 2 的证明　·　第二步
+
+\section{为什么高倾角区域接近一个区间}\label{pg15}
+
+记 \(l = \frac{j}{2}\)，沿用\hyperref[pg19]{第 19 页}的 \(c_{i}\) 和变差 \(v_{i}\)。把一条线看成 \(l\) 段，每段的两个端点处剖面都归零。先把\hyperref[pg14]{第 14 页}的平滑量换回真实角度，再说明每段只够升降一次。
+
+\subsection{从平滑角到真实角度}\label{ux4eceux5e73ux6ed1ux89d2ux5230ux771fux5b9eux89d2ux5ea6}
+
+沿全宽随机竖线取 \(p_{k} = \left( {x,k} \right)\)，\(- 2 \leq k \leq \left\lceil L \right\rceil + 2\)，令 \(w_{k}\) 为正放补全后以 \(p_{k}\) 为心、半径 11 圆盘内的空隙面积。由 Fubini 定理，\({\mathbb{E}}\sum_{k}w_{k} \leq 23 \cdot 22\frac{W}{L} = O(d)\)。线上的空隙长度期望也为 \(O(d)\)。故以趋于一的概率，两者都不超过 \(X^{- 9}\)。
+
+对每个 \(p_{k}\)，在半径 1 内找一块砖，首块为外补正放块。相邻两块都碰到以 \(p_{k}\) 为心的半径 4 圆盘。{[}K2{]} 的向量局部估计说，凡碰到该盘的砖，其截断向量与 \(p_{k}\) 处的平滑向量相差至多 \(Cw_{k}\)。逐项相加，再对线上的任意点取下邻整数，得到所有相交砖的截断向量模长及 \(g\) 均为 \(O\left( X^{- 9} \right)\)。因截断模长是 \(\min\left( {\theta,X^{- 2}} \right)\)，可恢复真实角度。对线上各点再次用局部估计，半径 10 所需的空隙被相应的 \(w_{k}\) 控制。空隙处用长度界，故
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle \int_{0}^{L}\left( {\left| {g - \theta} \right| + \left| {|u| - \theta} \right|} \right)\, db = O\left( X^{- 9} \right).$}\]
+
+外补区域的短延伸同理，水平线交换坐标即可。
+
+\subsection{每段只够一次升降}\label{ux6bcfux6bb5ux53eaux591fux4e00ux6b21ux5347ux964d}
+
+以 \(x\) 的入口窗为 \(i\)。因 \(\sum Uf_{i} \leq C\xi W\)，有 \(\frac{f_{i}}{d}\rightarrow 0\) 依概率成立。\hyperref[pg14]{第 14 页}给出 \(\frac{c_{i}}{d}\rightarrow a_{\ast}\)。若 \(l = 1\)，则 \(\frac{v_{i}}{d}\rightarrow 2a_{\ast}\)。若 \(l = 2\)，两个半段变差除以 \(d\) 的较小者趋于 \(2a_{\ast}\)，两者之和的期望至多 \(B + o(1)\rightarrow 4a_{\ast}\)，故差值趋零。这里可先截断较小者取期望下界。因 \(\frac{\mu}{d}\rightarrow\infty\)，每段都未触及上截断，且 \(\sup\frac{P_{i}}{d} \leq a_{\ast} + o(1)\)。
+
+由\hyperref[pg19]{第 19 页}直线误差的均值 \(O\left( X^{6} \right)\)，典型线上 \(\int\left| {P_{i} - g} \right| \leq X^{7}\)。乘以一致上界 \(O\left( X^{- 9} \right)\)，得 \(\int\left( {P_{i} - \theta} \right)^{2} + \int\left( {P_{i} - |u|} \right)^{2} = o(1)\)。故 \(P_{i}^{2}\) 也集中在 \(\frac{P_{i}}{d}\) 接近 \(a_{\ast}\) 的部分。具体地，当 \(\frac{P_{i}}{d}\) 和 \(\frac{|u|}{d}\) 距 \(a_{\ast}\) 分别超过 \(\eta\) 与不超过 \(\frac{\eta}{2}\) 时，\(P_{i}^{2} \leq C_{\eta}\left( {P_{i} - |u|} \right)^{2}\)。其余异常部分用\hyperref[pg14]{第 14 页}的能量集中。由真实角度的对称性，每段内 \(\int P_{i}^{2} = \frac{Q}{l} + o(1)\)。
+
+在每段取 \(\frac{P_{i}}{d} \geq a_{\ast} - \eta\) 的点集在框内的区间包络。包络外能量趋零。若内部某处 \(\frac{V_{i}}{d} = v\)，由两端归零，变差除以 \(d\) 至少为 \(4\left( {a_{\ast} - \eta - \frac{f_{i}}{d}} \right) - 2v\)。所以包络内 \(\frac{P_{i}}{d} \geq a_{\ast} - 2\eta - o(1)\)。令 \(\eta\) 缓慢趋零，包络内 \(\frac{P_{i}}{d} = a_{\ast} + o(1)\)，长度为 \(\left( {\frac{Q}{la_{\ast}^{2}} + o(1)} \right)R\)，从而得到\hyperref[pg13]{第 13 页}的平方误差界。两段时可将一侧区间直接反射到另一侧，因为 \(\theta\) 对称。
+
+依据　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/VectorField.lean}{局部估计，第 76--81 行}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/TwoApproximations.lean}{直线误差}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Typical/Intervals.lean}{三取向情形}
+
+结构　/　定理 2 的推论
+
+\section{单中线对称至少需要九种取向}\label{pg16}
+
+沿用\hyperref[pg13]{第 13 页}的条件，假定排布达到最优首项。取向按模 \(\frac{\pi}{2}\) 计数，保留正负号。下表每个中心各取半径为相应尺度乘以小常数 \(\eta\) 的邻域。单竖轴时 \(a_{v} \neq a_{h}\)，且 \(\frac{e}{d} = X^{6}\)，故九个邻域互不相交。
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+尺度 & 邻域中心 & 群数 & 每群至少有 \\
+近零（\(d\)） & \(0\) & 1 & \(\left( {1 - o(1)} \right)L^{2}\) \\
+\(d\) & \(\pm a_{v}d,\quad \pm a_{h}d\) & 4 & \(\Omega_{\eta}\left( L^{\text{9/5}} \right)\) \\
+\(e\) & \(\pm \sqrt{2a_{v}}e,\quad \pm \sqrt{2a_{h}}e\) & 4 & \(\Omega_{\eta}\left( L^{\text{6/5}} \right)\) \\
+\end{longtable}
+
+由\hyperref[pg15]{第 15 页}，在 \(\left| {\frac{\theta}{d} - a_{\ast}} \right| < \eta\) 内至少有 \(\left( {\frac{Q}{a_{\ast}^{2}} - o(1)} \right)LR\) 块。只需对典型线在区间内满足条件的长度积分，每块面积为 1。又因典型线上 \(\theta \geq \eta d\) 的长度为 \(O_{\eta}(R) = o(L)\)，故 \(\theta < \eta d\) 的块占比趋于 1。 反射使非零的正负两群等大。
+
+\subsection{为什么还有四群更大的倾角}\label{ux4e3aux4ec0ux4e48ux8fd8ux6709ux56dbux7fa4ux66f4ux5927ux7684ux503eux89d2}
+
+取 \(D = 2\sqrt{2a_{\ast}}\)。\hyperref[pg10]{第 10 页}取等，\hyperref[pg22]{第 22 页}保留的两处差值都必须趋零。因此在同一方向的全部比较段上，
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle \sum\limits_{S}J_{S}\rightarrow\frac{N}{2} > 0,\quad\sum\limits_{S}\int\left( {\frac{D}{8} - f_{D}\left( \frac{g_{2}}{e} \right)} \right)\, dJ_{S}\rightarrow 0.$}\]
+
+函数 \(f_{D}\) 仅在 \(\frac{D}{2}\) 取最大值，离开任意固定邻域损失有正下界。故 \(J_{S}\) 的总量集中在 \(\frac{g_{2}}{e}\) 接近 \(\sqrt{2a_{\ast}}\) 的点上。
+
+取 \(0 < \eta < \frac{\sqrt{2a_{\ast}}}{2}\)，记满足 \(\left| {\frac{\theta}{e} - \sqrt{2a_{\ast}}} \right| < \eta\) 的真实方块数为 \(n_{\eta}\)。在 \(\frac{g}{e}\) 的半径 \(\frac{\eta}{2}\) 邻域内，除去这些块，剩余面积为 \(O_{\eta}\left( \frac{W}{e} \right)\)。事实上空隙只有 \(W\)，其余点的平滑向量与所在砖的截断向量至少相差 \(\eta\frac{e}{2}\)，含外补正放块也是如此。对局部估计积分并用 Fubini 定理即可。因路径推前密度至多 \(1 + 4H_{0}\)，较小邻域每段的跳变质量至多
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle \left( {1 + 4H_{0}} \right)\frac{H_{0}}{hE}\left( {n_{\eta} + O_{\eta}\left( X^{24} \right)} \right),\quad\frac{H_{0}}{hE} = \left( \frac{B_{0}}{\lambda} \right)X^{- 36}.$}\]
+
+若有子列 \(n_{\eta} = o\left( X^{36} \right)\)，在\hyperref[pg23]{第 23 页}每级参数固定后再取足够大的 \(X\)，使上式趋零，矛盾。故 \(n_{\eta} = \Omega_{\eta}\left( L^{\text{6/5}} \right)\)。
+
+\textbf{下界。} 八种取向至少漏掉 \(\Omega_{\eta}\left( L^{\text{6/5}} \right)\) 块。若限用八种仍有相同的 \(\frac{W}{E}\) 下极限，取趋近它的子列就会矛盾。故下极限严格增大，增量常数未知。双中线或全对称的两方向重合，同理至少五种。
+
+\textbf{构造端。} \hyperref[pg6]{第 6 页}单镜轴双方向构造只用两种带参数。每个参数 \(t\) 在 {[}K1, §2{]} 对应斜率 \(0, - t,s,s - t\)，\(s = \frac{\sqrt{2t - t^{2}}}{1 - t}\)。计入镜像、转角和正放块，至多 \(1 + 2 \cdot 3 \cdot 2 = 13\) 种。九到十三之间的精确最小值尚未确定。
+
+依据　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/JointSlab.lean}{路径推前}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/VectorField.lean}{向量局部误差}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/papers/a-four-orientation-upper-bound-for-square-packing.tex}{四取向构造}
+
+应用　/　推论
+
+\section{哪些对称仍有可能出现在最优解里}\label{ux54eaux4e9bux5bf9ux79f0ux4ecdux6709ux53efux80fdux51faux73b0ux5728ux6700ux4f18ux89e3ux91cc}
+
+\subsection{坐标镜轴在几乎所有规模上消失}\label{ux5750ux6807ux955cux8f74ux5728ux51e0ux4e4eux6240ux6709ux89c4ux6a21ux4e0aux6d88ux5931}
+
+由\hyperref[pg11]{第 11 页}，单中线的系数严格大于普通系数。紧致性使差距在 \(r_{0} \in \left\lbrack {\eta,1 - \eta} \right\rbrack\) 上一致为正。每个 \(\left\lbrack {k^{2},\left( {k + 1} \right)^{2}} \right)\) 中被排除的整数至多 \(4\eta k + O(1)\) 个。求和再令 \(\eta\) 趋零，得到自然密度一的规模集合，其上普通最优排布没有坐标镜轴。此论证不排除对角镜轴。
+
+\subsection{只要求某种非平凡对称}\label{ux53eaux8981ux6c42ux67d0ux79cdux975eux5e73ux51e1ux5bf9ux79f0}
+
+把\hyperref[pg4]{第 4 页}的单象限构造用于整个框，可保留一条对角镜轴和普通首项。按\hyperref[pg5]{第 5 页}用 \(A\) 代替 \(2A\) 反演，若达到整数边长则直接用网格。两种情形都先删至多一个对角线固定块调整奇偶，再删二元轨道。因此若只要求存在某种非平凡对称，所有规模的代价都是 \(o\left( n^{\text{\ensuremath{-}1/5}} \right)\)。\hyperref[pg7]{第 7 页}给出四重旋转的相似结论。首项相同仍可能有更低阶的损失，因而尚不能断言最优解最终没有任何非平凡对称性。
+
+\subsection{随机取一个可全对称装填的规模}\label{ux968fux673aux53d6ux4e00ux4e2aux53efux5168ux5bf9ux79f0ux88c5ux586bux7684ux89c4ux6a21}
+
+从 \(1 \leq n \leq N\) 且 \(n \equiv 0,1\left( {\operatorname{mod}4} \right)\) 的整数中均匀选取。每行 \(k^{2} < n \leq \left( {k + 1} \right)^{2}\) 内，\(d_{n}\) 落在固定区间 \(\left\lbrack {u,v} \right\rbrack \subseteq \left\lbrack {0,1} \right\rbrack\) 的可行整数有 \(k\left( {v - u} \right) + O(1)\) 个。求和后，\(d_{n}\) 趋于均匀分布。由\hyperref[pg2]{第 2 页}，\(Z = n^{\text{1/5}}\Delta_{D_{4}}(n)\) 满足
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle \lim\limits_{N\rightarrow\infty}\Pr\left( {Z \leq x} \right) = \left( \frac{x}{A} \right)^{\text{5/2}}\quad\left( {0 \leq x \leq A} \right),\quad\lim\limits_{N\rightarrow\infty}{\mathbb{E}}Z = 5\frac{A}{7}.$}\]
+
+均值只用到一致有界性。计算分布时可以先删去两端任意小的固定比例，因此这项结论也无需临界区下界。
+
+\subsection{\texorpdfstring{把同一份排布复制成 \(q \times q\) 份会怎样}{把同一份排布复制成 q \textbackslash times q 份会怎样}}\label{ux628aux540cux4e00ux4efdux6392ux5e03ux590dux5236ux6210-q-times-q-ux4efdux4f1aux600eux6837}
+
+复制一份最优排布得到的边长为 \(qs(m)\)。本段只用 {[}K3{]} 的普通边长公式。取 \(g(m) = s(m) - \sqrt{m}\)。对每个固定 \(\eta > 0\)，在 \(d_{m} \geq \eta\) 上，同时对所有整数 \(q \geq 2\) 有
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle \frac{g\left( {q^{2}m} \right)}{qg(m)} \leq q^{\text{\ensuremath{-}7/5}}\left( \frac{d_{q^{2}m}}{d_{m}} \right)^{\text{2/5}} + o_{\eta}(1) \leq \frac{1}{q} + o_{\eta}(1).$}\]
+
+因为 \(q\left\lceil \sqrt{m} \right\rceil\) 是整数，故 \(d_{q^{2}m} \leq qd_{m}\)。余项的一致性来自 \(q^{2}m \geq m\) 和分母中 \(d_{m}\) 的正下界。因此除一个自然密度为零的集合外，所有倍数同时满足 \(s\left( {q^{2}m} \right) < qs(m)\)。结论仍允许无穷多个例外。
+
+附录 A.1　/　引理 1 的准备
+
+\section{为什么插值后中点仍然归零}\label{pg18}
+
+令 \(b_{c} = \frac{L}{2}\)。本页取沿窗方向为 \(b\)，横向暂记为 \(a\)，假设排布关于 \(b = b_{c}\) 反射不变。要证在后面实际用到的长窗上，\(P_{i}\left( b_{c} \right) = 0\)。证明不能只看原始角度，因为 {[}K2{]} 为避免接触的重复计数，在部分区间内改写了剖面。
+
+\subsection{对称化平滑核}\label{ux5bf9ux79f0ux5316ux5e73ux6ed1ux6838}
+
+本页以 \(\varphi\) 表示模 \(\frac{\pi}{2}\) 选出的有向角，以 \(\omega = X^{- 2}\) 表示截断阈值。{[}K2{]} 在小角支 \(|\varphi| \leq \frac{\pi}{8}\) 用向量 \(\left( {\max\left( {- \omega,\min\left( {\varphi,\omega} \right)} \right),0} \right)\)，在另一支用
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle \left( {\omega\sin\left( {4\varphi} \right), - \omega\cos\left( {4\varphi} \right)} \right).$}\]
+
+反射使第一分量变号，第二分量保持，包括 \(45{^\circ}\) 的歧义点。空隙和正放块的向量均为零，故框外的正放补全不影响此性质。
+
+取 {[}K2{]} 的四分之一转不变平滑核 \(K_{0}\)，再与它关于一条坐标轴的反射取平均。所得核仍光滑、非负、积分为一，支撑半径不超过 \(\frac{1}{200}\)，保留转动不变性与所需的固定导数界。这一步在原核定义处作替换，保留 \href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/TurnKernel.lean}{TurnKernel} 输出的全部核性质。卷积后的第一分量 \(u\)在整条轴上为零，模长 \(g\) 满足 \(g\left( {a,b} \right) = g\left( {a,L - b} \right)\)。因此无论长窗的壁是否对称，其在 \(b_{c}\) 的有向平均都为零。
+
+\textbf{扇区估计。} \hyperref[pg20]{第 20 页}的保留路径在中线上不可能碰到 \(45{^\circ}\) 的方块。在该块内任一点，沿两个局部坐标各选距边较远的一侧，可在块内放进以此点为顶点、半径 \(\frac{1}{200}\) 的四分之一圆盘。平滑核的四分之一转对称性保证这个扇区承载 \(\frac{1}{4}\) 的质量。向量的第二分量处处非负，在该块恰等于 \(\omega\)。故此点 \(g \geq \frac{\omega}{4}\)，与路径上 \(g = O(e)\) 及 \(\omega \geq X^{- 2}\) 矛盾。
+
+\subsection{排除跨过中线的插值}\label{ux6392ux9664ux8de8ux8fc7ux4e2dux7ebfux7684ux63d2ux503c}
+
+若发生插值，则存在中心 \(c\) 满足 \(\left| {c - b_{c}} \right| \leq \frac{1}{8}\)。按 {[}K2{]} 的错排接触条件，有两块 \(i,j\)，中心为 \(\left( {a_{i},b_{i}} \right),\left( {a_{j},b_{j}} \right)\)，满足
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle c = \frac{b_{i} + b_{j}}{2},\quad\rho \leq a_{j} - a_{i} \leq 1 - \rho,\quad\frac{3}{4} \leq \left| {b_{i} - b_{j}} \right| \leq \frac{5}{4}.$}\]
+
+其中 \(0 < \rho \leq \frac{1}{10}\)。从 \(i\) 出发向右和从 \(j\) 向左的延续序列都至少走一步，因为终点要到达另一块或更远。两方向的倾角总和分别至多 \(\frac{\rho}{2}\)，故两块各自倾角都不超过 \(\frac{\rho}{2}\)。 在 \(\left| {b - b_{c}} \right| \leq \frac{3}{4}\) 的带内，外补中心分布于两侧。同侧的外补中心横差为整数，异侧横差至少 \(L + 1\)，内外两中心的横差至少 1。由 \(\rho \leq a_{j} - a_{i} \leq 1 - \rho\) 知两块都在原框内。这里用的是补全网格的坐标，无须假定整个补全具有镜像对称性。
+
+把 \(i\) 关于 \(b = b_{c}\) 反射得到 \(i^{\prime}\)。它与 \(j\) 横坐标不同，横差至多 \(1 - \rho\)，纵差仅为 \(2\left| {c - b_{c}} \right| \leq \frac{1}{4}\)。两块各含同心正放方块，边长至少 \(\frac{1}{\cos\varphi + \left| {\sin\varphi} \right|} \geq 1 - \frac{\rho}{2}\)。两个内方块内部相交，矛盾。故没有插值抹去中线的零点。
+
+核对　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/TurnKernel.lean}{核}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/VectorCap.lean}{向量}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/Geometry/RealExteriorGrid.lean}{外补中心}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Charging/Tube.lean}{插值剖面}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Charging/Persistence.lean}{错排接触}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Charging/Run.lean}{角度和}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/LowCells.lean}{低变差}
+
+附录 A.2　/　引理 1 的证明
+
+\section{哪些线能用，能选到多少条}\label{pg19}
+
+\textbf{逐线条件。} 固定 \(a > \gamma > 0\)。除去下列例外，合格且满足 \(\frac{c_{i}}{d} \leq a - \gamma\) 的入口都可用。\(a > \frac{B}{jp}\) 保证小 \(\gamma\) 时能选到。\hyperref[pg14]{第 14 页}反设有正比例的入口满足阈值，只需逐线条件。
+
+\subsection{两个半段只需较小的变差}\label{ux4e24ux4e2aux534aux6bb5ux53eaux9700ux8f83ux5c0fux7684ux53d8ux5dee}
+
+令 \(v_{i}\) 为 \(\min\left( {V_{i},\mu} \right)\) 的总变差，\(v_{i}^{-},v_{i}^{+}\) 为中线两侧的变差。按\hyperref[pg8]{第 8 页}取 \(j\)，定义
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle c_{i} = f_{i} + \left\{ \begin{matrix}
+\frac{v_{i}}{2} & {j = 2} \\
+\frac{\min\left( {v_{i}^{-},v_{i}^{+}} \right)}{2} & {j = 4}
+\end{matrix} \right. \leq f_{i} + \frac{v_{i}}{j}.$}\]
+
+若 \(c_{i} < \mu\)，在全段（\(j = 2\)）或变差较小的半段（\(j = 4\)）有 \(P_{i} \leq c_{i}\)。因为两端归零（\hyperref[pg18]{第 18 页}），到达截断高度再返回至少需要 \(2\mu\) 的变差。对窗内各标签 \(x\)，由全段上界或 \(g\) 的镜像对称性，
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle \int_{- 2}^{L + 2}\left( {g\left( {x,b} \right) - c_{i}} \right)_{+}\, db \leq 2\int_{- 2}^{L + 2}\left| {g\left( {x,b} \right) - P_{i}(b)} \right|\, db.$}\]
+
+这里无须假设插值后的 \(P_{i}\) 对称。
+
+\subsection{低于阈值的入口有多少}\label{ux4f4eux4e8eux9608ux503cux7684ux5165ux53e3ux6709ux591aux5c11}
+
+取 \(0 < \gamma < 1\)，\(p \geq \gamma\)，\(a^{\prime} = \frac{B}{jp} + \gamma\)，\(a = a^{\prime} + \gamma\)。因 \(B \leq 2M + 1\)，最终 \(a^{\prime}d < \mu\)。求和只计含合格且未排除入口的窗，固定小数部分时计全部。由 \(\sum Uf_{i} \leq C\xi W\)，
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle \sum Uc_{i} \leq E\frac{B}{j} + C\xi W,\quad p - \frac{B}{ja^{\prime}} = p\frac{\gamma}{a^{\prime}} \geq \frac{\gamma^{3}}{2M + 2}.$}\]
+
+由 \(dL = E\)，剔除 \(c_{i} > a^{\prime}d\) 后仍有至少 \(p - \frac{B}{ja^{\prime}} - O\left( {\xi\frac{M}{a^{\prime}}} \right)\) 的宽度比例。直线误差总量为 \(O\left( {\left( {U + 1} \right)W + W^{2}} \right) = O\left( X^{36} \right)\)，所以超额积分大于 \(\tau X^{12}\) 的标签只占 \(O\left( \frac{X^{24}}{\tau} \right) = o(L)\)。
+
+\textbf{转给镜像线。} 合并入口覆盖、正则性、小角矩、能量、两符号起点相位、终点剖面和局部空隙的例外，另删中线附近宽 4 的带。需要镜像线时加上坏集的反射，宽度至多加倍。各项均先限定在剩余宽度的小部分内。由 \(g\left( {L - x,b} \right) = g\left( {x,b} \right)\)，超额积分界可由 \(x\) 转给 \(L - x\)，不要求镜像窗有相同的 \(c_{i}\) 或预留集对称。
+
+\subsection{同一条线共用一组高度}\label{ux540cux4e00ux6761ux7ebfux5171ux7528ux4e00ux7ec4ux9ad8ux5ea6}
+
+先定 \(T_{0}\)，限制 \(|u| \leq T_{0}d\)，再取小 \(\tau\)。由 \(a - a^{\prime} = \gamma\)，删去 \(g > ad\) 至多损失 \(T_{0}^{2}\frac{\tau}{\gamma}\) 的角平方积分。两符号相位排除长至多 \(X^{21}\) 的高度，另留 \(\frac{X^{23}}{2}\) 处理坏高度和端部。对 \(b,b + h,b - h\) 共同排除不安全路径，再删去两档平坦性的例外及平移，后者花费 \(O\left( \frac{T_{0}^{2}}{X} \right)\)。参数次序见\hyperref[pg23]{第 23 页}。
+
+保留集 \(G\) 满足 \(|G| \leq C_{G}R\)。固定小数部分时先取 \(r_{0} < b_{0} < \min\left( {2r_{0},1} \right)\) 得 \(Q = 2\left( {1 - b_{0}} \right)\)，再令 \(b_{0}\) 降至 \(r_{0}\)。临界区取 \(Q = 2\left( {1 - r} \right)\)。由 \(d^{2}R = 1\) 和 \(z = \frac{|u|}{d} \leq a\)，
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle Q \leq \int_{G}z^{2}\frac{db}{R} + o(1) \leq aM_{1} + o(1),\quad M_{1} = \int_{G}z\frac{db}{R}.$}\]
+
+改写　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/CappedLabel.lean}{标签}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/SelectLine.lean}{选线}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/RatioLimits.lean}{相位例外}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/LineEnergy.lean}{删减}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/CappedPairs.lean}{终点}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/PathSample.lean}{三起点}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/ComparisonPairs.lean}{共同筛选}
+
+附录 A.3　/　引理 2 的证明　·　峰值
+
+\section{内侧比较为什么能在镜轴停下}\label{pg20}
+
+用 \(j\) 表示沿线归零给出的系数。另用 \(m\) 表示样本线数，取值 1 或 2。若有横向镜像，可以选两条线 \(x_{-} < \frac{L}{2} < x_{+}\)，只需将各自的内侧比较停在中线。在本节中以 \(x_{c} = \frac{L}{2}\) 表示中线坐标。
+
+ \begin{center}\includegraphics[width=.76\linewidth,height=.30\textheight,keepaspectratio]{fig10.pdf}\end{center} 
+
+两条线各有一对外、内区段。每段取从样本线至远端的闭区间 \(S\)，内部不交。取 \(m = 1\) 时则只比较两个原外端 \(- 5,L + 5\)。令 \(H_{0} = B_{0}e\) 为路径角上限，\(h = \frac{\lambda}{d}\)，\(C = \lambda a \leq \frac{1}{8}\)，\(D > 0\) 为自由参数。在每个区段内按 {[}K2{]} 的规则从保留高度 \(b\) 和 \(b \pm h\) 同时出发。
+
+\subsection{相位允许半个周期}\label{ux76f8ux4f4dux5141ux8bb8ux534aux4e2aux5468ux671f}
+
+记 \(\chi(t) = \exp\left( {2\pi\ \text{i}\ t} \right)\)。中线端原始相位使用开块指示函数。点若落在开块内，该块被反射固定，取向只能为正放或 \(45{^\circ}\)。后者已由\hyperref[pg18]{第 18 页}排除。正放块中心在轴上，相位相差半个周期。若未落在开块内，指示函数为零，相位就是 \(\chi\left( x_{c} \right)\)。故两条路径的端相位均在 \(\pm \chi\left( x_{c} \right)\) 中。
+
+两路径的出发高度为 \(b\) 和 \(b \pm h\)，平移符号按原相位比较选取，取决于方向和 \(u\) 的符号。\(g_{1},g_{2}\) 分别沿两条路径取值。设 \(D_{S} = \int_{S}\left( {\sec g_{2} - \sec g_{1}} \right)\)，不论向左或向右均按正长度积分。令 \(q = \lambda z\)。任意终点的路径误差各为 \(2H_{0}\)，起点误差为 \(X^{- 2}\)。把两个符号吸收为各自的半整数平移，用圆弦界得
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle \text{dist}\left( {D_{S} - q,\frac{1}{2}{\mathbb{Z}}} \right) \leq \varepsilon_{X} = \frac{4H_{0} + X^{- 2}}{4}.$}\]
+
+若 \(\left| D_{S} \right| > \frac{1}{4}\)，则 \(4C\left| D_{S} \right| \geq q\)。否则 \(D_{S} - q \in \left\lbrack {- \frac{3}{8},\frac{1}{4}} \right\rbrack\)，最近半整数若为 \(- \frac{1}{2}\)，有 \(\varepsilon_{X} \geq \frac{1}{8} \geq q\)，其余取零。结合 \(\left| {\sec g_{2} - \sec g_{1}} \right| \leq 2H_{0}\left| {g_{2} - g_{1}} \right|\)，得
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle q \leq \int_{S}\left( {\sec g_{2} - \sec g_{1}} \right)_{+} + \varepsilon_{X} + 8CH_{0}\int_{S}\left| {g_{2} - g_{1}} \right|.$}\]
+
+\subsection{峰值只计本段}\label{ux5cf0ux503cux53eaux8ba1ux672cux6bb5}
+
+令 \(w_{i} = \left( {V_{i} - \mu} \right)_{+}\)，\(P_{S} = \left( \frac{U}{E} \right)\sum_{i}\text{TV}_{S}\left( w_{i} \right)\)，对第二路径入口窗 \(i = i(b)\) 令 \(b_{p} = \frac{\mu + f_{i} + \frac{1}{2}\text{TV}_{S}\left( w_{i} \right)}{e}\)。样本端已排除超限例外，且 \(|u| \leq T_{0}d \leq \frac{\mu}{2}\)，由 \href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/EndCap.lean}{end\_cap} 有 \(V_{i} \leq \mu\)。远端由\hyperref[pg18]{第 18 页}或框外补全归零，故 \(w_{i}\) 两端为零，\(P_{i} \leq eb_{p}\)。在端点以外不要求路径或窗互为镜像。入口标签推前密度至多 \(1 + H_{0}\)。每窗宽 \(U\)，故
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle \int_{G}b_{p}\frac{db}{R} \leq C_{G}\frac{\mu}{e} + \left( {1 + H_{0}} \right)\left( {\frac{P_{S}}{2} + O\left( {\xi M} \right)} \right).$}\]
+
+来源　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/PairPhase.lean}{任意终点}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/PhaseLines.lean}{起点}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/EndCap.lean}{端点}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/LaunchMap.lean}{标签}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/PeakIntegral.lean}{峰值}
+
+附录 A.4　/　引理 2 的证明　·　回落
+
+\section{只计算跨过阈值的跳变}\label{pg21}
+
+沿第二条路径出现的高角度，可以用短窗的回落量控制。为了在\hyperref[pg10]{第 10 页}把各段相加，必须先明确这笔成本属于哪一段。
+
+\subsection{先定义物理测度，再限制开条带}\label{ux5148ux5b9aux4e49ux7269ux7406ux6d4bux5ea6ux518dux9650ux5236ux5f00ux6761ux5e26}
+
+\hyperref[pg23]{第 23 页}说明怎样同时确定所有短窗的时间变差测度 \(\nu_{i}\)。保留每个短窗原始两端的跳变费用。将 \(\nu_{i}\) 限制于原工作时间的左开右闭区间，加原端点原子，与横向长度测度取乘积，限制于移动窗内再推至物理平面。沿竖向短窗求和得 \(\mathcal{N}_{v}\)。对于竖直取样，
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle N_{S} = \frac{\mathcal{N}_{v}\left( \left\{ {\left( {x,y} \right):x \in S^{\text{\ensuremath{\circ}}}} \right\} \right)}{E},\quad\sum\limits_{S}N_{S} \leq N_{v},\quad\sum\limits_{S}P_{S} \leq T_{h}.$}\]
+
+开条带不交，闭区间变差可加。即使边界有质量，所需不等式仍成立。在中线不重启短窗。按 \href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/Transition/TrimReturn.lean}{修剪回落证明} 从选门处改用本页的门，低侧不增，高侧比较余量变为 \(\max\left( {s_{0},0} \right) + \mu\)。
+
+\subsection{把跳变限制在两条路径明显分离的部分}\label{ux628aux8df3ux53d8ux9650ux5236ux5728ux4e24ux6761ux8defux5f84ux660eux663eux5206ux79bbux7684ux90e8ux5206}
+
+令 \(t_{0} = \lambda e\)，\(\Delta g = \left| {g_{2} - g_{1}} \right|\)。以下积分域均为 \(G \times S\)，使用高度与沿程长度的乘积测度。设 \(I_{1} = \int\Delta g\)，\(I_{2} = \int\mathbf{1}_{g_{1} \geq t_{0},g_{2} \geq 2t_{0}}\Delta g\)，\(I_{3} = \int\left| {g_{2} - P_{i{(b)}}} \right|\)。定义
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle dJ_{S} = \frac{1}{hE}\mathbf{1}_{g_{1} < t_{0},g_{2} \geq 2t_{0}}\Delta g\, db\, dx.$}\]
+
+以 \(J_{S}\) 兼记总量。在该集合上 \(\Delta g \geq t_{0}\)，从而 \(\lambda^{2}e \leq \lambda\Delta g\)。若只要求 \(g_{2} > g_{1}\)，两者可无限接近，固定的比较误差就无法被跳变吸收。
+
+\subsection{在原路径上重选门函数}\label{ux5728ux539fux8defux5f84ux4e0aux91cdux9009ux95e8ux51fdux6570}
+
+对 \(S = \left\lbrack {l,r^{\prime}} \right\rbrack\)，\(r^{\prime} - l \geq 2\)，取 \(\chi_{S}(x) = \max\left( {0,\min\left( {1,x - l,r^{\prime} - x} \right)} \right)\)。它在开区间外为零，总变差为 2。去掉两端各宽 5 的带 \(Z_{S}\) 后，门值为 1，剩余部分在框内。即使两带重叠，合并长度仍至多 10。
+
+沿用两种符号的掩码，其和不超过 1。对本段的新门应用允许任意开区间的回落密度估计，得密度 \(F_{S}\)。在内段，伙伴点 \(y_{2}\) 仍在框内，继承原平坦性及位移误差界 \(2\frac{h}{X}\)。按\hyperref[pg23]{第 23 页}参数，跳变处 \(3\alpha_{0}e \leq 2t_{0} \leq g_{2} \leq H_{0} \leq b_{\ast}e\)。故由 {[}K2{]} 的逐点比较，
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle 2\mathbf{1}_{g_{1} < t_{0},g_{2} \geq 2t_{0}}\Delta g \leq F_{S}\left( y_{2} \right) + 2\lambda\Delta g + 2H_{0}\mathbf{1}_{Z_{S}}.$}\]
+
+用面积推前界 \(1 + 4H_{0}\) 和 \(I_{1} \leq C_{1}hW\)，原速率与端点误差各为 \(O_{\lambda}\left( X^{- 1} \right)\)，所以
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle 2J_{S} \leq \left( {1 + 4H_{0}} \right)\left( {N_{S} + O_{\lambda}\left( X^{- 1} \right)} \right) + 2C_{1}\lambda M + \frac{20H_{0}|G|}{hE}.$}\]
+
+末项为 \(O_{\lambda}\left( X^{- 12} \right)\)。按\hyperref[pg23]{第 23 页}的次序压低误差，便有 \(2J_{S} \leq N_{S} + o(1)\)。这个因子 2 将决定\hyperref[pg22]{第 22 页}的回落系数。
+
+来源　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/SpanEdges.lean}{端带}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/DensityBudget.lean}{密度}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/JumpPoint.lean}{逐点比较}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/JumpIntegral.lean}{积分}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/Weighted.lean}{加权}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/ScaledCharges.lean}{归一化}
+
+附录 A.5　/　引理 2 的证明　·　合并
+
+\section{峰值和回落怎样共同控制一阶积分}\label{pg22}
+
+目标是控制 \(M_{1} = \int_{G}z\frac{db}{R}\)。\hyperref[pg20]{第 20 页}给出峰值 \(b_{p}\) 的平均上界，\hyperref[pg21]{第 21 页}控制跳变测度 \(J_{S}\)。用一个可调的权重把同一个 \(z\) 分成两部分。
+
+\subsection{先保留有限误差}\label{ux5148ux4fddux7559ux6709ux9650ux8befux5dee}
+
+取 \(\psi = \left( {1 - \frac{b_{p}}{D}} \right)_{+}\)，\(f_{D}(y) = \frac{{y\left( {1 - \frac{y}{D}} \right)}_{+}}{2}\)。将\hyperref[pg20]{第 20 页}的 \(q\) 估计乘 \(\psi\)，利用 \(z \leq a\frac{b_{p}}{D} + \psi z\)。正割正差至多 \(\left( {\frac{g_{1} + g_{2}}{2} + 2H_{0}^{3}} \right)\Delta g\)。当 \(g_{2} < 2t_{0}\) 时线性系数至多 \(2t_{0}\)，两角都大的部分交给 \(I_{2}\)。跳变部分置 \(y = \frac{g_{2}}{e}\)，按 \(y \leq D\) 与 \(y > D\) 分别有 \(y\psi \leq 2f_{D}(y) + \left( {y - b_{p}} \right)_{+}\)。由 \({e\left( {y - b_{p}} \right)}_{+} \leq \left| {g_{2} - P_{i{(b)}}} \right|\) 及 \(heE = \lambda R\) 得
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle M_{1} \leq \frac{a}{D}\int_{G}b_{p}\frac{db}{R} + \int\left( {f_{D}\left( \frac{g_{2}}{e} \right) + \frac{\lambda}{2}} \right)\, dJ_{S} + \mathcal{E}_{S},$}\]\[\adjustbox{max width=\linewidth}{$\displaystyle \mathcal{E}_{S} = \frac{\varepsilon_{X}|G| + \left( {8CH_{0} + 2t_{0} + 2H_{0}^{3}} \right)I_{1} + H_{0}\left( {I_{2} + I_{3}} \right)}{\lambda R}.$}\]
+
+\textbf{归一化核算。} 跳变处有 \(g_{1} < t_{0}\)，故 \(\psi\frac{g_{1} + g_{2}}{2} \leq \lambda\frac{e}{2} + ef_{D}(y) + \frac{\left( {g_{2} - eb_{p}} \right)_{+}}{2}\)。最后一项乘 \(\Delta g \leq H_{0}\) 后由 \(H_{0}I_{3}\) 支付。首两项乘 \(\Delta g\)，除以 \(\lambda R = heE\)，恰得到上式的 \(J_{S}\) 项。为使用正割估计，\(g_{2} \leq g_{1}\) 时直接把正差置零。
+
+\subsection{哪些误差可以共用原来的上界}\label{ux54eaux4e9bux8befux5deeux53efux4ee5ux5171ux7528ux539fux6765ux7684ux4e0aux754c}
+
+三个非负误差积分都可以用原大区段的上界。取分离配对精度 \(\lambda^{2}\)，两边际由原推前界控制。\hyperref[pg21]{第 21 页}的新段保持原路径和配对，因此
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle I_{1} = O\left( {hW} \right),\quad I_{2} = O\left( {\lambda^{2}\frac{W}{e^{2}}} \right),\quad I_{3} = O\left( {\left( {U + 1} \right)W} \right).$}\]
+
+从 \(eR = E\)、\(heE = \lambda R\) 得 \(\mathcal{E}_{S} = O\left( {\lambda + X^{- 12} + \frac{X^{- 2} + X^{- 10}}{\lambda}} \right)\)，端带项为 \(O_{\lambda}\left( X^{- 12} \right)\)。这里 \(O(\lambda)\) 的常数只依赖先于 \(\lambda\) 选定的量。
+
+\textbf{主项只用本段成本。} 代入\hyperref[pg20]{第 20 页}的峰值上界，再用 \(f_{D}(y) \leq \frac{D}{8}\) 和\hyperref[pg21]{第 21 页}的 \(2J_{S} \leq N_{S} + o(1)\)，依次得到
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle \begin{matrix}
+M_{1} & {\leq \frac{a}{2D}P_{S} + \int f_{D}\left( \frac{g_{2}}{e} \right)\, dJ_{S} + o(1)} \\
+ & {\leq \frac{a}{2D}P_{S} + \frac{D}{16}N_{S} + o(1).}
+\end{matrix}$}\]
+
+在 \(y \geq 0\) 上，\(f_{D}\) 仅在 \(y = \frac{D}{2}\) 达到 \(\frac{D}{8}\)。保留第一行才能在\hyperref[pg16]{第 16 页}从等号条件反推倾角。至此证明了\hyperref[pg10]{第 10 页}的引理 2，参数的选取次序列在下一页。
+
+误差　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/PairAngle.lean}{角差}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/JointSlab.lean}{分离配对}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/PartnerError.lean}{剖面误差}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/ScaledCharges.lean}{有限费用}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/PathEnergy.lean}{相位积分}
+
+附录 A.6　/　共同成本与极限
+
+\section{如何在同一列排布上选取参数}\label{pg23}
+
+\hyperref[pg9]{第 9 页}和\hyperref[pg12]{第 12 页}分别使用了无预留和有预留的成本上界。两处都必须先固定窗和测度，再选线和比较方向。否则同一笔空隙可能重复计入几个区段。
+
+\subsection{构窗和修剪在全框只做一次}\label{ux6784ux7a97ux548cux4feeux526aux5728ux5168ux6846ux53eaux505aux4e00ux6b21}
+
+沿用 {[}K3{]} 的构窗，把短窗比较剖面限幅后扣 \(\mu\) 取正部，长窗不变。\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/Transition/ContactBudget.lean}{contact\_budget} 先给同一组时间变差测度 \(\nu_{i}\)（见\hyperref[pg21]{第 21 页}） 和全六项上界 \(2M + \varepsilon\)，再对任一合法预留集和完整窗选择给出接触估计。高变差计全部长窗。低变差只计有合格且未排除入口的长窗，也可在无预留时计全部。
+
+\textbf{无预留。} 取空集和全部长窗，接触成本至多 \(2W\)，故两方向三项实际成本之和至多 \(2w + o(1)\)，\(w = \frac{W}{E}\)。\textbf{有预留。} 仅在 \(r\rightarrow 0^{+}\) 且 \(c = rk^{\text{2/5}}\) 有界时使用。按 {[}K3, §2{]} 在周期条纹中先固定安全的空隙预留集，面积 \(\sigma E\)，并取例外标签集。按原例外集确定完整窗，另删其镜像只影响选线。将 \href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/Transition/AngularBoard.lean}{AngularBoard 第 104--111 行} 的实际缩减成本直接代入 \href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/Transition/Joint.lean}{joint}，若 \(u_{0} > 0\) 是预先固定的接触宽度下界，得到
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle \sum\limits_{i \in {\{{h,v}\}}}\left( {B_{i} + T_{i} + N_{i}} \right) \leq 2\left( {w - \sigma} \right) + 8\left( \frac{r}{u_{0}} \right)w + \varepsilon.$}\]
+
+这里使用同一组窗，可以在原证明调用全宽测试之前停下。固定参数再让 \(r\rightarrow 0\) 即可。
+
+\subsection{从允许误差到外框尺度}\label{ux4eceux5141ux8bb8ux8befux5deeux5230ux5916ux6846ux5c3aux5ea6}
+
+\textbf{先定误差。} 固定 \(M,\gamma\)、误差及各项坏宽度，取正则性和小角参数、\(T_{0},C_{G},B_{0}\)，再取小 \(\lambda\) 使 \(\lambda a \leq \frac{1}{8}\)，按 \(\lambda^{2}\) 定分离精度。
+
+\textbf{再构造窗。} 取大整数 \(b_{\ast} \geq \max\left( {10,B_{0}} \right)\)，批参数 \(b_{\ast}^{3}\)，接触精度 \(\frac{1}{b_{\ast}}\)，\(\xi = b_{\ast}^{- 4}\)，满足 \(4\xi \leq \frac{\lambda^{2}}{16}\)。定接触宽度后按 \(\frac{\lambda}{2}\) 取回落平坦性参数 \(\alpha_{0}\)，使 \(3\alpha_{0} \leq 2\lambda\)、\(\max\left( {s_{0},0} \right) \leq \lambda^{2}\frac{e}{4}\)。另取分离配对所需的平坦性精度 \(\frac{\lambda}{3}\)。
+
+\textbf{最后放大外框。} 定好覆盖常数后，取 \(X \geq \frac{2}{\lambda^{2}}\) 足够大，截断角 \(X^{- 2}\)，此时 \(\mu \leq \lambda^{2}\frac{e}{2}\)。同一构窗适用于固定紧区间内所有 \(a,D > 0\)，逐级扩大区间、缩小误差并取对角子列。
+
+\textbf{同一列排布上同时取极限。} 第 \(s\) 级先把总坏宽度控制在 \(\frac{L}{s}\) 内，必要时为镜像加倍预留。对 \(a,D \in \left\lbrack {\frac{2}{s},s} \right\rbrack\)，用 \(\frac{1}{s}\) 网格选较低一级的入口阈值，给上限留 \(\frac{1}{s}\)。所有涉及 \(a,D\) 的有限误差都用该区间上的最大系数，尤其使 \(T_{0}^{2}\tau s\) 趋零。相位筛选对整个角带和两个符号有效，\(D\) 只在最后的代数估计出现。每一级取足够大的 \(X\) 后，再让 \(s\) 缓慢增大。因而\hyperref[pg14]{第 14 页}可以先固定同一组成本，再在正比例的标签集内选线。
+
+来源　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/Transition/MatchedSpans.lean}{两档精度}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/Transition/TrimSpan.lean}{余量}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/Transition/SafeBoard.lean}{预留}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/Transition/Contacts.lean}{接触}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Charging/Physical.lean}{物理测度}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/SharpWaste/Spans/Accounts.lean}{分摊}
+
+附录 B.1　/　双中线的例外规模
+
+\section{偶数平方少一块，中心块正放}\label{pg24}
+
+令 \(K = 2k\)，\(n = K^{2} - 1\)。双中线反射下，非中心轨道大小是 2 或 4，故恰有一块中心块。穿过任意中线的开块必被相应反射固定，只可能正放或转过 \(45{^\circ}\)。
+
+\textbf{命题 3。} 若只额外规定中心块正放，记最小边长为 \(s_{H,0}\)，则
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle s_{H,0}\left( {K^{2} - 1} \right) = K + \left( {2A + o(1)} \right)K^{\text{\ensuremath{-}2/5}}.$}\]
+
+其余轴上方块仍允许转过 \(45{^\circ}\)。
+
+\textbf{上界。} 取 \(L = K + \left( {2A + \varepsilon} \right)K^{\text{\ensuremath{-}2/5}}\)，则 \(K_{L} = K + 1\) 为奇数，\(\Delta\rightarrow 1\)。\hyperref[pg4]{第 4 页}的构造有中心十字，空隙至多 \(\left( {4A + o(1)} \right)E\)，而 \(L^{2} - n = \left( {4A + 2\varepsilon + o(1)} \right)E\)。保留中心块，按需删去一对轴上块，使总数模 4 余 3，再删四元轨道。
+
+\textbf{下界。} 若下界失败，可居中扩大到 \(L = K + r\)，\(r = cK^{\text{\ensuremath{-}2/5}}\)，固定 \(0 < c < 2A\)。此时 \(W = 1 + 2Kr + r^{2}\)，\(w\rightarrow 2c\)。重复\hyperref[pg12]{第 12 页}至使用 \(n > K^{2}\) 之前，得 \(\frac{Y}{E}\rightarrow 0\)，故 \(r^{\text{3/2}}Y\rightarrow 0\) 且 \(r^{2}W\rightarrow 0\)。本附录将在这一假设下导出矛盾。
+
+\subsection{\texorpdfstring{第一步　证明加权角平方和满足 \(rS < 1\)}{第一步　证明加权角平方和满足 rS \textless{} 1}}\label{ux7b2cux4e00ux6b65-ux8bc1ux660eux52a0ux6743ux89d2ux5e73ux65b9ux548cux6ee1ux8db3-rs-1}
+
+以下在附录 B 内重新定义 \(X,T,U\) 等符号。取充分大的固定 \(b\)，记 \(b_{0}\) 为前作条纹截断常数。砖 \(Q\) 的绝对倾角记 \(\theta_{Q}\)。置
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle w_{Q} = 1 - \min\left( {1,\frac{\left( {\left( {\theta_{Q} - b_{0}r} \right)_{+} - br} \right)_{+}}{br}} \right),\quad A_{0} = \sum\limits_{Q}\theta_{Q}^{2},\quad X = \sum\limits_{Q}w_{Q}\theta_{Q}^{2},\quad T = A_{0} - X.$}\]
+
+在左下角坐标下，记砖心两坐标到最近半奇整数的距离为 \(d_{1},d_{2}\)。在 \(X\) 中仅保留 \(\min\left( {d_{1},d_{2}} \right) > \frac{1}{10}\) 的砖得 \(S\)，仅保留 \(\max\left( {d_{1},d_{2}} \right) \geq \frac{1}{20}\) 的砖得 \(F\)。用前作对任意块数成立的原始估计，设 \(U = Y + 2F + 1000002T\)，\(a = \left( {4b + b_{0}} \right)r\)，有
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle - 1 + \frac{Y}{4} + rF \leq 809rS,\quad A_{0} \leq 40W + 41S + 82T,\quad T \leq CY^{2},$}\]\[\adjustbox{max width=\linewidth}{$\displaystyle S \leq C_{b}r^{2}\left( {U\left( {2U + W} \right) + A_{0}} \right),\quad X \leq 80\left( {W + D^{\prime}\frac{Y}{br}} \right) + 41S,$}\]\[\adjustbox{max width=\linewidth}{$\displaystyle S \leq 625\left( {1 + 2W + D\frac{Y}{2br} + 162aA_{0} + C\left( {a + a^{2}\left( {W + \frac{Y}{\sqrt{r}}} \right)} \right)\left( {X + W + \frac{Y}{r}} \right)} \right).$}\]
+
+这里 \(C,D,D^{\prime}\) 不依赖 \(b\)。对 \(S\) 的第一个上界由异常块数乘最大支撑角平方得到。
+
+若沿子列 \(rS \geq 1\)，则 \(Y \leq 3240rS\)、\(F \leq 810S\)。若 \(T \geq S\)，由 \(S \leq {C\left( {3240rS} \right)}^{2}\) 得 \(r^{2}S\) 有正下界。若 \(T < S\)，则 \(U = O(S)\)、\(A_{0} = O\left( {W + S} \right)\)，因 \(S \geq 1\)，同一上界两边除以 \(S\) 后同样给出 \(r^{2}\left( {W + S} \right)\) 有正下界。因此 \(W = o(S)\)，\(r\frac{T}{S} = O_{b}\left( {r^{3}Y^{2}} \right) = o(1)\)，\(rA_{0} = o(S)\)，\(X = O_{b}(S)\)。末式中 \(a + a^{2}\left( {W + \frac{Y}{\sqrt{r}}} \right) = o(1)\) 且 \(X + W + \frac{Y}{r} = O_{b}(S)\)，故 \(1 \leq 625 \cdot 3240\frac{D}{2b} + o(1)\)，矛盾。
+
+定义　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/GridThreshold/AxialPacking.lean}{格线距离}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/GridThreshold/SlitMargin.lean}{远离半整数的坐标}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/GridThreshold/Cells.lean}{角权}
+
+原式　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/TiltScales/SignedCutoff.lean}{符号与总能量}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/TiltScales/OffSlit.lean}{尾项}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/TiltScales/Exceptional.lean}{计数}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/TiltScales/Obstruction.lean}{合并方式}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/TiltScales/Axial.lean}{轴向估计}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/TiltScales/Diagonal.lean}{对角估计}
+
+附录 B.2　/　命题 3 的证明
+
+\section{八条薄条怎样共用一块空隙}\label{ux516bux6761ux8584ux6761ux600eux6837ux5171ux7528ux4e00ux5757ux7a7aux9699}
+
+由\hyperref[pg24]{第 24 页}，最终 \(rS < 1\)。依次代回得 \(Y = O(1)\)，\(F = O\left( \frac{1}{r} \right)\)，\(T = O(1)\)，\(U = O\left( \frac{1}{r} \right)\)，\(A_{0} = O\left( {W + \frac{1}{r}} \right)\)，\(S = O_{b}\left( {1 + rW} \right)\)，所以 \(rS = o(1)\)。特别地，转过 \(45{^\circ}\) 的砖总数有界。
+
+\subsection{第二步　把条纹外的空隙和方块的超额质量合并}\label{ux7b2cux4e8cux6b65-ux628aux6761ux7eb9ux5916ux7684ux7a7aux9699ux548cux65b9ux5757ux7684ux8d85ux989dux8d28ux91cfux5408ux5e76}
+
+在左下角坐标中，取前作的光滑 1 周期函数 \(p\)，值在 \(\left\lbrack {0,1} \right\rbrack\)，距整数不超过 \(0.12\) 时为零，至少 \(0.20\) 时为一。令 \(P = \left\lbrack {r,1} \right)^{2}\) 并作周期延拓。取 \(J\) 使单位格积分为一，定义
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle H_{0}\left( {x,y} \right) = \mathbf{1}_{P}\left( {x,y} \right)\frac{1 + 100r\left( {p(x) + p(y)} \right)}{J}.$}\]
+
+因 \(J = 1 + O(r)\)，它在条纹上为零，在其余处为 \(1 + O(r)\)，每个单位格质量为 1，全框质量 \(K^{2}\)。令 \(H_{1}\) 为其在双中线群下的平均，改以框心为原点。此时两坐标上分别偶且 1 周期，条纹为任一坐标距整数不超过 \(\frac{r}{2}\)。任取固定 \(C_{0}\)，记 \(e_{Q} = \mathbf{1}_{\theta_{Q} \leq C_{0}r}\left( {\int_{Q}H_{1} - 1} \right)_{+}\)。则
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle Y + \sum\limits_{Q}e_{Q} \leq 1 + o(1).$}\]
+
+证明时先用 \(H_{0}\)。对前作 \href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/GridThreshold/Cells.lean}{localized\_cell\_balance 第 92--110 行} 取 \(v = 1 - w_{Q}\)、例外集为条纹、下界系数 \(1 - O(r)\)。每格 \(\int\left| {1 - H_{0}} \right| = O(r)\)，振荡因子为 \(O\left( \frac{1}{br} \right)\)，来自条纹外局部刚性及截断的利普希茨常数。单位格质量偏差为零，故
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle - 1 + \left( {1 - O(r)} \right)Y \leq \sum\limits_{Q}w_{Q}\left( {1 - \int_{Q}H_{0}} \right) + O\left( \frac{Y}{b} \right).$}\]
+
+取 \(b > C_{0}\)。所有 \(e_{Q} > 0\) 的砖权为 1，且构成群不变集合，故这些砖的 \(H_{0}\) 与 \(H_{1}\) 总质量相同。移项后其余和至多 \(809rS\)。这是\hyperref[pg24]{第 24 页}符号估计的逐砖版本，近格线时非正，余者至多 \(809rw_{Q}\theta_{Q}^{2}\)。先令 \(K\rightarrow\infty\) 再令 \(b\rightarrow\infty\) 即得所断。下文空隙用 \(H_{1}\) 计量，因 \(Y = O(1)\)，总预算仍至多 \(1 + o(1)\)。
+
+\subsection{第三步　估计每一块在薄条中的质量}\label{ux7b2cux4e09ux6b65-ux4f30ux8ba1ux6bcfux4e00ux5757ux5728ux8584ux6761ux4e2dux7684ux8d28ux91cf}
+
+每个象限沿两条半轴各取一条宽 \(\frac{1}{2}\) 的薄条。先看 \(\left\lbrack {0,k + \frac{r}{2}} \right\rbrack \times \left\lbrack {0,\frac{1}{2}} \right\rbrack\)。 设非轴砖在此带有正面积，最低高度为 \(u \geq 0\)，令 \(s = \sin\theta_{Q}\)，\(c = \cos\theta_{Q}\)。从下方看 \(y = \frac{1}{2}\) 的水平截长 \(q\)。当 \(s > 0\)，截长先按 \(\frac{y - u}{sc}\) 上升，再保持 \(\frac{1}{c}\)，此处只看中心以下。正放时直接为 1。
+
+\textbf{若 \(q < 1\)，} 由三角形面积公式，带内质量至多 \(\left( {1 + O(r)} \right)\frac{q^{2}}{4}\)。
+
+\textbf{若 \(q \geq 1\)，} 质量至多 \(\frac{1}{2} + e_{Q}\)。当 \(\theta_{Q} \leq C_{0}r\)，截长至少为 1 的区间 \(\left\lbrack {u + sc,u + c + s - sc} \right\rbrack\) 包含 \(\left\lbrack {\frac{1}{2},1 - \frac{r}{2}} \right\rbrack\)，因为 \(c + s - sc = 1 - \left( {1 - c} \right)\left( {1 - s} \right)\)。周期性和偶性使后者质量至少为 \(\frac{1}{2}\)，因为单位宽的半周期有质量 \(\frac{1}{2}\)，最后 \(\frac{r}{2}\) 高的条纹为零。若 \(\theta_{Q} > C_{0}r\)，从 \(\frac{1}{2}\) 到砖中心截长均至少为 1，带内面积至多 \(\frac{1}{2} - \frac{c + s - 1}{2}\)。取足够大的固定 \(C_{0}\) 即可抵消密度的 \(O(r)\) 增量。
+
+来源　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/papers/one-more-square-above-a-grid.tex}{周期密度与条纹刚性，§§1、2}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/GridThreshold/Cells.lean}{截断振荡}　\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/SquarePacking/WastedSpace/TiltScales/SignedCutoff.lean}{逐砖估计，第 121--135 行}
+
+附录 B.3　/　命题 3 的证明
+
+\section{\texorpdfstring{每条薄条的缺额至少为 \(\frac{1}{8} - o(1)\)}{每条薄条的缺额至少为 \textbackslash frac\{1\}\{8\} - o(1)}}\label{ux6bcfux6761ux8584ux6761ux7684ux7f3aux989dux81f3ux5c11ux4e3a-frac18---o1}
+
+一段薄条的缺额定义为空隙质量加上所用的 \(e_{Q}\)。记轴上正放砖为 A，\(45{^\circ}\) 砖为 D，把壁看作 A。中心块为 A。两条垂直薄条的重叠处已由中心覆盖。重复计算的 \(e_{Q}\) 仅来自框心附近有界多块，每块 \(O(r)\)。所以四象限八条薄条的缺额之和至多为 \(1 + o(1)\)。
+
+\subsection{半轴上全是正放块}\label{ux534aux8f74ux4e0aux5168ux662fux6b63ux653eux5757}
+
+设本正半轴有 \(p\) 块非中心轴砖。薄条总质量为 \(\frac{k}{2}\)，中心占 \(\frac{1}{4}\)，其余轴砖各占 \(\frac{1}{2}\)。非轴砖的截长总量至多 \(B = k + \frac{r}{2} - p - \frac{1}{2}\)。扣除过量后，贡献至多 \(\frac{\left\lfloor B \right\rfloor}{2} + \left( {1 + O(r)} \right)\frac{\left( {B - \left\lfloor B \right\rfloor} \right)^{2}}{4}\)。这是因 \(q \geq 1\) 每块最多贡献 \(\frac{1}{2}\)，余下截长平方和由凸性在尽量多的 1 和一个余数处最大。故该条缺额至少 \(\frac{3}{16} - O(r)\)。
+
+\subsection{半轴上出现斜放块}\label{ux534aux8f74ux4e0aux51faux73b0ux659cux653eux5757}
+
+沿本轴从中心到壁，若有 D，至少形成两个 A 与 D 之间的空档。平移及镜像后，每个空档为 \(- y \leq x \leq d_{0}\)，\(0 \leq y \leq \frac{1}{2}\)，\(d_{0} \geq 0\)。跨轴砖隔开空档，每块非轴砖在薄条内的部分为凸集，故只归属一个空档。每个空档质量为 \(\frac{d_{0}}{2} + \frac{1}{8} + O(r)\)，因为整周期部分精确，余下有界区域误差为 \(O(r)\)。
+
+ \begin{center}\includegraphics[width=.76\linewidth,height=.30\textheight,keepaspectratio]{fig11.pdf}\end{center} 
+
+\textbf{混合空档的形状}　以 D 的右顶点为原点，薄条中绿色部分由宽 \(d_{0}\) 的矩形和两直角边均为 \(\frac{1}{2}\) 的三角形组成。只画出轴上两块的一部分。
+
+设其中有 \(m\) 块 \(q \geq 1\)，置 \(f = d_{0} + \frac{1}{2} - m \geq 0\)。若 \(f \geq \frac{1}{2}\)，同样用凸性得缺额至少
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle \frac{f}{2} - \frac{1}{8} - \left( {1 + O(r)} \right)\frac{\left\lfloor f \right\rfloor + \left( {f - \left\lfloor f \right\rfloor} \right)^{2}}{4} \geq \frac{1}{16} - O(r).$}\]
+
+若 \(f < \frac{1}{2}\)，写 \(a = \frac{1}{2} - f\)。这 \(m\) 块首次达到截长 1 的高度 \(t = u + sc\) 中至少一个不小于 \(a\)，否则全部达到时空档仍窄于 \(m\)。该块在带内的面积至多
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle s\frac{c}{2} + \frac{\frac{1}{2} - t}{c} \leq \frac{1}{2} - \frac{t}{2} + \left( {\frac{1}{c} - 1} \right)\left( {\frac{1}{2} - sc} \right) \leq \frac{1}{2} - 0.39t.$}\]
+
+末步用 \(\left( {\frac{1}{c} - 1} \right)\left( {\frac{1}{2} - sc} \right) \leq 0.11sc\)，因 \(s > 0\) 时左端除以 \(sc\) 至多 \(2\frac{s\left( {\frac{1}{2} - \frac{s}{\sqrt{2}}} \right)}{1 + \frac{1}{\sqrt{2}}} < 0.11\)。用此块的实际面积后，缺额至少 \(\frac{1}{16} + 0.14a - \frac{a^{2}}{4} - O(r) \geq \frac{1}{16} - O(r)\)。
+
+\subsection{八条薄条若同时取等}\label{ux516bux6761ux8584ux6761ux82e5ux540cux65f6ux53d6ux7b49}
+
+每条薄条贡献至少 \(\frac{1}{8} - o(1)\)，总和至多 \(1 + o(1)\)。故每条半轴都有 D，薄条之外的条纹外空隙趋零。取横轴上一块 D，中心为 \(\left( {a,0} \right)\)，\(a > 0\)。由中心 A 和右壁的限制，\(a \geq \frac{1}{2} + \frac{1}{\sqrt{2}}\)，\(\frac{L}{2} - a \geq \frac{1}{\sqrt{2}}\)。把该 D 的中心移到原点，开半带 \(\left( {- \frac{1}{2},\frac{1}{2}} \right) \times \left( {\frac{1}{2},\infty} \right)\) 的任意紧子集最终都在框内、薄条之外。其上条纹面积也趋零。由砖心间距至少 1，逐个有界区域抽子列取得覆盖该开半带的局部极限。开半带与 D 内部相交，任两块内点可用避开顶点且横过边的折线连接。因此沿途各块共享正长边段，取向均为 D。这要求任意多块倾角接近 \(45{^\circ}\)，与 \(T = O(1)\) 矛盾。命题 3 得证。
+
+中心为 D 时，若能直接换为正放块，也归于上述矛盾。若有其他砖进入中心正放块的内部，本论证仍未排除这种情形。
+
+索引　/　记号与文献
+
+\section{从公式回到证明}\label{pg27}
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+记号 & 含义 & 对应页 \\
+\(s,s_{G},\Delta_{G}\) & 普通边长、对称边长及其差 & \hyperref[pg2]{第 2 页} \\
+\(d_{n},\nu_{n}\) & 距上方整数的差距、从平方数起的归一化增量 & \hyperref[pg2]{第 2 页} \\
+\(A,\alpha,\beta\) & 普通系数及单中线的两个方向系数 & \hyperref[pg2]{第 2 页} \\
+\(L,r,W,E,w\) & 边长、小数部分、空隙面积、\(L^{\text{3/5}}\)、\(\frac{W}{E}\) & \hyperref[pg3]{第 3 页} \\
+\(j,m\) & 沿线升降次数、样本线数 & \hyperref[pg8]{第 8 页} \\
+\(d,e,R\) & 两档倾角的尺度、典型倾斜区间的长度尺度 & \hyperref[pg9]{第 9 页} \\
+\(B,T,N\) & 低于阈值的变差、高于阈值的变差、短窗回落 & \hyperref[pg9]{第 9 页} \\
+\(p,Q,a_{\ast}\) & 合格线比例、沿线能量下界、取等时的入口上限 & \hyperref[pg10]{第 10 页} \\
+\(\theta,I\) & 真实倾角的绝对值、近似承载倾斜的区间并 & \hyperref[pg13]{第 13 页} \\
+\(S,P_{S},N_{S},J_{S}\) & 比较段、段内峰值成本、回落成本、跳变测度 & \hyperref[pg20]{第 20--21 页} \\
+\end{longtable}
+
+\subsection{原始来源与版本说明}\label{ux539fux59cbux6765ux6e90ux4e0eux7248ux672cux8bf4ux660e}
+
+Hakan Karakuş 的工作稿与源码固定到以下同一次提交。绿色链接指向原稿或对应证明文件，紫色页码可在本文内跳转。
+
+\href{https://github.com/Hakkush-07/square-packing/tree/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8}{67b915fc4a47e7d2af7c763e2f30c10cb22c62d8}
+
+\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/papers/a-four-orientation-upper-bound-for-square-packing.tex}{{[}K1{]} A four-orientation upper bound for square packing}。§§2、6、7 给出梯形端部、斜堆叠及靠近整数时的一致上界。
+
+\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/papers/sharp-waste-at-a-fixed-fractional-part.tex}{{[}K2{]} Sharp waste at a fixed fractional part}。§§2--5 给出六项变差估计、起点选线、路径相位和回落估计。
+
+\href{https://github.com/Hakkush-07/square-packing/blob/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/papers/the-first-extra-square-and-the-waste-transition.tex}{{[}K3{]} The first extra square and the waste transition}。§§2--5 给出临界区的预留、稳定性、全区间结果及普通边长公式。
+
+\href{https://evand.github.io/square-packing/problems.html}{Evan Daniel，Square Packing Atlas · Open Problems，§4} 讨论整体复制与对称性。本文不主张已完成优先权核查。
+
+\href{https://github.com/ZzxsA/GPT-Proof/blob/8c99ad67bc2ad7eadcbd994df289d22ca4603b50/research/square-packing-symmetry/v1/main.typ}{公开稿 v1}　v2 区分了最坏代价的紧阶和精确系数，并给出成本乘积不等式、取等条件和取向数界。v3 保留 v2 的署名与结论范围，重排证明，补充图示及交叉引用。本文没有重跑前作的完整 Lean 库，新增证明仍待独立复核。
+
+\end{document}

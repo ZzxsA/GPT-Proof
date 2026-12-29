@@ -86,7 +86,14 @@ def compare_locks(before, after):
         if work["status"] != "locked":
             if "superseded_by" in work:
                 require(new and "superseded_by" in new, f"{key} removed from historical records")
+            if work.get("editions"):
+                require(new, f"{key} removed from edition history")
             if new:
+                prior = work.get("editions", [])
+                require(new.get("editions", [])[:len(prior)] == prior, f"{key} changed edition history")
+                if prior or new.get("editions"):
+                    for field in ("path", "materials"):
+                        require(new.get(field) == work.get(field), f"{key} changed founding {field}")
                 for field in ("first_path_commit", "committed_at"):
                     require(work[field] == new[field], f"{key} changed initial field {field}")
             continue
@@ -111,6 +118,11 @@ def check_history(work):
     first = git("log", "--format=%H", "--diff-filter=A", work.get("pinned_commit", "HEAD"),
                 "--", work["path"]).splitlines()
     require(first and first[-1] == sha, f"Incorrect first path commit for {work['id']}")
+    if work.get("editions"):
+        for path in [work["path"], *work.get("materials", {}).values()]:
+            founding = subprocess.check_output(["git", "show", sha + ":" + path], cwd=ROOT)
+            require(hashlib.sha256(founding).hexdigest() == digest(local(path)),
+                    f"Founding edition changed: {path}")
     if "pinned_commit" in work:
         for path in [work["path"], *work.get("materials", {}).values()]:
             git("cat-file", "-e", work["pinned_commit"] + ":" + path)
@@ -208,6 +220,27 @@ def verify(data, before=None, history=False):
                 p = local(path)
                 if p.is_file() and (path == w["path"] or p.suffix in (".pdf", ".tex")):
                     unique(fingerprints, digest(p), key)
+        editions = w.get("editions", [])
+        require(isinstance(editions, list), f"Bad editions for {key}")
+        if editions:
+            require(w["status"] in {"research", "follow_up"} and "pinned_commit" not in w,
+                    f"Editions are only for unpinned research: {key}")
+            dirs = {str(Path(w["path"]).parent)}
+            for ed in editions:
+                f = ed["path"]
+                folder = Path(f).parent
+                require(str(folder) not in dirs, f"Edition needs a new directory: {f}")
+                dirs.add(str(folder))
+                files = [f, *ed.get("materials", {}).values()]
+                require(set(files) == set(ed["sha256"]) and len(set(files)) == len(files),
+                        f"Bad edition manifest: {f}")
+                for path in files:
+                    require(Path(path).parent == folder, f"Edition file outside version directory: {path}")
+                    unique(paths, path, key)
+                    expected = ed["sha256"][path]
+                    require(digest(local(path)) == expected, f"Edition digest mismatch: {path}")
+                    if path == f or Path(path).suffix in (".pdf", ".tex"):
+                        unique(fingerprints, expected, key)
         if "hexagon" in w:
             unique(platform_ids, w["hexagon"]["id"], key)
             check_release(w, fingerprints, inventory)
@@ -225,7 +258,8 @@ def verify(data, before=None, history=False):
               if p.is_file() and p != ROOT/"publications/README.md"}
     require(inventory == actual, f"Unregistered or missing archive files: {sorted(actual ^ inventory)}")
     indexed = {p for w in works if "pinned_commit" not in w
-               for p in [w["path"], *w.get("materials", {}).values()]}
+               for entry in [w, *w.get("editions", [])]
+               for p in [entry["path"], *entry.get("materials", {}).values()]}
     return {p.relative_to(ROOT).as_posix() for p in (ROOT / "research").rglob("*.pdf")} - indexed
 
 
@@ -240,8 +274,13 @@ def source(work, path, prefix):
     return prefix + path
 
 
+def current_edition(w):
+    return w["editions"][-1] if w.get("editions") else w
+
+
 def work_link(w, prefix, label=None):
-    return link(label or w["title"], source(w, w["path"], prefix))
+    edition = current_edition(w)
+    return link(label or w["title"], source(edition, edition["path"], prefix))
 
 
 def locked_works(data):
@@ -311,7 +350,8 @@ def render_topic(key, topic, entries, lookup):
             rows += ["", "| Work · 原文 | Scope · 内容与关联 | First Git · 首次入库 | Record · 记录 |",
                      "| --- | --- | --- | --- |"]
         main = work_link(w, "../../")
-        extra = [link(k, source(w, v, "../../")) for k, v in w.get("materials", {}).items()]
+        edition = current_edition(w)
+        extra = [link(k, source(edition, v, "../../")) for k, v in edition.get("materials", {}).items()]
         scope = w["scope"]
         if "hexagon" in w:
             h = w["hexagon"]

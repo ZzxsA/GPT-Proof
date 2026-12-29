@@ -1573,7 +1573,7 @@
       "kind": "draft",
       "status": "research",
       "title": "Square packing with symmetry · 镜像对称下的正方形装填",
-      "scope": "单位方块的对称性代价；比较旋转与镜像的首项系数，新增下界仍待核验。",
+      "scope": "对称性代价、首项最优排布的倾角结构及取向数；修订下界仍待独立复核。",
       "path": "research/square-packing-symmetry/v1/README.md",
       "first_path_commit": "8c99ad67bc2ad7eadcbd994df289d22ca4603b50",
       "committed_at": "2026-12-29T05:12:55Z",
@@ -1581,7 +1581,21 @@
       "materials": {
         "PDF": "research/square-packing-symmetry/v1/paper.pdf",
         "Typst": "research/square-packing-symmetry/v1/main.typ"
-      }
+      },
+      "editions": [
+        {
+          "path": "research/square-packing-symmetry/v3/README.md",
+          "materials": {
+            "PDF": "research/square-packing-symmetry/v3/paper.pdf",
+            "Typst": "research/square-packing-symmetry/v3/main.typ"
+          },
+          "sha256": {
+            "research/square-packing-symmetry/v3/README.md": "e31054c59c67ad8f9cb9c14addb977195ac1c3c2ea434773fdeb118c95797df3",
+            "research/square-packing-symmetry/v3/paper.pdf": "f29c4e58c5a12a2179a5da96426670456129baa1bcefa13a974a737e420fb4ff",
+            "research/square-packing-symmetry/v3/main.typ": "f78629d9a48314ba0961cc9fe76b735242dd8f3768795df60de7b85f6da7d4ee"
+          }
+        }
+      ]
     }
   ]
 }

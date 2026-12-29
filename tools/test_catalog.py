@@ -108,6 +108,28 @@ class CatalogueTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "committed_at"):
             c.verify(self.data, self.base)
 
+    def test_research_edition_points_to_latest_and_preserves_history(self):
+        w = record(self.data, "square-packing-symmetry")
+        page = c.pages(self.data)["topics/discrete-geometry/README.md"]
+        self.assertIn(w["editions"][-1]["path"], page)
+        self.assertNotIn(w["path"], page)
+        self.assertIn(w["first_path_commit"], page)
+        w["editions"] = []
+        with self.assertRaisesRegex(ValueError, "edition history"):
+            c.verify(self.data, self.base)
+
+    def test_research_edition_digest_and_founding_path_cannot_change(self):
+        w = record(self.data, "square-packing-symmetry")
+        ed = w["editions"][-1]
+        original = ed["sha256"][ed["path"]]
+        ed["sha256"][ed["path"]] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "Edition digest mismatch"):
+            c.verify(self.data)
+        ed["sha256"][ed["path"]] = original
+        w["path"] = ed["path"]
+        with self.assertRaisesRegex(ValueError, "founding path"):
+            c.verify(self.data, self.base)
+
     def test_stale_page(self):
         self.data["topics"]["consensus"]["guide"] += " Updated."
         with self.assertRaisesRegex(ValueError, "Stale page"):

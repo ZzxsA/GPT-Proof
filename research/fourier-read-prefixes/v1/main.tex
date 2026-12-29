@@ -1,0 +1,1431 @@
+% Run pdfLaTeX three times or use latexmk -pdf. All figures and references are embedded.
+\documentclass[11pt,a4paper,reqno,twoside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[width=155mm,height=245mm,centering,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[sc]{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,booktabs,needspace}
+\usepackage{tikz}
+\usepackage[unicode,hidelinks,bookmarksnumbered=true,pdfstartview=FitH]{hyperref}
+\hypersetup{
+  pdftitle={Identifying finite abelian groups from Fourier read prefixes},
+  pdfauthor={Ziwei Hong and Mo Li},
+  pdfsubject={Identification of finite abelian groups from optimal Fourier input-read counts},
+  pdfkeywords={finite abelian groups, discrete Fourier transform, input reads, adaptive identification}}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\textfloatsep}{13pt plus 3pt minus 3pt}
+\setlength{\intextsep}{12pt plus 3pt minus 2pt}
+\renewcommand{\topfraction}{.85}
+\renewcommand{\bottomfraction}{.6}
+\renewcommand{\textfraction}{.12}
+\renewcommand{\floatpagefraction}{.8}
+\setcounter{topnumber}{2}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\makeatletter
+\renewcommand{\@settitle}{%
+  \global\topskip=18pt\relax
+  \begingroup\centering\fontsize{18}{22}\selectfont\bfseries
+  \@title\par\endgroup}
+\newcommand{\AuthorBlock}[3]{%
+  \begin{minipage}[t]{0.49\linewidth}
+    \centering
+    {\normalfont\large #1\par}
+    \vskip 3pt
+    {\normalfont\small #2\par}
+    \vskip 2pt
+    {\normalfont\footnotesize\href{mailto:#3}{\texttt{#3}}\par}
+  \end{minipage}}
+\renewcommand{\@setauthors}{%
+  \begingroup\centering\vskip 11pt
+  \def\and{\hfill}%
+  \noindent\authors\par\kern 8pt
+  \endgroup}
+\AddToHook{cmd/@maketitle/after}{\vskip -13pt}
+\makeatother
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\renewcommand{\qedsymbol}{\textnormal{\footnotesize\scshape q.e.d.}}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\vset}{\mathcal V}
+\newcommand{\RR}{R_\eta}
+\newcommand{\ZZ}{\mathbb Z}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\st}{\mathsf d}
+
+\title[Finite abelian groups and Fourier read prefixes]{Identifying finite abelian groups\\from Fourier read prefixes}
+\author[Ziwei Hong]{\AuthorBlock{Ziwei Hong}%
+  {Renmin University of China\\University of New South Wales}%
+  {hongziwei@Live.com}}
+\author[Mo Li]{\AuthorBlock{Mo Li}%
+  {The Chinese University of\\Hong Kong, Shenzhen}%
+  {limof1995@gmail.com}}
+\keywords{Finite abelian groups, Fourier transforms, read complexity, adaptive queries}
+
+\begin{document}
+\begin{abstract}
+For a finite abelian group $X$ of known order $N$, let $R_X(k)$ be
+the minimum number of input reads required to deliver $k$ distinct
+Fourier outputs in a freely chosen order. We give an exact formula
+for the shortest prefix $(R_X(1),\ldots,R_X(k))$ that identifies
+$X$ up to isomorphism. The threshold is the same for two memory
+slots and for one slot with direct updates. A single total $R_X(k)$
+can distinguish all types at one length and fail at a greater length.
+We prove by finite enumeration that the least such order is
+$2\,706\,048$. We give a sufficient condition for separation to persist
+and prove that $R_X(\lfloor N/2\rfloor+1)$ identifies $X$ for every
+$N<40\,960\,000\,000\,000$. For the first differences of $R_X$ we
+determine the optimal uniform separation and the minimum number
+of nonadaptive observations at each prescribed separation.
+If $N=\prod_p p^{a_p}$, the worst-case number of adaptive observations
+with random access is $\Theta(\sum_{p:\,a_p\ge2}\sqrt{a_p})$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+The number of input reads in a Fourier transform can depend on the
+group indexing its character table even when the size of the table
+is fixed. Under the memory rules considered here, the minimum number
+of reads for the complete transform determines the isomorphism type
+of a finite abelian group of known order~\cite{src}. We study how
+early in an optimal computation this information becomes available
+and which parts of the read sequence suffice for recovery.
+
+Let $X$ have order $N=\prod_{p\mid N}p^{a_p}$, and let $R_X(k)$ denote
+the optimal cumulative read count at the $k$th delivery. A single
+execution attains these minima simultaneously for $1\le k\le N$.
+The observer knows the factorization of $N$ and the memory rule,
+but sees neither output values nor character labels. We consider
+the trace $(R_X(1),\ldots,R_X(k))$, its last entry $R_X(k)$, and
+observations of individual increments
+\[
+                 \st_X(t)=R_X(t+1)-R_X(t),\qquad 1\le t<N.
+\]
+An observation identifies $X$ at order $N$ if it is injective on
+the set of isomorphism types of that order.
+
+Once a trace identifies the group, every longer trace does as well.
+Single totals behave differently. If the difference between two
+increments changes sign, a later increment can cancel an earlier
+difference in the totals. The least order at which a pair of distinct
+types can return to equality is $186\,624$.
+At order $2\,706\,048$, all $165$ types have different totals at
+delivery $46\,657$, but two have the same total at delivery $50\,977$.
+Theorems~\ref{th:first} and~\ref{th:returns} give the exact threshold
+for traces and establish the minimality of these two orders.
+
+To state the trace threshold, put
+\[
+ M(x)=\prod_{\substack{q\mid N\\ q\le x}}q^{a_q},\qquad
+ s_p=\floor{a_p/2},\qquad Q_p=p^{s_p}.
+\]
+Here and throughout, $p$ and $q$ denote primes. The least positive
+identifying length is
+\[
+ K_{\mathrm{tr}}(N)=1+T(N),\qquad
+ T(N)=\max_{\substack{p\mid N\\a_p\ge2}}\frac{M(Q_p)}{p},
+ \qquad \max\varnothing=0.
+\]
+We write $T=T(N)$ when the order is fixed. For squarefree $N$,
+including $N=1$, the order alone specifies the group. For $N=p^a$
+with $a\ge2$, the formula reduces to $1+p^{a-1}$, the sharp
+single-total threshold of~\cite[Theorem 5.1]{src}.
+
+The proof uses a filtration of the character group by the subgroups
+generated by elements of bounded order. The first level at which two
+filtrations differ determines the first unequal total. A subsequent
+equality requires a second prime power close to the first, which
+gives an arithmetic criterion for persistence
+(Section~\ref{sec:scalar}). If only one primary component varies, we
+obtain the exact minimum gap at each length (Section~\ref{sec:local}).
+Sections~\ref{sec:returns} and~\ref{sec:cert} identify the first
+counterexamples. Reflection of the increment sequence relates the
+middle of the trace to the complete count and yields the midpoint
+theorem in Section~\ref{sec:half}.
+
+A probe of one increment reveals a prime power determined by a
+divisibility test. Sections~\ref{sec:margin}--\ref{sec:adaptive}
+use this description to determine the optimal separation under
+bounded errors, the size of a minimum nonadaptive design, and the
+order of growth of the adaptive query complexity.
+Section~\ref{sec:checks} returns to the question of identification
+from the single value $R_X(T+1)$.
+
+\subsection*{Relation to previous work}
+The companion manuscript~\cite{src} establishes the cost of a
+prescribed order, simultaneous optimality of prefixes, recovery
+from the full count, and the prime-power separation theorem.
+Appendix~\ref{sec:base} gives the cost and recovery arguments used
+here. In the cyclic case the full optimization is a shortest
+Hamiltonian path problem with circulant edge costs. The path theorem
+attributed to Bach, Luby and Goldwasser by Gilmore, Lawler and
+Shmoys~\cite[Section 4]{gls} gives componentwise optimal sorted
+edge costs. The component formula of Gutekunst and
+Williamson~\cite[Proposition 2.4]{gw} then recovers the full cost
+after adding the initial $N$ reads. In the red-blue pebble game of
+Hong and Kung~\cite{hk}, data movement is measured on a fixed
+computation graph. Here the linear operations are free and the
+output order is part of the optimization.
+
+\section{Optimal read counts and the trace threshold}\label{sec:cut}
+
+Write $G=\widehat X$ additively and denote the character indexed by
+$y\in G$ by $\chi_y$. The input consists of blocks $A_x\in\mathbb C^B$,
+where $x\in X$ and $B\ge1$. The output with label $y$ is
+\[
+                        Y_y=\sum_{x\in X}\chi_y(x)A_x .
+\]
+The input addresses, order of delivery and linear operations are
+independent of the input values. Fast memory starts empty and contains
+all data-dependent state. Each output is written exactly once, at
+delivery, and cannot be read back. Writing leaves the fast state
+available. Only input-block reads contribute to the cost.
+
+We use a parameter $\eta\in\{0,1\}$ to distinguish the two memory
+rules. Under the two-slot rule ($\eta=1$), each slot holds one block
+and a read replaces one slot. Arbitrary complex linear maps of the
+two slots are permitted, including maps that mix coordinates.
+Under the direct-update rule ($\eta=0$), fast memory has one slot.
+A read updates it by an arbitrary complex linear map of its previous
+contents and the arriving block. We write $\RR(X;k)$ for the minimum
+number of reads over all choices of $k$ distinct labels, their orders
+of delivery and the permitted executions. For fixed $\eta$ we
+abbreviate $\RR(X;k)$ to $R_X(k)$.
+
+Write $C_d=\ZZ/d\ZZ$ and let $G[d]$ be the subgroup annihilated by
+$d$. For each prime $p\mid N$, write $G_p=\bigoplus_\nu C_{p^{e_{p,\nu}}}$
+for the $p$-primary component. Its column lengths and their partial
+sums are
+\[
+ c_{p,i}=\#\{\nu:e_{p,\nu}\ge i\},\qquad
+ S_{p,i}=\sum_{\ell=1}^i c_{p,\ell}=\log_p|G_p[p^i]|,\qquad S_{p,0}=0.
+\]
+The columns form a nonincreasing sequence of sum $a_p$, extended
+by zeros. The multiplicity of $C_{p^i}$ is $c_{p,i}-c_{p,i+1}$.
+These relations between torsion counts and cyclic multiplicities
+are classical~\cite[Lemmas 2--3]{en}. We use $v_p$ for the valuation
+on nonzero rationals normalized by $v_p(p)=1$.
+
+For $N\ge2$, list all prime powers dividing $N$ in increasing order
+$r_1<\cdots<r_m$. We retain levels with zero column length so that
+the list is common to all types. Let $H_0=\{0\}$, and let $H_j$ be
+the subgroup of $G$ generated by elements of order at most $r_j$.
+With $h_0=1$, set at $r_j=p^i$
+\[
+ D_j=[H_j:H_{j-1}]=p^{c_{p,i}},\qquad
+ h_j=|H_j|=h_{j-1}D_j,\qquad w_j=N/r_j.
+\]
+The corresponding function of a real threshold $x\ge1$ is
+$h_X(x)=\prod_{p\mid N}p^{S_{p,\lfloor\log_p x\rfloor}}$.
+In particular $h_X(r_j)=h_j$ and $h_m=N$.
+
+Put $t=k-1$ and $f_j(t)=\floor{t/h_j}$ for $0\le j\le m$.
+An optimal prefix meets $1+f_j(t)$ cosets of $H_j$ at each level.
+The transition cost for a difference of order $r$ is $N-\eta-N/r$.
+By Lemma~\ref{lem:price} and summation by parts,
+\begin{align}
+ R_X(t+1)
+ &=N(t+1)-\eta t-\sum_{j=1}^m w_j\big(f_{j-1}(t)-f_j(t)\big)\notag\\
+ &=N(t+1)-(\eta+w_1)t+\sum_{j<m}(w_j-w_{j+1})f_j(t).
+ \label{eq:cost}
+\end{align}
+For each $j$, the floor $f_j$ increases at the multiples of $h_j$.
+Since $h_j\mid h_{j+1}$, taking first differences gives
+\begin{equation}\label{eq:edge}
+ \st_X(t)=N-\eta-N/\rho_X(t),\qquad
+ \rho_X(t)=\min\{r_j:h_j\nmid t\}\quad(1\le t<N).
+\end{equation}
+Changing $\eta$ shifts the count at each fixed length by the same
+amount for every group. All separation results therefore hold for
+both rules.
+
+\begin{theorem}[Trace threshold]\label{th:first}
+Let $A$ and $B$ be distinct types of order $N$. Suppose that
+$r_u=p^i$ is their first level with unequal columns, and label the
+types so that $h_u^A<h_u^B$. The first unequal total occurs at
+delivery $1+h_u^A$. If $N$ has a repeated prime factor, the largest
+such delivery index over all pairs is $1+T$.
+\end{theorem}
+\begin{proof}
+Since $h_m^A=h_m^B=N$, we have $u<m$. When $t<h_u^A$ the floors
+from $u$ onward vanish for both types. At $t=h_u^A$, the $u$th floor
+of $A$ equals one, whereas every floor of $B$ from $u$ onward
+vanishes. All coefficients in the last sum of~\eqref{eq:cost}
+are positive, so the difference is strictly positive at this step.
+
+The two $p$-columns at $i$ have the same remaining sum before that
+index. The smaller height is therefore positive and the larger is
+at least two. By monotonicity $2i\le a_p$. It follows that
+\[
+ h_u^A\le h_u^B/p\le M(p^i)/p\le M(Q_p)/p .
+\]
+For the converse, take all components other than the $p$-part
+elementary abelian. Write $a=a_p$, $s=s_p$, $\epsilon=a-2s$ and
+choose the $p$-parts attaining the prime-power gap in
+\cite[Theorem 5.1]{src}, with trivial factors omitted,
+\begin{equation}\label{eq:witness}
+ C_{p^{s+1}}\times C_{p^{s-1}}\times C_p^\epsilon,\qquad
+ C_{p^s}^2\times C_p^\epsilon .
+\end{equation}
+The partial sums differ only at $s$, where their values are $a-1$
+and $a$. Each other prime $q\le Q_p$ contributes its full $q^{a_q}$,
+so the smaller subgroup has size $M(Q_p)/p$. Maximizing over $p$
+gives the claimed threshold.
+\end{proof}
+
+For instance, $N=72=2^3\cdot3^2$ gives $T=\max(4,24)=24$.
+The first two rows of Table~\ref{tab:72} agree through delivery
+$24$ and differ at delivery $25$. In this case the last entry alone
+separates the six types. The step observations in the table will
+also be used in Sections~\ref{sec:fixed} and~\ref{sec:adaptive}.
+
+\begin{table}[htbp]
+\caption{Cumulative and incremental read counts for the six types of
+order $72$ under the two-slot rule.}\label{tab:72}
+\centering\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+$X$ & $R_X(24)$ & $R_X(25)$ & $R_X(72)$ &
+$\st_X(2)$ & $\st_X(4)$ & $\st_X(12)$ & $\st_X(24)$\\
+\midrule
+$C_2^3\times C_3^2$ &901&948&2653&35&35&35&47\\
+$C_2^3\times C_9$ &901&964&2685&35&35&35&63\\
+$C_4\times C_2\times C_3^2$ &937&984&2767&35&47&47&47\\
+$C_4\times C_2\times C_9$ &943&1006&2811&35&47&53&63\\
+$C_8\times C_3^2$ &1015&1062&3004&47&47&47&47\\
+$C_8\times C_9$ &1036&1099&3090&47&47&62&63\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\Needspace{14\baselineskip}
+\section{Persistence of separation for a single total}\label{sec:scalar}
+
+For distinct types $A,B$, ordered as in Theorem~\ref{th:first}, write
+\[
+ F(t)=R_A(t+1)-R_B(t+1),\qquad
+ \vset_N=\{p^i:p\mid N,\ 1\le i\le s_p\}.
+\]
+We say that $A,B$ \emph{return to equality} if $F(t)=0$ at some
+$t>h_u^A$, where $r_u$ is their first differing level. The contribution
+of the first unequal floor in~\eqref{eq:cost} is positive. To offset
+it, the two column inequalities must reverse at a sufficiently close
+prime power. In fact the following necessary condition applies to
+every nonpositive value after the initial separation.
+
+\begin{theorem}[Persistence criterion]\label{th:risk}
+Let $r=r_u=p^i$ be the first differing level, with $h_u^A<h_u^B$,
+and let $s=r_v=q^j$ be the first later level at which $D_v^A>D_v^B$.
+If $F(t)\le0$ for some $h_u^A\le t<N$, then $r,s\in\vset_N$,
+$p\ne q$, and
+\begin{equation}\label{eq:risk}
+                              (p-1)q(s-r)<r .
+\end{equation}
+If $\vset_N$ contains no such pair, then $F(t)>0$ for every ordered
+pair as above and every $h_u^A\le t<N$. Under this hypothesis,
+$R_X(k)$ identifies all types of order $N$ if and only if $k\ge T+1$.
+\end{theorem}
+
+\begin{proof}
+The index $v$ exists since $\prod_jD_j^A=\prod_jD_j^B=N$.
+At $u$ the ratio $h_u^B/h_u^A$ is at least $p$, and it cannot
+decrease before $v$. Thus for fixed $t\ge h_u^A$,
+\[
+ f_\ell^A(t)-f_\ell^B(t)\ge(p-1)f_\ell^B(t)
+                     \qquad (u\le\ell<v).
+\]
+Put $b=f_{v-1}^B(t)$. If $b=0$, the term at $u$ is positive and
+no later term is negative. Suppose $b>0$. The contribution of the
+indices $u,\ldots,v-1$ to $F(t)$ is at least
+\[
+                    bN(p-1)\left(\frac1r-\frac1s\right).
+\]
+The sum of the absolute values of the negative terms is at most
+$f_v^B(t)N(1/s-1/r_m)<bN/s$. Hence $F(t)\le0$ implies
+$(p-1)(s-r)<r$, and in particular $s<2r$.
+
+Consequently $q\ne p$ and $s/q<r$. The two $q$-parts first differ
+at $s$, so the smaller height in $B$ is positive and the larger is
+at least two. This proves $s\in\vset_N$, while $r\in\vset_N$ follows
+from Theorem~\ref{th:first}. Now $f_v^B(t)\le b/q$, improving the
+strict upper bound on the negative contribution to $bN/(qs)$.
+Comparison gives~\eqref{eq:risk}. In the absence of such a pair,
+the sign assertion follows by contraposition, and the threshold
+follows from Theorem~\ref{th:first}.
+\end{proof}
+
+The sign condition is stronger than the exclusion of a return to
+equality. For example, let $N=5184=8^2\cdot9^2$ and take
+\[
+ A=C_{16}\times C_4\times C_9^2,\qquad
+ B=C_8^2\times C_{27}\times C_3 .
+\]
+Equation~\eqref{eq:cost} gives $F(288)=72$, $F(1727)=216$,
+$F(1728)=-168$ and $F(5183)=132$. The difference changes sign
+between consecutive steps, yet has no zero from $288$ onward,
+as also follows from Theorem~\ref{th:returns}.
+
+A refinement uses the next power of $q$. For fixed $t$, write
+$f^X(x)=\lfloor t/h_X(x)\rfloor$ for $x\ge1$. Since each interval
+$[r_\ell,r_{\ell+1})$ has weight $1/r_\ell-1/r_{\ell+1}$ and the
+two floor functions agree outside $[r_1,r_m)$, equation~\eqref{eq:cost}
+has the integral form
+\[
+ \frac{F(t)}{N}=\int_1^\infty \big(f^A(x)-f^B(x)\big)\frac{dx}{x^2}.
+\]
+
+\Needspace{9\baselineskip}
+\begin{prop}[Refined persistence criterion]\label{th:second}
+In the notation of Theorem~\ref{th:risk}, if $F(t)\le0$ for some
+$h_u^A\le t<N$, then
+\[
+           (p-1)q^3(s-r)<(q^2-q+1)r,\qquad (r,s)\ne(27,32).
+\]
+Both conclusions under the exclusion hypothesis of
+Theorem~\ref{th:risk} hold whenever $\vset_N$ contains no pair
+$r<s$ with distinct prime bases satisfying these two conditions.
+\end{prop}
+
+\begin{proof}
+As above, $b=f_{v-1}^B(t)>0$. In $F(t)/(bN)$ the contribution on
+$[r,s)$ is at least $(p-1)(1/r-1/s)$. The $q$-column of $B$ at
+$s$ is positive, and its partial sum is less than $a_q$ because
+the corresponding sum in $A$ is larger. Hence the $q$-part of
+$B$ grows again at $qs$. We have $f^B/b\le1/q$ from $s$ onward
+and $f^B/b\le1/q^2$ from $qs$ onward. The negative contribution
+therefore satisfies
+\[
+ \int_s^\infty \frac{\max(0,f^B(x)-f^A(x))}{b}\frac{dx}{x^2}
+ <\frac1q\left(\frac1s-\frac1{qs}\right)+\frac1{q^2}\frac1{qs}
+ =\frac{q^2-q+1}{q^3s}.
+\]
+The bound is strict since the floors eventually vanish. Comparing
+the two bounds proves the inequality.
+
+For $(r,s)=(27,32)$, multiply both bounds by $s$. The positive
+lower bound is $10/27$. If $c^B_{2,5}\ge2$, the negative part is
+at most $1/4$. Suppose therefore that $c^B_{2,5}=1$. The general
+upper bound is then $3/8$.
+
+If $c^A_{2,5}=2$, we have $h_A(32)/h_B(32)\le2/3$, and the negative
+part vanishes on $[32,33)$. Removing the corresponding contribution
+from the upper bound gives $3/8-1/66=95/264<10/27$. If
+$c^A_{2,5}\ge3$, at least two further columns of height one remain
+in the $2$-part of $B$. At $128$ the bound on $f^B/b$ drops from
+$1/4$ to $1/8$, giving $3/8-1/32=11/32<10/27$. Both cases contradict
+$F(t)\le0$.
+\end{proof}
+
+The set of orders for which Proposition~\ref{th:second} is
+inconclusive has upper natural density less than $1/5170$. Indeed,
+a candidate pair requires $(rs)^2\mid N$. Among prime powers with
+$r\le1000$ and $r<s<2r$, seven pairs satisfy~\eqref{eq:risk}.
+The refinement excludes $(25,27)$, $(27,32)$ and $(64,81)$, leaving
+\[
+ \mathcal L=\{(8,9),(125,128),(243,256),(512,529)\}.
+\]
+Counting multiples of the corresponding divisors and bounding the
+tail by the sum over all integer pairs gives the upper bound
+\[
+ \sum_{(r,s)\in\mathcal L}\frac{1}{(rs)^2}
+ +\sum_{r>1000}\frac{1}{r^2}\sum_{s>r}\frac{1}{s^2}
+ <\sum_{(r,s)\in\mathcal L}\frac{1}{(rs)^2}+\frac1{2\cdot1000^2}
+ <\frac1{5170}.
+\]
+
+\section{Sharp separation with a fixed complement}\label{sec:local}
+
+When only one primary component varies, a single pair attains the
+minimum gap at every length. Fix a prime $p$ with $a=a_p\ge2$ and
+write $X=X_p\times Y$, where $Y$ is a fixed group of order $N/p^a$.
+Set $s=\lfloor a/2\rfloor$, $r=p^s$ and $m(x)=h_Y(x)$, with
+$m(x)=1$ if $Y$ is trivial. For $0\le t<N$ and an integer $b\ge1$ put
+\[
+ F_b(x)=\floor{\frac{t}{m(x)p^b}},\qquad d(x)=F_{a-1}(x)-F_a(x).
+\]
+Thus $d(x)$ counts the positive integers up to $\lfloor t/m(x)\rfloor$
+of $p$-valuation exactly $a-1$.
+
+\begin{theorem}[One primary component]\label{th:gap}
+Among distinct types $A,B$ of order $N$ with common complement $Y$,
+the minimum of $|R_A(t+1)-R_B(t+1)|$ is
+\begin{equation}\label{eq:gap}
+ \Delta_{p,Y}(t)=N\int_r^{pr}d(x)\frac{dx}{x^2}
+    =\sum_{\ell:\,r\le r_\ell<pr}(w_\ell-w_{\ell+1})d(r_\ell).
+\end{equation}
+The two $p$-parts in~\eqref{eq:witness} attain the minimum at every
+$t$. Over all common complements, the minimum is attained when each
+other primary component is elementary abelian.
+\end{theorem}
+
+\begin{proof}
+For the pair~\eqref{eq:witness}, the integrand $f^A-f^B$ in
+Section~\ref{sec:scalar} equals $d(x)$ on $[r,pr)$ and vanishes
+elsewhere. Since $s+1\le a$, the endpoint $pr$ is a level. Integration
+over the successive intervals gives the sum in~\eqref{eq:gap}.
+
+For an arbitrary pair, let the first difference occur at $p^i$,
+with $\alpha=S^A_{p,i}<S^B_{p,i}=\beta$. Then $i\le s$.
+On $[p^i,p^{i+1})$ the integrand is $F_\alpha-F_\beta$. This
+difference counts the integers up to $\lfloor t/m(x)\rfloor$
+divisible by $p^\alpha$ but not by $p^\beta$. It is nonnegative and
+nonincreasing in $x$. It dominates $d(x)$ because $\alpha\le a-1$
+and, pointwise in $x$,
+\[
+ F_\ell-F_{\ell+1}\ge(p-1)F_{\ell+1}\ge F_{\ell+1}-F_{\ell+2}.
+\]
+If $i=s$, the larger profile satisfies $S^B_{p,s}\ge2s\ge a-1$
+and reaches $a$ by $s+1$. The integrand is therefore nonnegative
+beyond $pr$, proving the required lower bound in this case.
+
+Suppose $i<s$. Let $U=F_\alpha(p^{i+1}-)$, $V=F_\beta(p^{i+1}-)$
+and $D=U-V$. Then $D\ge(p-1)V$. From $p^{i+1}$ onward, monotonicity
+gives $d(x)\le D$. The negative part of $f^A-f^B$ there is at most
+$V/p$, since $B$ either gains a further factor of $p$ or has already
+reached full size in its $p$-part. In the latter case no negative
+term is possible. Consequently
+\[
+ \frac{F(t)}{N}
+ \ge \frac{(p-1)D-V/p}{p^{i+1}}
+ \ge \frac{(p-1)D}{p^{i+2}}
+ \ge \frac{(p-1)D}{p^{s+1}}
+ \ge \frac{\Delta_{p,Y}(t)}{N}.
+\]
+The second inequality uses $(p-1)^2D\ge V$, and the last follows
+by integrating $d(x)\le D$ over $[r,pr)$. Finally, increasing $m(x)$
+can only decrease $d(x)$. Elementary abelian complements maximize
+$m(x)$ pointwise.
+\end{proof}
+
+When $N=p^a$, formula~\eqref{eq:gap} reduces to
+$(p-1)p^{\lfloor(a-1)/2\rfloor}\lfloor t/p^{a-1}\rfloor$,
+as in~\cite[Theorem 5.1]{src}. The common-complement hypothesis is
+essential. For $N=400$ and $k=81$, the minima for varying the $2$-part
+and the $5$-part separately are $100$ and $64$, respectively.
+Allowing both to vary gives a minimum of $36$, attained by
+$C_8\times C_2\times C_5^2$ and $C_4^2\times C_{25}$. Their
+two-slot totals are $18\,520$ and $18\,484$.
+
+\section{Minimal orders for a return to equality}\label{sec:returns}
+
+There are two ways to measure the first failure of persistence.
+A specified pair may return to equality before the trace separates
+all types, or a coincidence may occur at a length at which the trace
+already identifies the group. The two least orders are different.
+
+\begin{theorem}[Minimal orders]\label{th:returns}
+The least order admitting a pair of distinct types that return to
+equality is $186\,624$. The least order admitting equal totals for
+two distinct types at some $k\ge T+1$ is $2\,706\,048$. At this
+second order, among lengths $k\ge T+1=46\,657$, the single total
+$R_X(k)$ fails to identify the type precisely for
+$50\,977\le k\le51\,840$.
+\end{theorem}
+
+We first exhibit the two pairs. The exclusion of smaller orders and
+the assertion about all lengths at the second order are proved by
+finite enumeration in Section~\ref{sec:cert}.
+
+For $N=2^8\cdot3^6=186\,624$, consider
+\[
+ A=C_{64}\times C_4\times C_9^3,\qquad
+ B=C_{16}^2\times C_{81}\times C_3^2 .
+\]
+The first nonzero value of $F$ is $F(864)=2592$.
+For $11\,232\le t<12\,960$, only the terms at $8$ and $9$ survive
+when we subtract the two instances of~\eqref{eq:cost}. Thus
+\begin{align*}
+ F(t)
+ &=2592\left(\floor{t/864}-\floor{t/1728}\right)
+   +9072\left(\floor{t/23\,328}-\floor{t/5184}\right)\\
+ &=7\cdot2592-2\cdot9072=0 .
+\end{align*}
+At the first delivery in this interval, $k=11\,233$, the common
+two-slot total is $1\,137\,853\,440$. The interval ends before the
+trace threshold $T+1=93\,313$.
+
+For $N=2^7\cdot3^6\cdot29=2\,706\,048$, take
+\[
+ A=C_{32}\times C_4\times C_9^3\times C_{29},\qquad
+ B=C_{16}\times C_8\times C_{81}\times C_3^2\times C_{29}.
+\]
+There are $15\cdot11=165$ types, and $T=46\,656$. On the interval
+$50\,976\le t<51\,840$ the only unequal floors occur at $8$, $9$
+and $16$. Their differences are $30$, $-7$ and $-3$, respectively.
+Thus
+\[
+ F(t)=30\cdot37\,584-7\cdot131\,544-3\cdot68\,904=0 .
+\]
+Figure~\ref{fig:return} displays the adjacent values of $F$.
+Table~\ref{tab:return} compares the two totals with the number
+of distinct totals among all types. The trace still distinguishes
+$A$ and $B$ throughout the interval.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.26cm,y=.177cm,font=\small]
+  \foreach \y in {-16,-13,-9,-6,-3,0}{
+    \draw[black!24,line width=.28pt] (0,\y)--(9,\y);
+    \node[left] at (-.07,\y) {\(\y\)};
+  }
+  \draw[black!55,line width=.42pt] (0,0)--(9,0);
+  \foreach \a/\b/\c in {0/1/-9,1/3/-6,3/5/-3,6/7/-16,7/9/-13}{
+    \draw[black,line width=.88pt] (\a,\c)--(\b,\c);
+    \fill[black] (\a,\c) circle[radius=1.55pt];
+    \draw[black,fill=white,line width=.52pt] (\b,\c) circle[radius=1.55pt];
+  }
+  \draw[black,line width=1.25pt] (5,0)--(6,0);
+  \fill[black] (5,0) circle[radius=1.65pt];
+  \draw[black,fill=white,line width=.58pt] (6,0) circle[radius=1.65pt];
+  \foreach \x/\lab in {0/54,1/55,2/56,3/57,4/58,5/59,6/60,7/61,8/62,9/63}{
+    \draw[thin] (\x,-17.35)--(\x,-17.85);
+    \node[below] at (\x,-17.85) {\(\lab\)};
+  }
+  \draw[line width=.4pt] (0,-17.3)--(9,-17.3);
+  \node[anchor=south west] at (-.28,1.0) {$F(t)/12\,528$};
+  \node[anchor=south] at (5.5,1.0) {$F(t)=0$};
+  \node[anchor=west] at (9.12,-17.3) {$t/864$};
+\end{tikzpicture}
+\caption{Difference of the two optimal read counts at order
+$2\,706\,048$. Each segment includes its left endpoint and excludes
+its right endpoint. The totals agree for $59\cdot864\le t<60\cdot864$.}
+\label{fig:return}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{Separation at order $2\,706\,048$ under the two-slot rule.
+The last column counts distinct values among all $165$ types.}
+\label{tab:return}
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+$k$ & $R_A(k)$ & $R_B(k)$ & Distinct totals\\
+\midrule
+$46\,657$ & $68\,526\,222\,264$ & $68\,526\,335\,016$ &165\\
+$50\,977$ & $74\,870\,960\,904$ & $74\,870\,960\,904$ &164\\
+$51\,841$ & $76\,139\,908\,632$ & $76\,140\,109\,080$ &165\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\section{Enumeration of coincidence intervals}\label{sec:cert}
+
+Proposition~\ref{th:second} reduces the computation to orders divisible
+by $(rs)^2$ for an admissible pair $r=r_u<s=r_v$. Fix such an order
+and pair of levels. For each prime $p\mid N$, consider pairs of
+partitions of $a_p$ into column lengths, padded with zeros.
+Require equal columns before $r$, a smaller column in $A$ at $r$,
+no larger column in $A$ strictly between $r$ and $s$, and a larger
+column in $A$ at $s$. After $s$ the columns are unrestricted.
+Taking the product over primes gives precisely the ordered pairs
+whose first differing level and first reversal are $r$ and $s$.
+
+For each such pair form the list, with multiplicities,
+\[
+ Z=\big((h_\ell^A,h_\ell^B,w_\ell-w_{\ell+1})\big)_
+             {\ell<m,\ h_\ell^A\ne h_\ell^B}.
+\]
+In the search for a pairwise return, set $b=h_u^A$. In the search
+for a coincidence at or beyond the trace threshold, set $b=T$.
+By~\eqref{eq:cost},
+\[
+ F(t)=\sum_{(h,g,w)\in Z} w\big(\floor{t/h}-\floor{t/g}\big).
+\]
+The value is constant between consecutive multiples of the divisors
+$h,g$ in $Z$. Starting at $t=b$, the next endpoint is
+\[
+ \min\Bigl(\{N\}\cup
+ \{d(1+\floor{t/d}):d\in\{h,g\},\ (h,g,w)\in Z\}\Bigr).
+\]
+Thus evaluation at the left endpoint of each half-open interval
+detects every zero. For $b=T$, the complement of the union of these
+zero intervals in $[T,N)$, restricted to integers and shifted by one,
+is exactly the set of identifying lengths. The union is empty at
+squarefree orders.
+
+A bound on the last possible zero reduces the number of intervals.
+All $h,g$ divide $N$, and full-count injectivity
+(Lemma~\ref{lem:decode}) gives
+\[
+ F(N-1)=N\sum_{(h,g,w)\in Z}w(1/h-1/g)\ne0 .
+\]
+Since any two fractional parts differ by less than one in absolute
+value, a zero of $F$ must satisfy
+\[
+               t<\frac{N}{|F(N-1)|}\sum_{(h,g,w)\in Z}w .
+\]
+
+\begin{proof}[Proof of Theorem~\ref{th:returns}]
+The pairs in Section~\ref{sec:returns} establish both upper bounds.
+For an order at most $B$, a candidate pair must satisfy
+$r^4<(rs)^2\le B$. For $B=2\,706\,048$ this gives $r\le40$.
+Proposition~\ref{th:second} leaves only $(8,9)$, so every order to
+be examined is a multiple of $5184$. Table~\ref{tab:enumeration}
+records the complete enumeration and its repetition with the bound
+on the last zero.
+
+\begin{table}[htbp]
+\caption{Enumeration for Theorem~\ref{th:returns}. Each interval is
+counted once for its group pair, before adjacent intervals are merged.}
+\label{tab:enumeration}
+\centering\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rllrrr@{}}
+\toprule
+Order bound & Start & Cutoff & Orders & Pairs & Intervals\\
+\midrule
+$186\,624$ & $h_u^A$ & No &36&207&$27\,081$\\
+$2\,706\,048$ & $T$ & No &522&$4\,920$&$4\,109\,268$\\
+$2\,706\,048$ & $T$ & Yes &522&$4\,920$&$82\,342$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+For $b=h_u^A$ the only order with a return is $186\,624$.
+Two different pairs give the intervals $[11\,232,12\,960)$ and
+$[50\,976,51\,840)$ in $t$. For $b=T$ the only coincidence is
+$[50\,976,51\,840)$ at order $2\,706\,048$, with or without the cutoff.
+Since $k=t+1$, this proves the two minimality assertions and the
+stated range of exceptional lengths.
+\end{proof}
+
+The loss of separation occurs at infinitely many orders. To see this,
+put $n=186\,624$ and take the first pair in Section~\ref{sec:returns}.
+For any prime $\ell>729$, adjoin $C_\ell$ to both groups. The new
+level follows all prime powers dividing $n$, so $T(n\ell)=T(n)=93\,312$.
+At $t=T(n)$ the $242$ distinct totals at order $n$ remain distinct
+because all their differences are multiplied by $\ell$.
+
+For this pair the profiles agree from $81$ onward. Thus the divisors
+in $Z$ are unchanged and its weights are multiplied by $\ell$.
+For each such divisor $h$,
+$\lfloor(t+n)/h\rfloor=\lfloor t/h\rfloor+n/h$.
+Using $F(n-1)=-900$ and $F(55\cdot864)=5400$, the difference at
+$t=6n+55\cdot864<n\ell$ for the enlarged pair is
+\[
+             \ell\big(6F(n-1)+F(55\cdot864)\big)=0 .
+\]
+Hence a total that distinguishes all types at the trace threshold
+can fail to do so at a later delivery for every such $n\ell$.
+
+\section{Reflection and midpoint identification}\label{sec:half}
+
+The complete read count can be recovered from two complementary
+prefixes. For odd orders the two prefixes can be chosen to coincide.
+For even orders their difference at the midpoint contains information
+about the exponent of the $2$-primary component.
+
+\begin{theorem}[Reflection]\label{th:mirror}
+For every $1\le k\le N$,
+\begin{equation}\label{eq:mirror}
+ R_X(k)+R_X(N+1-k)=R_X(N)+N.
+\end{equation}
+For odd $N$ the middle total identifies the group. For even $N$ the
+totals at $N/2$ and $N/2+1$ together identify it.
+\end{theorem}
+\begin{proof}
+The case $N=1$ is immediate. For $N\ge2$, each $h_{\ell}$ divides $N$,
+so $h_{\ell}\mid t$ if and only if $h_{\ell}\mid N-t$. Thus
+$\st_X(t)=\st_X(N-t)$. The first $N-k$ steps sum to the same amount
+as the last $N-k$ steps. Adding $R_X(1)=N$ gives \eqref{eq:mirror}.
+The assertions follow by full-count injectivity (Lemma~\ref{lem:decode}).
+\end{proof}
+
+After levels with $D_j=1$ are deleted, the index of the first failed
+divisibility test in~\eqref{eq:edge} is the position of the digit
+that changes in a reflected mixed-radix Gray code with radices
+$D_1,\ldots,D_m$, least significant first~\cite{knuth}.
+
+Let $e_p=\max_\nu e_{p,\nu}$,
+so that the group has exponent $\prod_p p^{e_p}$. Define
+\[
+ U_X(t)=\frac{N(t+1)-\eta t-R_X(t+1)}{N},
+ \qquad \mathcal A_1(X)=U_X(N-1).
+\]
+For even $N$ and $t=N/2$, the odd part of every $h_\ell$ divides $t$. Divisibility
+first fails when the $2$-part of $h_\ell$ reaches its full size,
+at $2^{e_2}$. Thus the difference between the two central values of
+$U_X$ is $2^{-e_2}$, while their sum is $\mathcal A_1(X)$ by
+\eqref{eq:mirror}. In particular,
+\begin{equation}\label{eq:middle}
+ 2U_X(N/2)=\mathcal A_1(X)+2^{-e_2},\qquad
+ 2U_X(N/2-1)=\mathcal A_1(X)-2^{-e_2}.
+\end{equation}
+
+\begin{corollary}[Necessary conditions at the upper midpoint]\label{th:half}
+If two distinct types of the same even order have equal totals at $k=N/2+1$, the
+levels $r=p^i<s=q^j$ from Theorem~\ref{th:risk} satisfy
+Proposition~\ref{th:second} and the additional conditions
+\[
+ \begin{array}{ll}
+ p\ne2: & a_p\ge3i+1,\\
+ q\ne2: & a_q\ge3j+1\quad\text{and}\quad (p-1)q^2(s-r)<r.
+ \end{array}
+\]
+\end{corollary}
+\begin{proof}
+Since $T\le N/2$, such an equality would be a return. By
+Lemma~\ref{lem:decode} the reduced denominator of $\mathcal A_1(X)$
+is the exponent. Adding a dyadic rational leaves the odd part of the
+denominator unchanged. Equality in the first formula of \eqref{eq:middle}
+therefore gives equal $e_\ell$ for every odd prime $\ell$.
+
+At the first differing column of such a prime, the smaller height cannot
+be one. Otherwise all its remaining positive columns would be ones.
+The same remaining length and sum force the other list to coincide.
+Thus the larger height is at least three, and at least one positive
+column follows it since the smaller profile still has a unit left.
+The first $i$ or $j$ columns thus contribute at least $3i$ or $3j$
+units, with at least one remaining. If $q$ is odd, the estimate in
+the proof of Theorem~\ref{th:risk} improves to $f_v^B\le b/q^2$,
+giving the last inequality.
+\end{proof}
+
+
+The additional restrictions at odd primes give a uniform range of
+orders for which the upper midpoint alone determines the type.
+The upper bound below is sufficient, and its sharpness is unknown.
+
+\Needspace{5\baselineskip}
+\begin{theorem}[Midpoint identification]\label{th:stronghalf}
+For every $N<2^{22}\cdot5^{10}=40\,960\,000\,000\,000$, the single
+total $R_X(\lfloor N/2\rfloor+1)$ determines the isomorphism type of
+$X$ among finite abelian groups of order $N$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{th:mirror} it suffices to consider even orders.
+Suppose two distinct types have equal totals at $k=N/2+1$.
+Order them as in Theorem~\ref{th:risk} and put $b=f_{v-1}^B(N/2)>0$.
+
+At least one base is odd. By Corollary~\ref{th:half} and $(rs)^2\mid N$
+we have either $N\ge p r^3s^2$ or $N\ge q r^2s^3$. Hence $N>3r^5$
+and $r<430$. In \eqref{eq:risk}, $i=1$ would give
+$(p-1)q(s-r)\ge2(p-1)\ge r$, while $j=1$ would give $q=s>r$.
+Thus $i,j\ge2$. If $q$ is odd, then $s<10r/9$. If $q=2$, then
+$s<5r/4$. The prime powers of exponent at least two below $5\cdot430/4$
+are
+\[
+ 4,8,9,16,25,27,32,49,64,81,121,125,128,169,243,256,289,343,361,512,529.
+\]
+These bounds leave $(25,27),(27,32),(121,125),(121,128),
+(125,128),(243,256),(343,361)$. Applying \eqref{eq:risk} and the
+extra inequality for odd $q$ leaves $(27,32),(125,128),(243,256)$.
+Proposition~\ref{th:second} excludes $(27,32)$.
+
+Consider first $(r,s)=(243,256)$. Here $a_3\ge16$, $a_2\ge16$ and $N/(2^{16}3^{16})<15$.
+In particular $a_2\le19$, so the eighth $2$-column has height two in
+$A$ and one in $B$. At $256$ the ratio $h_A/h_B$ is at most $2/3$.
+All primes other than $2,3$ have primary groups of order below $15$.
+Thus there is no intervening level before $512$, and no negative
+contribution on $[256,512)$. The $2$-part of $B$ grows at $512$.
+Its $3$-part grows at $729$ because the last positive column has the
+same index as in $A$, strictly beyond five. The negative contribution, divided by $bN$, has magnitude at most
+\[
+ \frac14\left(\frac1{512}-\frac1{729}\right)+\frac1{12\cdot729}
+ =\frac{1163}{4478976}<\frac{13}{31104}
+ =2\left(\frac1{243}-\frac1{256}\right).
+\]
+This is smaller than the positive contribution.
+
+It remains to consider $(r,s)=(125,128)$. In this case $a_5\ge10$ and $14\le a_2\le21$. Write $e_G=e_2(G)$ for
+$G=A,B$, the index of the last positive $2$-column. We claim $e_B>e_A$, $e_B\ge8$ and $c^B_{2,e_B}=1$.
+The first six $2$-columns coincide. If $c^B_{2,7}=1$, all subsequent
+positive columns in $B$ have height one, and $B$ has more units left
+than $A$. Otherwise $c^A_{2,7}\ge3$, forcing $a_2=21$ and seven
+threes in $A$. The last two heights of $B$ must then be $2,1$ at indices seven and eight.
+
+Set $V_G=2U_G(N/2)$ and $m_G=N/h_G(2^{e_G})$. In the ring of rationals with odd denominator, \eqref{eq:middle} and Lemma~\ref{lem:decode} give
+\[
+ 2^{e_G}V_G\equiv (2^{c^G_{2,e_G}}-1)m_G+1\pmod4 .
+\]
+Indeed the last $2$-level has multiplicity
+$(2^{c^G_{2,e_G}}-1)m_G$. Earlier $2$-levels have even multiplicities
+and gain at least one further factor of two after rescaling. Odd levels
+contribute multiples of four since $e_G\ge7$.
+As $m_G$ is odd, $v_2(V_A)\ge1-e_A$. Since
+$N/(2^{14}5^{10})<256\le2^{e_B}$, all odd components except possibly
+the $5$-part are exhausted at $2^{e_B}$. Thus $m_B$ is a power of five.
+Because $m_B\equiv1\pmod4$ and the last column has height one,
+$2^{e_B}V_B\equiv2\pmod4$. Hence $v_2(V_B)=1-e_B<1-e_A$.
+This contradicts $V_A=V_B$.
+\end{proof}
+
+\section{Uniform separation of step observations}\label{sec:margin}
+
+We now consider an observer with access to selected differences
+$\st_X(t)$ for $1\le t\le L<N$. Each observation, or \emph{probe},
+reveals the cost of the transition from delivery $t$ to delivery $t+1$.
+We assume in Sections~\ref{sec:margin}--\ref{sec:adaptive} that $N$
+has a repeated prime factor, since squarefree orders require no probes.
+
+Equation~\eqref{eq:edge} identifies the observable order $\rho_X(t)$
+from the exact value of $\st_X(t)$. To express it in terms of the
+primary components, put
+\[
+ P_p(u)=p^{\min\{i\ge1:S_{p,i}>u\}}\quad(0\le u<a_p),
+ \qquad P_p(a_p)=\infty .
+\]
+The first failed divisibility test occurs when some cumulative column
+sum exceeds the corresponding valuation of $t$. Thus
+\begin{equation}\label{eq:local}
+ \rho_X(t)=\min_{p\mid N} P_p\big(\min(v_p(t),a_p)\big),
+\end{equation}
+and a prime $p$ with $p^{a_p}\mid t$ contributes $\infty$ to the
+minimum. We call such a prime exhausted at $t$.
+
+For $a=a_p\ge2$ and $L\ge T$, define
+\[
+ z_p=\min\{q:q\mid N,\ q>Q_p,\ M(q)/p>L\},\qquad
+ B_p=\prod_{\substack{q\mid N\\q<z_p}}q^{a_q}.
+\]
+Here $\min\varnothing=\infty$. Since $M(Q_p)/p\le T$, the choice
+of $z_p$ ensures $B_p/p\le L$ even when $B_p=N$. For $1\le u<a$, we have
+\begin{equation}\label{eq:probe}
+ t_{p,u}=\frac{B_p}{p^{a-u}}\le L,\qquad
+ \rho_X(t_{p,u})=\min(P_p(u),z_p).
+\end{equation}
+Indeed, $v_p(t_{p,u})=u$ and every prime $q<z_p$ with $q\ne p$ is exhausted. If $z_p$ is finite, it does not divide
+$t_{p,u}$ and contributes exactly $z_p$.
+
+\begin{theorem}[Optimal uniform separation]\label{th:margin}
+For $L\ge T$, the minimum uniform distance between the step traces
+of nonisomorphic groups is
+\begin{equation}\label{eq:G}
+ \Gamma(L)=\min_{A\not\cong B}\max_{1\le t\le L}|\st_A(t)-\st_B(t)|
+   =\min_{p:\,a_p\ge2} N\left(\frac1{Q_p}
+                       -\frac1{\min(p Q_p,z_p)}\right).
+\end{equation}
+The probes \eqref{eq:probe} alone attain this separation.
+For $L<T$ the distance is zero.
+\end{theorem}
+\begin{proof}
+For any two distinct types, choose a prime $p$ at which they differ.
+At the first differing $p$-column $i\le s_p$, let $u$ be the smaller
+partial sum. At $u$ the two values of $P_p$ are $p^i$ and
+$p^{i+1}$, since the smaller cumulative sum is below $a_p$. Probe
+\eqref{eq:probe} therefore gives a gap at least the $p$-term in
+\eqref{eq:G}. If $i<s_p$ then $p^{i+1}\le Q_p<z_p$, so truncation has no effect.
+
+For the converse use \eqref{eq:witness} with elementary abelian
+complement. Only $u=a_p-1$ can give different $P_p$ values, namely
+$Q_p$ and $p Q_p$. At that valuation one cannot exhaust every other
+prime through a finite $z_p$, as this would require $t\ge M(z_p)/p>L$.
+Some prime $q\ne p$ with $q\le z_p$ is then unexhausted. Its elementary
+abelian component bounds both orders in~\eqref{eq:local} by $q$.
+When $z_p=\infty$, the unrestricted gap already gives the required
+upper bound.
+The case $L<T$ follows from Theorem~\ref{th:first} since $R_X(1)=N$.
+\end{proof}
+
+In particular, suppose that each selected increment is observed
+with real additive error of absolute value at most $\varepsilon$.
+For $L\ge T$, the probes in~\eqref{eq:probe} permit unique recovery
+when $2\varepsilon<\Gamma(L)$. At equality the coordinatewise
+midpoint of two closest step traces is consistent with either type,
+even if all $L$ increments are observed. If the measurements instead
+come from differencing two cumulative totals, each with absolute
+error at most $\varepsilon$, the resulting error bound per step is
+$2\varepsilon$.
+
+\section{Nonadaptive observations with prescribed separation}\label{sec:fixed}
+
+Fix $L\ge T$ and $0<\delta\le\Gamma(L)$. A set of positions
+$S\subseteq\{1,\ldots,L\}$ is \emph{$\delta$-separating} if
+\[
+         \max_{t\in S}|\st_A(t)-\st_B(t)|\ge\delta
+                      \qquad\text{for every }A\not\cong B .
+\]
+Minimizing $|S|$ is a form of the test cover problem~\cite{tc}.
+Each position covers all pairs whose increments there differ by at
+least $\delta$. Since the increments are integers, $\delta=1$
+corresponds to exact identification. For $a_p=3$ define
+\[
+ b_p=N\max\left\{0,\frac1{p^2}-\frac1{\min(p^3,z_p)}\right\}.
+\]
+
+\Needspace{9\baselineskip}
+\begin{theorem}[Minimum nonadaptive sample size]\label{th:fixed}
+The minimum cardinality of a $\delta$-separating set is
+\begin{equation}\label{eq:fixed}
+ \#\{p:a_p=2\}+\sum_{p:\,a_p\ge3}(a_p-2)
+      +\#\{p:a_p=3,\ b_p<\delta\}.
+\end{equation}
+A minimizing set consists of the positions $t_{p,u}$ in~\eqref{eq:probe}
+with $2\le u<a_p$, together with $t_{p,1}$ when $a_p=2$ or when
+$a_p=3$ and $b_p<\delta$.
+\end{theorem}
+
+\begin{proof}
+For sufficiency, consider the position corresponding to the first
+differing column in the proof of Theorem~\ref{th:margin}.
+If it is omitted, then $u=1$ and $a_p\ge3$. Thus $i=1$ and one
+of the groups is cyclic at $p$. Its value of $P_p(2)$ is $p^3$.
+For the other group, $P_p(2)=p$ if the first column has height at
+least three and $P_p(2)=p^2$ if that height is two.
+In the first case the gap at $t_{p,2}$ is at least the $p$-term
+of~\eqref{eq:G}. In the second case the same bound holds when
+$a_p\ge4$, since $s_p\ge2$. When $a_p=3$ the gap in the second case
+is $b_p$, and the construction includes $t_{p,1}$ if $b_p<\delta$.
+
+For necessity, fix $p$ and take every other primary component to
+be elementary abelian. A probe distinguishing two such types must
+have $p$ as the least prime $q\mid N$ with $q^{a_q}\nmid t$.
+Indeed, an unexhausted smaller prime gives the same smaller order
+for both types, and an exhausted $p$ cannot affect~\eqref{eq:local}.
+Thus the necessary probes for different primes are disjoint.
+
+Put $a=a_p$. For $2\le u\le a-2$, compare the two lists of column
+lengths
+\[
+                  (u,2,1^{a-u-2}),\qquad (u+1,1^{a-u-1}),
+\]
+where $1^j$ denotes $j$ entries equal to one. Their first two
+partial sums are $(u,u+2)$ and $(u+1,u+2)$, and all later sums
+coincide. The functions $P_p$ therefore differ only at $u$, forcing
+a probe with $v_p(t)=u$. For $u=a-1$ the lists $(a-1,1)$ and $(a)$
+give the same conclusion, including the case $a=2$. These pairs
+force the first two terms of~\eqref{eq:fixed}.
+
+Finally, when $a=3$, compare $(1,1,1)$ with $(2,1)$. At valuation
+two the maximum attainable separation for this pair is $b_p$, by
+the elementary abelian complement argument in
+Theorem~\ref{th:margin}. A probe at valuation one is therefore
+necessary if $b_p<\delta$.
+\end{proof}
+
+At order $72$, taking $L=24$ gives $z_2=3$, $z_3=\infty$,
+$\Gamma(24)=\min(12,16)=12$ and $b_2=0$. The three positions
+$2,4,24$ in Table~\ref{tab:72} form a minimum separating set.
+For $L=36$ both cutoffs are infinite, $\Gamma(36)=16$ and
+$b_2=9$. Exact identification then requires only the two positions
+$24,36$, whereas retaining separation $16$ requires three positions,
+for instance $18,24,36$.
+
+\section{Adaptive identification}\label{sec:adaptive}
+
+We now allow the position of each probe to depend on the preceding
+answers. The observer has random access to the first $L$ increments,
+so the selected positions need not increase. We count probes with
+exact answers and allow unrestricted computation on the answers.
+
+At order $72$ with $L=24$ and $\eta=1$, Table~\ref{tab:72} gives
+an optimal two-probe strategy. The first observation $\st_X(12)$
+identifies a unique type if it equals $53$ or $62$. If it equals
+$35$, then $\st_X(24)$ distinguishes the two remaining types by
+$47$ and $63$. If it equals $47$, then $\st_X(2)$ distinguishes
+them by $35$ and $47$. The last branch uses an earlier position.
+One probe cannot suffice, since the five possible orders
+$2,3,4,8,9$ give at most five answers for six types.
+
+\begin{theorem}[Adaptive query complexity]\label{th:adapt}
+For every $T\le L<N$, the minimum worst-case number of deterministic
+adaptive probes for exact identification is
+\[
+               \Theta\left(\sum_{p:\,a_p\ge2}\sqrt{a_p}\right)
+\]
+with absolute constants. The upper bound is attained in order of
+magnitude already at $L=T$.
+\end{theorem}
+
+\begin{proof}
+For the lower bound we construct a group $X_0$ and a family of
+alternatives, each obtained by changing two consecutive column
+heights at one prime. For $a=a_p\ge2$, let $d$ be maximal with
+$d(d+1)\le a$. Use the columns $2d,2d-2,\ldots,2$, adding the
+surplus $a-d(d+1)$ to the first column. For $a_p=1$ use $C_p$.
+These choices specify $X_0$. For each $1\le i\le d$ at each repeated
+prime, move one unit from column $i$ to column $i+1$, appending
+a column if necessary. The gap between successive heights is at
+least two, so the resulting partition is valid. Only $S_{p,i}$
+decreases, by one. The corresponding function $P_p$ increases
+only at $u=S_{p,i}-1$.
+
+Along the sequence of answers for $X_0$, a probe can distinguish
+at most one of these alternatives from $X_0$. Indeed, the minimum
+in~\eqref{eq:local} is finite since $t<N$ and is unique since powers
+of distinct primes differ. Only an increase of the minimizing term
+can change the answer, and its valuation selects at most one
+alternative at that prime. Every alternative must be distinguished
+along this same sequence of answers. Summing $d\asymp\sqrt a$ over
+the repeated primes proves the lower bound.
+
+For the upper bound, fix $p$ with $a=a_p\ge2$, and abbreviate
+$s=s_p$ and $S_i=S_{p,i}$. For $1\le i\le s$ and $2\le b\le a$
+we can test $S_i\ge b$ with one probe at
+\[
+ t=\frac{M(Q_p)}{p^{a-b+1}}\le T,\qquad
+ S_i\ge b\quad\Longleftrightarrow\quad\rho_X(t)\le p^i .
+\]
+Indeed, $v_p(t)=b-1$ and all other primes through $Q_p$ are
+exhausted. The tests for $b\le1$ and $b>a$ are immediate.
+
+We recover consecutive runs of equal heights in the first $s$
+columns. Suppose that $S_{i-1}$ and the preceding height $h$ are
+known, taking $h=a$ initially. The least $d\ge0$ such that
+$S_i\ge S_{i-1}+h-d$ gives the next height $v=h-d$.
+If $v>0$, the run length is the largest $j\le s-i+1$ for which
+\[
+                       S_{i+j-1}\ge S_{i-1}+jv .
+\]
+This equivalence follows from monotonicity of the column heights.
+Doubling followed by binary search~\cite{by} requires
+$O(1+\log(1+d)+\log(1+j))$ tests. The procedure ends at sum $a$
+or index $s$. Any remaining positive heights must be one. Indeed,
+if $c_{p,s}\ge2$, at most $a-2s\le1$ unit remains, and otherwise
+monotonicity gives the same restriction on the heights.
+
+To sum the costs, set $z_i=c_{p,i}-c_{p,i+1}$ and let $m_v$ be
+the multiplicity of height $v>0$. Both $\sum_i i z_i$ and
+$\sum_v v m_v$ equal $a$. For a finitely supported sequence of
+nonnegative integers $x_i$ with $\sum_i i x_i\le a$ and $\lambda>0$,
+the partition product~\cite{euler} gives
+\begin{align*}
+ \sum_i\log(1+x_i)
+ &\le \lambda a+\log\prod_{i\ge1}(1-e^{-\lambda i})^{-1}\\
+ &=\lambda a+\sum_{k\ge1}\frac1{k(e^{\lambda k}-1)}
+ \le\lambda a+\frac{\pi^2}{6\lambda}.
+\end{align*}
+For the first inequality, retain in the product expansion all choices
+$0\le y_i\le x_i$. Each contributes at least $e^{-\lambda a}$.
+The last inequality uses $e^{\lambda k}-1\ge\lambda k$.
+
+Taking $\lambda=a^{-1/2}$ bounds both $\sum_i\log(1+z_i)$ and
+$\sum_v\log(1+m_v)$ by $O(\sqrt a)$. Each noninitial drop is some
+$z_i$, each run of height $v$ has length at most $m_v$, and each
+positive $m_v$ contributes at least $\log 2$ to the second sum.
+The initial drop costs $O(\log(1+a))$. Thus $O(\sqrt a)$ probes
+recover all columns at $p$. The cyclic multiplicities follow by
+successive differences, and summing over primes proves the upper bound.
+\end{proof}
+
+\section{The single total at the trace threshold}\label{sec:checks}
+
+Theorem~\ref{th:first} determines the first length at which recovery
+is possible from the trace. Theorem~\ref{th:returns} shows that the
+set of lengths permitting recovery from one total need not be an
+interval. These results leave one specific question open.
+
+\emph{For every positive integer $N$, is the map
+$X\mapsto R_X(T(N)+1)$ injective on the isomorphism types of
+finite abelian groups of order $N$?}
+
+Proposition~\ref{th:second} gives an affirmative answer outside a
+set of upper natural density less than $1/5170$. The finite
+computations in Appendix~\ref{sec:comp} establish the assertion for
+all $N\le10^9$. There is also an affirmative answer whenever
+$T(N)=N/2$ in the range of Theorem~\ref{th:stronghalf}. In particular,
+this applies if $4\mid N$ and every prime divisor of $N$ is at most
+$Q_2$, since then $M(Q_2)=N$.
+
+Any order for which the assertion holds generates infinitely many
+further examples. Let $n\ge2$, and let $m$ be squarefree with every
+prime divisor greater than $\max_{p\mid n}p^{v_p(n)}$. Every type of
+order $nm$ has the form $Y\times C_m$ with $|Y|=n$. The new primes
+do not affect the maximum defining $T$, and their levels occur
+after all prime powers dividing $n$. Thus $T(nm)=T(n)$, and the
+orders $\rho_Y(t)$ and $\rho_{Y\times C_m}(t)$ agree for $1\le t<n$.
+Summing~\eqref{eq:edge} yields
+\[
+ R_{Y\times C_m}(t+1)=mR_Y(t+1)+(m-1)\eta t
+                         \qquad(0\le t<n).
+\]
+At $t=T(n)$ this identity preserves both equality and inequality
+of the totals. Hence the question has the same answer at $n$ and
+at $nm$.
+
+\Needspace{17\baselineskip}
+\appendix
+\section{Optimal prefix costs and inversion of the full count}\label{sec:base}
+
+We give the arguments from~\cite[Sections 2--4]{src} on which the
+prefix analysis depends. Throughout this appendix the allowed
+operations are those of Section~\ref{sec:cut}.
+
+\begin{lemma}[Prescribed and optimal delivery orders]\label{lem:price}
+For a prescribed sequence $y_1,\ldots,y_k$ of distinct labels, the
+minimum number of input reads is
+\[
+       Nk-\eta(k-1)-\sum_{\ell=2}^k
+                   \frac{N}{\ord(y_\ell-y_{\ell-1})}.
+\]
+For $N\ge2$, one ordering of all $N$ labels and one execution attain
+the optimum in~\eqref{eq:cost} simultaneously for every prefix.
+For $N=1$ the cost is one.
+\end{lemma}
+
+\begin{proof}
+Every input is needed for the first delivery. Consider a subsequent
+transition from $Y_y$ to $Y_z$. Under direct updates, the $B$
+coordinates of the delivered block span the available state, since
+they are independent and the slot has dimension $B$. In the two-slot
+model, let $A_u$ be the last input read before delivery of $Y_y$.
+Just after that read, the two slots span at most $2B$ linear forms.
+Their span contains $A_u$ and suffices to produce $Y_y$. The $2B$
+coordinates of $(A_u,Y_y)$ are independent for $N\ge2$, so their
+span contains all information available at delivery.
+
+Set to zero every block read between the two deliveries. In the
+two-slot case also set $A_u=0$. On these restricted inputs the next
+output must equal $LY_y$ for some matrix $L$. Comparing coefficients
+at each remaining block $x$ gives $L=\chi_{z-y}(x)I_B$.
+All such $x$ lie in one character fiber of size $N/\ord(z-y)$.
+At least $N-\eta-N/\ord(z-y)$ new reads are therefore necessary.
+
+For equality, choose a value $\alpha$ in the image of $\chi_{z-y}$,
+different from $\chi_{z-y}(u)$ when $\eta=1$, and use the identity
+\[
+ Y_z=\alpha Y_y+\sum_{\chi_{z-y}(x)\ne\alpha}
+                  \big(\chi_z(x)-\alpha\chi_y(x)\big)A_x .
+\]
+In the two-slot model the retained block is incorporated first
+and the last input of the new sum is kept for the next step. The
+first accumulation can likewise leave its final input available.
+For $N\ge3$ the lower bound on new reads is positive. At $N=2$
+the second delivery may require no new read. This proves the cost
+formula for prescribed orders.
+
+To minimize over orders, observe that the $p$-part of $H_\ell$
+is $G_p[p^{\lfloor\log_p r_\ell\rfloor}]$. Every generator has
+$p$-part in this subgroup, and each element of the subgroup itself
+has order at most $r_\ell$. This proves the subgroup size formula
+in Section~\ref{sec:cut}. A path on $k$ vertices meets at least
+$\lceil k/h_\ell\rceil$ cosets of $H_\ell$. Its edges of order
+at most $r_\ell$ form a forest inside those cosets, so there are
+at most $k-\lceil k/h_\ell\rceil$ such edges. The same bound holds
+throughout $[r_\ell,r_{\ell+1})$, since the generated subgroup
+is unchanged there.
+
+Within each $H_\ell$-coset, visit its $H_{\ell-1}$-cosets consecutively,
+recursing from a prescribed starting vertex. At $r_\ell=p^i$,
+the subgroup $G[p^i]$ maps onto $H_\ell/H_{\ell-1}$. From any endpoint
+a step to the next coset can therefore be chosen of order exactly
+$p^i$, since $G[p^{i-1}]\subseteq H_{\ell-1}$. Every prefix fills
+each visited coset except possibly its last one, and each step
+internal to an $H_\ell$-coset has order at most $r_\ell$. All forest
+bounds are attained simultaneously. The sorted step orders are
+componentwise minimal, and the read cost increases with order.
+The number of edges of order $r_\ell$ is
+\[
+ \left(k-\lceil k/h_\ell\rceil\right)-
+ \left(k-\lceil k/h_{\ell-1}\rceil\right)
+       = f_{\ell-1}(t)-f_\ell(t).
+\]
+Substitution gives~\eqref{eq:cost}.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\begin{lemma}[Full-count inversion]\label{lem:decode}
+Let $N\ge2$ and put $m_\ell=N/h_\ell$ for $0\le\ell\le m$. Then
+\[
+ \mathcal A_1(X)=\frac{N^2-\eta(N-1)-R_X(N)}{N}
+     =\sum_{\ell=1}^m\frac{m_{\ell-1}-m_\ell}{r_\ell}.
+\]
+The reduced denominator of $\mathcal A_1(X)$ equals the exponent
+of $X$. For fixed $N$ and $\eta$, the single value $R_X(N)$
+determines the isomorphism type of $X$.
+\end{lemma}
+
+\begin{proof}
+At $t=N-1$ the floors in~\eqref{eq:cost} equal $m_\ell-1$, giving
+the displayed sum. At $r_\ell=p^{e_p}$ one has $p\mid m_{\ell-1}$
+and $p\nmid m_\ell$. This term has $p$-valuation $-e_p$, strictly
+less than that of every other nonzero term. Higher $p$-powers have
+zero numerator. Hence the denominator is $\prod_p p^{e_p}$.
+
+Let $A_j$ be the partial sum through index $j$. Starting with
+$m_m=1$ and $A_m=\mathcal A_1(X)$, consider a level $r_j=p^i$.
+Then
+\[
+  r_j A_j+m_j=m_{j-1}
+      +\sum_{\ell<j}(m_{\ell-1}-m_\ell)r_j/r_\ell .
+\]
+Each nonzero summand after $m_{j-1}$ has higher $p$-valuation
+since $m_{j-1}\mid m_\ell$ and $v_p(r_\ell)<i$. It follows that
+\begin{align*}
+ c_{p,i}&=v_p(r_j A_j+m_j)-v_p(m_j),\\
+ m_{j-1}&=m_jp^{c_{p,i}},\qquad
+ A_{j-1}=A_j-\frac{m_{j-1}-m_j}{r_j}.
+\end{align*}
+The recursion recovers every column, including the zero columns.
+This determines the cyclic factors of $G$, and hence of $X$, since
+a finite abelian group and its dual have the same elementary divisors.
+\end{proof}
+
+For example, the fourth row of Table~\ref{tab:72} gives $R_X(72)=2811$
+and $\mathcal A_1(X)=1151/36$. At the successive levels $9,8,4,3,2$,
+the recovered indices $m_{j-1}$ are $3,3,6,18,72$. The level $8$
+contributes a zero column. The positive columns are $(2,1)$ at
+$2$ and $(1,1)$ at $3$, giving $C_4\times C_2\times C_9$.
+
+The normalized full count has a group-theoretic interpretation.
+For $x\ne0$ let $d_X(x)$ be the least order of a quotient of $X$
+in which the image of $x$ is nonzero. This is the depth of $x$
+in the sense of~\cite{depth}. It equals the least order of a character
+detecting $x$. Indeed, the kernel of such a character gives a quotient
+of that size, and some character of any detecting quotient separates
+the image of $x$ and has order at most the quotient size.
+
+The elements undetected through $r_\ell$ form $H_\ell^\perp$, the
+intersection of all subgroups of index at most $r_\ell$. Its order
+is $m_\ell$, and its index $h_\ell$ is the intersection growth
+function of $X$ at $r_\ell$~\cite{ig}. Exactly $m_{\ell-1}-m_\ell$
+elements have depth $r_\ell$. Consequently
+\[
+                       \mathcal A_1(X)=\sum_{x\ne0}\frac1{d_X(x)} .
+\]
+A generator of $C_8$ has order eight and depth two. Over the seven
+nonidentity elements, the sum of reciprocal orders is $3/2$, whereas
+the sum of reciprocal depths is $21/8$.
+T\u{a}rn\u{a}uceanu and Fodor~\cite[Corollary 5 and Conjecture 6]{tf}
+prove that the sum of element orders distinguishes abelian $p$-groups
+of fixed order and pose the corresponding question for finite abelian
+groups in general. Oda~\cite[Theorem 3.2]{oda} studies reciprocal
+element orders. The inversion above uses the multiplicities of
+quotient depths.
+
+\Needspace{20\baselineskip}
+\section{Verification of the finite enumerations}\label{sec:comp}
+
+The computation in Section~\ref{sec:cert} partitions each exponent
+$a_p$ into column heights. An independent enumeration
+retains all unordered pairs at every order allowed by
+Theorem~\ref{th:risk}. It enumerates the cyclic factor orders $d$
+directly and computes
+\[
+ h_\ell=\prod_d\gcd\bigl(d,\operatorname{lcm}(r_1,\ldots,r_\ell)\bigr),
+\]
+with each factor repeated according to its multiplicity. Up to
+$2\,706\,048$, the weaker condition adds $(25,27)$ and $(27,32)$
+to the possible pairs of levels.
+
+The independent enumeration collects like divisors to express
+$F(t)=\sum_d c_d\lfloor t/d\rfloor$. Each difference of floors
+contributes opposite coefficients, so $\sum_d c_d=0$.
+Since $d\mid N$, we have $A=\sum_d c_dN/d=F(N-1)\ne0$.
+Negating all coefficients if necessary, assume $A>0$. A zero
+at $t>0$ then requires
+\[
+ \frac{tA}{N}=\sum_d c_d\{t/d\}<\sum_{c_d>0}c_d,
+\]
+where braces denote fractional parts. This gives an independent
+upper bound on the last possible zero. The two enumerations in
+Table~\ref{tab:compare} give the same group pairs and the same
+coincidence intervals.
+
+\begin{table}[htbp]
+\caption{Orders and unordered pairs examined in the two enumerations
+for Theorem~\ref{th:returns}. The second enumeration retains every
+pair at each admissible order.}
+\label{tab:compare}
+\centering\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rlrrrr@{}}
+\toprule
+ & &\multicolumn{2}{c}{Column partitions}&\multicolumn{2}{c}{Cyclic factors}\\
+ \cmidrule(lr){3-4}\cmidrule(l){5-6}
+ Order bound & Start & Orders & Pairs & Orders & Pairs\\
+\midrule
+$186\,624$   & $h_u^A$ &36 &207       &36  &$248\,976$\\
+$2\,706\,048$& $T$     &522&$4\,920$ &527 &$6\,138\,948$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+For the question in Section~\ref{sec:checks}, the order bound
+$10^9$ leaves only multiples of $5184$ or $256\,000\,000$ under
+Proposition~\ref{th:second}. The first enumeration compares
+$2\,828\,685$ candidate pairs at $192\,904$ orders. Under
+the weaker criterion~\eqref{eq:risk}, the second enumeration
+sorts the totals at $T+1$ for all types at each of $195\,064$
+orders, covering $24\,627\,671$ types. Neither enumeration finds
+an equality. The exclusion criteria prove separation for all
+remaining orders in this range.
+
+As additional checks, computing the largest character fibers from
+integer phases and optimizing paths by subset dynamic programming
+gives~\eqref{eq:cost} for all $241$ prefixes of the $25$ types of
+orders at most $16$. Exact test cover calculations confirm
+Theorem~\ref{th:fixed} for $2\,851$ combinations of order, observation
+range and separation. The proof of Theorem~\ref{th:stronghalf}
+uses only the arithmetic inequalities and the finite list of prime
+powers in Section~\ref{sec:half}. The supplementary material includes
+the two implementations, the independent checks and their outputs.
+
+\renewcommand{\bibliofont}{\small}
+\Needspace{34\baselineskip}
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{5pt plus 1pt}
+\setlength{\parskip}{0pt}
+\bibitem{src}
+\emph{Recovering a finite abelian group from its optimal Fourier read count}.
+Unpublished companion manuscript, original version of 22 December 2026,
+Sections 2--5.
+
+\bibitem{gls} P. C. Gilmore, E. L. Lawler and D. B. Shmoys.
+\href{https://www2.eecs.berkeley.edu/Pubs/TechRpts/1984/Archive/CSD-84-208.pdf\#page=10}{Well-solved special cases of the traveling salesman problem}.
+University of California, Berkeley, Technical Report CSD-84-208 (1984),
+Section 4, Lemma 3 and Theorem 7.
+
+\bibitem{gw} S. C. Gutekunst and D. P. Williamson.
+\href{https://arxiv.org/abs/1902.06808v3}{Characterizing the integrality gap of the subtour LP for the circulant traveling salesman problem}.
+arXiv:1902.06808v3 (2019), Proposition 2.4.
+
+\bibitem{hk} J.-W. Hong and H. T. Kung.
+\href{https://doi.org/10.1145/800076.802486}{I/O complexity: The red-blue pebble game}.
+\emph{Proc. 13th Annual ACM Symposium on Theory of Computing}
+(1981), 326--333.
+
+\bibitem{en} Y. Epitropov and N. Nachev.
+\href{https://doi.org/10.12988/ija.2017.7313}{Determining of a finite Abelian $p$-group up to isomorphism}.
+\emph{Int. J. Algebra} \textbf{11} (2017), 203--209.
+See Lemmas 2--3 and Theorem 4.
+
+\bibitem{knuth} D. E. Knuth.
+\href{https://www-cs-faculty.stanford.edu/~knuth/fasc2a.ps.gz}{Generating all $n$-tuples}.
+\emph{The Art of Computer Programming}, Pre-Fascicle 2A,
+Section 7.2.1.1, Algorithm H.
+
+\bibitem{tc} K. M. J. de Bontridder, B. V. Halld\'orsson,
+M. M. Halld\'orsson, C. A. J. Hurkens, J. K. Lenstra, R. Ravi and L. Stougie.
+\href{https://doi.org/10.1007/s10107-003-0414-6}{Approximation algorithms for the test cover problem}.
+\emph{Math. Program.} \textbf{98} (2003), 477--491.
+
+\bibitem{by} J. L. Bentley and A. C.-C. Yao.
+\href{https://doi.org/10.1016/0020-0190(76)90071-5}{An almost optimal algorithm for unbounded searching}.
+\emph{Inf. Process. Lett.} \textbf{5} (1976), 82--87.
+
+\bibitem{euler} NIST Digital Library of Mathematical Functions.
+\href{https://dlmf.nist.gov/27.14\#E2}{Unrestricted partitions},
+Section 27.14, equations 27.14.2--3.
+
+\bibitem{depth} K. Bou-Rabee, I. Manolescu and A. Myropolska.
+\href{https://arxiv.org/abs/1610.00198v2}{Expected depth of random walks on groups}.
+arXiv:1610.00198v2 (2017), Section 1.
+
+\bibitem{ig} I. Biringer, K. Bou-Rabee, M. Kassabov and F. Matucci.
+\href{https://arxiv.org/abs/1309.7993v2}{Intersection growth in groups}.
+arXiv:1309.7993v2 (2013), Section 2.
+
+\bibitem{tf} M. T\u{a}rn\u{a}uceanu and D. G. Fodor.
+\href{https://doi.org/10.2478/aicu-2013-0013}{On the sum of element orders of finite abelian groups}.
+\emph{Ann. Alexandru Ioan Cuza Univ. Math.} \textbf{60} (2014), 1--7.
+See \href{https://arxiv.org/abs/1805.11693v1}{Corollary 5 and Conjecture 6}.
+
+\bibitem{oda} F. Oda.
+\href{https://arxiv.org/abs/2608.21726v1}{Deflation map and the sum of inverses of the element orders in finite groups}.
+arXiv:2608.21726v1 (2026), Theorem 3.2.
+\end{thebibliography}
+\end{document}

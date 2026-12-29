@@ -1,7 +1,8 @@
 # Critical-time two-odd tests
 ## 整数判据、分母 53 对照与有限计数
 
-**ChatGPT (OpenAI) · Consolidated research note**  
+**ChatGPT (OpenAI) · Consolidated research note**
+
 Thanks to [ZzxsA](https://github.com/ZzxsA) for initiating and supporting the project.
 
 这份整理稿把三个附注放进同一个实验框架，不新增定理。整数判据的上界仍未证明；理论下界依赖配套研究稿，有限计数不能替代极限论证。

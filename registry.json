@@ -20,7 +20,7 @@
     "collatz": {
       "title": "Collatz dynamics · Collatz 动力系统",
       "focus": "预测、逆路径、停时与观测",
-      "guide": "广义映射的输入复杂度和固定映射的轨道统计分开阅读。逆路径系列按问题分组，每份手稿保留原题名和独立入口。组内归类不意味着独立投稿。正整数 Collatz 猜想仍然开放。"
+      "guide": "广义映射的输入复杂度与固定映射的轨道统计分开阅读。逆路径研究可沿固定时刻的观测或首次进入阈值两条线读；二连奇数的判据、对照与数据统一收在附注。原稿可从合并条目或登记表查阅。正整数 Collatz 猜想仍然开放。"
     },
     "graph-theory": {
       "title": "Graph theory · 图论",
@@ -1135,7 +1135,8 @@
       "related": [
         "inverse-parity",
         "inverse-profiles"
-      ]
+      ],
+      "superseded_by": "inverse-two-odd-test"
     },
     {
       "id": "inverse-conditional",
@@ -1154,7 +1155,8 @@
       ],
       "materials": {
         "Data": "research/collatz-inverse/conditional/integers.tsv"
-      }
+      },
+      "superseded_by": "inverse-two-odd-test"
     },
     {
       "id": "inverse-grid-data",
@@ -1173,7 +1175,24 @@
       ],
       "materials": {
         "Data": "research/collatz-inverse/grid-data/comparison.tsv"
-      }
+      },
+      "superseded_by": "inverse-two-odd-test"
+    },
+    {
+      "id": "inverse-two-odd-test",
+      "topic": "collatz",
+      "section": "Notes and data · 附注与计算",
+      "kind": "note",
+      "status": "research",
+      "title": "Critical-time two-odd tests",
+      "scope": "统一记录整数九时刻判据、分母 53 非整数对照和截至第 144 步的计数；整数渐近上界仍开放。",
+      "path": "research/collatz-inverse/two-odd-test/README.md",
+      "first_path_commit": "b1000dcbbf19012c6c4b4a611a425096c50697e9",
+      "committed_at": "2026-12-29T00:59:42Z",
+      "related": [
+        "inverse-parity",
+        "inverse-profiles"
+      ]
     },
     {
       "id": "clark-dispersion",

@@ -92,6 +92,22 @@ class CatalogueTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Duplicate JSON"):
             c.parse('{"works": [], "works": []}')
 
+    def test_superseded_notes_preserve_provenance(self):
+        old = record(self.data, "inverse-grid53")
+        old["superseded_by"] = "inverse-parity"
+        c.verify(self.data, self.base)
+        page = c.pages(self.data)["topics/collatz/README.md"]
+        self.assertNotIn(old["title"], page)
+        self.assertIn("First Git", page)
+        old["superseded_by"] = old["id"]
+        with self.assertRaisesRegex(ValueError, "supersession"):
+            c.verify(self.data, self.base)
+
+    def test_revising_work_cannot_reset_first_date(self):
+        record(self.data, "inverse-parity")["committed_at"] = "2000-01-01T00:00:00Z"
+        with self.assertRaisesRegex(ValueError, "committed_at"):
+            c.verify(self.data, self.base)
+
     def test_stale_page(self):
         self.data["topics"]["consensus"]["guide"] += " Updated."
         with self.assertRaisesRegex(ValueError, "Stale page"):

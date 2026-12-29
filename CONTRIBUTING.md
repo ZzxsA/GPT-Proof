@@ -50,4 +50,6 @@ python3 -B tools/catalog.py check --history
 
 `build` 仅生成总目录、专题页和归档索引。新公开版本按 `publications/<Hexagon ID>/vN/` 追加 `paper.pdf`、`main.tex` 与 `record.json`。核对平台的文件大小和 SHA-256，保留作者、贡献声明、许可和每版时间。`record.json` 选取公开元数据，原始记录见其中的 `links.record`。锁定的早期 Git 文件列于 `protected_sha256`。
 
+合稿新增独立路径与登记编号，再用合稿路径真实的首次提交日期登记。旧条目保留原文件、编号和日期，以 superseded_by 指向合稿，不再单独显示在当前目录。小修沿用同一编号与稿件路径，只更新当前内容，不更改首个提交和首次入库日期。公开日期另记。
+
 不要向前改写提交日期、重写旧历史或用最新稿替换历史快照。目录更新有自己的提交时间。仓库检查用于发现改动，权限控制由 GitHub 仓库设置决定。

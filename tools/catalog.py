@@ -82,9 +82,14 @@ def compare_locks(before, after):
     current = {w["id"]: w for w in after["works"]}
     for work in before["works"]:
         key = work["id"]
-        if work["status"] != "locked":
-            continue
         new = current.get(key)
+        if work["status"] != "locked":
+            if "superseded_by" in work:
+                require(new and "superseded_by" in new, f"{key} removed from historical records")
+            if new:
+                for field in ("first_path_commit", "committed_at"):
+                    require(work[field] == new[field], f"{key} changed initial field {field}")
+            continue
         require(new and new["status"] == "locked", f"{key} cannot be removed or unlocked")
         for field in ("title", "path", "scope", "first_path_commit", "committed_at", "pinned_commit"):
             require(work.get(field) == new.get(field), f"{key} changed frozen field {field}")
@@ -165,7 +170,18 @@ def verify(data, before=None, history=False):
     works = data["works"]
     require(works and len({w["id"] for w in works}) == len(works), "Missing or repeated work ID")
     compare_locks(before, data)
-    ids = {w["id"] for w in works}
+    lookup = {w["id"]: w for w in works}
+    ids = set(lookup)
+    for w in works:
+        seen = {w["id"]}
+        cursor = w
+        while "superseded_by" in cursor:
+            key = cursor["superseded_by"]
+            require(cursor["status"] != "locked" and key in lookup and key not in seen
+                    and lookup[key]["topic"] == w["topic"],
+                    f"Invalid or cyclic supersession for {w['id']}")
+            seen.add(key)
+            cursor = lookup[key]
     fingerprints, paths, titles, platform_ids, claims = {}, {}, {}, {}, {}
     inventory = set()
     for topic in data["topics"]:
@@ -236,12 +252,13 @@ def locked_works(data):
 def render_index(data, groups):
     records = locked_works(data)
     count = sum(len(w["hexagon"]["versions"]) for w in records)
+    active_count = sum(map(len, groups.values()))
     rows = [BANNER, "# Research catalogue · 研究目录", "",
             "[Repository · 仓库](README.md)　/　[Version archive · 投稿版本](publications/README.md)"
             "　/　[Submission policy · 投稿规则](CONTRIBUTING.md)", "",
             f"Browse {len(groups)} topics and {len(records)} Hexagon preprints in {count} versions. "
             "Each topic links to the original papers, proofs, code and notes.", "",
-            f"共 {len(data['works'])} 个资料入口，包含同一研究的不同材料。"
+            f"共 {active_count} 个当前资料入口，合并前的条目仍保留在登记表中。"
             "题名直达原文，专题页说明结论范围与前后关系。", "",
             "| Topic · 专题 | Reading guide · 主题 | Entries · 入口 |",
             "| --- | --- | ---: |"]
@@ -250,21 +267,24 @@ def render_index(data, groups):
         rows.append(f"| {a} | {topic['focus']} | {len(groups[key])} |")
     rows += ["", "## Hexagon preprints · 最新版", "",
              "One current version per paper. Earlier versions, Git snapshots and timestamps are in "
-             "the [version archive](publications/README.md). Dates below are first publication dates on Hexagon (UTC).", "",
-             "| First public · 首次公开 | Latest PDF · 最新论文 | Hexagon · 最新记录 |",
-             "| --- | --- | --- |"]
+             "the [version archive](publications/README.md). Git and platform dates are separate (UTC).", "",
+             "| First Git · 首次入库 | First public · 首次公开 | Latest PDF · 最新论文 | Hexagon · 最新记录 |",
+             "| --- | --- | --- | --- |"]
     for w in records:
         h = w["hexagon"]
         version = h["versions"][-1]["id"]
         latest = f"publications/{h['id']}/v{len(h['versions'])}/paper.pdf"
-        rows.append(f"| {h['publishedAt'][:10]} | {link(w['title'], latest)} | "
+        first = link(w["committed_at"][:10], f"{GITHUB}/commit/{w['first_path_commit']}")
+        rows.append(f"| {first} | {h['publishedAt'][:10]} | {link(w['title'], latest)} | "
                     f"{link(version, HEX + version)} |")
-    drafts = [w for w in data["works"] if w["path"].startswith("research/drafts/") and "pinned_commit" in w]
+    drafts = [w for w in data["works"] if "superseded_by" not in w
+              and w["path"].startswith("research/drafts/") and "pinned_commit" in w]
     if drafts:
         rows += ["", "## Review drafts · 审阅稿", "",
                  "These links open fixed Git snapshots. 审阅稿保留原提交，投稿史需要单独核对。", ""]
         for w in drafts:
-            rows.append(f"- {work_link(w, '')}　{w['scope']}")
+            first = link(w["committed_at"][:10], f"{GITHUB}/commit/{w['first_path_commit']}")
+            rows.append(f"- {work_link(w, '')} · {first}　{w['scope']}")
     rows += ["", "## Reading the records · 查阅记录", "",
              "- [Version archive · 逐版核对](publications/README.md) 包含原始 PDF、TeX、署名、时间和 Git 快照。",
              "- [Registry · 登记表](registry.json) 记录每个入口的稳定编号、首个路径提交、关联研究和文件校验值。",
@@ -288,7 +308,8 @@ def render_topic(key, topic, entries, lookup):
             section = w["section"]
             if section:
                 rows += ["", "## " + section]
-            rows += ["", "| Work · 原文 | Scope · 内容与关联 | Record · 记录 |", "| --- | --- | --- |"]
+            rows += ["", "| Work · 原文 | Scope · 内容与关联 | First Git · 首次入库 | Record · 记录 |",
+                     "| --- | --- | --- | --- |"]
         main = work_link(w, "../../")
         extra = [link(k, source(w, v, "../../")) for k, v in w.get("materials", {}).items()]
         scope = w["scope"]
@@ -304,8 +325,8 @@ def render_topic(key, topic, entries, lookup):
             links = [work_link(lookup[k], "../../", k) for k in w["related"]]
             scope += "<br>关联 " + " · ".join(links)
         stamp = link(w["committed_at"][:10], f"{GITHUB}/commit/{w['first_path_commit']}")
-        status = f"{KINDS[w['kind']]} · {STATES[w['status']]}<br>{stamp}<br>`{w['id']}`"
-        rows.append(f"| {main} | {scope} | {status} |")
+        status = f"{KINDS[w['kind']]} · {STATES[w['status']]}<br>`{w['id']}`"
+        rows.append(f"| {main} | {scope} | {stamp} | {status} |")
     return rows
 
 
@@ -344,7 +365,8 @@ def render_archive(data):
 
 def pages(data):
     lookup = {w["id"]: w for w in data["works"]}
-    groups = {t: [w for w in data["works"] if w["topic"] == t] for t in data["topics"]}
+    groups = {t: [w for w in data["works"] if w["topic"] == t and "superseded_by" not in w]
+              for t in data["topics"]}
     result = {"CATALOG.md": render_index(data, groups), "publications/README.md": render_archive(data)}
     for t, entries in groups.items():
         result[f"topics/{t}/README.md"] = render_topic(t, data["topics"][t], entries, lookup)

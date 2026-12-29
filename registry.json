@@ -171,6 +171,38 @@
       }
     },
     {
+      "id": "fourier-submatrix-rank",
+      "topic": "complexity",
+      "section": "",
+      "kind": "draft",
+      "status": "research",
+      "title": "Structure of Fourier submatrices near the rank lower bound",
+      "scope": "有限 Fourier 子矩阵接近秩下界时的稳定性、子群覆盖代价与保秩扩张。",
+      "path": "research/fourier-submatrix-rank/v1/main.tex",
+      "first_path_commit": "3db4722e2aace16ce2f8585d95917f97949ffd30",
+      "committed_at": "2026-12-29T04:49:01Z",
+      "related": [
+        "fourier-capacity",
+        "fourier-notes"
+      ]
+    },
+    {
+      "id": "fourier-read-prefixes",
+      "topic": "complexity",
+      "section": "",
+      "kind": "draft",
+      "status": "research",
+      "title": "Identifying finite abelian groups from Fourier read prefixes",
+      "scope": "在指定的精确 Fourier 读数模型中，通过读取前缀识别有限阿贝尔群，并研究自适应查询复杂度。",
+      "path": "research/fourier-read-prefixes/v1/main.tex",
+      "first_path_commit": "3db4722e2aace16ce2f8585d95917f97949ffd30",
+      "committed_at": "2026-12-29T04:49:01Z",
+      "related": [
+        "fourier-capacity",
+        "fourier-notes"
+      ]
+    },
+    {
       "id": "two-scales",
       "topic": "complexity",
       "section": "",

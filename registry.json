@@ -41,6 +41,11 @@
       "title": "Distributed consensus · 分布式共识",
       "focus": "相关观测下的零错误拜占庭共识",
       "guide": "合作稿件的署名与形式化证明的贡献声明分别见原稿和研究说明。此处仅收录公开仓库内的资料。"
+    },
+    "discrete-geometry": {
+      "title": "Discrete geometry · 离散几何",
+      "focus": "单位正方形装填与对称性代价",
+      "guide": "分开记录无约束装填的已有结果、对称构造与仍待核验的镜轴下界。"
     }
   },
   "works": [
@@ -1559,6 +1564,23 @@
         "TeX": "research/it-bft/paper/main.tex",
         "Grid": "research/it-bft/paper/grid.pdf",
         "Pair tests": "research/it-bft/paper/pair-tests.pdf"
+      }
+    },
+    {
+      "id": "square-packing-symmetry",
+      "topic": "discrete-geometry",
+      "section": "",
+      "kind": "draft",
+      "status": "research",
+      "title": "Square packing with symmetry · 镜像对称下的正方形装填",
+      "scope": "单位方块的对称性代价；比较旋转与镜像的首项系数，新增下界仍待核验。",
+      "path": "research/square-packing-symmetry/v1/README.md",
+      "first_path_commit": "8c99ad67bc2ad7eadcbd994df289d22ca4603b50",
+      "committed_at": "2026-12-29T05:12:55Z",
+      "related": [],
+      "materials": {
+        "PDF": "research/square-packing-symmetry/v1/paper.pdf",
+        "Typst": "research/square-packing-symmetry/v1/main.typ"
       }
     }
   ]

@@ -3,9 +3,9 @@
 
 [Repository · 仓库](README.md)　/　[Version archive · 投稿版本](publications/README.md)　/　[Submission policy · 投稿规则](CONTRIBUTING.md)
 
-Browse 8 topics and 6 Hexagon preprints in 8 versions. Each topic links to the original papers, proofs, code and notes.
+Browse 9 topics and 6 Hexagon preprints in 8 versions. Each topic links to the original papers, proofs, code and notes.
 
-共 78 个当前资料入口，合并前的条目仍保留在登记表中。题名直达原文，专题页说明结论范围与前后关系。
+共 79 个当前资料入口，合并前的条目仍保留在登记表中。题名直达原文，专题页说明结论范围与前后关系。
 
 | Topic · 专题 | Reading guide · 主题 | Entries · 入口 |
 | --- | --- | ---: |
@@ -17,6 +17,7 @@ Browse 8 topics and 6 Hexagon preprints in 8 versions. Each topic links to the o
 | [Coding theory · 编码理论](topics/coding-theory/README.md) | 自正交 MDS 码与交空间维数 | 4 |
 | [Sequences and number theory · 数列与其他数论问题](topics/other-conjectures/README.md) | 幂的小数部分、OEIS、生成函数与有限引理 | 9 |
 | [Distributed consensus · 分布式共识](topics/consensus/README.md) | 相关观测下的零错误拜占庭共识 | 1 |
+| [Discrete geometry · 离散几何](topics/discrete-geometry/README.md) | 单位正方形装填与对称性代价 | 1 |
 
 ## Hexagon preprints · 最新版
 

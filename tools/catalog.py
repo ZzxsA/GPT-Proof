@@ -228,10 +228,6 @@ def work_link(w, prefix, label=None):
     return link(label or w["title"], source(w, w["path"], prefix))
 
 
-def versions(h):
-    return " · ".join(link(f"v{n}", HEX + v["id"]) for n, v in enumerate(h["versions"], 1))
-
-
 def locked_works(data):
     return sorted((w for w in data["works"] if "hexagon" in w),
                   key=lambda w: w["hexagon"]["publishedAt"], reverse=True)
@@ -252,16 +248,17 @@ def render_index(data, groups):
     for key, topic in data["topics"].items():
         a = link(topic["title"], f"topics/{key}/README.md")
         rows.append(f"| {a} | {topic['focus']} | {len(groups[key])} |")
-    rows += ["", "## Hexagon preprints · 已锁定预印本", "",
-             "The archive pairs each submitted version with the earlier Git material. "
-             "All dates below are first publication dates on Hexagon in UTC.", "",
-             "| First public · 首次公开 | Paper · 投稿版 | Git · 早期材料 | Versions · 平台记录 |",
-             "| --- | --- | --- | --- |"]
+    rows += ["", "## Hexagon preprints · 最新版", "",
+             "One current version per paper. Earlier versions, Git snapshots and timestamps are in "
+             "the [version archive](publications/README.md). Dates below are first publication dates on Hexagon (UTC).", "",
+             "| First public · 首次公开 | Latest PDF · 最新论文 | Hexagon · 最新记录 |",
+             "| --- | --- | --- |"]
     for w in records:
         h = w["hexagon"]
+        version = h["versions"][-1]["id"]
         latest = f"publications/{h['id']}/v{len(h['versions'])}/paper.pdf"
         rows.append(f"| {h['publishedAt'][:10]} | {link(w['title'], latest)} | "
-                    f"{work_link(w, '', 'Git')} | {versions(h)} |")
+                    f"{link(version, HEX + version)} |")
     drafts = [w for w in data["works"] if w["path"].startswith("research/drafts/") and "pinned_commit" in w]
     if drafts:
         rows += ["", "## Review drafts · 审阅稿", "",

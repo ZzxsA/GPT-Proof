@@ -18,18 +18,18 @@ Browse 8 topics and 6 Hexagon preprints in 8 versions. Each topic links to the o
 | [Sequences and number theory · 数列与其他数论问题](topics/other-conjectures/README.md) | 幂的小数部分、OEIS、生成函数与有限引理 | 9 |
 | [Distributed consensus · 分布式共识](topics/consensus/README.md) | 相关观测下的零错误拜占庭共识 | 1 |
 
-## Hexagon preprints · 已锁定预印本
+## Hexagon preprints · 最新版
 
-The archive pairs each submitted version with the earlier Git material. All dates below are first publication dates on Hexagon in UTC.
+One current version per paper. Earlier versions, Git snapshots and timestamps are in the [version archive](publications/README.md). Dates below are first publication dates on Hexagon (UTC).
 
-| First public · 首次公开 | Paper · 投稿版 | Git · 早期材料 | Versions · 平台记录 |
-| --- | --- | --- | --- |
-| 2026-12-26 | [All-pairs linear communication on graphs of growing degree](publications/2612.08386/v1/paper.pdf) | [Git](research/exchange/exchange.pdf) | [v1](https://hexagonmath.org/abs/2612.08386v1) |
-| 2026-12-26 | [Sharp exponent bounds for universal sums of powers of two odd bases](publications/2612.08066/v2/paper.pdf) | [Git](proofs/sun-a362861-1ii/README.md) | [v1](https://hexagonmath.org/abs/2612.08066v1) · [v2](https://hexagonmath.org/abs/2612.08066v2) |
-| 2026-12-26 | [Sparse complete sets of sums of two powers of an odd base](publications/2612.08065/v2/paper.pdf) | [Git](proofs/sun-a362861-1i/README.md) | [v1](https://hexagonmath.org/abs/2612.08065v1) · [v2](https://hexagonmath.org/abs/2612.08065v2) |
-| 2026-12-25 | [Two conjectures on sums with no summand dividing another](publications/2612.07490/v1/paper.pdf) | [Git](proofs/shared/sun-antichain/PROOF.md) | [v1](https://hexagonmath.org/abs/2612.07490v1) |
-| 2026-12-24 | [P-complete prediction for one-dimensional generalized Collatz maps](publications/2612.06924/v1/paper.pdf) | [Git](research/collatz-gates/Collatz-Gates.pdf) | [v1](https://hexagonmath.org/abs/2612.06924v1) |
-| 2026-12-23 | [A uniform log-squared bound for powers of 3/2](publications/2612.06378/v1/paper.pdf) | [Git](research/three-halves/three-halves.pdf) | [v1](https://hexagonmath.org/abs/2612.06378v1) |
+| First public · 首次公开 | Latest PDF · 最新论文 | Hexagon · 最新记录 |
+| --- | --- | --- |
+| 2026-12-26 | [All-pairs linear communication on graphs of growing degree](publications/2612.08386/v1/paper.pdf) | [2612.08386v1](https://hexagonmath.org/abs/2612.08386v1) |
+| 2026-12-26 | [Sharp exponent bounds for universal sums of powers of two odd bases](publications/2612.08066/v2/paper.pdf) | [2612.08066v2](https://hexagonmath.org/abs/2612.08066v2) |
+| 2026-12-26 | [Sparse complete sets of sums of two powers of an odd base](publications/2612.08065/v2/paper.pdf) | [2612.08065v2](https://hexagonmath.org/abs/2612.08065v2) |
+| 2026-12-25 | [Two conjectures on sums with no summand dividing another](publications/2612.07490/v1/paper.pdf) | [2612.07490v1](https://hexagonmath.org/abs/2612.07490v1) |
+| 2026-12-24 | [P-complete prediction for one-dimensional generalized Collatz maps](publications/2612.06924/v1/paper.pdf) | [2612.06924v1](https://hexagonmath.org/abs/2612.06924v1) |
+| 2026-12-23 | [A uniform log-squared bound for powers of 3/2](publications/2612.06378/v1/paper.pdf) | [2612.06378v1](https://hexagonmath.org/abs/2612.06378v1) |
 
 ## Review drafts · 审阅稿
 

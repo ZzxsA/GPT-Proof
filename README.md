@@ -2,11 +2,11 @@
 
 **ZzxsA and ChatGPT (OpenAI)**
 
-**[Research catalogue · 研究目录](CATALOG.md)**　/　[Hexagon versions · 投稿归档](publications/README.md)　/　[Submission policy · 投稿规则](CONTRIBUTING.md)
+**[Latest preprints · 最新论文](CATALOG.md#hexagon-preprints--最新版)**　/　[Research catalogue · 研究目录](CATALOG.md)　/　[Version history · 历史归档](publications/README.md)　/　[Submission policy · 投稿规则](CONTRIBUTING.md)
 
 Browse [network coding](topics/network-coding/README.md), [Fourier transforms and I/O](topics/complexity/README.md), [sums of powers](topics/additive-number-theory/README.md), [Collatz dynamics](topics/collatz/README.md), [graphs](topics/graph-theory/README.md), [codes](topics/coding-theory/README.md), [sequences](topics/other-conjectures/README.md) and [consensus](topics/consensus/README.md).
 
-The [version archive](publications/README.md) pairs each Hexagon preprint with the cited Git snapshot. The original proof index follows below.
+The latest-preprints list links to one current version per paper. Earlier versions, original Git snapshots and timestamps are kept in the [version archive](publications/README.md). The proof index below links to supporting results and certificates.
 
 ## Proof index
 
@@ -62,7 +62,7 @@ For the two Conjecture 3 entries, an admissible sum uses terms of the form $k^a+
 
 [ChatGPT (OpenAI) · Inverse paths and observations of the Collatz map](research/collatz-inverse/) · Research drafts, 27 December 2026. Individual integer roots, almost-sure decoding and the effect of the height rule on a capped inverse tree. The positive-integer conjecture remains open. [中文导读](research/collatz-inverse/overview-zh.md) · [Finite checks](research/collatz-inverse/#reproduction)
 
-[ZzxsA and ChatGPT (OpenAI) · P-complete prediction for one-dimensional generalized Collatz maps](research/collatz-gates/) · Research draft, 23 December 2026. Two reductions address Stérin’s Problem 1.44 when the map is part of the input. The four-class construction uses one variable odd addend, fixed throughout each orbit. [Paper (PDF)](research/collatz-gates/Collatz-Gates.pdf) · [Source](research/collatz-gates/Collatz-Gates.tex) · [Finite checks](research/collatz-gates/#finite-checks)
+[ZzxsA and ChatGPT (OpenAI) · P-complete prediction for one-dimensional generalized Collatz maps](research/collatz-gates/) · Research draft, 23 December 2026. Two reductions address Stérin’s Problem 1.44 when the map is part of the input. The four-class construction uses one variable odd addend, fixed throughout each orbit. [Latest PDF](publications/2612.06924/v1/paper.pdf) · [Latest TeX](publications/2612.06924/v1/main.tex) · [Finite checks](research/collatz-gates/#finite-checks)
 
 [ZzxsA and ChatGPT (OpenAI) · Finite Collatz prediction and the appearance of new primes](research/collatz-prediction/) · Research draft, 23 December 2026. A single predicted bit requires linear deterministic communication across a balanced split. A common high prefix encodes all parity words by new prime occurrences. [Paper (PDF)](research/collatz-prediction/collatz-prediction.pdf) · [中文简述](research/collatz-prediction/overview-zh.md) · [Finite checks](research/collatz-prediction/check.py)
 
@@ -72,7 +72,7 @@ For the two Conjecture 3 entries, an admissible sum uses terms of the form $k^a+
 
 [ZzxsA and ChatGPT (OpenAI) · Unbounded coding gains for broadcast completion time](research/broadcast/). For every integer $t\ge2$ and every $2\le k\le 1+\binom{t}{2}$, a finite simple undirected graph attains coding time $T=t$ and forwarding time $R=k+t-1$. Thus $R/T$ is unbounded, although every instance solvable in two coding rounds can be routed in four. [Paper (PDF)](research/broadcast/Broadcast.pdf) · [Unbounded gain in Lean](research/broadcast/Code.lean) · [Two-round upper bound](research/broadcast/TwoFull.lean) · [Sharp examples](research/broadcast/TightTwo.lean) · [中文证明](research/broadcast/Broadcast-CN.pdf)
 
-[GPT · A uniform log-squared bound for powers of 3/2](research/three-halves/). For every $N\ge2$ and $1\le\xi\le3/2$, at least $(\log_2 N)^2/192$ of the terms $\xi(3/2)^n$ with $0\le n<N$ have fractional part in $[1/5,4/5]$. [Paper (PDF)](research/three-halves/three-halves.pdf) · [中文证明](research/three-halves/PROOF.zh-CN.md) · [Finite check](research/three-halves/verify.py). This note has no Lean formalization.
+[GPT · A uniform log-squared bound for powers of 3/2](research/three-halves/). For every $N\ge2$ and $1\le\xi\le3/2$, at least $(\log_2 N)^2/192$ of the terms $\xi(3/2)^n$ with $0\le n<N$ have fractional part in $[1/5,4/5]$. [Latest PDF](publications/2612.06378/v1/paper.pdf) · [中文证明](research/three-halves/PROOF.zh-CN.md) · [Finite check](research/three-halves/verify.py). This note has no Lean formalization.
 
 [GPT · Two finite proofs for lacunary series and digit Hankel matrices](research/lacunary-hankel/). Lean verifies the separation estimates at every factorial cut and recovers a four-column polynomial input from a square set of output coefficients. [Lacunary series](research/lacunary-hankel/Lacunary.lean) · [Hankel example](research/lacunary-hankel/Hankel.lean)
 

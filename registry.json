@@ -216,16 +216,36 @@
       "kind": "draft",
       "status": "research",
       "title": "Identifying finite abelian groups from Fourier read prefixes",
-      "scope": "在指定的精确 Fourier 读数模型中，通过读取前缀识别有限阿贝尔群，并研究自适应查询复杂度。",
+      "scope": "指定精确线性 DFT 读模型下的有限阿贝尔群最短识别前缀、鲁棒与乱序观测、查询复杂度以及单总数识别的碰撞；不主张全局 DFT 复杂度下界。",
       "path": "research/fourier-read-prefixes/v1/main.tex",
       "first_path_commit": "3db4722e2aace16ce2f8585d95917f97949ffd30",
       "committed_at": "2026-12-29T04:49:01Z",
       "related": [
         "fourier-capacity",
-        "fourier-notes"
+        "fourier-notes",
+        "fourier-submatrix-rank",
+        "dft-cache"
       ],
       "founding_credit_commit": "32caa8e9d7c1597919635a579126cfd48a1e2b18",
-      "founding_credit_sha256": "9d0cf820e4b8c384d0658974cb0a9b747394dfa005b2e85600bf91d8a9d742f1"
+      "founding_credit_sha256": "9d0cf820e4b8c384d0658974cb0a9b747394dfa005b2e85600bf91d8a9d742f1",
+      "editions": [
+        {
+          "path": "research/fourier-read-prefixes/v2/main.tex",
+          "materials": {
+            "PDF": "research/fourier-read-prefixes/v2/paper.pdf",
+            "Version notes": "research/fourier-read-prefixes/v2/README.md",
+            "Exact verifier": "research/fourier-read-prefixes/v2/check.py",
+            "Verification output": "research/fourier-read-prefixes/v2/checks.txt"
+          },
+          "sha256": {
+            "research/fourier-read-prefixes/v2/main.tex": "e2fa9c0dc25e14e916b93d3433d6d7712e08e52f277f940edc801128a603634a",
+            "research/fourier-read-prefixes/v2/paper.pdf": "a84b329bd180f5ebd70232f6dbbe6ea94bb05f018d6826398856dd547e870f63",
+            "research/fourier-read-prefixes/v2/README.md": "79206f79a13507408ec6d8a4f32cff062de542adb9e9c3768760a4858aa252eb",
+            "research/fourier-read-prefixes/v2/check.py": "cb524adedb89f9f9a6f881d34286191cafd5544c48c26cc0255a5d989c5c2b9b",
+            "research/fourier-read-prefixes/v2/checks.txt": "c6e6c4a1561fa1951136b09c664dd031b753481677b22872a99aacef07e40b33"
+          }
+        }
+      ]
     },
     {
       "id": "two-scales",

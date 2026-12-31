@@ -1,0 +1,12 @@
+Independent verifier; Python 3.10+; exact integer computations.
+$ python3 check.py --small-prefixes
+small prefix DP: 25 241 482
+returns 186624 first separation 36 207 [(186624, [(11232, 12960)]), (186624, [(50976, 51840)])]
+returns 2706048 threshold 522 4920 [(2706048, [(50976, 51840)])]
+threshold (orders,pairs,max |difference|): {(8, 9): [522, 4920, 68525760]}
+threshold coincidences: [] 0
+$ python3 check.py --skip-returns --threshold-max 1000000000
+threshold (orders,pairs,max |difference|): {(8, 9): [192901, 2828681, 10725826497360], (125, 128): [3, 4, 8897600]}
+threshold coincidences: [] 0
+$ python3 check.py --weak --skip-returns --threshold-max 1000000000
+weak screen: 195064 24627671 collisions 0 []

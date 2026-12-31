@@ -91,6 +91,9 @@ def compare_locks(before, after):
             if new:
                 prior = work.get("editions", [])
                 require(new.get("editions", [])[:len(prior)] == prior, f"{key} changed edition history")
+                if "founding_credit_commit" in work or prior:
+                    for field in ("founding_credit_commit", "founding_credit_sha256"):
+                        require(new.get(field) == work.get(field), f"{key} changed founding credit baseline")
                 if prior or new.get("editions"):
                     for field in ("path", "materials"):
                         require(new.get(field) == work.get(field), f"{key} changed founding {field}")
@@ -101,6 +104,8 @@ def compare_locks(before, after):
         for field in ("title", "path", "scope", "first_path_commit", "committed_at", "pinned_commit"):
             require(work.get(field) == new.get(field), f"{key} changed frozen field {field}")
         require(new.get("editions", []) == work.get("editions", []), f"{key} changed edition history")
+        for field in ("founding_credit_commit", "founding_credit_sha256"):
+            require(new.get(field) == work.get(field), f"{key} changed founding credit baseline")
         if work.get("editions"):
             require(new.get("materials") == work.get("materials"), f"{key} changed founding materials")
         old, fresh = work["hexagon"], new["hexagon"]
@@ -121,9 +126,28 @@ def check_history(work):
     first = git("log", "--format=%H", "--diff-filter=A", work.get("pinned_commit", "HEAD"),
                 "--", work["path"]).splitlines()
     require(first and first[-1] == sha, f"Incorrect first path commit for {work['id']}")
-    if work.get("editions"):
+    credit = work.get("founding_credit_commit")
+    if credit:
+        # An explicitly authorised historical credit-only patch predating the
+        # numbered-edition workflow must not reset the first path timestamp.
+        # Only this exact insertion is admitted; substantive changes remain forbidden.
+        for ancestor, descendant in [(sha, credit), (credit, "HEAD")]:
+            require(subprocess.run(["git", "merge-base", "--is-ancestor", ancestor, descendant],
+                                   cwd=ROOT, capture_output=True).returncode == 0,
+                    f"Invalid founding credit ancestry: {work['id']}")
+        original = subprocess.check_output(["git", "show", sha + ":" + work["path"]], cwd=ROOT)
+        credited = subprocess.check_output(["git", "show", credit + ":" + work["path"]], cwd=ROOT)
+        marker = b"\\maketitle\n"
+        line = b"\\par\\noindent{\\centering\\small GPT (OpenAI), AI contributor\\par}\n"
+        require(original.count(marker) == 1 and
+                credited == original.replace(marker, marker + line, 1),
+                f"Founding credit patch is not credit-only: {work['id']}")
+        require(hashlib.sha256(credited).hexdigest() == work["founding_credit_sha256"],
+                f"Founding credit digest mismatch: {work['id']}")
+    if work.get("editions") or credit:
         for path in [work["path"], *work.get("materials", {}).values()]:
-            founding = subprocess.check_output(["git", "show", sha + ":" + path], cwd=ROOT)
+            revision = credit if credit and path == work["path"] else sha
+            founding = subprocess.check_output(["git", "show", revision + ":" + path], cwd=ROOT)
             require(hashlib.sha256(founding).hexdigest() == digest(local(path)),
                     f"Founding edition changed: {path}")
     if "pinned_commit" in work:
@@ -211,6 +235,15 @@ def verify(data, before=None, history=False):
         require(w["status"] != "follow_up" or w["related"], f"Missing predecessor for {key}")
         require(re.fullmatch(r"[0-9a-f]{40}", w["first_path_commit"]), f"Bad commit for {key}")
         require(w["committed_at"].endswith('Z'), f"Git time must be UTC for {key}")
+        if "founding_credit_commit" in w:
+            require(re.fullmatch(r"[0-9a-f]{40}", w["founding_credit_commit"])
+                    and w["path"].endswith(".tex") and "pinned_commit" not in w,
+                    f"Bad founding credit baseline for {key}")
+            require(re.fullmatch(r"[0-9a-f]{64}", w.get("founding_credit_sha256", ""))
+                    and digest(local(w["path"])) == w["founding_credit_sha256"],
+                    f"Founding credit digest mismatch: {key}")
+        else:
+            require("founding_credit_sha256" not in w, f"Missing founding credit commit: {key}")
         unique(paths, w["path"], key)
         unique(titles, normalized(w["title"]), key)
         unique(claims, normalized(w["scope"]), key)

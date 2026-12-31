@@ -130,6 +130,20 @@ class CatalogueTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "founding path|frozen field path"):
             c.verify(self.data, self.base)
 
+    def test_historical_credit_only_baseline(self):
+        w = record(self.data, "fourier-submatrix-rank")
+        c.check_history(w)
+        before = copy.deepcopy(self.data)
+        w["founding_credit_commit"] = w["first_path_commit"]
+        with self.assertRaisesRegex(ValueError, "founding credit baseline"):
+            c.verify(self.data, before)
+        with self.assertRaisesRegex(ValueError, "not credit-only"):
+            c.check_history(w)
+        w = record(before, "fourier-submatrix-rank")
+        w["founding_credit_sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "Founding credit digest mismatch"):
+            c.verify(before)
+
     def test_stale_page(self):
         self.data["topics"]["consensus"]["guide"] += " Updated."
         with self.assertRaisesRegex(ValueError, "Stale page"):

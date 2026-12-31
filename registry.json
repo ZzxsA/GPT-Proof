@@ -181,15 +181,33 @@
       "section": "",
       "kind": "draft",
       "status": "research",
-      "title": "Structure of Fourier submatrices near the rank lower bound",
-      "scope": "有限 Fourier 子矩阵接近秩下界时的稳定性、子群覆盖代价与保秩扩张。",
+      "title": "Rank Stability of Fourier Submatrices and Information Limits of Memory-Limited Fourier Computation",
+      "scope": "近迹秩下界的相对稳定性、子群覆盖、保秩扩张及精确线性 DFT 双窗口局部读取约束；整合前稿，不主张任意阶全局复杂度下界。",
       "path": "research/fourier-submatrix-rank/v1/main.tex",
       "first_path_commit": "3db4722e2aace16ce2f8585d95917f97949ffd30",
       "committed_at": "2026-12-29T04:49:01Z",
       "related": [
         "fourier-capacity",
-        "fourier-notes"
-      ]
+        "fourier-notes",
+        "fourier-read-prefixes",
+        "dft-cache"
+      ],
+      "editions": [
+        {
+          "path": "research/fourier-submatrix-rank/v2/main.tex",
+          "materials": {
+            "PDF": "research/fourier-submatrix-rank/v2/paper.pdf",
+            "Edition notes": "research/fourier-submatrix-rank/v2/README.md"
+          },
+          "sha256": {
+            "research/fourier-submatrix-rank/v2/main.tex": "f1dc5df5952c05147ba417a049d2ce859cd8c14379c8fef656e4dc0bf6cc606c",
+            "research/fourier-submatrix-rank/v2/paper.pdf": "c0c0b77c95128bcabf5a88bb35a010d8e5bc003ab91db6a131c41724b0e4b609",
+            "research/fourier-submatrix-rank/v2/README.md": "425c8df5599f119b4778fe21aa8ff3950ccc101e2956889242a42199dffe5489"
+          }
+        }
+      ],
+      "founding_credit_commit": "db0bc76863b397bd526e1ac1ecf3000f96291935",
+      "founding_credit_sha256": "d0a9c89a254b974116dd999be1fae6b3848bdf305b3c6a9d73f4e34e5dd12495"
     },
     {
       "id": "fourier-read-prefixes",
@@ -205,7 +223,9 @@
       "related": [
         "fourier-capacity",
         "fourier-notes"
-      ]
+      ],
+      "founding_credit_commit": "32caa8e9d7c1597919635a579126cfd48a1e2b18",
+      "founding_credit_sha256": "9d0cf820e4b8c384d0658974cb0a9b747394dfa005b2e85600bf91d8a9d742f1"
     },
     {
       "id": "two-scales",
